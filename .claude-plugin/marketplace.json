@@ -1,0 +1,14 @@
+{
+  "name": "pixel-artist-skill",
+  "description": "Skill de pixel art para jogos (personagens, NPCs, tiles, props, animações) e o modelo local pixely.",
+  "owner": {
+    "name": "Leonardo Moraes"
+  },
+  "plugins": [
+    {
+      "name": "pixel-artist",
+      "source": "./plugins/pixel-artist",
+      "description": "Cria e revisa pixel art de jogos em modo chibi, realista ou hiper-realista, para Aseprite e engines 2D/2.5D."
+    }
+  ]
+}

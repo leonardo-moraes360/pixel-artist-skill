@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+dist/
+pixely/raw/
+pixely/runs/*/best.pt.tmp
+experiments/raposa/ref/
+experiments/raposa/out/
+skill-backups/
+.DS_Store
