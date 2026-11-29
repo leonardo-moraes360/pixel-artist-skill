@@ -1,0 +1,93 @@
+"""Roteiro de cena: monta e descreve a cena a partir do pedido, em N variantes deliberadamente diferentes.
+
+Cada variante é um roteiro curto (enquadramento, ponto de vista, momento e luz, clima de paleta, escala do personagem,
+padrão quebrado e um DETALHE NARRATIVO) mais um prompt de arte pronto para o passo de miniaturas. O roteiro não inventa o
+conteúdo do detalhe: ele sorteia a CATEGORIA e pede ao artista (agente) um detalhe concreto, específico do pedido, que conte
+o que aconteceu antes ou depois do instante desenhado.
+
+Uso:
+  python3 -I roteiro.py "um cavaleiro sentado sob uma árvore..." [--n 4] [--seed 7] [--fixar luz=entardecer ...] [--json]
+--fixar eixo=valor trava um eixo que o pedido ou o guia de estilo já definiu (valor livre). Eixos: enquadramento,
+ponto_de_vista, luz, paleta, escala, padrao_quebrado, detalhe.
+
+As variantes são escolhidas para ficarem longe umas das outras (cada par difere em pelo menos MIN_DIF eixos livres).
+"""
+import sys, json, random, argparse, itertools
+
+EIXOS = {
+    'enquadramento': ['diagonal forte da frente para o fundo', 'primeiro plano emoldurando a cena (galhos, flores ou rochas na borda)',
+                      'horizonte baixo e céu dominante', 'horizonte alto e chão dominante', 'personagem descentrado no terço da imagem',
+                      'composição em camadas bem separadas, quase de parallax'],
+    'ponto_de_vista': ['nível do olhar', 'câmera baixa, quase rente ao chão', 'câmera alta, olhando de cima', 'vista de 3/4 por trás do personagem',
+                       'perfil puro', 'personagem de frente, olhando para fora da cena'],
+    'luz': ['amanhecer frio com neblina baixa', 'meio-dia de sol duro e sombras curtas', 'entardecer quente em contraluz',
+            'céu nublado de luz difusa', 'luz filtrada entre as folhas, em manchas', 'pouco antes da chuva, céu escuro e chão iluminado'],
+    'paleta': ['análoga quente (âmbar, ocre, vermelho)', 'análoga fria (azul, verde-azulado, violeta)', 'complementar laranja × azul',
+               'complementar vermelho × verde, com verde dominante', 'dessaturada com um único acento saturado no ponto focal',
+               'tons pastel de manhã'],
+    'escala': ['personagem grande, ocupando boa parte da altura', 'personagem médio, equilibrado com o cenário',
+               'personagem pequeno numa paisagem enorme'],
+    'padrao_quebrado': ['luz vindo da direita, e não do alto à esquerda', 'personagem virado para a esquerda',
+                        'árvore ou massa principal do lado direito', 'horizonte fora do meio da imagem',
+                        'ponto focal fora do centro, com espaço negativo amplo', 'caminho entrando pela lateral, e não pela borda de baixo'],
+    'detalhe': ['marca do tempo — algo parado há tanto tempo que a natureza ou os bichos se apropriaram (ex.: o elmo virando ninho de pássaro)',
+                'natureza tomando conta — plantas crescendo em algo feito pelo homem (ex.: flores enroscadas na espada)',
+                'companheiro inesperado — um animal ou criatura pequena interagindo com o personagem (ex.: um corvo no ombro)',
+                'rastro de ação recente — sinais do que acabou de acontecer (ex.: escudo amassado, flecha cravada no tronco)',
+                'objeto pessoal — algo que revela quem é o personagem (ex.: uma carta aberta, um medalhão, um brinquedo de criança)',
+                'contraste de escala — algo minúsculo e vivo junto ao grande e pesado (ex.: uma joaninha na manopla de aço)',
+                'elemento em movimento — vento, água ou luz contando o instante (ex.: pétalas levadas pelo vento em direção ao castelo)'],
+}
+MIN_DIF = 3
+
+def distancia(a, b, livres):
+    return sum(a[e] != b[e] for e in livres)
+
+def escolher(n, fixos, rng, tentativas=4000):
+    livres = [e for e in EIXOS if e not in fixos]
+    def sortear():
+        v = {e: rng.choice(EIXOS[e]) for e in livres}; v.update(fixos); return v
+    cands = [sortear() for _ in range(tentativas)]
+    escolhidas = [cands[0]]
+    while len(escolhidas) < n:   # ponto mais distante: maximiza a menor distância até as já escolhidas
+        melhor = max(cands, key=lambda c: min(distancia(c, e, livres) for e in escolhidas))
+        if min(distancia(melhor, e, livres) for e in escolhidas) < min(MIN_DIF, len(livres)):
+            break
+        escolhidas.append(melhor)
+    # detalhes narrativos sem repetir categoria, quando o eixo está livre
+    if 'detalhe' in livres:
+        cats = rng.sample(EIXOS['detalhe'], k=min(len(escolhidas), len(EIXOS['detalhe'])))
+        for v, c in zip(escolhidas, cats): v['detalhe'] = c
+    return escolhidas, livres
+
+def prompt_de_arte(pedido, v):
+    return (f"{pedido.strip()}\n\nRoteiro desta variante:\n"
+            f"- Enquadramento: {v['enquadramento']}.\n- Ponto de vista: {v['ponto_de_vista']}.\n"
+            f"- Momento e luz: {v['luz']}.\n- Clima de paleta: {v['paleta']}.\n- Escala do personagem: {v['escala']}.\n"
+            f"- Padrão a quebrar: {v['padrao_quebrado']}.\n"
+            f"- Detalhe narrativo ({v['detalhe']}): invente UM detalhe concreto desta categoria, específico deste pedido, "
+            f"que conte o que aconteceu antes ou depois do instante desenhado; ele deve ler no tamanho nativo e não pode competir "
+            f"com o ponto focal.\n"
+            "Faça primeiro a miniatura de silhueta e valor; o que estiver no pedido original prevalece sobre o roteiro.")
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('pedido'); ap.add_argument('--n', type=int, default=4)
+    ap.add_argument('--seed', type=int, default=None); ap.add_argument('--fixar', nargs='*', default=[]); ap.add_argument('--json', action='store_true')
+    a = ap.parse_args()
+    fixos = dict(f.split('=', 1) for f in a.fixar)
+    desconhecidos = set(fixos) - set(EIXOS)
+    if desconhecidos: sys.exit(f'eixos desconhecidos: {sorted(desconhecidos)}; válidos: {sorted(EIXOS)}')
+    rng = random.Random(a.seed)
+    vs, livres = escolher(a.n, fixos, rng)
+    saida = [{'variante': i + 1, **v, 'prompt': prompt_de_arte(a.pedido, v)} for i, v in enumerate(vs)]
+    difs = [distancia(x, y, livres) for x, y in itertools.combinations(vs, 2)]
+    if a.json:
+        print(json.dumps({'variantes': saida, 'menor_diferenca_entre_pares': min(difs) if difs else None}, ensure_ascii=False, indent=1)); return
+    for s in saida:
+        print(f"## Variante {s['variante']}")
+        for e in EIXOS: print(f"- {e}: {s[e]}{'  (fixo)' if e in fixos else ''}")
+        print()
+    print(f'Menor diferença entre pares: {min(difs) if difs else "-"} eixos livres (mínimo {MIN_DIF}).')
+
+if __name__ == '__main__':
+    main()
