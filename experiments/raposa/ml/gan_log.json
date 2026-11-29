@@ -1,0 +1,446 @@
+[
+ {
+  "rodada": 1,
+  "acc_D_antes": 0.774,
+  "acc_D_depois": 0.678,
+  "P_real_holdout": 0.449,
+  "score": -1.331,
+  "logit": -0.203,
+  "erro_regioes": 14.1,
+  "melhorou": true,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.62
+   ],
+   [
+    "laplaciano",
+    -1.119
+   ],
+   [
+    "isolados",
+    1.035
+   ],
+   [
+    "chuvisco",
+    -0.89
+   ],
+   [
+    "mat_cream",
+    -0.798
+   ],
+   [
+    "xadrez",
+    -0.792
+   ]
+  ],
+  "acc_D_retreinado": 0.689
+ },
+ {
+  "rodada": 2,
+  "acc_D_antes": 0.689,
+  "acc_D_depois": 0.686,
+  "P_real_holdout": 0.433,
+  "score": -1.417,
+  "logit": -0.281,
+  "erro_regioes": 14.2,
+  "melhorou": true,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.437
+   ],
+   [
+    "isolados",
+    0.98
+   ],
+   [
+    "laplaciano",
+    -0.972
+   ],
+   [
+    "mat_cream",
+    -0.869
+   ],
+   [
+    "chuvisco",
+    -0.851
+   ],
+   [
+    "xadrez",
+    -0.845
+   ]
+  ],
+  "acc_D_retreinado": 0.696
+ },
+ {
+  "rodada": 3,
+  "acc_D_antes": 0.696,
+  "acc_D_depois": 0.689,
+  "P_real_holdout": 0.428,
+  "score": -1.509,
+  "logit": -0.373,
+  "erro_regioes": 14.2,
+  "melhorou": true,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.319
+   ],
+   [
+    "isolados",
+    0.942
+   ],
+   [
+    "mat_cream",
+    -0.912
+   ],
+   [
+    "laplaciano",
+    -0.879
+   ],
+   [
+    "chuvisco",
+    -0.865
+   ],
+   [
+    "xadrez",
+    -0.862
+   ]
+  ],
+  "acc_D_retreinado": 0.7
+ },
+ {
+  "rodada": 4,
+  "acc_D_antes": 0.7,
+  "acc_D_depois": 0.702,
+  "P_real_holdout": 0.408,
+  "score": -1.581,
+  "logit": -0.445,
+  "erro_regioes": 14.2,
+  "melhorou": true,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.24
+   ],
+   [
+    "mat_cream",
+    -0.941
+   ],
+   [
+    "isolados",
+    0.909
+   ],
+   [
+    "chuvisco",
+    -0.874
+   ],
+   [
+    "xadrez",
+    -0.865
+   ],
+   [
+    "laplaciano",
+    -0.812
+   ]
+  ],
+  "acc_D_retreinado": 0.712
+ },
+ {
+  "rodada": 5,
+  "acc_D_antes": 0.712,
+  "acc_D_depois": 0.725,
+  "P_real_holdout": 0.394,
+  "score": -1.617,
+  "logit": -0.481,
+  "erro_regioes": 14.2,
+  "melhorou": true,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.187
+   ],
+   [
+    "mat_cream",
+    -0.958
+   ],
+   [
+    "isolados",
+    0.879
+   ],
+   [
+    "xadrez",
+    -0.858
+   ],
+   [
+    "chuvisco",
+    -0.855
+   ],
+   [
+    "laplaciano",
+    -0.752
+   ]
+  ],
+  "acc_D_retreinado": 0.727
+ },
+ {
+  "rodada": 6,
+  "acc_D_antes": 0.727,
+  "acc_D_depois": 0.727,
+  "P_real_holdout": 0.388,
+  "score": -1.671,
+  "logit": -0.535,
+  "erro_regioes": 14.2,
+  "melhorou": false,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.14
+   ],
+   [
+    "mat_cream",
+    -0.972
+   ],
+   [
+    "chuvisco",
+    -0.862
+   ],
+   [
+    "isolados",
+    0.859
+   ],
+   [
+    "xadrez",
+    -0.848
+   ],
+   [
+    "laplaciano",
+    -0.706
+   ]
+  ],
+  "acc_D_retreinado": 0.727
+ },
+ {
+  "rodada": 7,
+  "acc_D_antes": 0.727,
+  "acc_D_depois": 0.727,
+  "P_real_holdout": 0.383,
+  "score": -1.713,
+  "logit": -0.577,
+  "erro_regioes": 14.2,
+  "melhorou": false,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.102
+   ],
+   [
+    "mat_cream",
+    -0.982
+   ],
+   [
+    "chuvisco",
+    -0.866
+   ],
+   [
+    "isolados",
+    0.845
+   ],
+   [
+    "xadrez",
+    -0.839
+   ],
+   [
+    "laplaciano",
+    -0.669
+   ]
+  ],
+  "acc_D_retreinado": 0.734
+ },
+ {
+  "rodada": 8,
+  "acc_D_antes": 0.734,
+  "acc_D_depois": 0.734,
+  "P_real_holdout": 0.379,
+  "score": -1.747,
+  "logit": -0.611,
+  "erro_regioes": 14.2,
+  "melhorou": false,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.071
+   ],
+   [
+    "mat_cream",
+    -0.99
+   ],
+   [
+    "chuvisco",
+    -0.869
+   ],
+   [
+    "isolados",
+    0.834
+   ],
+   [
+    "xadrez",
+    -0.83
+   ],
+   [
+    "laplaciano",
+    -0.638
+   ]
+  ],
+  "acc_D_retreinado": 0.737
+ },
+ {
+  "rodada": 9,
+  "acc_D_antes": 0.737,
+  "acc_D_depois": 0.737,
+  "P_real_holdout": 0.375,
+  "score": -1.776,
+  "logit": -0.64,
+  "erro_regioes": 14.2,
+  "melhorou": false,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.044
+   ],
+   [
+    "mat_cream",
+    -0.997
+   ],
+   [
+    "chuvisco",
+    -0.872
+   ],
+   [
+    "isolados",
+    0.826
+   ],
+   [
+    "xadrez",
+    -0.822
+   ],
+   [
+    "L_hist4",
+    0.633
+   ]
+  ],
+  "acc_D_retreinado": 0.738
+ },
+ {
+  "rodada": 10,
+  "acc_D_antes": 0.738,
+  "acc_D_depois": 0.738,
+  "P_real_holdout": 0.372,
+  "score": -1.799,
+  "logit": -0.663,
+  "erro_regioes": 14.2,
+  "melhorou": false,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.021
+   ],
+   [
+    "mat_cream",
+    -1.002
+   ],
+   [
+    "chuvisco",
+    -0.873
+   ],
+   [
+    "isolados",
+    0.819
+   ],
+   [
+    "xadrez",
+    -0.814
+   ],
+   [
+    "L_hist4",
+    0.631
+   ]
+  ],
+  "acc_D_retreinado": 0.742
+ },
+ {
+  "rodada": 11,
+  "acc_D_antes": 0.742,
+  "acc_D_depois": 0.742,
+  "P_real_holdout": 0.37,
+  "score": -1.82,
+  "logit": -0.684,
+  "erro_regioes": 14.2,
+  "melhorou": false,
+  "top_features_D": [
+   [
+    "mat_cream",
+    -1.007
+   ],
+   [
+    "n_cores",
+    1.001
+   ],
+   [
+    "chuvisco",
+    -0.873
+   ],
+   [
+    "isolados",
+    0.814
+   ],
+   [
+    "xadrez",
+    -0.807
+   ],
+   [
+    "L_hist4",
+    0.629
+   ]
+  ],
+  "acc_D_retreinado": 0.741
+ },
+ {
+  "rodada": 12,
+  "acc_D_antes": 0.741,
+  "acc_D_depois": 0.741,
+  "P_real_holdout": 0.368,
+  "score": -1.837,
+  "logit": -0.701,
+  "erro_regioes": 14.2,
+  "melhorou": false,
+  "top_features_D": [
+   [
+    "mat_cream",
+    -1.011
+   ],
+   [
+    "n_cores",
+    0.983
+   ],
+   [
+    "chuvisco",
+    -0.873
+   ],
+   [
+    "isolados",
+    0.809
+   ],
+   [
+    "xadrez",
+    -0.8
+   ],
+   [
+    "L_hist4",
+    0.626
+   ]
+  ],
+  "acc_D_retreinado": 0.742
+ }
+]
