@@ -1,12 +1,38 @@
 # Ferramentas opcionais da skill pixel-artist
 
-Scripts em Python (numpy, scipy, Pillow) para medir uma referência em vez de estimá-la a olho. Não são necessários para a skill funcionar.
+Scripts em Python (numpy, scipy, Pillow) para medir uma referência em vez de estimá-la a olho. A skill funciona sem eles;
+quando não puder rodá-los, faça as mesmas verificações a olho e declare isso.
+
+Coordenadas: todas as caixas são relativas ao **recorte**, que por padrão é a caixa da silhueta (pixels opacos) da
+imagem — da **referência**, quando o script recebe referência e versão gerada. Cada script imprime a origem que usou
+(`recorte_origem`). Use `--crop` só para fixar uma origem diferente.
 
 | Script | Uso |
 | --- | --- |
-| `extract.py` | `python3 extract.py sprite.png prefixo --anchors rampas.json [--crop x0,y0]`: segmenta por material (âncoras = rampas da ficha), mede histograma de níveis, direção da luz, transições suaves, largura de banda e contorno por material. Os **marcos** (olhos, nariz, boca, botas) usam caixas calibradas para o experimento da raposa: ajuste as coordenadas para outro personagem. |
-| `disc.py` | discriminador de estilo (regressão logística em patches 8×8, pesos em JSON) — use junto com `extract.py`. |
-| `overlay.py` | sobrepõe a borda de um material da referência (magenta) e da versão gerada (ciano), com IoU e chamfer. |
-| `zoom.py` | amplia lado a lado a mesma região da referência e da versão gerada. |
+| `extract.py` | `python3 -I extract.py sprite.png prefixo --anchors rampas.json [--marcos marcos.json] [--crop x0,y0]`: segmenta por material (âncoras = rampas da ficha), mede histograma de níveis, direção da luz, transições suaves, largura de banda e contorno por material. Sem `--anchors`, avisa e usa as rampas do experimento da raposa. Marcos (olhos, nariz, boca, botas) só com `--marcos`. |
+| `disc.py` | biblioteca: features de estilo em patches 8×8 (`image_patches`) e regressão logística (`train`, `prob_real`) para medir a distância até uma referência. Materiais = ordem das âncoras (até 8). |
+| `overlay.py` | `python3 -I overlay.py ref.png gen.png rampas.json material x0,y0,x1,y1 escala saida.png`: sobrepõe a borda de um material da referência (magenta) e da versão gerada (ciano), com IoU e chamfer. |
+| `zoom.py` | `python3 -I zoom.py ref.png gen.png x0,y0,x1,y1 saida.png [escala]`: amplia lado a lado a mesma região das duas imagens. |
 
-O modelo de visão completo (pixely) fica em `pixely/` na raiz do repositório.
+## `--marcos`
+
+Caixas de busca de cada marco, em coordenadas do recorte (`[x0, y0, x1, y1]`, fim exclusivo), e a linha a partir da qual o
+material `leather` conta como bota. Marco sem caixa não é medido. Exemplo (raposa, recorte 57,30):
+
+```json
+{"olhos": [40, 52, 106, 76], "nariz": [66, 72, 94, 88], "boca": [62, 80, 100, 92], "botas_y": 178}
+```
+
+## pixely (crítico de defeitos treinado em 15,8 mil sprites)
+
+Fica fora do plugin. Baixe o pacote da Release `pixely-v0.2` em
+https://github.com/leonardo-moraes360/pixel-artist-skill/releases, confira o hash com o arquivo `.sha256` e rode o
+`predict.py` que vem no pacote (precisa de PyTorch):
+
+```bash
+sha256sum -c pixely-v0.2.zip.sha256
+unzip pixely-v0.2.zip && cd pixely-v0.2
+python3 -I pixely/predict.py sprite.png --run .
+```
+
+Leia a saída de forma relativa (versão anterior e referência), não como nota absoluta: ver a seção de verificação da skill.

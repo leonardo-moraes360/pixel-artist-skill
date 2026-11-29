@@ -1,6 +1,6 @@
 {
   "name": "pixel-artist",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Cria e revisa pixel art de jogos (personagens, NPCs, tiles, props, animações, spritesheets) em modo chibi, realista ou hiper-realista, para Aseprite e engines 2D/2.5D.",
   "author": {
     "name": "Leonardo Moraes"

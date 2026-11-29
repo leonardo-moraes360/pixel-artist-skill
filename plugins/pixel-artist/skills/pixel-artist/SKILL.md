@@ -98,7 +98,9 @@ Respeitar proporção e anatomia é obrigatório em todos os modos. Para `realis
 
 ## 4. Referências: ficha de referência
 
-Quando o usuário passar uma referência, extraia as features generalizáveis e registre-as antes de desenhar:
+Quando o usuário passar uma referência, extraia as features generalizáveis e registre-as antes de desenhar.
+
+**Meça, não estime.** Com a imagem disponível, extraia a ficha por código e rode **o mesmo extrator** na referência e em cada versão gerada (`tools/extract.py`, seção 10): segmentação por material a partir das rampas da ficha; por material, histograma de níveis, direção da luz, fração de transições suaves e largura das bandas; contorno (luminância e cores da borda); marcos do rosto e dos pés. Estimar a olho erra até o básico: na raposa do experimento, a luz parecia vir do alto à esquerda, e a medida mostrou que vinha de cima.
 
 - **Paleta**: cores únicas (extraia por código quando a imagem estiver disponível), número de cores, rampas por material, direção do hue-shift, cor de sombra e de contorno. Atribua a cada cor da rampa o seu **papel** (highlight, base, sombra, sombra profunda, contorno) amostrando a região onde ela aparece; a contagem de pixels sozinha não diz qual tom é a sombra principal.
 - **Proporção**: número de cabeças, largura de ombros, marcos anatômicos visíveis.
@@ -108,6 +110,8 @@ Quando o usuário passar uma referência, extraia as features generalizáveis e 
 - **Animação** (se houver): número de frames, timing, squash/stretch.
 
 Separe na ficha o que é **generalizável** (paleta, regras de luz, proporção, técnicas) do que é **específico** da obra (personagem, logotipo, design reconhecível). Reaproveite o generalizável; não reproduza personagens, mascotes ou artes protegidos de terceiros.
+
+Referência não é dado: imagem apenas visível (Pinterest, repostagens, buscas de imagem) pode orientar o estilo, mas não vira dataset, ajuste de modelo nem asset distribuído. Para dataset, só fontes com licença por item (CC0, CC BY, CC BY-SA, OGA-BY, GPL), com autoria e licença registradas por item; licenças NC e ND ficam de fora.
 
 ## 5. Aseprite com base de ossos
 
@@ -120,13 +124,14 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 - Para animação esquelética real (Spine, DragonBones, Skeleton2D da engine), exporte as partes separadas com os pivôs nas juntas.
 - Quando houver Aseprite CLI ou scripts Lua no projeto, use-os para export reproduzível (`aseprite -b`), sem alterar caminhos existentes.
 - Se o Aseprite estiver só na máquina do usuário e não houver shell nela, entregue as camadas como PNG (uma por peça, mais `bones` e detalhes/contorno) e um `build.lua` que monta o `.aseprite` com `aseprite -b --script build.lua`. Verifique por código que a soma das camadas recompõe o sprite final.
-- Detalhes desenhados à mão (dobras, costuras, marcas) pertencem a uma peça: recorte-os pela máscara dessa peça e desenhe-os na ordem de profundidade dela, nunca numa passada global por cima de tudo.
+- Detalhes desenhados à mão (dobras, costuras, marcas) pertencem a uma peça: recorte-os pela máscara dessa peça e desenhe-os na ordem de profundidade dela, nunca numa passada global por cima de tudo. Verifique por código que nenhum pixel de detalhe fica fora da união das peças: detalhe em coordenada fixa vira buraco ou franja quando a forma muda.
+- Área de cor própria dentro de uma peça (interior da orelha, ponta da cauda, focinho) é **peça** do material certo, não detalhe pintado com cor fixa: só assim ela entra no ajuste de forma e no sombreamento.
 
 ## 6. Regras de estilo
 
 **Ordem de construção** (em passadas, conferindo a 100% a cada passada):
 1. Silhueta e pose: precisa ser reconhecível toda preta.
-2. Direção da luz, uma só para todos os sprites (padrão: alto à esquerda).
+2. Direção da luz, uma só para todos os sprites: a medida na referência; sem referência, alto à esquerda.
 3. Cores base chapadas.
 4. Sombras, depois highlights, depois tons intermediários.
 5. AA manual, textura, brilhos especulares e limpeza (doubles, órfãos).
@@ -143,6 +148,8 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 
 **Sombreamento e técnicas**
 - Proibido pillow shading (sombra contornando a borda e luz no centro, sem fonte de luz).
+- Projete a sombra em vez de pintá-la: calcule por peça um campo contínuo (normal da forma, profundidade até a borda, posição na peça e oclusão por **outros** objetos acima; partes do mesmo corpo não se sombreiam por proximidade), na área **visível** da peça, e quantize nos tons da rampa com a distribuição de tons que a referência usa naquela região. O volume vem das bandas estreitas de meio-tom entre luz e sombra.
+- Ao copiar a distribuição de tons da referência para uma peça, exclua da contagem as áreas que viram detalhe desenhado (olhos, boca, marcas): senão a cota escura do detalhe é gasta no material e aparece como mancha (na raposa, a mancha no topo da cabeça vinha das pálpebras).
 - Dithering com moderação: xadrez 2×2 ou pontos espalhados, para gradiente ou textura em tecido, pedra, pelo áspero; nunca em superfícies lisas (pele, metal polido).
 - Textura gerada por código desloca o pixel para o próximo tom *distinto* da rampa, nunca para um índice fixo: rampas com tons repetidos (highlight = base) fazem a textura sumir sem erro aparente. Depois de mudar uma rampa, confira se as texturas continuam visíveis.
 - AA manual só em curvas e diagonais, com tons intermediários da rampa; evite em resoluções `baixa` e em estilos retrô de borda nítida.
@@ -150,9 +157,10 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 
 - Grade: respeite o tile do projeto (ex.: 16, 32 px).
 - Paleta: só a paleta definida; cores novas exigem aprovação.
-- Silhueta legível em tamanho nativo; fonte de luz consistente; sombras com tons da paleta (evite preto puro); contorno conforme o nível de detalhamento; sem AA acidental nem pixels órfãos.
+- Silhueta legível em tamanho nativo; fonte de luz consistente; sombras com tons da paleta (evite preto puro); contorno conforme o nível de detalhamento; sem AA acidental.
+- Pixels isolados: sem referência, nenhum fora de AA e textura intencionais; com referência, entre 50% e 120% da quantidade dela (estilos ricos usam pixel solto como AA e textura). Pixel solto em área plana (chuvisco) nunca é aceito.
 - Sombra em volume, não só de borda: a partir do detalhamento `médio`, cada peça tem uma massa de sombra no lado oposto à luz, com largura definida pela ficha (padrão: ~25% da peça; ~10–15% no rosto). Peças com menos de 6 px de largura (lâminas, alças, dedos) usam no máximo 2 tons e não recebem sombra volumétrica.
-- Contorno seletivo (detalhamento `médio`+): a borda da silhueta voltada para a luz usa o tom mais escuro da rampa do próprio material; a borda do lado da sombra e a de baixo usam a cor de contorno.
+- Contorno seletivo (detalhamento `médio`+): a borda da silhueta voltada para a luz usa o tom mais escuro da rampa do próprio material; a borda do lado da sombra e a de baixo usam a cor de contorno. Com referência, use a cor de borda medida por material (ela pode ser colorida na volta inteira) e confira a luminância média da borda (±3 L*).
 - Contraste entre peças sobrepostas: peças adjacentes do mesmo material (luva sobre bolsa, manga sobre túnica) diferem em pelo menos 1 degrau de rampa ou recebem contorno interno.
 - Luz dinâmica na engine: gere normal maps (`_n`) e, quando aplicável, máscaras de brilho (`_glow`).
 
@@ -182,12 +190,14 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 
 1. Publique os parâmetros resolvidos e, se houver referência, a ficha de referência.
 2. Valide uma vista (frente, idle) com a camada `bones` visível antes do set inteiro.
-3. Verifique a proporção por código ou overlay: marque os marcos do cânone sobre o sprite e confira desvios de mais de 1 px. Ao replicar uma referência, compare também por região (cabeça, tronco, pernas, acessórios) com erro de cor após redução 4× e ataque a pior região a cada rodada. IoU de silhueta sozinho não mede a melhora interna. Textura fora de fase engana a métrica por pixel: confirme a textura visualmente ou por histograma local.
+3. Verifique a proporção por código ou overlay: marque os marcos do cânone sobre o sprite e confira desvios de mais de 1 px. Ao replicar uma referência, compare também por região (cabeça, tronco, pernas, acessórios) com erro de cor após redução 4× e ataque a pior região a cada rodada; meça também as regiões vizinhas e a peça inteira antes e depois, porque num sombreamento que conserva a proporção de tons o defeito costuma migrar em vez de sumir. IoU de silhueta sozinho não mede a melhora interna. Textura fora de fase engana a métrica por pixel: confirme a textura visualmente ou por histograma local.
 4. Rode os checks automáticos e mostre o painel cor / silhueta preta / escala de cinza:
    - silhueta: 0 px transparentes cercados pela silhueta (buracos);
    - valor: materiais adjacentes com diferença de luminância da base ≥ 12 e distinguíveis em cinza. Dentro de uma rampa, compare só os tons realmente usados e com a referência: o menor degrau não pode ser menor que o da referência para o mesmo material (não use limite fixo; a própria referência pode ter degraus de 9–10);
-   - linhas: cantos em L na borda da silhueta ≤ 2% (ou ≤ a taxa da referência);
-   - paleta: nenhuma cor fora da paleta mestre; nenhum pixel semitransparente.
+   - linhas: cantos em L na borda da silhueta ≤ 2% sem referência; com referência, mostre a razão gerado/referência e exija ≤ 1,0×;
+   - paleta: nenhuma cor fora da paleta mestre; nenhum pixel semitransparente;
+   - com referência medida: marcos (olhos, nariz, boca, pés) a ±2 px e inclinações a ±3°; fração de transições suaves e largura das bandas a ±15% por material;
+   - **dois verificadores independentes** quando houver otimização automática ou ferramentas disponíveis: (a) um discriminador da referência (distância até ela; P(real) em blocos de validação ≥ versão anterior) e (b) um crítico treinado em dataset amplo, como o pixely (`tools/README.md`). Leia o crítico de forma **relativa**: nenhum defeito sobe mais de 10% em relação à versão anterior e chuvisco fica ≤ 1,1× o da referência. Não reprove por limite fixo (o crítico pode acusar defeito na própria referência) e não use a classificação de modo dele como juiz. Mudança que só um verificador aprova (ex.: ruído que engana o discriminador) é rejeitada.
 5. Mostre prévias ampliadas (3x/6x, nearest neighbor) e GIF das animações.
 6. Liste o que mudou em relação à versão anterior e o que precisa de aprovação.
 7. Mudanças que afetem o código (escala, luz, nomes de arquivo, pivô) viram pedidos explícitos a quem cuida do código, não alterações por conta própria.
@@ -205,3 +215,21 @@ Periodicamente (ex.: a cada 20+ casos registrados), e apenas com autorização d
 3. Rode o SkillOpt com esses casos como benchmark, separando uma parte para validação.
 4. Apresente o diff entre a skill atual e o `best_skill.md` gerado, com a nota antes e depois.
 5. A skill só muda após aprovação explícita do usuário. Nunca edite esta skill automaticamente.
+
+## 10. Ferramentas de medição e loop gerador × discriminador
+
+Quando houver Python (numpy, scipy, Pillow), meça com as ferramentas em `tools/` (uso em `tools/README.md`); sem Python, faça as mesmas verificações a olho e declare isso.
+
+- `extract.py`: ficha da referência por código (materiais, níveis, luz, bandas, contorno; marcos com `--marcos`). Rode igual na referência e na versão gerada.
+- `zoom.py` e `overlay.py`: ampliação lado a lado de uma região; borda de um material da referência sobre a gerada, com IoU e chamfer.
+- `disc.py`: discriminador de estilo da referência (patches 8×8, regressão logística).
+- pixely: crítico de defeitos (flat, pillow, bandas, chuvisco, contorno preto, reamostrado) treinado em ~15,8 mil sprites, distribuído na Release `pixely-v0.2` do repositório da skill. Confira o SHA256 antes de usar.
+- As caixas das ferramentas são relativas ao recorte (padrão: caixa da silhueta da referência); confira a origem que cada script imprime.
+
+Ao otimizar parâmetros automaticamente (loop tipo GAN, sem gradiente):
+- o discriminador é independente do gerador (só lê PNGs) e é validado em blocos que não usou no treino; a aprovação de uma versão vale antes e depois do retreino;
+- a pontuação do gerador inclui um termo estrutural (erro por região contra a referência), para não "enganar" o discriminador destruindo a forma;
+- o vencedor é escolhido pela validação, nunca pelo treino;
+- vigie exploits: ruído, padrão de dithering ou textura que só um verificador aprova; inspeção visual e o crítico (seção 8) são o segundo verificador;
+- as features de maior peso do discriminador são dicas do que corrigir, não alvos a forçar.
+

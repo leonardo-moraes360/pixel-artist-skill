@@ -15,9 +15,10 @@ import extract as ex
 P, S, BLOCK = 8, 4, 16
 FEATS = (['cobertura', 'n_cores', 'L_media', 'L_desvio', 'dL_medio', 'passo_pequeno', 'passo_grande', 'isolados',
           'borda_frac', 'borda_L', 'a_media', 'b_media', 'croma_desvio', 'corrida_media', 'xadrez', 'chuvisco', 'isolado_em_plano', 'laplaciano']
-         + [f'L_hist{i}' for i in range(5)] + [f'mat_{m}' for m in ['fur', 'cream', 'green', 'teal', 'leather', 'red', 'blade', 'brass']])
+         + [f'L_hist{i}' for i in range(5)] + [f'mat_{i}' for i in range(8)])   # material i = i-ésima âncora (até 8)
 
-def image_patches(png, anchors, box=(57, 30, 193, 234)):
+def image_patches(png, anchors, box=None):
+    """box = (x0, y0, x1, y1) no canvas; padrão: caixa da silhueta da imagem."""
     rgb, alpha = ex.load(png)
     names, mat, lab, _ = ex.segment(rgb, alpha, anchors)
     L, A, B = lab[..., 0], lab[..., 1], lab[..., 2]
@@ -52,7 +53,7 @@ def image_patches(png, anchors, box=(57, 30, 193, 234)):
         win = win[(win >= 0) & (win != code[y, x])]
         flat[y, x] = len(np.unique(win)) <= 2
     lap = np.abs(ndi.laplace(np.where(alpha, L, 0.0))) * alpha
-    x0, y0, x1, y1 = box
+    x0, y0, x1, y1 = box if box else ex.bbox(alpha)
     feats, blocks = [], []
     for y in range(y0, y1 - P + 1, S):
         for x in range(x0, x1 - P + 1, S):
@@ -74,7 +75,7 @@ def image_patches(png, anchors, box=(57, 30, 193, 234)):
                     else: runs.append(c); c = 1
                 runs.append(c)
             mp = mat[sl][a]
-            matfrac = [float((mp == names.index(m)).mean()) if m in names else 0.0 for m in ['fur', 'cream', 'green', 'teal', 'leather', 'red', 'blade', 'brass']]
+            matfrac = [float((mp == i).mean()) if i < len(names) else 0.0 for i in range(8)]   # ordem das âncoras
             hist = np.histogram(Lp, bins=[0, 20, 40, 60, 80, 101])[0] / n
             chroma = np.hypot(A[sl][a], B[sl][a])
             f = [n / (P * P), len(np.unique(code[sl][a])) / 16, Lp.mean() / 100, Lp.std() / 50,

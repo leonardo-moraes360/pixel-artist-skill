@@ -1,6 +1,6 @@
 # Proposta (pendente de aprovação): ferramentas da skill, pixely como verificador e lições da rodada 13
 
-**Status:** não aplicada ao `SKILL.md`. Aguarda aprovação do dono.
+**Status:** itens 11–18 aprovados e aplicados em 2026-11-29 (plugin 0.2.0: `SKILL.md`, `tools/`, `pixely/pixely/export.py`). Item 19 segue como pesquisa.
 **Origem:** dataset pixely v2 e modelo v0.2 (PR #3, Release `pixely-v0.2`), rodada 13 da raposa (PR #4,
 `experiments/raposa/skill-feedback.jsonl`, caso 13) e revisão do plugin em 2026-11-29.
 **Relação com a proposta anterior:** complementa `2026-11-29-ml-local-e-medicao.md` (10 itens, ainda pendente). As rodadas
