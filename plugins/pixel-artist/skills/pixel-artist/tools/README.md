@@ -13,6 +13,7 @@ imagem — da **referência**, quando o script recebe referência e versão gera
 | `disc.py` | biblioteca: features de estilo em patches 8×8 (`image_patches`) e regressão logística (`train`, `prob_real`) para medir a distância até uma referência. Materiais = ordem das âncoras (até 8). |
 | `overlay.py` | `python3 -I overlay.py ref.png gen.png rampas.json material x0,y0,x1,y1 escala saida.png`: sobrepõe a borda de um material da referência (magenta) e da versão gerada (ciano), com IoU e chamfer. |
 | `planos.py` | `python3 -I planos.py cena.png [--frente y0,y1] [--fundo x0,y0,x1,y1] [--foco x0,y0,x1,y1]`: contraste, saturação e detalhe por plano, razões fundo/frente contra os alvos da seção Cena e ponto focal × fundo. Passe a caixa do fundo quando a faixa padrão (20–45% da altura) pegar copa ou céu. |
+| `roteiro.py` | `python3 -I roteiro.py "<pedido>" [--n 4] [--seed N] [--fixar eixo=valor ...] [--json]`: sorteia N roteiros de cena afastados entre si (cada par difere em ≥ 3 eixos livres: enquadramento, ponto de vista, luz, paleta, escala, padrão quebrado, detalhe narrativo) e monta o prompt de arte de cada variante. Não inventa o detalhe: sorteia a categoria. |
 | `zoom.py` | `python3 -I zoom.py ref.png gen.png x0,y0,x1,y1 saida.png [escala]`: amplia lado a lado a mesma região das duas imagens. |
 
 ## `--marcos`
