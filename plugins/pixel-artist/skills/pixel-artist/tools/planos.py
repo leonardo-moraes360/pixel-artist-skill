@@ -1,6 +1,6 @@
 """Checks de cena: perspectiva atmosférica e ponto focal (contraste, saturação e detalhe por plano).
 
-Uso: python3 -I planos.py cena.png [--frente y0,y1] [--fundo x0,y0,x1,y1] [--foco x0,y0,x1,y1] [--perfil [--faixas 12]]
+Uso: python3 -I planos.py cena.png [--frente y0,y1] [--fundo x0,y0,x1,y1] [--foco x0,y0,x1,y1] [--realismo nível] [--perfil [--faixas 12]]
 - frente: faixa de linhas do primeiro plano (padrão: 80–100% da altura)
 - fundo: caixa do plano mais distante. Padrão: 25% da altura a partir da linha onde o terreno começa (primeira linha,
   abaixo do topo, em que as cores exclusivas do céu cobrem menos da metade; cai para 20–45% da altura se não achar), largura
@@ -9,7 +9,8 @@ Uso: python3 -I planos.py cena.png [--frente y0,y1] [--fundo x0,y0,x1,y1] [--foc
 - foco: caixa do ponto focal (ex.: o personagem), para comparar o contraste dele com o do fundo
 Coordenadas em pixels da imagem; fim exclusivo. Métricas:
   contraste = desvio de L*; saturação = croma médio C*ab; detalhe = fração de pixels com cor diferente do vizinho
-Alvos (SKILL.md, seção Cena): no plano mais distante, detalhe entre 0,25× e 0,5× o da frente, contraste entre 0,3× e 0,5×,
+Alvos (SKILL.md, seção Cena): no plano mais distante, detalhe na faixa do nível (--realismo: hiper-realista 0,6–0,9×,
+realista 0,4–0,6×, estilizado e chibi 0,25–0,5×; padrão estilizado, o alvo antigo) o da frente, contraste entre 0,3× e 0,5×,
 saturação ≤ 0,6×; contraste do foco ≥ o do fundo.
 --perfil: detalhe por faixa horizontal (de cima, longe, para baixo, perto); salto_max = maior salto de detalhe entre faixas
 vizinhas em log2 (alvo ≤ 0,6, salvo bordas de silhueta intencionais); vale = faixa com menos detalhe abaixo do céu.
@@ -48,12 +49,16 @@ def inicio_do_terreno(rgb):
     frac = np.isin(code, ceu).mean(1)
     return next((y for y in range(H // 10, H - 3) if frac[y:y + 3].max() < 0.5), None)
 
+# faixa de detalhe do plano distante ÷ primeiro plano por nível de realismo (SKILL.md §1)
+FAIXA_DETALHE = {'hiper-realista': (0.6, 0.9), 'realista': (0.4, 0.6), 'estilizado': (0.25, 0.5), 'chibi': (0.25, 0.5)}
+
 def caixa(txt, H, W):
     x0, y0, x1, y1 = map(int, txt.split(',')); m = np.zeros((H, W), bool); m[y0:y1, x0:x1] = True; return m
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('png'); ap.add_argument('--frente'); ap.add_argument('--fundo'); ap.add_argument('--foco')
     ap.add_argument('--perfil', action='store_true'); ap.add_argument('--faixas', type=int, default=12)
+    ap.add_argument('--realismo', choices=sorted(FAIXA_DETALHE), default='estilizado')
     a = ap.parse_args()
     im = np.array(Image.open(a.png).convert('RGBA')); rgb, op = im[..., :3], im[..., 3] >= 128; H, W = op.shape
     fr = np.zeros((H, W), bool)
@@ -66,9 +71,10 @@ def main():
         fu = np.zeros((H, W), bool); fu[y0:y1] = True; cx = [0, y0, W, y1]
     F, B = medir(rgb, fr & op), medir(rgb, fu & op)
     razao = {k: round(B[k] / max(F[k], 1e-6), 2) for k in F}
-    alvo = {'contraste': 0.5, 'saturacao': 0.6, 'detalhe': 0.5}
-    piso = {'contraste': 0.3, 'detalhe': 0.25}
-    out = {'frente': F, 'fundo': B, 'caixa_fundo': cx, 'caixa_fundo_automatica': not a.fundo, 'razao_fundo_frente': razao,
+    d0, d1 = FAIXA_DETALHE[a.realismo]
+    alvo = {'contraste': 0.5, 'saturacao': 0.6, 'detalhe': d1}
+    piso = {'contraste': 0.3, 'detalhe': d0}
+    out = {'realismo': a.realismo, 'faixa_detalhe': [d0, d1], 'frente': F, 'fundo': B, 'caixa_fundo': cx, 'caixa_fundo_automatica': not a.fundo, 'razao_fundo_frente': razao,
            'passa': {k: piso.get(k, 0) <= razao[k] <= alvo[k] for k in alvo}}
     if a.foco:
         Fo = medir(rgb, caixa(a.foco, H, W) & op); out['foco'] = Fo
