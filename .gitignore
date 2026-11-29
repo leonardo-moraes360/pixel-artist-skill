@@ -7,3 +7,6 @@ experiments/raposa/ref/
 experiments/raposa/out/
 skill-backups/
 .DS_Store
+pixely/raw_extra/
+pixely/.venv/
+pixely/runs_v2/
