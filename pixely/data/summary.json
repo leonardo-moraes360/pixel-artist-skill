@@ -1,0 +1,110 @@
+{
+ "total": 3045,
+ "stats": {
+  "descartado_duplicata": 250,
+  "descartado_tamanho": 273,
+  "reescalado": 23,
+  "descartado_cap": 2185
+ },
+ "fonte": {
+  "crawl": 790,
+  "superpowers": 1729,
+  "lpc": 526
+ },
+ "categoria": {
+  "tile": 160,
+  "prop": 475,
+  "npc_monstro": 613,
+  "ui": 100,
+  "efeito": 376,
+  "personagem": 859,
+  "retrato": 39,
+  "cenario": 423
+ },
+ "resolucao": {
+  "baixa": 1624,
+  "media": 1176,
+  "alta": 245
+ },
+ "split": {
+  "validacao": 489,
+  "teste": 418,
+  "treino": 2138
+ },
+ "licenca": {
+  "CC0-1.0": 2519,
+  "CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0": 16,
+  "CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0": 141,
+  "CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+": 157,
+  "CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+": 55,
+  "CC-BY-SA 3.0;CC0;GPL 3.0;OGA-BY 3.0": 48,
+  "CC-BY-SA 3.0;CC0;GPL 2.0;GPL 3.0;OGA-BY 3.0": 16,
+  "CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0": 16,
+  "CC-BY 3.0+;CC-BY-SA 3.0;CC0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+": 16,
+  "CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0": 29,
+  "CC-BY 4.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0": 10,
+  "CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0": 8,
+  "CC-BY 3.0+;CC-BY-SA 3.0;CC0;GPL 2.0;GPL 3.0;OGA-BY 3.0": 8,
+  "CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;GPL 3.0+;OGA-BY 3.0;OGA-BY 3.0+": 6
+ },
+ "categoria_x_split": {
+  "personagem": {
+   "treino": 604,
+   "validacao": 131,
+   "teste": 124
+  },
+  "npc_monstro": {
+   "treino": 434,
+   "validacao": 90,
+   "teste": 89
+  },
+  "prop": {
+   "treino": 335,
+   "validacao": 75,
+   "teste": 65
+  },
+  "tile": {
+   "treino": 105,
+   "validacao": 51,
+   "teste": 4
+  },
+  "efeito": {
+   "treino": 264,
+   "validacao": 57,
+   "teste": 55
+  },
+  "ui": {
+   "treino": 70,
+   "validacao": 17,
+   "teste": 13
+  },
+  "retrato": {
+   "treino": 28,
+   "validacao": 6,
+   "teste": 5
+  },
+  "cenario": {
+   "treino": 298,
+   "validacao": 62,
+   "teste": 63
+  }
+ },
+ "resolucao_x_split": {
+  "baixa": {
+   "treino": 1165,
+   "validacao": 275,
+   "teste": 184
+  },
+  "media": {
+   "treino": 815,
+   "validacao": 177,
+   "teste": 184
+  },
+  "alta": {
+   "treino": 158,
+   "validacao": 37,
+   "teste": 50
+  }
+ },
+ "grupos": 927
+}
