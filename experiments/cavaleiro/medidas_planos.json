@@ -1,0 +1,244 @@
+{
+ "geracoes": {
+  "g01": {
+   "gostou": true,
+   "frente": {
+    "contraste": 12.618760522837928,
+    "saturacao": 49.48081641189607,
+    "detalhe": 0.6125,
+    "L": 58.04101097848895
+   },
+   "fundo": {
+    "contraste": 13.661604761662396,
+    "saturacao": 24.365242587170197,
+    "detalhe": 0.15805555555555556,
+    "L": 67.22176760065561
+   },
+   "razao_fundo_frente": {
+    "contraste": 1.08,
+    "saturacao": 0.49,
+    "detalhe": 0.26
+   }
+  },
+  "g02": {
+   "gostou": false,
+   "frente": {
+    "contraste": 16.670699978017236,
+    "saturacao": 42.085319887615164,
+    "detalhe": 0.6014322916666667,
+    "L": 56.98530085766377
+   },
+   "fundo": {
+    "contraste": 10.003410357001512,
+    "saturacao": 17.4309489820303,
+    "detalhe": 0.1375,
+    "L": 68.75247020349931
+   },
+   "razao_fundo_frente": {
+    "contraste": 0.6,
+    "saturacao": 0.41,
+    "detalhe": 0.23
+   }
+  },
+  "g03": {
+   "gostou": false,
+   "frente": {
+    "contraste": 14.774630366552188,
+    "saturacao": 50.68041913783843,
+    "detalhe": 0.574462890625,
+    "L": 63.28716425617179
+   },
+   "fundo": {
+    "contraste": 10.096542530254187,
+    "saturacao": 25.877541459708812,
+    "detalhe": 0.182421875,
+    "L": 61.47179670167359
+   },
+   "razao_fundo_frente": {
+    "contraste": 0.68,
+    "saturacao": 0.51,
+    "detalhe": 0.32
+   }
+  },
+  "g04": {
+   "gostou": false,
+   "frente": {
+    "contraste": 14.689984849760117,
+    "saturacao": 41.66033685824125,
+    "detalhe": 0.5902099609375,
+    "L": 54.49734832417473
+   },
+   "fundo": {
+    "contraste": 10.904013664150904,
+    "saturacao": 23.71919862753564,
+    "detalhe": 0.2197265625,
+    "L": 65.352160253054
+   },
+   "razao_fundo_frente": {
+    "contraste": 0.74,
+    "saturacao": 0.57,
+    "detalhe": 0.37
+   }
+  },
+  "g05": {
+   "gostou": false,
+   "frente": {
+    "contraste": 11.400567748425837,
+    "saturacao": 49.8127024402438,
+    "detalhe": 0.6138020833333333,
+    "L": 60.10790794251991
+   },
+   "fundo": {
+    "contraste": 11.157869207850796,
+    "saturacao": 22.27704694100008,
+    "detalhe": 0.22833333333333333,
+    "L": 65.58873655436669
+   },
+   "razao_fundo_frente": {
+    "contraste": 0.98,
+    "saturacao": 0.45,
+    "detalhe": 0.37
+   }
+  },
+  "g06": {
+   "gostou": true,
+   "frente": {
+    "contraste": 15.770593987576898,
+    "saturacao": 49.67211641001468,
+    "detalhe": 0.7242726293103449,
+    "L": 59.948694577718626
+   },
+   "fundo": {
+    "contraste": 7.555136237467957,
+    "saturacao": 21.580926893088343,
+    "detalhe": 0.2152777777777778,
+    "L": 64.72884967641008
+   },
+   "razao_fundo_frente": {
+    "contraste": 0.48,
+    "saturacao": 0.43,
+    "detalhe": 0.3
+   }
+  },
+  "g07": {
+   "gostou": false,
+   "frente": {
+    "contraste": 13.604955805742334,
+    "saturacao": 47.24665209456217,
+    "detalhe": 0.6123383620689655,
+    "L": 60.83027591054262
+   },
+   "fundo": {
+    "contraste": 13.34364951789169,
+    "saturacao": 11.802098175518887,
+    "detalhe": 0.22526041666666666,
+    "L": 79.28020560779453
+   },
+   "razao_fundo_frente": {
+    "contraste": 0.98,
+    "saturacao": 0.25,
+    "detalhe": 0.37
+   }
+  },
+  "g08": {
+   "gostou": true,
+   "frente": {
+    "contraste": 15.530109485112717,
+    "saturacao": 46.189338255157075,
+    "detalhe": 0.6175915948275862,
+    "L": 57.65571930535374
+   },
+   "fundo": {
+    "contraste": 12.19059318501783,
+    "saturacao": 19.612701742291726,
+    "detalhe": 0.22526041666666666,
+    "L": 70.82489872905934
+   },
+   "razao_fundo_frente": {
+    "contraste": 0.78,
+    "saturacao": 0.42,
+    "detalhe": 0.36
+   }
+  },
+  "g09": {
+   "gostou": true,
+   "frente": {
+    "contraste": 13.52876477870525,
+    "saturacao": 52.96446360465726,
+    "detalhe": 0.7328933189655172,
+    "L": 65.38424009143075
+   },
+   "fundo": {
+    "contraste": 12.745444102453034,
+    "saturacao": 24.407690614158447,
+    "detalhe": 0.23046875,
+    "L": 68.00683966728408
+   },
+   "razao_fundo_frente": {
+    "contraste": 0.94,
+    "saturacao": 0.46,
+    "detalhe": 0.31
+   }
+  },
+  "g10": {
+   "gostou": true,
+   "frente": {
+    "contraste": 15.179971049418185,
+    "saturacao": 39.132624704676644,
+    "detalhe": 0.687744140625,
+    "L": 49.84144982043045
+   },
+   "fundo": {
+    "contraste": 12.087632151407002,
+    "saturacao": 26.05359847898408,
+    "detalhe": 0.2306640625,
+    "L": 60.02433900685153
+   },
+   "razao_fundo_frente": {
+    "contraste": 0.8,
+    "saturacao": 0.67,
+    "detalhe": 0.34
+   }
+  }
+ },
+ "referencia": {
+  "floresta": {
+   "longe": {
+    "contraste": 10.753229372047942,
+    "saturacao": 49.46270718366489,
+    "detalhe": 0.1427868449110145,
+    "L": 75.09924628413275
+   },
+   "perto": {
+    "contraste": 8.114057224320605,
+    "saturacao": 56.29590856764536,
+    "detalhe": 0.2766128108170047,
+    "L": 55.42552042502847
+   },
+   "razao_longe_perto": {
+    "contraste": 1.33,
+    "saturacao": 0.88,
+    "detalhe": 0.52
+   }
+  },
+  "floresta_meio": {
+   "longe": {
+    "contraste": 1.7157716401621583,
+    "saturacao": 21.96526956196013,
+    "detalhe": 0.04703153010650638,
+    "L": 54.616958119174456
+   },
+   "perto": {
+    "contraste": 8.114057224320605,
+    "saturacao": 56.29590856764536,
+    "detalhe": 0.2766128108170047,
+    "L": 55.42552042502847
+   },
+   "razao_longe_perto": {
+    "contraste": 0.21,
+    "saturacao": 0.39,
+    "detalhe": 0.17
+   }
+  }
+ }
+}
