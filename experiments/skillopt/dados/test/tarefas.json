@@ -1,0 +1,138 @@
+[
+ {
+  "id": "x01",
+  "task_type": "cena",
+  "pedido": "Desenhe um campo de trigo ao entardecer com um espantalho em primeiro plano e um moinho ao longe.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "x02",
+  "task_type": "animal",
+  "pedido": "Desenhe um urso pardo de pé sobre as patas traseiras, de frente, pixel art realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    32,
+    160
+   ],
+   "h": [
+    48,
+    200
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "x03",
+  "task_type": "antropomorfico",
+  "pedido": "Desenhe um gato antropomórfico pirata com chapéu e tapa-olho, estilo chibi, de frente.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    24,
+    128
+   ],
+   "h": [
+    32,
+    160
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "x04",
+  "task_type": "sprite",
+  "pedido": "Desenhe um cavaleiro com armadura completa e escudo, de frente, idle, estilo realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    96
+   ],
+   "h": [
+    32,
+    128
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "x05",
+  "task_type": "cena",
+  "pedido": "Desenhe uma caverna de cristais com um rio subterrâneo em primeiro plano e uma passagem iluminada ao fundo.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "x06",
+  "task_type": "tile",
+  "pedido": "Desenhe um tile de piso de madeira de 32x32, repetível.",
+  "restricoes": {
+   "tipo": "tile",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "x07",
+  "task_type": "prop",
+  "pedido": "Desenhe uma lanterna a óleo acesa pendurada num gancho.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    8,
+    48
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "x08",
+  "task_type": "cena",
+  "pedido": "Desenhe um porto movimentado com navio de velas em primeiro plano, cidade no meio e montanhas ao longe.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ }
+]

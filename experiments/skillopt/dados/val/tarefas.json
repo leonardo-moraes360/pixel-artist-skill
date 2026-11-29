@@ -1,0 +1,138 @@
+[
+ {
+  "id": "v01",
+  "task_type": "cena",
+  "pedido": "Desenhe uma vila de pescadores ao amanhecer, barcos no primeiro plano, casas no meio e um farol ao longe.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "v02",
+  "task_type": "sprite",
+  "pedido": "Desenhe um arqueiro élfico de perfil, preparado para atirar, estilo realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    96
+   ],
+   "h": [
+    32,
+    128
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "v03",
+  "task_type": "animal",
+  "pedido": "Desenhe um corvo pousado num galho, de perfil, em pixel art realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    96
+   ],
+   "h": [
+    16,
+    96
+   ],
+   "max_cores": 32
+  }
+ },
+ {
+  "id": "v04",
+  "task_type": "antropomorfico",
+  "pedido": "Desenhe um coelho antropomórfico ferreiro com avental e martelo, estilo chibi.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    24,
+    128
+   ],
+   "h": [
+    32,
+    160
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "v05",
+  "task_type": "cena",
+  "pedido": "Desenhe um deserto com dunas, um oásis no meio e ruínas de um templo ao fundo, sob sol forte.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "v06",
+  "task_type": "tile",
+  "pedido": "Desenhe um tile de água de rio de 32x32, repetível, para um jogo top-down.",
+  "restricoes": {
+   "tipo": "tile",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "v07",
+  "task_type": "prop",
+  "pedido": "Desenhe uma espada longa com guarda em cruz, na diagonal, para um ícone de inventário.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "v08",
+  "task_type": "sprite",
+  "pedido": "Desenhe um robô de sucata pequeno, de frente, estilo chibi.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    96
+   ],
+   "h": [
+    16,
+    96
+   ],
+   "max_cores": 32
+  }
+ }
+]
