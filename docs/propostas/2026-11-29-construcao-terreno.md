@@ -1,6 +1,7 @@
-# Proposta (não aprovada): construção assentada no terreno, caixa do fundo e lado da massa principal
+# Proposta (aprovada e aplicada): construção assentada no terreno, caixa do fundo e lado da massa principal
 
-**Status:** aguardando aprovação do dono. Nada foi aplicado ao `SKILL.md` nem às ferramentas.
+**Status:** aprovada e aplicada em 2026-11-29 (plugin 0.6.0): 42 na §6 Cena, 43 no §8, 44 em `tools/roteiro.py` e na §6
+Padrões a questionar, 45 em `tools/planos.py` (com a mudança descrita no item).
 **Origem:** lote do cavaleiro com a skill 0.5.0 (`experiments/cavaleiro_v05/`). O dono aprovou g01, g03, g05, g06,
 disse que "melhorou bastante" e apontou que, na maioria, o castelo não se integra ao morro onde está.
 
@@ -57,6 +58,13 @@ nativo ×4 (`tools/zoom.py`). O motivo é que ainda não há métrica confiável
 Sem `--fundo`, achar a linha de cima do terreno pelo perfil: a primeira linha, de cima para baixo, em que o detalhe
 passa de 0,05 e assim fica por 3 linhas. A caixa padrão vira as próximas 25% da altura a partir dela. A saída mostra a
 caixa usada. O limiar de 0,05 é inicial e ainda precisa de calibração nas 30 cenas dos três lotes.
+
+**Como foi aplicado (diferente do texto acima):** o limiar de detalhe não funciona: céu com dithering e copa de árvore
+passam de 0,05 já na linha 0 em 29 das 30 cenas. A linha do terreno passou a ser a primeira em que as cores exclusivas do
+céu (cores do topo que não aparecem na metade de baixo) cobrem menos da metade. Ela cai no morro ou no castelo nas 30 cenas.
+Mesmo assim, nenhuma das 30 cenas passa com a caixa automática (antes também eram 0 de 30). Na largura toda, copa e tronco
+de árvore entram na faixa e o contraste do fundo fica entre 0,6× e 1,5× o da frente. Por isso a caixa manual com só o plano
+distante continua sendo a recomendada; a saída agora mostra a caixa usada (`caixa_fundo`, `caixa_fundo_automatica`).
 
 ## Próximo teste
 Mesmo pedido, novo lote. Comparar com o lote 0.5.0:
