@@ -166,7 +166,7 @@ def _load_model(path):
         import json as _j; _MODEL[path] = _j.load(open(path))
     return _MODEL[path]
 
-def _shade_learned(model, mask, mname, other, gain, shift, blend, light_bias, local=True, noise=0.0, clean=2, orphan_fix=True, noise_kind='hash'):
+def _shade_learned(model, mask, mname, other, gain, shift, blend, light_bias, local=True, noise=0.0, clean=2, orphan_fix=True, noise_kind='hash', hist_exclude=()):
     import numpy as np, sys as _s, os as _o
     _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'ml'))
     _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
@@ -202,6 +202,8 @@ def _shade_learned(model, mask, mname, other, gain, shift, blend, light_bias, lo
             reg = _ndi.binary_dilation(mask, iterations=3)
             sub_t = tmz['tone'][30:30 + H, 57:57 + W]; sub_m = tmz['mat'][30:30 + H, 57:57 + W]
             sel = reg & (sub_m == k) & (sub_t >= 0)
+            for x0, y0, x1, y1 in hist_exclude:   # áreas que viram detalhe desenhado (olhos, nariz): não contam na cota de tons
+                sel[y0:y1, x0:x1] = False
             if sel.sum() >= 25:
                 freq = np.bincount(sub_t[sel], minlength=len(tones)).astype(float); freq /= freq.sum()
     if shift:  # desloca a distribuição para tons mais escuros (luva, cinto)
@@ -276,7 +278,12 @@ def render(v):
                 for n2, m2 in masks.items():
                     if BODY_GROUP.get(n2) == grp: other &= ~m2
             g = v.get('gain', {}).get(mat, 1.0)
-            arr = _shade_learned(model, vis if vis.sum() >= 6 else mk, lm[0], other, g, lm[1], v.get('blend', {}).get(mat, BLEND_DEFAULT.get(lm[0], 1.0)), v.get('light_bias', [0.0, 0.0]), local=v.get('local_hist', True), noise=v.get('noise', {}).get(mat, 0.0), clean=v.get('clean', 2), orphan_fix=v.get('orphan_fix', True), noise_kind=v.get('noise_kind', 'hash'))
+            pc = v.get('part', {}).get(name, {})   # v13: ajuste por peça (ex.: cabeça) sem mexer no material todo
+            arr = _shade_learned(model, vis if vis.sum() >= 6 else mk, lm[0], other, pc.get('gain', g), lm[1],
+                                 pc.get('blend', v.get('blend', {}).get(mat, BLEND_DEFAULT.get(lm[0], 1.0))),
+                                 pc.get('light_bias', v.get('light_bias', [0.0, 0.0])), local=pc.get('local_hist', v.get('local_hist', True)),
+                                 noise=v.get('noise', {}).get(mat, 0.0), clean=pc.get('clean', v.get('clean', 2)), orphan_fix=v.get('orphan_fix', True), noise_kind=v.get('noise_kind', 'hash'),
+                                 hist_exclude=[tuple(b) for b in pc.get('hist_exclude', [])])
             if vis.sum() >= 6:   # área escondida recebe o tom base (não aparece no final)
                 arr[mk & ~vis] = model['materiais'][lm[0]]['tons'][0]
             la = np.zeros((H, W, 4), np.uint8); la[..., :3] = arr; la[..., 3] = mk * 255
@@ -297,6 +304,50 @@ def render(v):
     # ---- rosto (medidas extraídas: ml/extract.py marcos + ampliação da referência) ----
     # olhos inclinados para dentro: canto externo mais alto, pálpebra desce em direção ao focinho;
     # íris do lado interno, esclera clara do lado externo
+    if v.get('face') == 'v13':
+        _face_v13(d, p)
+    else:
+        _face_v12(d, p)
+    _rest(v, img, owner, p, d)
+    return _outline(v, img, owner, p)
+
+def _face_v13(d, p):
+    """Rosto medido na referência ampliada com grade (coordenadas do recorte 136x204).
+    Olho: pálpebra superior escura e grossa (2 px), íris escura 8x8 com tom mais quente embaixo, esclera rosada
+    do lado de FORA, pálpebra inferior avermelhada, sobrancelha em arco. Boca: linha marrom horizontal centrada
+    no nariz com realce claro acima e cantos subindo."""
+    IRIS, IRIS_D, IRIS_W, HL = (70,31,37), (55,25,31), (70,26,22), (255,255,255)
+    SCL, SCL2, SCL3 = (187,136,124), (170,122,111), (244,202,167)
+    LID, LID2, LOW, LOW2, BROW = (70,26,22), (127,41,29), (170,62,41), (148,51,31), (184,72,37)
+    # ---- olho esquerdo ----
+    d.line([(53,64),(55,63),(57,62),(62,62),(64,63)], fill=LID); d.line([(52,63),(55,62)], fill=LID2)
+    d.line([(55,63),(63,63)], fill=IRIS_D)
+    d.polygon([(55,64),(59,64),(59,67),(55,67)], fill=SCL); d.line([(55,64),(55,66)], fill=SCL2)
+    d.line([(56,67),(58,67)], fill=SCL3)
+    d.polygon([(60,64),(65,64),(67,66),(67,69),(65,71),(62,71),(60,69)], fill=IRIS)
+    d.line([(63,64),(64,65)], fill=IRIS_D); d.line([(66,66),(67,68)], fill=IRIS_W)
+    d.line([(61,70),(65,70)], fill=LOW2); d.line([(62,71),(66,71)], fill=LOW)
+    p[65,67] = HL + (255,)
+    d.line([(57,61),(60,61)], fill=BROW); d.line([(62,59),(65,59)], fill=LOW); d.line([(64,60),(68,61)], fill=BROW)
+    # ---- olho direito (íris à esquerda, esclera à direita = lado de fora) ----
+    d.line([(88,64),(94,64)], fill=LOW); d.line([(89,65),(95,65)], fill=LID)
+    d.polygon([(86,66),(92,66),(92,70),(90,71),(87,71),(86,69)], fill=IRIS)
+    d.line([(87,66),(91,66)], fill=IRIS_D); d.line([(86,70),(91,70)], fill=IRIS_D)
+    d.polygon([(93,66),(94,66),(94,69),(93,69)], fill=SCL); d.line([(92,67),(92,69)], fill=SCL2)
+    d.line([(85,71),(90,71)], fill=LOW2); d.line([(86,72),(92,72)], fill=LOW)
+    p[88,68] = HL + (255,)
+    d.line([(85,64),(87,62),(90,60)], fill=BROW)
+    # ---- nariz ----
+    d.polygon([(75,77),(84,77),(85,79),(83,82),(77,82),(74,79)], fill=IRIS)       # escuro embaixo (linhas 80-82)
+    d.line([(75,77),(82,77)], fill=(55,25,31))
+    d.line([(76,78),(83,78)], fill=(127,69,59)); d.line([(76,79),(84,79)], fill=(127,69,59))   # reflexo largo em cima
+    # ---- boca ----
+    d.line([(71,84),(83,84)], fill=SCL3)
+    d.line([(70,85),(85,85)], fill=(108,56,52))
+    d.line([(66,83),(67,84),(69,84)], fill=(147,89,89)); d.line([(86,84),(87,83)], fill=(147,89,89))
+    d.line([(68,88),(73,89),(81,89),(88,88)], fill=(127,69,59))   # contorno do queixo
+
+def _face_v12(d, p):
     SCL, IRIS, IRIS2, HL = (201,151,130), (70,26,22), (127,69,59), (255,255,255)
     BROW, LOWLID = (202,86,43), (170,62,41)   # sobrancelha e pálpebra inferior mais suaves (referência)
     # olho esquerdo (pálpebra +~11°)
@@ -324,6 +375,8 @@ def render(v):
     MOUTH = (147,89,89)   # mais escuro que o creme sombreado, para a boca não sumir
     d.line([(80,83),(80,84)], fill=(112,46,50))
     d.line([(68,86),(73,87),(77,86),(80,84),(83,85),(87,84),(91,82)], fill=MOUTH)
+
+def _rest(v, img, owner, p, d):
     # textura de tricô na túnica: grade diagonal de losangos 4x4 em tom de sombra
     for y in range(H):
         for x in range(W):
@@ -366,6 +419,8 @@ def render(v):
     d.line([(99,113),(111,127)], fill=R['leath'][2], width=3); d.line([(100,113),(111,125)], fill=(178,112,74))
     # cabo da espada
     d.line([(100,122),(106,128)], fill=(70,26,22), width=2)
+
+def _outline(v, img, owner, p):
     # ---- recorte: detalhe nunca sai da união das peças (evita buracos e franjas quando a forma muda) ----
     for y in range(H):
         for x in range(W):

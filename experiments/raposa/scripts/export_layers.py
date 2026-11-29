@@ -1,5 +1,5 @@
 """Exporta camadas por peça + bones + detalhes/contorno e um build.lua para o Aseprite.
-Uso: python3 -I export_layers.py <params.json> <saida_dir>"""
+Uso: python3 -I export_layers.py <params.json> <saida_dir> [versao]"""
 import sys, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fox
@@ -30,15 +30,16 @@ for a,b in [('topo','queixo'),('queixo','pescoco'),('pescoco','pelve'),('omb_e',
     d.line([(J[a][0]+OX,J[a][1]+OY),(J[b][0]+OX,J[b][1]+OY)], fill=col)
 for x,y in J.values(): B.putpixel((x+OX,y+OY), j)
 B.save(f'{out}/layers/bones.png')
-fox.to_canvas(final).save(f'{out}/sprite.png')
-lua = ['-- Monta raposa_v8.aseprite: aseprite -b --script build.lua (rodar dentro desta pasta)',
+VER = sys.argv[3] if len(sys.argv) > 3 else "v8"
+fox.to_canvas(final).save(f"{out}/fox_{VER}.png")
+lua = [f'-- Monta raposa_{VER}.aseprite: aseprite -b --script build.lua (rodar dentro desta pasta)',
        'local dir = app.fs.filePath(debug.getinfo(1, "S").source:sub(2))',
        'local spr = Sprite(256, 256, ColorMode.RGB)', 'local first = spr.layers[1]', 'local function add(name, file, visible)',
        '  local img = Image{ fromFile = app.fs.joinPath(dir, file) }', '  local l = spr:newLayer(); l.name = name; l.isVisible = visible',
        '  spr:newCel(l, spr.frames[1], img, Point(0, 0))', 'end']
 for n in order: lua.append(f'add("{n[3:]}", "layers/{n}.png", true)')
 lua += ['add("bones", "layers/bones.png", false)', 'spr:deleteLayer(first)', 'spr.frames[1].duration = 0.2',
-        'spr:newTag(1, 1).name = "idle"', 'spr:saveAs(app.fs.joinPath(dir, "raposa_v8.aseprite"))', 'print("ok: raposa_v8.aseprite")']
+        'spr:newTag(1, 1).name = "idle"', f'spr:saveAs(app.fs.joinPath(dir, "raposa_{VER}.aseprite"))', f'print("ok: raposa_{VER}.aseprite")']
 open(f'{out}/build.lua', 'w').write('\n'.join(lua) + '\n')
 # verificação: soma das camadas == final
 chk = Image.new('RGBA', (256,256), (0,0,0,0))
