@@ -11,3 +11,4 @@ pixely/raw_extra/
 pixely/.venv/
 pixely/runs_v2/
 experiments/raposa/ml/shading_model_tonemap.npz
+geracoes/
