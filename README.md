@@ -28,7 +28,8 @@ Modelo pequeno de visão computacional (CNN, ~290 mil parâmetros) treinado no d
 
 Ver [pixely/README.md](pixely/README.md) (treino na CPU ou na GPU) e [pixely/MODEL_CARD.md](pixely/MODEL_CARD.md).
 
-## Licenças
+## Licenças e políticas
 
-- Código e skill: **sem licença definida ainda** — o dono do repositório deve escolher (ex.: MIT, Apache-2.0).
-- Dataset `pixely/data/`: cada item mantém a licença da fonte (CC0 para Dungeon Crawl e Superpowers; OGA-BY / CC-BY / CC-BY-SA / GPL para os personagens LPC compostos). Atribuições em [pixely/data/ATRIBUICOES.md](pixely/data/ATRIBUICOES.md).
+- Código, skill e documentação: [MIT](LICENSE).
+- Dataset `pixely/data/`: cada item mantém a licença da fonte (CC0 para Dungeon Crawl e Superpowers; OGA-BY / CC-BY / CC-BY-SA / GPL para os personagens LPC compostos). A licença MIT não se aplica a esses itens. Atribuições em [pixely/data/ATRIBUICOES.md](pixely/data/ATRIBUICOES.md).
+- [Como contribuir](CONTRIBUTING.md) · [Código de conduta](CODE_OF_CONDUCT.md) · [Segurança](SECURITY.md)
