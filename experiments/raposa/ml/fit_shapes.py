@@ -22,6 +22,9 @@ GROUPS = {
     'blade': (['blade'], 'blade', None),
     'boots': (['boot_l', 'boot_r'], 'leather', (176, 204)),   # faixa de y no recorte
     'chest': (['chest'], 'cream', (86, 108)),
+    'ears': (['ear_in_l', 'ear_in_r'], 'cream', (0, 52)),
+    'muzzle': (['muzzle'], 'cream', (58, 94)),
+    'tailtip': (['tail_tip'], 'cream', (100, 140), (0, 34)),
 }
 
 def poly_mask(pts):
@@ -54,10 +57,11 @@ def main():
     v.setdefault('poly', {})
     report = {}
     for g in groups:
-        names, mname, yr = GROUPS[g]
+        names, mname, yr, *xr = GROUPS[g]
         target = (mat == mn.index(mname))[OY:OY + fox.H, OX:OX + fox.W]
         region = np.ones_like(target)
         if yr: region[:yr[0]] = False; region[yr[1]:] = False
+        if xr: region[:, :xr[0][0]] = False; region[:, xr[0][1]:] = False
         cur = {n: [list(p) for p in v['poly'].get(n, fox.POLY_DEFAULT[n])] for n in names}
         h0 = None
         init = {n: [p[:] for p in cur[n]] for n in names}

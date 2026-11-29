@@ -1,0 +1,156 @@
+[
+ {
+  "rodada": 1,
+  "acc_D_antes": 0.686,
+  "acc_D_depois": 0.694,
+  "P_real_holdout": 0.432,
+  "score": -1.186,
+  "logit": -0.162,
+  "erro_regioes": 12.8,
+  "melhorou": true,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.443
+   ],
+   [
+    "isolados",
+    0.975
+   ],
+   [
+    "laplaciano",
+    -0.97
+   ],
+   [
+    "mat_cream",
+    -0.871
+   ],
+   [
+    "xadrez",
+    -0.848
+   ],
+   [
+    "chuvisco",
+    -0.844
+   ]
+  ],
+  "acc_D_retreinado": 0.7
+ },
+ {
+  "rodada": 2,
+  "acc_D_antes": 0.7,
+  "acc_D_depois": 0.682,
+  "P_real_holdout": 0.429,
+  "score": -1.256,
+  "logit": -0.224,
+  "erro_regioes": 12.9,
+  "melhorou": true,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.301
+   ],
+   [
+    "isolados",
+    0.965
+   ],
+   [
+    "mat_cream",
+    -0.958
+   ],
+   [
+    "xadrez",
+    -0.891
+   ],
+   [
+    "laplaciano",
+    -0.89
+   ],
+   [
+    "chuvisco",
+    -0.784
+   ]
+  ],
+  "acc_D_retreinado": 0.692
+ },
+ {
+  "rodada": 3,
+  "acc_D_antes": 0.692,
+  "acc_D_depois": 0.681,
+  "P_real_holdout": 0.437,
+  "score": -1.373,
+  "logit": -0.333,
+  "erro_regioes": 13.0,
+  "melhorou": true,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.22
+   ],
+   [
+    "mat_cream",
+    -1.019
+   ],
+   [
+    "isolados",
+    0.942
+   ],
+   [
+    "xadrez",
+    -0.899
+   ],
+   [
+    "laplaciano",
+    -0.834
+   ],
+   [
+    "chuvisco",
+    -0.8
+   ]
+  ],
+  "acc_D_retreinado": 0.685
+ },
+ {
+  "rodada": 4,
+  "acc_D_antes": 0.685,
+  "acc_D_depois": 0.692,
+  "P_real_holdout": 0.422,
+  "score": -1.42,
+  "logit": -0.38,
+  "erro_regioes": 13.0,
+  "melhorou": true,
+  "top_features_D": [
+   [
+    "n_cores",
+    1.159
+   ],
+   [
+    "mat_cream",
+    -1.066
+   ],
+   [
+    "isolados",
+    0.925
+   ],
+   [
+    "xadrez",
+    -0.9
+   ],
+   [
+    "laplaciano",
+    -0.803
+   ],
+   [
+    "chuvisco",
+    -0.79
+   ]
+  ],
+  "acc_D_retreinado": 0.7
+ },
+ {
+  "vencedor_holdout": {
+   "rodada": 3,
+   "P_real_holdout": 0.437
+  }
+ }
+]
