@@ -1,44 +1,47 @@
 ---
 name: "pixel-artist"
-description: "Use ao criar ou revisar pixel art de jogos (personagens, NPCs, tiles, props, animações, spritesheets) em modo chibi, realista ou hiper-realista, para Aseprite e engines 2D/2.5D."
+description: "Use ao criar ou revisar pixel art de jogos (personagens, NPCs, tiles, props, animações, spritesheets) em realismo chibi, estilizado, realista ou hiper-realista, para Aseprite e engines 2D/2.5D."
 ---
 
 # Pixel artist
 
 ## 1. Parâmetros do pedido
 
-Todo pedido é resolvido nos parâmetros abaixo. Use o que o usuário disse; o que faltar vem do guia de estilo do projeto; se nem ele definir, use o padrão marcado (*) e declare a suposição — exceto o que a `criatividade` manda explorar.
+Todo pedido é resolvido nos parâmetros abaixo. São eixos independentes: realismo (como a superfície é tratada), resolução (quantos pixels há), enquadramento (quanto do quadro o assunto ocupa) e complexidade (quantos elementos). Use o que o usuário disse; o que faltar vem do guia de estilo do projeto; se nem ele definir, use o padrão marcado (*) e declare a suposição — exceto o que a `criatividade` manda explorar.
 
 | Parâmetro | Valores |
 | --- | --- |
-| Modo | `chibi`, `realista`*, `hiper-realista` |
-| Detalhamento | `baixo`, `médio`*, `alto`, `complexo` |
-| Resolução | `baixa`, `média`*, `alta` |
+| Realismo | `chibi`, `estilizado`, `realista`*, `hiper-realista` |
+| Resolução | pixels da cabeça do assunto e tamanho do quadro (atalho para sprites: `baixa`, `média`*, `alta`) |
+| Enquadramento | `retrato`, `plano médio`, `plano geral` (padrão por realismo e tipo, abaixo) |
+| Complexidade | `simples`, `média`*, `alta`, declarada para personagem e cenário |
 | Tipo | `2D`*, `2.5D`, `cena` (ilustração com vários planos) |
 | Criatividade | `baixa`* (assets de jogo), `média`, `alta` (padrão para `tipo=cena`) |
 | Ferramenta | Aseprite (base de ossos) |
 
 Antes de produzir, publique a linha de parâmetros resolvidos, por exemplo:
-`modo=realista · detalhe=alto · res=alta (96 px) · tipo=2D top-down · paleta=projeto (24 cores) · criatividade=baixa`.
+`realismo=realista · res=cabeça 12 px (96 px em pé) · enquadramento=sprite · complexidade=personagem média · tipo=2D top-down · paleta=projeto (24 cores) · criatividade=baixa` ou
+`realismo=hiper-realista · res=cabeça 17 px, quadro 160×300 · enquadramento=plano médio · complexidade=personagem alta, cenário média · tipo=cena · criatividade=baixa`.
+Pedidos no formato antigo: `modo` vira `realismo`; `detalhamento` `baixo`/`médio`/`alto`/`complexo` vira complexidade `simples`/`média`/`alta`/`alta`, e os tons por material passam a vir do realismo.
 
-### Modo (proporção em cabeças)
+### Realismo (escala de cima para baixo)
 
-| Modo | Altura | Características |
-| --- | --- | --- |
-| chibi | 2–3 cabeças | Cabeça ≈ tronco+pernas; olhos grandes na metade inferior do rosto; mãos e pés simplificados; ombros ≈ 1 cabeça. |
-| realista | 7–7,5 cabeças | Cânone da seção 3; anatomia simplificada em massas (tórax, pelve, coxas). |
-| hiper-realista | 7,5–8 cabeças | Cânone da seção 3 com musculatura, dobras de tecido, materiais distintos (pele, metal, couro) e luz com reflexo e oclusão. |
+O topo é calibrado por uma referência do dono (esqueleto de armadura sentado, plano médio, cabeça ~17 px, superfícies com desgaste, fundo detalhado). Os níveis de baixo são ponto de partida, a calibrar com votos.
 
-### Detalhamento
+| Nível | Proporção | Superfícies | Contorno | Tons por material | Fundo ÷ frente (detalhe) |
+| --- | --- | --- | --- | --- | --- |
+| hiper-realista | 7,5–8 cabeças, anatomia sob a roupa | aglomerados irregulares de 2–5 px, microtextura e marcas de uso por material (ferrugem, musgo, amassado, gume, fibra, desgaste); luz com reflexo e oclusão | nenhum: bordas por contraste de valor | 6–10 | 0,6–0,9× |
+| realista | 7–7,5 cabeças, anatomia em massas (tórax, pelve, coxas) | textura regular por material, sombra em volume, hue-shift, AA manual pontual | seletivo | 4–6 | 0,4–0,6× |
+| estilizado | 5–6 cabeças | sombreamento limpo, textura só em material áspero | seletivo ou completo | 3–4 | 0,25–0,5× |
+| chibi | 2–3 cabeças; cabeça ≈ tronco+pernas, olhos grandes na metade de baixo do rosto, mãos e pés simplificados, ombros ≈ 1 cabeça | chapado com sombra e brilho, sombreamento cel | completo | 2–3 | não se aplica |
 
-| Nível | Rampa por material | Técnicas |
-| --- | --- | --- |
-| baixo | 2–3 tons | Contorno completo, sombreamento cel (2 tons, transição dura), sem dithering, sem AA. |
-| médio | 3–4 tons | Contorno seletivo, luz única, hue-shift leve, sombreamento cel com 1 tom intermediário. |
-| alto | 4–6 tons | Hue-shift, AA manual pontual em curvas e diagonais, textura de material, sombreamento suave. |
-| complexo | 6+ tons | Dithering controlado (só em superfícies texturizadas), AA manual, sub-pixel na animação, detalhes secundários (costuras, reflexos), normal maps. |
+- Hiper-realista: antes de desenhar, declare a **assinatura de superfície** de cada material (ex.: aço = faixa escura de reflexo do horizonte, brilho especular, borda dobrada, rebites; osso = poros e lascas; vegetação = folhas em grupos de tamanhos diferentes, com luz filtrada). Dithering controlado só em superfícies texturizadas; paleta da cena até 128 cores, com justificativa (exceção ao limite de 64 da §2). A grade continua fixa, a paleta quantizada e o alfa binário: referência com grade irregular ou JPEG é alvo de estilo, não de técnica.
+- A perspectiva atmosférica muda com o nível (coluna "fundo ÷ frente" e seção Cena): no hiper, a distância aparece por valor, saturação e mistura com a cor do céu, e o fundo mantém a forma detalhada.
+- Técnicas por nível: sub-pixel na animação, detalhes secundários (costuras, reflexos) e normal maps a partir de `realista`; sem dithering e sem AA em `chibi` e `estilizado` de borda nítida.
 
-### Resolução (altura do personagem em pé)
+### Resolução (orçamento de pixels)
+
+A resolução declara os pixels da cabeça do assunto e o tamanho do quadro. Em cena, o quadro sai do enquadramento: cabeça × número de cabeças ÷ fração do quadro ocupada pelo assunto. Atalho para sprites (altura do personagem em pé):
 
 | Nível | Altura | Uso |
 | --- | --- | --- |
@@ -46,19 +49,32 @@ Antes de produzir, publique a linha de parâmetros resolvidos, por exemplo:
 | média | 48–64 px | Personagem jogável comum |
 | alta | 96–128+ px | Retratos, chefes, cutscenes |
 
+### Enquadramento
+
+- `retrato`: cabeça e ombros, ou busto (assunto ≥ 90% da altura do quadro).
+- `plano médio`: corpo inteiro ou até os joelhos, assunto com 60–85% da altura do quadro; cenário presente, mas recortado. Padrão para `hiper-realista`.
+- `plano geral`: paisagem com o personagem como parte da composição (assunto com 15–40% da altura). Padrão para pedidos que descrevem vários planos de paisagem.
+- Sprites e tiles não têm enquadramento: o quadro é o próprio sprite.
+
+### Complexidade
+
+- Personagem: `simples` (silhueta e 1–2 acessórios), `média` (roupa em camadas, 3–5 acessórios), `alta` (camadas, desgaste, detalhe narrativo na própria figura).
+- Cenário: `simples` (1–2 planos, poucos elementos), `média` (3–4 planos), `alta` (4+ planos, elementos de continuidade e detalhe narrativo no cenário).
+- Complexidade não muda o tratamento de superfície (isso é do realismo) nem os pixels disponíveis (isso é da resolução).
+
 ### Compatibilidade
 
 Nem toda combinação cabe em pixels. Se o pedido for incompatível, avise e proponha a alternativa mais próxima antes de desenhar:
-- `realista` exige ≥ 48 px (abaixo disso a cabeça fica com < 7 px e o rosto não se lê).
-- `hiper-realista` exige resolução `alta` e detalhamento `alto` ou `complexo`.
-- `complexo` em resolução `baixa` vira ruído: reduza para `médio`.
-- `chibi` funciona em qualquer resolução.
+- `hiper-realista` exige cabeça ≥ 14 px; em `plano geral` isso costuma pedir quadro grande: se o pedido levar a menos, proponha `plano médio` ou `realista`.
+- `realista` exige cabeça ≥ 7 px (≈ 48 px em pé); abaixo disso o rosto não se lê.
+- Complexidade `alta` em resolução `baixa` vira ruído: reduza para `média`.
+- `estilizado` e `chibi` funcionam em qualquer resolução.
 
 ### Tipo
 
 - **2D**: side-view ou top-down; 4 direções (`down`, `up`, `left`, `right`) por padrão; `left` pode ser espelho de `right` se o design for simétrico.
 - **2.5D**: identifique qual é. Isométrico usa linhas 2:1 (2 px horizontais por 1 vertical) e 8 direções. Billboard em engine 3D alinha pixels por unidade e a altura do billboard ao tile. Em ambos, mantenha o ponto de pivô nos pés.
-- **cena**: pedido de ilustração composta (vários planos, cenário, personagem como parte da composição). Padrão `detalhe=alto`; a resolução é a da cena (ex.: 320×180 ou 256×144), não a altura do personagem; declare na linha de parâmetros `tipo=cena (N planos)` e siga a seção Cena da §6.
+- **cena**: pedido de ilustração composta (vários planos, cenário, personagem como parte da composição). Padrão complexidade de cenário `média` ou `alta`; declare na linha de parâmetros `tipo=cena (N planos)`, o enquadramento e o tamanho do quadro (ex.: 320×180 ou 256×144 em plano geral), e siga a seção Cena da §6.
 
 ### Criatividade
 
@@ -73,8 +89,8 @@ Os padrões da skill dão consistência e, sozinhos, levam sempre à mesma solu�
 1. Leia o guia de estilo do projeto (ex.: `docs/arte/GUIA_DE_ESTILO.md`, `DESIGN.md`) e as referências anexadas. A referência do usuário prevalece sobre padrões anteriores.
 2. Inspecione assets e scripts geradores existentes para manter nomes, tamanhos, grade, pivô e layout de spritesheet.
 3. Se houver referência, produza a **ficha de referência** (seção 4) antes de qualquer pixel.
-4. Se não houver guia, proponha um (tile, paleta, modo, resolução, luz) e peça aprovação antes de produzir em escala.
-5. Paleta mestre: todas as cores do projeto saem de uma única paleta, definida e testada num esboço antes da arte final; cores novas exigem aprovação; nunca escolha cor a olho, nem tons ligeiramente diferentes para o mesmo material em sprites diferentes. Faixas de referência: 4–8 cores (retrô restrito), 16 (retrô equilibrado), 32–64 (moderno coeso); acima de ~128 a arte deixa de se comportar como pixel art. Quantize tudo à paleta antes de salvar: gradientes, luz e textura podem ser calculados em float, mas a imagem final contém só cores da paleta mestre; confira por código o número de cores distintas do PNG. Cores a meio caminho entre tons da rampa viram ruído de paleta. Em cena, a paleta mestre fica em ≤ 64 cores, salvo justificativa declarada: tons a mais viram gradiente e a arte perde a leitura de pixel art.
+4. Se não houver guia, proponha um (tile, paleta, realismo, resolução, luz) e peça aprovação antes de produzir em escala.
+5. Paleta mestre: todas as cores do projeto saem de uma única paleta, definida e testada num esboço antes da arte final; cores novas exigem aprovação; nunca escolha cor a olho, nem tons ligeiramente diferentes para o mesmo material em sprites diferentes. Faixas de referência: 4–8 cores (retrô restrito), 16 (retrô equilibrado), 32–64 (moderno coeso); acima de ~128 a arte deixa de se comportar como pixel art. Quantize tudo à paleta antes de salvar: gradientes, luz e textura podem ser calculados em float, mas a imagem final contém só cores da paleta mestre; confira por código o número de cores distintas do PNG. Cores a meio caminho entre tons da rampa viram ruído de paleta. Em cena, a paleta mestre fica em ≤ 64 cores (até 128 no `hiper-realista`), salvo justificativa declarada: tons a mais viram gradiente e a arte perde a leitura de pixel art.
 6. Compare a escala com um sprite de referência do projeto (normalmente o protagonista) para manter proporções coerentes entre personagens, props e tiles.
 7. Com `criatividade` `média` ou `alta`, **divirja antes de convergir**:
    1. Escreva de 3 a 5 **roteiros de cena** curtos que montam e descrevem a cena a partir do pedido, cada um fixando enquadramento, ponto de vista, momento e luz, clima de paleta, escala do personagem, lado da massa principal, direção do olhar, um padrão a quebrar (§6) e **um detalhe que conte uma história**. Varie o roteiro, não só a imagem: cada roteiro vira o prompt da arte daquela variante (pedido original + roteiro). `tools/roteiro.py` sorteia roteiros afastados entre si e monta os prompts; trave com `--fixar` o que o pedido ou o guia já definiram.
@@ -84,7 +100,7 @@ Os padrões da skill dão consistência e, sozinhos, levam sempre à mesma solu�
 
 ## 3. Anatomia: cânone de 7,5 cabeças
 
-Respeitar proporção e anatomia é obrigatório em todos os modos. Para `realista` e `hiper-realista`, use este cânone (unidade = altura da cabeça, medida do topo ao queixo):
+Respeitar proporção e anatomia é obrigatório em todos os níveis de realismo. Para `realista` e `hiper-realista`, use este cânone (o `estilizado` usa as mesmas bissecções com 5–6 cabeças) (unidade = altura da cabeça, medida do topo ao queixo):
 
 **Cabeça (por bissecções sucessivas)**
 - Linha dos olhos: metade da cabeça.
@@ -108,7 +124,7 @@ Respeitar proporção e anatomia é obrigatório em todos os modos. Para `realis
 **Conversão para pixels**
 - `cabeça_px = altura_px / n_cabeças`, arredondado para inteiro; ajuste a altura total em vez de usar meia cabeça fracionada.
 - Em resoluções baixas, preserve na ordem: largura de ombros, cintura/pelve, joelho, olhos. Marcos menores podem colapsar no mesmo pixel.
-- Ao mudar de modo ou de proporção, refaça a anatomia inteira (cabeça, rosto, ombros, pelve, joelhos, mãos, roupas). Não apenas estique membros.
+- Ao mudar de realismo ou de proporção, refaça a anatomia inteira (cabeça, rosto, ombros, pelve, joelhos, mãos, roupas). Não apenas estique membros.
 - Pernas e braços variam entre personagens; o tronco (cabeça→pelve ≈ 4 cabeças) varia pouco. Variações de biotipo vão nos membros, largura e massa, não no tronco.
 
 **Pose** (o cânone cuida da proporção; a pose precisa de regras próprias)
@@ -174,7 +190,7 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 **Sombreamento e técnicas**
 - Proibido pillow shading (sombra contornando a borda e luz no centro, sem fonte de luz).
 - Projete a sombra em vez de pintá-la: calcule por peça um campo contínuo (normal da forma, profundidade até a borda, posição na peça e oclusão por **outros** objetos acima; partes do mesmo corpo não se sombreiam por proximidade), na área **visível** da peça, e quantize cada pixel no tom mais próximo da rampa daquela peça, com a distribuição de tons que a referência usa naquela região (cota abaixo). Nunca multiplique ou ajuste RGB em float na imagem toda: gera cores fora da paleta e apaga a rampa. O volume vem das bandas estreitas de meio-tom entre luz e sombra; confira por histograma local que a sombra não migrou.
-- Sombra em volume, não só de borda: em todo detalhamento a partir de `médio`, inclusive em `chibi`, cada peça tem no mínimo 2–3 tons, com uma massa de sombra no lado oposto à luz e o tom intermediário, com largura definida pela ficha (padrão: ~25% da peça; ~10–15% no rosto). Preenchimento chapado não é estilo, é defeito. Peças com menos de 6 px de largura (lâminas, alças, dedos) usam no máximo 2 tons e não recebem sombra volumétrica.
+- Sombra em volume, não só de borda: em todo nível de realismo, inclusive em `chibi`, cada peça tem no mínimo 2–3 tons, com uma massa de sombra no lado oposto à luz e o tom intermediário, com largura definida pela ficha (padrão: ~25% da peça; ~10–15% no rosto). Preenchimento chapado não é estilo, é defeito. Peças com menos de 6 px de largura (lâminas, alças, dedos) usam no máximo 2 tons e não recebem sombra volumétrica.
 - Cota de tons da referência: ao copiar a distribuição de tons da referência para uma peça, (a) exclua da contagem as áreas que viram detalhe desenhado (olhos, boca, marcas), senão a cota escura do detalhe é gasta no material e aparece como mancha (na raposa, a mancha no topo da cabeça vinha das pálpebras); (b) a cota vale para a área que a peça ocupa na referência: se a forma mudar, recalcule-a na área nova, no mesmo recorte da referência, e os pixels acrescentados recebem o campo de sombra da peça, não o tom da borda antiga. Antes de rejeitar uma mudança de forma que piorou a métrica, confira se a piora vem só do tom na borda nova: aí o problema é a cota, não a forma.
 - Deslocamento de tom por código (textura, escurecer ou clarear uma peça, deslocar a distribuição de tons) anda na rampa do material **ordenada por luminância** e para o próximo tom *distinto*, nunca por índice fixo ou numa lista extraída por frequência: rampas com tons repetidos (highlight = base) fazem a textura sumir, e listas fora de ordem trazem tom de outro matiz, sem erro aparente. Estar na paleta da referência não é estar na rampa do material (na raposa, a luva recebeu o verde-azulado da lista do couro da v11 à v13). Check: todo tom da peça fica a menos de ~25° de matiz da base do material, salvo hue-shift declarado na ficha; depois de mudar uma rampa, confira se as texturas continuam visíveis.
 - Dithering com moderação: xadrez 2×2 ou pontos espalhados, para gradiente ou textura em tecido, pedra, pelo áspero; nunca em superfícies lisas (pele, metal polido).
@@ -182,7 +198,7 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 - Decida cor, detalhe e AA no tamanho real: detalhe que vira borrão a 100% sai.
 - Alfa binário (0 ou 255) em tudo, inclusive em efeitos: sombra projetada, brilho, glow e blush usam uma cor opaca da paleta ou saem.
 - Pixels isolados: sem referência, nenhum fora de AA e textura intencionais; com referência, entre 50% e 120% da quantidade dela (estilos ricos usam pixel solto como AA e textura). Pixel solto em área plana (chuvisco) nunca é aceito.
-- Contorno conforme o detalhamento (§1). Contorno seletivo (detalhamento `médio`+): a borda da silhueta voltada para a luz usa o tom mais escuro da rampa do próprio material; a borda do lado da sombra e a de baixo usam a cor de contorno. Com referência, use a cor de borda medida por material (ela pode ser colorida na volta inteira) e confira a luminância média da borda (±3 L*).
+- Contorno conforme o realismo (§1): completo em `chibi`, seletivo em `estilizado` e `realista`, nenhum em `hiper-realista` (bordas por contraste de valor). Contorno seletivo: a borda da silhueta voltada para a luz usa o tom mais escuro da rampa do próprio material; a borda do lado da sombra e a de baixo usam a cor de contorno. Com referência, use a cor de borda medida por material (ela pode ser colorida na volta inteira) e confira a luminância média da borda (±3 L*).
 - Contraste entre peças sobrepostas: peças adjacentes do mesmo material (luva sobre bolsa, manga sobre túnica) diferem em pelo menos 1 degrau de rampa ou recebem contorno interno.
 - Luz dinâmica na engine: gere normal maps (`_n`) e, quando aplicável, máscaras de brilho (`_glow`).
 
@@ -192,15 +208,16 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 - Planos: foreground, middleground (onde o personagem anda) e background com parallax, este menos saturado (ver Cena).
 
 **Cena** (tipo `cena`)
-- Perspectiva atmosférica é o "desfoque" do pixel art: pixel art não usa blur. Cada plano mais distante tem menos contraste, menos saturação, valores puxados para a cor do céu/névoa, menos tons por material (1–2 no plano mais distante), silhuetas simplificadas e nenhuma textura pixel a pixel.
-- Alvos medidos (`tools/planos.py`): no plano mais distante, densidade de detalhe (mudanças de cor por pixel) entre 0,25× e 0,5× e contraste (desvio de L*) entre 0,3× e 0,5× os do primeiro plano; saturação ≤ 0,6×. Fundo abaixo do piso é tão errado quanto acima do teto. Se o fundo passar de 1,0× em contraste ou detalhe, refaça-o com massas maiores e menos tons. Alvos iniciais, a recalibrar com mais cenas de referência.
-- Fundo com estrutura própria em escala menor: campos com divisas e sulcos, sebes, árvores isoladas e grupos de copas, telhados com variação, muralhas com ameias e sombra — simplificados (1–2 tons, sem textura pixel a pixel), mas presentes.
+- Perspectiva atmosférica é o "desfoque" do pixel art: pixel art não usa blur. Cada plano mais distante tem menos contraste, menos saturação, valores puxados para a cor do céu/névoa, menos tons por material (1–2 no plano mais distante), silhuetas simplificadas e nenhuma textura pixel a pixel. Exceção do `hiper-realista`: o fundo mantém forma e textura em escala menor, e a distância vem só de valor, saturação e mistura com a cor do céu.
+- Alvos medidos (`tools/planos.py --realismo <nível>`): no plano mais distante, densidade de detalhe (mudanças de cor por pixel) na faixa do nível (§1: hiper 0,6–0,9×, realista 0,4–0,6×, estilizado 0,25–0,5× os do primeiro plano) e contraste (desvio de L*) entre 0,3× e 0,5× em todos os níveis; saturação ≤ 0,6×. Fundo abaixo do piso é tão errado quanto acima do teto. Se o fundo passar de 1,0× em contraste ou detalhe, refaça-o com massas maiores e menos tons. Alvos iniciais, a recalibrar com mais cenas de referência.
+- Fundo com estrutura própria em escala menor: campos com divisas e sulcos, sebes, árvores isoladas e grupos de copas, telhados com variação, muralhas com ameias e sombra — simplificados (1–2 tons, sem textura pixel a pixel) até `realista`, mas presentes.
 - Continuidade: pelo menos um elemento atravessa os planos e costura a profundidade — o caminho que estreita progressivamente, uma fileira de árvores ou cercas que diminui com a distância, um rio, o mesmo motivo (flores, arbustos, pedras) repetido em tamanho cada vez menor.
 - Transição contínua entre planos, não degraus: um plano intermediário de verdade (meio-campo com detalhe médio: arbustos, sebes, prado em densidade média) entre a frente e o fundo; a mesma textura com célula cada vez menor e densidade decrescente com a distância (ex.: tufos de 3 px perto, 2 px no meio, 1 px adiante, massa lisa só no horizonte); névoa em gradiente, com a mistura com a cor do céu crescendo de forma contínua com a distância (não um tom fixo por plano); silhuetas de planos vizinhos sobrepostas e, na linha de encontro, dithering leve ou uma faixa de tom intermediário — só na transição. Check: `tools/planos.py --perfil` — nenhum salto de detalhe maior que 0,6 (log2) entre faixas vizinhas, salvo bordas de silhueta intencionais, e perfil crescendo de forma aproximadamente monotônica do horizonte para a frente.
 - Construção assentada no terreno: castelo, torre, casa, ponte ou muro é desenhado junto com o terreno onde está, não colado por cima. A base acompanha a curva do chão (no morro: rocha aflorando sob as muralhas, aterro ou talude, muralha externa descendo a encosta em degraus); linha reta pousada sobre uma curva só em chão plano. A construção projeta sombra e tem contato escuro de 1 px no chão (regras de sombra abaixo), também nos planos distantes, em tom da névoa. O caminho chega à entrada (portão, porta, ponte). Pelo menos um elemento do terreno cobre parte da base (árvores ou arbustos à frente da muralha, casas subindo a encosta, a borda do morro passando à frente do pé da torre). Construção e terreno têm o mesmo lado de luz e a mesma mistura de névoa; a construção não fica mais nítida que o próprio morro. Ordem: terreno com o lugar da construção reservado (platô, rocha, rampa), depois a construção, por último a sobreposição e a sombra.
 - Contorno só no primeiro e no segundo plano; planos distantes sem contorno ou com contorno na cor de sombra do próprio plano.
 - Orçamento de detalhe: o detalhe mais fino e o maior contraste ficam no ponto focal (personagem) e no primeiro plano; o fundo recebe massas. Nada no fundo tem contraste local maior que o ponto focal.
 - Vegetação (o que funcionou): textura em aglomerados de 3–5 tons, variação de tamanho, flores multicoloridas espalhadas sem padrão regular. Use o mesmo cuidado nos outros materiais da cena.
+- Aberturas na folhagem (copa, arbusto, grama alta) mostram céu ou fundo com pelo menos o tamanho de um aglomerado de folhas (≥ 6 px de área no tamanho nativo; maior em realismo alto) e borda de folhas recortada, perto da borda da copa ou entre grandes massas — nunca ponto solto no meio. Check: componente de céu/fundo cercado de folhagem com menos de ~6 px é furo; feche com folhas ou alargue a abertura.
 - Volume de cenário: copa, tronco, colina, torres e casas têm lado de luz e lado de sombra coerentes com a luz da cena, com a mesma regra de massa de sombra das peças.
 - Sombra projetada no chão por personagem, árvore e objetos, na direção oposta à luz, em tom da rampa do chão; oclusão de contato onde objetos se tocam (costas no tronco, corpo na grama, base de casas e torres).
 - Luz de recorte (rim light) opcional no ponto focal para separá-lo do fundo.
@@ -230,12 +247,12 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
    - **Geometria antes de tom:** meça posição e forma de cada peça no mapa de material (IoU por peça e deslocamento do centro); para peça cujo material se confunde com o vizinho (orelha × cabeça, ambas pelo), ajuste a silhueta externa contra qualquer pixel opaco da referência. Peça deslocada mais de 2 px ou com IoU de peça abaixo de ~0,85 tem a geometria corrigida antes de qualquer ajuste de tom: em peça grande, erro de posição domina o erro da região e esconde o efeito do sombreamento (na raposa, posição e forma baixaram o tronco de 17,6 para 13,8; os ajustes de tom, mais 0,7).
    - **Por região:** compare cabeça, tronco, pernas e acessórios com erro de cor após redução 4× e ataque a pior região a cada rodada. Meça todas as regiões e a peça inteira antes e depois de cada mudança: as vizinhas mudam junto, e num sombreamento que conserva a proporção de tons o defeito costuma migrar em vez de sumir. IoU de silhueta sozinho não mede a melhora interna; textura fora de fase engana a métrica por pixel: confirme a textura visualmente ou por histograma local.
 4. Rode os checks automáticos e mostre o painel cor / silhueta preta / escala de cinza:
-   - silhueta: 0 px transparentes cercados pela silhueta (buracos);
+   - silhueta: 0 px transparentes cercados pela silhueta (buracos); em cena opaca, feche a máscara do personagem e de cada objeto principal (fechamento morfológico de raio 2): pixel de fundo que o fechamento preenche é furo, salvo espaço negativo intencional (entre braço e corpo, entre pernas) com ≥ 3 px de largura;
    - valor: materiais adjacentes com diferença de luminância da base ≥ 12 e distinguíveis em cinza. Dentro de uma rampa, compare só os tons realmente usados e com a referência: o menor degrau não pode ser menor que o da referência para o mesmo material (não use limite fixo; a própria referência pode ter degraus de 9–10);
    - linhas: cantos em L na borda da silhueta ≤ 2% sem referência; com referência, mostre a razão gerado/referência e exija ≤ 1,0×;
    - paleta: nenhuma cor fora da paleta mestre; nenhum pixel semitransparente;
    - entrega: sprite, prop e personagem com fundo transparente (alfa 0) e silhueta ocupando 10–90% do quadro; cena e tile opacos; nenhuma cor cobrindo mais de ~40% da silhueta (área chapada); pixels isolados dentro da regra da §6;
-   - cena: `tools/planos.py` (razões fundo/frente nas faixas da seção Cena, com a caixa do plano distante) e `--perfil` (sem saltos); pelo menos um elemento de continuidade; contraste local do ponto focal ≥ o do fundo; sombra projetada sob personagem e objetos; cada construção conferida no zoom nativo ×4 (base sem linha reta sobre terreno curvo, sombra ou contato escuro, caminho até a entrada, terreno sobrepondo a base);
+   - cena: `tools/planos.py --realismo <nível>` (razões fundo/frente nas faixas da seção Cena, com a caixa do plano distante); assunto ocupando a fração do quadro do enquadramento (§1); aberturas na folhagem sem furos; `--perfil` sem saltos; pelo menos um elemento de continuidade; contraste local do ponto focal ≥ o do fundo; sombra projetada sob personagem e objetos; cada construção conferida no zoom nativo ×4 (base sem linha reta sobre terreno curvo, sombra ou contato escuro, caminho até a entrada, terreno sobrepondo a base);
    - com referência medida: marcos (olhos, nariz, boca, pés) a ±2 px e inclinações a ±3°; fração de transições suaves e largura das bandas a ±15% por material;
    - **dois verificadores independentes** quando houver otimização automática ou ferramentas disponíveis: (a) um discriminador da referência (distância até ela; P(real) em blocos de validação ≥ versão anterior) e (b) um crítico treinado em dataset amplo, como o pixely (`tools/README.md`). Leia o crítico de forma **relativa**: nenhum defeito sobe mais de 10% em relação à versão anterior e chuvisco fica ≤ 1,1× o da referência. Não reprove por limite fixo (o crítico pode acusar defeito na própria referência) e não use a classificação de modo dele como juiz. Em cena e tile opacos, o pixely v0.2 só vale pela classe `reamostrado` ("parece pixel art": perto de 0 em pixel art, alta em imagem borrada ou reamostrada); a classe `limpo` sai da distribuição nesses casos. Mudança que só um verificador aprova (ex.: ruído que engana o discriminador) é rejeitada.
 5. Mostre prévias ampliadas (3x/6x, nearest neighbor) e GIF das animações.
@@ -263,7 +280,7 @@ Quando houver Python (numpy, scipy, Pillow), meça com as ferramentas em `tools/
 - `extract.py`: ficha da referência por código (materiais, níveis, luz, bandas, contorno; marcos com `--marcos`).
 - `zoom.py` e `overlay.py`: ampliação lado a lado de uma região; borda de um material da referência sobre a gerada, com IoU e chamfer.
 - `disc.py`: discriminador de estilo da referência (patches 8×8, regressão logística).
-- `planos.py`: checks de cena (contraste, saturação e detalhe por plano; ponto focal × fundo; `--perfil`). Sem `--fundo`, a caixa começa onde o terreno começa e pega a largura toda: passe a caixa do plano distante.
+- `planos.py`: checks de cena (contraste, saturação e detalhe por plano, com a faixa de detalhe do nível em `--realismo`; ponto focal × fundo; `--perfil`). Sem `--fundo`, a caixa começa onde o terreno começa e pega a largura toda: passe a caixa do plano distante.
 - `roteiro.py`: roteiros de cena afastados entre si e o prompt de arte de cada variante (§2, item 7).
 - pixely: crítico de defeitos (flat, pillow, bandas, chuvisco, contorno preto, reamostrado) treinado em ~15,8 mil sprites, distribuído na Release `pixely-v0.2` do repositório da skill. Confira o SHA256 antes de usar.
 - As caixas das ferramentas são relativas ao recorte (padrão: caixa da silhueta da referência); confira a origem que cada script imprime.
