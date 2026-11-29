@@ -41,6 +41,21 @@ POLY_DEFAULT = {
     'collar': [(50,86),(58,90),(70,96),(80,92),(90,86),(94,94),(88,102),(78,106),(68,104),(60,104),(52,100),(48,94)],
     'chest': [(64,92),(78,92),(72,103),(68,103)],
     'blade': [(102,116),(127,93),(135,90),(134,98),(112,124)],
+    # v14: peças do tronco e orelhas também ajustáveis por params['poly']
+    'ear_l': [(38,36),(40,10),(45,1),(52,10),(61,27),(57,40),(46,50)],
+    'ear_r': [(80,30),(92,16),(101,6),(104,14),(105,40),(99,54),(86,46)],
+    'leg_l': [(51,172),(61,172),(60,190),(52,190)],
+    'leg_r': [(77,172),(87,172),(86,184),(78,184)],
+    'pants': [(48,139),(92,139),(95,160),(96,172),(88,176),(76,174),(71,166),(64,176),(52,177),(46,173),(46,158)],
+    'arm_r': [(92,112),(98,118),(100,126),(104,130),(98,134),(94,128),(90,120)],
+    'neck': [(56,82),(90,82),(88,98),(58,98)],
+    'belt': [(50,134),(90,133),(90,140),(50,141)],
+    'pouch': [(46,146),(62,146),(62,160),(46,160)],
+    'pouch2': [(61,140),(69,140),(69,152),(61,152)],
+    'bag': [(28,124),(48,118),(60,124),(66,134),(64,148),(56,154),(42,156),(28,154),(25,140)],
+    'bagflap': [(30,127),(48,121),(60,127),(62,140),(46,146),(30,142)],
+    'arm_l': [(34,120),(42,122),(52,128),(55,134),(50,138),(40,132),(32,126)],
+    'guard': [(100,114),(104,113),(114,124),(112,127),(108,127)],
 }
 
 def parts(v):
@@ -51,38 +66,39 @@ def parts(v):
     # cauda (atrás de tudo), ponta creme no alto à esquerda
     P.append(('tail', 'fur', mask(poly([(2,104),(8,106),(18,114),(30,124),(44,134),(50,150),(48,164),(40,174),(28,176),(14,170),(5,158),(1,140),(1,118)]))))
     P.append(('tail_tip', 'cream', mask(poly(PP('tail_tip')))))
-    P.append(('ear_r', 'fur', mask(poly([(80+hx,30),(92+hx,16),(101+hx,6),(104+hx,14),(105+hx,40),(99+hx,54),(86+hx,46)]))))
-    P.append(('ear_l', 'fur', mask(poly([(38,36),(40,10),(45,1),(52,10),(61,27),(57,40),(46,50)]))))
+    ER = [(80+hx,30),(92+hx,16),(101+hx,6),(104+hx,14),(105+hx,40),(99+hx,54),(86+hx,46)]
+    P.append(('ear_r', 'fur', mask(poly([tuple(q) for q in v.get('poly', {}).get('ear_r', ER)]))))
+    P.append(('ear_l', 'fur', mask(poly(PP('ear_l')))))
     # pernas (canelas de pelo) e botas
-    P.append(('leg_l', 'fur', mask(poly([(51,172),(61,172),(60,190),(52,190)]))))
-    P.append(('leg_r', 'fur', mask(poly([(77,172),(87,172),(86,184),(78,184)]))))
+    P.append(('leg_l', 'fur', mask(poly(PP('leg_l')))))
+    P.append(('leg_r', 'fur', mask(poly(PP('leg_r')))))
     P.append(('boot_l', 'leath', mask(poly(PP('boot_l')))))
     P.append(('boot_r', 'leath', mask(poly(PP('boot_r')))))
     # calça bufante
-    P.append(('pants', 'teal', mask(poly([(48,139),(92,139),(95,160),(96,172),(88,176),(76,174),(71,166),(64,176),(52,177),(46,173),(46,158)]))))
+    P.append(('pants', 'teal', mask(poly(PP('pants')))))
     # braço direito (do personagem, à direita da imagem) com manga
-    P.append(('arm_r', 'fur', mask(poly([(92,112),(98,118),(100,126),(104,130),(98,134),(94,128),(90,120)]))))
+    P.append(('arm_r', 'fur', mask(poly(PP('arm_r')))))
     P.append(('sleeve_r', 'green', mask(poly(PP('sleeve_r')))))
     # túnica
     P.append(('tunic', 'green', mask(poly(PP('tunic')))))
     P.append(('sleeve_l', 'green', mask(poly(PP('sleeve_l')))))
-    P.append(('neck', 'fur', mask(poly([(56,82),(90,82),(88,98),(58,98)]))))
+    P.append(('neck', 'fur', mask(poly(PP('neck')))))
     # gola/capuz enrolado
     P.append(('collar', 'green', mask(poly(PP('collar')))))
     P.append(('chest', 'cream', mask(poly(PP('chest')))))
     # cinto
-    P.append(('belt', 'belt', mask(poly([(50,134),(90,133),(90,140),(50,141)]))))
-    P.append(('pouch', 'red', mask(poly([(46,146),(62,146),(62,160),(46,160)]))))
-    P.append(('pouch2', 'leath', mask(poly([(61,140),(69,140),(69,152),(61,152)]))))
+    P.append(('belt', 'belt', mask(poly(PP('belt')))))
+    P.append(('pouch', 'red', mask(poly(PP('pouch')))))
+    P.append(('pouch2', 'leath', mask(poly(PP('pouch2')))))
     # bolsa transversal
-    P.append(('bag', 'leath', mask(poly([(28,124),(48,118),(60,124),(66,134),(64,148),(56,154),(42,156),(28,154),(25,140)]))))
-    P.append(('bagflap', 'leath', mask(poly([(30,127),(48,121),(60,127),(62,140),(46,146),(30,142)]))))
-    P.append(('arm_l', 'fur', mask(poly([(34,120),(42,122),(52,128),(55,134),(50,138),(40,132),(32,126)]))))
-    P.append(('glove_l', 'glove', mask(ell((51,128,62,139)))))
+    P.append(('bag', 'leath', mask(poly(PP('bag')))))
+    P.append(('bagflap', 'leath', mask(poly(PP('bagflap')))))
+    P.append(('arm_l', 'fur', mask(poly(PP('arm_l')))))
+    P.append(('glove_l', 'glove', mask(ell(tuple(v.get('ell', {}).get('glove_l', (51,128,62,139)))))))
     # mão direita + espada
     P.append(('blade', 'blade', mask(poly(PP('blade')))))
-    P.append(('guard', 'leath', mask(poly([(100,114),(104,113),(114,124),(112,127),(108,127)]))))
-    P.append(('glove_r', 'glove', mask(ell((97,121,108,132)))))
+    P.append(('guard', 'leath', mask(poly(PP('guard')))))
+    P.append(('glove_r', 'glove', mask(ell(tuple(v.get('ell', {}).get('glove_r', (97,121,108,132)))))))
     # cabeça (por cima da gola)
     P.append(('head', 'fur', mask(poly([(39+hx,46),(44+hx,38),(52+hx,33),(62+hx,31),(72+hx,31),(82+hx,33),(92+hx,38),(100+hx,46),(102+hx,52),(104+hx,60),(108+hx,64),(106+hx,66),(112+hx,69),(108+hx,71),(113+hx,74),(105+hx,76),(96+hx,82),(86+hx,88),(74+hx,90),(62+hx,88),(50+hx,82),(42+hx,74),(35+hx,72),(37+hx,70),(30+hx,68),(35+hx,66),(32+hx,63),(38+hx,60),(38+hx,50)]))))
     P.append(('ear_in_l', 'cream', mask(poly(PP('ear_in_l')))))
@@ -166,7 +182,7 @@ def _load_model(path):
         import json as _j; _MODEL[path] = _j.load(open(path))
     return _MODEL[path]
 
-def _shade_learned(model, mask, mname, other, gain, shift, blend, light_bias, local=True, noise=0.0, clean=2, orphan_fix=True, noise_kind='hash', hist_exclude=()):
+def _shade_learned(model, mask, mname, other, gain, shift, blend, light_bias, local=True, noise=0.0, clean=2, orphan_fix=True, noise_kind='hash', hist_exclude=(), drop_tones=(), shift_lum=False, pos_bias=None):
     import numpy as np, sys as _s, os as _o
     _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'ml'))
     _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
@@ -183,6 +199,8 @@ def _shade_learned(model, mask, mname, other, gain, shift, blend, light_bias, lo
     tz = lambda a: (a - a.mean()) / (a.std() + 1e-6)
     t = blend * tz(t_model) + (1 - blend) * tz(t_heur)
     t = t + light_bias[0] * F[mask][:, 1] + light_bias[1] * F[mask][:, 2]
+    if pos_bias is not None:   # v14: viés por posição relativa na peça (xr, yr); negativo = mais claro naquela direção
+        t = t + pos_bias[0] * tz(F[mask][:, 8]) + pos_bias[1] * tz(F[mask][:, 7])
     t = t * gain
     if noise > 0:  # ruído nas fronteiras de banda: tons intermediários intercalados
         ys, xs = np.nonzero(mask)
@@ -206,7 +224,14 @@ def _shade_learned(model, mask, mname, other, gain, shift, blend, light_bias, lo
                 sel[y0:y1, x0:x1] = False
             if sel.sum() >= 25:
                 freq = np.bincount(sub_t[sel], minlength=len(tones)).astype(float); freq /= freq.sum()
-    if shift:  # desloca a distribuição para tons mais escuros (luva, cinto)
+    for i in drop_tones:   # v14: tons de outro material que o segmentador contou neste (ex.: marrom da alça no verde)
+        if 0 <= i < len(freq): freq[i] = 0.0
+    if freq.sum() > 0: freq = freq / freq.sum()
+    if shift and shift_lum:   # v14: desloca na ordem de luminância (a lista de tons não é ordenada: em leather o 6º tom é verde-azulado)
+        lo = np.argsort(-(tones @ np.array([0.299, 0.587, 0.114])), kind='stable')
+        fs = freq[lo]; fs = np.concatenate([np.zeros(shift), fs[:-shift]]); fs[-1] += 1 - fs.sum(); fs = np.maximum(fs, 0)
+        freq = np.zeros_like(freq); freq[lo] = fs; freq = freq / freq.sum()
+    elif shift:  # desloca a distribuição para tons mais escuros (luva, cinto)
         freq = np.concatenate([np.zeros(shift), freq[:-shift]]); freq[-1] += 1 - freq.sum(); freq = np.maximum(freq, 0)
         freq = freq / freq.sum()
     order = np.argsort(t, kind='stable'); bounds = np.round(np.cumsum(freq) * len(t)).astype(int)
@@ -279,11 +304,12 @@ def render(v):
                     if BODY_GROUP.get(n2) == grp: other &= ~m2
             g = v.get('gain', {}).get(mat, 1.0)
             pc = v.get('part', {}).get(name, {})   # v13: ajuste por peça (ex.: cabeça) sem mexer no material todo
-            arr = _shade_learned(model, vis if vis.sum() >= 6 else mk, lm[0], other, pc.get('gain', g), lm[1],
+            arr = _shade_learned(model, vis if vis.sum() >= 6 else mk, lm[0], other, pc.get('gain', g), pc.get('shift', lm[1]),
                                  pc.get('blend', v.get('blend', {}).get(mat, BLEND_DEFAULT.get(lm[0], 1.0))),
                                  pc.get('light_bias', v.get('light_bias', [0.0, 0.0])), local=pc.get('local_hist', v.get('local_hist', True)),
                                  noise=v.get('noise', {}).get(mat, 0.0), clean=pc.get('clean', v.get('clean', 2)), orphan_fix=v.get('orphan_fix', True), noise_kind=v.get('noise_kind', 'hash'),
-                                 hist_exclude=[tuple(b) for b in pc.get('hist_exclude', [])])
+                                 hist_exclude=[tuple(b) for b in pc.get('hist_exclude', [])],
+                                 drop_tones=pc.get('drop_tones', v.get('drop_tones', {}).get(mat, [])), shift_lum=v.get('shift_lum', False), pos_bias=pc.get('pos_bias'))
             if vis.sum() >= 6:   # área escondida recebe o tom base (não aparece no final)
                 arr[mk & ~vis] = model['materiais'][lm[0]]['tons'][0]
             la = np.zeros((H, W, 4), np.uint8); la[..., :3] = arr; la[..., 3] = mk * 255
@@ -386,14 +412,42 @@ def _rest(v, img, owner, p, d):
             if y % 3 == 0 or (x + off) % 4 == 0:
                 c = p[x, y][:3]
                 p[x, y] = _next_darker(c, KNIT_TONES) + (255,)  # próximo tom mais escuro e distinto do tom local
+    cs = v.get('collar_shadow')   # v14: sombra projetada pela gola enrolada sobre a túnica (faixa logo abaixo da gola)
+    if cs:
+        tgt = set(cs.get('on', ['tunic', 'sleeve_l', 'sleeve_r'])); src = set(cs.get('from', ['collar']))
+        for y in range(H):
+            for x in range(W):
+                o = owner[y][x]
+                if not (o and o[0] in tgt): continue
+                for k in range(1, cs.get('depth', 3) + 1):
+                    if y - k >= 0 and owner[y-k][x] and owner[y-k][x][0] in src:
+                        c = p[x, y][:3]
+                        for _ in range(cs.get('steps', 2) if k <= cs.get('core', 1) else 1): c = _next_darker(c, KNIT_TONES)
+                        p[x, y] = c + (255,); break
     # alça da bolsa (diagonal sobre a túnica)
-    d.line([(50,97),(60,105),(72,115),(84,125),(90,131)], fill=R['leath'][3], width=5)
-    d.line([(50,97),(60,105),(72,115),(84,125),(90,131)], fill=R['leath'][1], width=3)
-    d.line([(51,96),(61,104),(73,114),(85,124)], fill=R['leath'][0], width=1)
-    d.ellipse([60,103,65,108], outline=(202,86,43))
+    st = v.get('strap', {})   # v14: alça parametrizável (trajeto, larguras, tons, argola)
+    spts = [tuple(q) for q in st.get('pts', [(50,97),(60,105),(72,115),(84,125),(90,131)])]
+    sw = st.get('w', [5, 3]); sc = st.get('tones', [R['leath'][3], R['leath'][1], R['leath'][0]])
+    under = set(st.get('under', []))   # peças que ficam POR CIMA da alça (ex.: gola enrolada)
+    sl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sl)
+    sd.line(spts, fill=tuple(sc[0]) + (255,), width=sw[0])
+    sd.line(spts, fill=tuple(sc[1]) + (255,), width=sw[1])
+    hl = [tuple(q) for q in st.get('hl', [(51,96),(61,104),(73,114),(85,124)])]
+    if hl: sd.line(hl, fill=tuple(sc[2]) + (255,), width=1)
+    rg = st.get('ring', [60,103,65,108])
+    if rg: sd.ellipse(rg, outline=tuple(st.get('ring_tone', (202,86,43))) + (255,))
+    slp = sl.load()
+    for y in range(H):
+        for x in range(W):
+            if slp[x, y][3] and not (owner[y][x] and owner[y][x][0] in under): p[x, y] = slp[x, y]
     # aba da bolsa
     # fivela
-    d.rectangle([66,134,72,140], fill=(178,112,74)); d.rectangle([68,136,70,138], fill=R['belt'][1])
+    bk = v.get('buckle', [66,134,72,140]); bi = v.get('buckle_in', R['belt'][1])
+    if v.get('buckle_style') == 'ring':   # v14: argola redonda clara com miolo escuro (referência)
+        d.ellipse(bk, outline=(204,128,105)); d.arc(bk, 180, 300, fill=(219,150,94))
+        d.ellipse([bk[0]+2,bk[1]+2,bk[2]-2,bk[3]-2], fill=tuple(bi))
+    else:
+        d.rectangle(bk, fill=(178,112,74)); d.rectangle([bk[0]+2,bk[1]+2,bk[2]-2,bk[3]-2], fill=tuple(bi))
     # bordas das botas (cano)
     d.line([(51,187),(62,187)], fill=R['leath'][0]); d.line([(77,182),(88,182)], fill=R['leath'][0])
     # calça: punhos franzidos, divisão central, dobras
@@ -412,7 +466,15 @@ def _rest(v, img, owner, p, d):
             if y == top: p[x, y] = R['leath'][2] + (255,)
             elif y <= top + 3: p[x, y] = R['leath'][3] + (255,)
     # cartuchos laranja no bolso
-    for x in (62,64,66,68): d.line([(x,142),(x,146)], fill=R['fur'][1]); p[x,142] = (219,150,94,255)
+    ca = v.get('cartridges', {'xs': [62,64,66,68], 'y': [142,146]})
+    if ca.get('style') == 'stack':   # v14: porta-cartuchos vertical, cartuchos empilhados
+        x0, y0, x1, y1 = ca['box']
+        d.rectangle([x0, y0, x1, y1], fill=R['leath'][4]); d.line([(x0, y0), (x0, y1)], fill=R['leath'][2])
+        for cy in ca['ys']:
+            d.rectangle([x0+1, cy, x1-1, cy+2], fill=(202,86,43)); d.line([(x0+1, cy), (x1-1, cy)], fill=(219,150,94))
+            d.line([(x0+1, cy+3), (x1-1, cy+3)], fill=(127,41,29))
+    else:
+        for x in ca['xs']: d.line([(x,ca['y'][0]),(x,ca['y'][1])], fill=R['fur'][1]); p[x,ca['y'][0]] = (219,150,94,255)
     # lâmina: fio claro e lombada escura
     d.line([(104,118),(133,91)], fill=R['blade'][0]); d.line([(108,121),(133,97)], fill=R['blade'][2])
     # guarda perpendicular
