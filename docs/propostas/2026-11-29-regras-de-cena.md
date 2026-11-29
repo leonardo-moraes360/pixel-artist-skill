@@ -1,6 +1,6 @@
-# Proposta (pendente de aprovação): regras para ilustração de cena
+# Proposta (aprovada e aplicada): regras para ilustração de cena
 
-**Status:** não aplicada ao `SKILL.md`. Aguarda aprovação do dono.
+**Status:** aprovada e aplicada ao `SKILL.md` (plugin 0.3.0) em 2026-11-29; ferramenta do item 24 em `tools/planos.py`.
 **Origem:** lote de 10 gerações independentes do mesmo pedido (cavaleiro sentado sob uma árvore, campo florido, vila e
 castelo ao fundo) com a skill 0.2.0 — `experiments/cavaleiro/`. Avaliação do dono: aprovou g01, g06, g08, g09, g10;
 **vegetação muito boa; detalhamento, volume, sombra, desfoque e cenário fracos** no conjunto.

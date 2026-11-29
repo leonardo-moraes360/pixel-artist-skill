@@ -1,0 +1,51 @@
+"""Checks de cena: perspectiva atmosférica e ponto focal (contraste, saturação e detalhe por plano).
+
+Uso: python3 -I planos.py cena.png [--frente y0,y1] [--fundo x0,y0,x1,y1] [--foco x0,y0,x1,y1]
+- frente: faixa de linhas do primeiro plano (padrão: 80–100% da altura)
+- fundo: caixa do plano mais distante (padrão: faixa 20–45% da altura, largura toda). Prefira passar a caixa certa
+  (ex.: só a colina e o castelo), porque copa de árvore ou céu na faixa padrão distorcem a medida.
+- foco: caixa do ponto focal (ex.: o personagem), para comparar o contraste dele com o do fundo
+Coordenadas em pixels da imagem; fim exclusivo. Métricas:
+  contraste = desvio de L*; saturação = croma médio C*ab; detalhe = fração de pixels com cor diferente do vizinho
+Alvos (SKILL.md, seção Cena): fundo/frente ≤ 0,5 em contraste e detalhe, ≤ 0,6 em saturação; contraste do foco ≥ o do fundo.
+"""
+import sys, json, argparse
+import numpy as np
+from PIL import Image
+
+def lab(rgb):
+    c = rgb.astype(float) / 255; c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
+    M = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]])
+    x = c @ M.T / [0.95047, 1, 1.08883]; f = np.where(x > 0.008856, np.cbrt(x), 7.787 * x + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+def medir(rgb, m):
+    L = lab(rgb); r = rgb.astype(int); code = r[..., 0] * 65536 + r[..., 1] * 256 + r[..., 2]
+    ch = np.zeros(m.shape, bool); ch[:, :-1] |= code[:, :-1] != code[:, 1:]; ch[:-1] |= code[:-1] != code[1:]
+    return {'contraste': round(float(L[..., 0][m].std()), 2), 'saturacao': round(float(np.hypot(L[..., 1], L[..., 2])[m].mean()), 2),
+            'detalhe': round(float(ch[m].mean()), 3)}
+
+def caixa(txt, H, W):
+    x0, y0, x1, y1 = map(int, txt.split(',')); m = np.zeros((H, W), bool); m[y0:y1, x0:x1] = True; return m
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('png'); ap.add_argument('--frente'); ap.add_argument('--fundo'); ap.add_argument('--foco')
+    a = ap.parse_args()
+    im = np.array(Image.open(a.png).convert('RGBA')); rgb, op = im[..., :3], im[..., 3] >= 128; H, W = op.shape
+    fr = np.zeros((H, W), bool)
+    if a.frente: y0, y1 = map(int, a.frente.split(',')); fr[y0:y1] = True
+    else: fr[int(H * 0.8):] = True
+    fu = caixa(a.fundo, H, W) if a.fundo else np.zeros((H, W), bool)
+    if not a.fundo: fu[int(H * 0.2):int(H * 0.45)] = True
+    F, B = medir(rgb, fr & op), medir(rgb, fu & op)
+    razao = {k: round(B[k] / max(F[k], 1e-6), 2) for k in F}
+    alvo = {'contraste': 0.5, 'saturacao': 0.6, 'detalhe': 0.5}
+    out = {'frente': F, 'fundo': B, 'razao_fundo_frente': razao,
+           'passa': {k: razao[k] <= alvo[k] for k in alvo}}
+    if a.foco:
+        Fo = medir(rgb, caixa(a.foco, H, W) & op); out['foco'] = Fo
+        out['passa']['foco_mais_contrastado_que_fundo'] = Fo['contraste'] >= B['contraste']
+    print(json.dumps(out, ensure_ascii=False))
+
+if __name__ == '__main__':
+    main()

@@ -14,7 +14,7 @@ Todo pedido é resolvido em cinco parâmetros. Use o que o usuário disse; o que
 | Modo | `chibi`, `realista`*, `hiper-realista` |
 | Detalhamento | `baixo`, `médio`*, `alto`, `complexo` |
 | Resolução | `baixa`, `média`*, `alta` |
-| Tipo | `2D`*, `2.5D` |
+| Tipo | `2D`*, `2.5D`, `cena` (ilustração com vários planos) |
 | Ferramenta | Aseprite (base de ossos) |
 
 Antes de produzir, publique a linha de parâmetros resolvidos, por exemplo:
@@ -57,6 +57,7 @@ Nem toda combinação cabe em pixels. Se o pedido for incompatível, avise e pro
 
 - **2D**: side-view ou top-down; 4 direções (`down`, `up`, `left`, `right`) por padrão; `left` pode ser espelho de `right` se o design for simétrico.
 - **2.5D**: identifique qual é. Isométrico usa linhas 2:1 (2 px horizontais por 1 vertical) e 8 direções. Billboard em engine 3D alinha pixels por unidade e a altura do billboard ao tile. Em ambos, mantenha o ponto de pivô nos pés.
+- **cena**: pedido de ilustração composta (vários planos, cenário, personagem como parte da composição). Padrão `detalhe=alto`; a resolução é a da cena (ex.: 320×180 ou 256×144), não a altura do personagem; declare na linha de parâmetros `tipo=cena (N planos)` e siga a seção Cena da §6.
 
 ## 2. Antes de desenhar
 
@@ -64,7 +65,7 @@ Nem toda combinação cabe em pixels. Se o pedido for incompatível, avise e pro
 2. Inspecione assets e scripts geradores existentes para manter nomes, tamanhos, grade, pivô e layout de spritesheet.
 3. Se houver referência, produza a **ficha de referência** (seção 4) antes de qualquer pixel.
 4. Se não houver guia, proponha um (tile, paleta, modo, resolução, luz) e peça aprovação antes de produzir em escala.
-5. Paleta mestre: todas as cores do projeto saem de uma única paleta, definida e testada num esboço antes da arte final; nunca escolha cor a olho, nem tons ligeiramente diferentes para o mesmo material em sprites diferentes. Faixas de referência: 4–8 cores (retrô restrito), 16 (retrô equilibrado), 32–64 (moderno coeso); acima de ~128 a arte deixa de se comportar como pixel art.
+5. Paleta mestre: todas as cores do projeto saem de uma única paleta, definida e testada num esboço antes da arte final; nunca escolha cor a olho, nem tons ligeiramente diferentes para o mesmo material em sprites diferentes. Faixas de referência: 4–8 cores (retrô restrito), 16 (retrô equilibrado), 32–64 (moderno coeso); acima de ~128 a arte deixa de se comportar como pixel art. Quantize tudo à paleta antes de salvar: gradientes, luz e textura podem ser calculados em float, mas a imagem final contém só cores da paleta mestre; confira por código o número de cores distintas do PNG. Cores a meio caminho entre tons da rampa viram ruído de paleta.
 6. Compare a escala com um sprite de referência do projeto (normalmente o protagonista) para manter proporções coerentes entre personagens, props e tiles.
 
 ## 3. Anatomia: cânone de 7,5 cabeças
@@ -149,6 +150,7 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 **Sombreamento e técnicas**
 - Proibido pillow shading (sombra contornando a borda e luz no centro, sem fonte de luz).
 - Projete a sombra em vez de pintá-la: calcule por peça um campo contínuo (normal da forma, profundidade até a borda, posição na peça e oclusão por **outros** objetos acima; partes do mesmo corpo não se sombreiam por proximidade), na área **visível** da peça, e quantize nos tons da rampa com a distribuição de tons que a referência usa naquela região. O volume vem das bandas estreitas de meio-tom entre luz e sombra.
+- Sombra sempre dentro da rampa: nunca sombreie multiplicando ou ajustando RGB em float na imagem toda (gera cores fora da paleta e apaga a rampa). Calcule o campo de sombra por peça, quantize cada pixel para o tom mais próximo da rampa daquela peça e confira por histograma local que a sombra não migrou.
 - Ao copiar a distribuição de tons da referência para uma peça, exclua da contagem as áreas que viram detalhe desenhado (olhos, boca, marcas): senão a cota escura do detalhe é gasta no material e aparece como mancha (na raposa, a mancha no topo da cabeça vinha das pálpebras).
 - Dithering com moderação: xadrez 2×2 ou pontos espalhados, para gradiente ou textura em tecido, pedra, pelo áspero; nunca em superfícies lisas (pele, metal polido).
 - Textura gerada por código desloca o pixel para o próximo tom *distinto* da rampa, nunca para um índice fixo: rampas com tons repetidos (highlight = base) fazem a textura sumir sem erro aparente. Depois de mudar uma rampa, confira se as texturas continuam visíveis.
@@ -158,8 +160,9 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 - Grade: respeite o tile do projeto (ex.: 16, 32 px).
 - Paleta: só a paleta definida; cores novas exigem aprovação.
 - Silhueta legível em tamanho nativo; fonte de luz consistente; sombras com tons da paleta (evite preto puro); contorno conforme o nível de detalhamento; sem AA acidental.
+- Alfa binário (0 ou 255) em tudo, inclusive em efeitos: sombra projetada, brilho, glow e blush usam uma cor opaca da paleta ou saem; AA de curvas usa tons da rampa, nunca alfa.
 - Pixels isolados: sem referência, nenhum fora de AA e textura intencionais; com referência, entre 50% e 120% da quantidade dela (estilos ricos usam pixel solto como AA e textura). Pixel solto em área plana (chuvisco) nunca é aceito.
-- Sombra em volume, não só de borda: a partir do detalhamento `médio`, cada peça tem uma massa de sombra no lado oposto à luz, com largura definida pela ficha (padrão: ~25% da peça; ~10–15% no rosto). Peças com menos de 6 px de largura (lâminas, alças, dedos) usam no máximo 2 tons e não recebem sombra volumétrica.
+- Sombra em volume, não só de borda: em todo detalhamento a partir de `médio`, inclusive em `chibi`, cada peça tem no mínimo 2–3 tons, com uma massa de sombra no lado oposto à luz e o tom intermediário, com largura definida pela ficha (padrão: ~25% da peça; ~10–15% no rosto). Preenchimento chapado não é estilo, é defeito. Peças com menos de 6 px de largura (lâminas, alças, dedos) usam no máximo 2 tons e não recebem sombra volumétrica.
 - Contorno seletivo (detalhamento `médio`+): a borda da silhueta voltada para a luz usa o tom mais escuro da rampa do próprio material; a borda do lado da sombra e a de baixo usam a cor de contorno. Com referência, use a cor de borda medida por material (ela pode ser colorida na volta inteira) e confira a luminância média da borda (±3 L*).
 - Contraste entre peças sobrepostas: peças adjacentes do mesmo material (luva sobre bolsa, manga sobre túnica) diferem em pelo menos 1 degrau de rampa ou recebem contorno interno.
 - Luz dinâmica na engine: gere normal maps (`_n`) e, quando aplicável, máscaras de brilho (`_glow`).
@@ -167,7 +170,17 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 **Tiles**
 - Um tamanho de tile para o projeto todo.
 - Conjunto mínimo por terreno: preenchimento, bordas, cantos internos e externos, e transição para cada terreno vizinho (ex.: grama→terra); mais 2–3 variações do preenchimento para quebrar a repetição.
-- Planos: foreground, middleground (onde o personagem anda) e background com parallax, este menos saturado.
+- Planos: foreground, middleground (onde o personagem anda) e background com parallax, este menos saturado (ver Cena).
+
+**Cena** (tipo `cena`)
+- Perspectiva atmosférica é o "desfoque" do pixel art: pixel art não usa blur. Cada plano mais distante tem menos contraste, menos saturação, valores puxados para a cor do céu/névoa, menos tons por material (1–2 no plano mais distante), silhuetas simplificadas e nenhuma textura pixel a pixel.
+- Alvos medidos (`tools/planos.py`): no plano mais distante, contraste (desvio de L*) ≤ 0,5× e densidade de detalhe (mudanças de cor por pixel) ≤ 0,5× os do primeiro plano; saturação ≤ 0,6×. Se o fundo passar de 1,0× em contraste ou detalhe, refaça-o com massas maiores e menos tons. Alvos iniciais, a recalibrar com mais cenas de referência.
+- Contorno só no primeiro e no segundo plano; planos distantes sem contorno ou com contorno na cor de sombra do próprio plano.
+- Orçamento de detalhe: o detalhe mais fino e o maior contraste ficam no ponto focal (personagem) e no primeiro plano; o fundo recebe massas. Nada no fundo tem contraste local maior que o ponto focal.
+- Vegetação (o que funcionou): textura em aglomerados de 3–5 tons, variação de tamanho, flores multicoloridas espalhadas sem padrão regular. Use o mesmo cuidado nos outros materiais da cena.
+- Volume de cenário: copa, tronco, colina, torres e casas têm lado de luz e lado de sombra coerentes com a luz da cena, com a mesma regra de massa de sombra das peças.
+- Sombra projetada no chão por personagem, árvore e objetos, na direção oposta à luz, em tom da rampa do chão; oclusão de contato onde objetos se tocam (costas no tronco, corpo na grama, base de casas e torres).
+- Luz de recorte (rim light) opcional no ponto focal para separá-lo do fundo.
 
 ## 7. Entregáveis por personagem
 
@@ -196,8 +209,10 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
    - valor: materiais adjacentes com diferença de luminância da base ≥ 12 e distinguíveis em cinza. Dentro de uma rampa, compare só os tons realmente usados e com a referência: o menor degrau não pode ser menor que o da referência para o mesmo material (não use limite fixo; a própria referência pode ter degraus de 9–10);
    - linhas: cantos em L na borda da silhueta ≤ 2% sem referência; com referência, mostre a razão gerado/referência e exija ≤ 1,0×;
    - paleta: nenhuma cor fora da paleta mestre; nenhum pixel semitransparente;
+   - entrega: sprite, prop e personagem com fundo transparente (alfa 0) e silhueta ocupando 10–90% do quadro; cena e tile opacos; nenhuma cor cobrindo mais de ~40% da silhueta (área chapada); nenhum pixel isolado fora de AA ou textura intencional;
+   - cena: razões fundo/frente de contraste, saturação e detalhe (`tools/planos.py`, alvos da seção Cena), contraste local do ponto focal ≥ o do fundo, e sombra projetada presente sob personagem e objetos;
    - com referência medida: marcos (olhos, nariz, boca, pés) a ±2 px e inclinações a ±3°; fração de transições suaves e largura das bandas a ±15% por material;
-   - **dois verificadores independentes** quando houver otimização automática ou ferramentas disponíveis: (a) um discriminador da referência (distância até ela; P(real) em blocos de validação ≥ versão anterior) e (b) um crítico treinado em dataset amplo, como o pixely (`tools/README.md`). Leia o crítico de forma **relativa**: nenhum defeito sobe mais de 10% em relação à versão anterior e chuvisco fica ≤ 1,1× o da referência. Não reprove por limite fixo (o crítico pode acusar defeito na própria referência) e não use a classificação de modo dele como juiz. Mudança que só um verificador aprova (ex.: ruído que engana o discriminador) é rejeitada.
+   - **dois verificadores independentes** quando houver otimização automática ou ferramentas disponíveis: (a) um discriminador da referência (distância até ela; P(real) em blocos de validação ≥ versão anterior) e (b) um crítico treinado em dataset amplo, como o pixely (`tools/README.md`). Leia o crítico de forma **relativa**: nenhum defeito sobe mais de 10% em relação à versão anterior e chuvisco fica ≤ 1,1× o da referência. Não reprove por limite fixo (o crítico pode acusar defeito na própria referência) e não use a classificação de modo dele como juiz. Em cena e tile opacos, o pixely v0.2 só vale pela classe `reamostrado` ("parece pixel art": perto de 0 em pixel art, alta em imagem borrada ou reamostrada); a classe `limpo` sai da distribuição nesses casos. Mudança que só um verificador aprova (ex.: ruído que engana o discriminador) é rejeitada.
 5. Mostre prévias ampliadas (3x/6x, nearest neighbor) e GIF das animações.
 6. Liste o que mudou em relação à versão anterior e o que precisa de aprovação.
 7. Mudanças que afetem o código (escala, luz, nomes de arquivo, pivô) viram pedidos explícitos a quem cuida do código, não alterações por conta própria.
@@ -223,6 +238,7 @@ Quando houver Python (numpy, scipy, Pillow), meça com as ferramentas em `tools/
 - `extract.py`: ficha da referência por código (materiais, níveis, luz, bandas, contorno; marcos com `--marcos`). Rode igual na referência e na versão gerada.
 - `zoom.py` e `overlay.py`: ampliação lado a lado de uma região; borda de um material da referência sobre a gerada, com IoU e chamfer.
 - `disc.py`: discriminador de estilo da referência (patches 8×8, regressão logística).
+- `planos.py`: checks de cena (contraste, saturação e detalhe por plano; ponto focal × fundo).
 - pixely: crítico de defeitos (flat, pillow, bandas, chuvisco, contorno preto, reamostrado) treinado em ~15,8 mil sprites, distribuído na Release `pixely-v0.2` do repositório da skill. Confira o SHA256 antes de usar.
 - As caixas das ferramentas são relativas ao recorte (padrão: caixa da silhueta da referência); confira a origem que cada script imprime.
 

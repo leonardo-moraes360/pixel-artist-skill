@@ -1,6 +1,6 @@
-# Proposta (pendente de aprovação): edições do SkillOpt com o Inkling, revisadas
+# Proposta (aprovada e aplicada): edições do SkillOpt com o Inkling, revisadas
 
-**Status:** não aplicada ao `SKILL.md`. Aguarda aprovação do dono.
+**Status:** aprovada e aplicada ao `SKILL.md` (plugin 0.3.0) em 2026-11-29; o item 30 entrou junto com o item 21 (seção Cena).
 **Origem:** rodada r4 do SkillOpt com o benchmark `pixelart` (`experiments/skillopt/`), Inkling-2-Mini local como alvo e
 otimizador. Skill otimizada completa: `experiments/skillopt/skill_otimizada_r4.md`.
 **Evidência:** no teste (8 tarefas × 3 repetições), a skill otimizada teve 0,690 ± 0,092 contra 0,549 ± 0,054 da original;
