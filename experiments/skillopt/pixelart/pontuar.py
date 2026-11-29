@@ -10,7 +10,8 @@ Componentes (pesos em PESOS):
 - riqueza: tons suficientes para volume (≥ 8 cores em sprite, ≥ 24 em cena), sem chapado (maior cor ≤ 45% da área)
 - pixel_art (todos): 1 − P(reamostrado) do pixely v0.2: a imagem parece pixel art (sem borrão, reamostragem, AA difuso)
 - pixely (só sprites): probabilidade de 'limpo' do crítico pixely v0.2 (relativa a 0,4); em cena opaca ela não é confiável
-- atmosfera (só cena): contraste e detalhe do fundo ≤ 0,5× os da frente (proposta de regras de cena, item 21)
+- atmosfera (só cena): contraste do fundo entre 0,3× e 0,5× e detalhe entre 0,25× e 0,5× os da frente (skill 0.5.0)
+- transicao (só cena): maior salto de detalhe entre 12 faixas horizontais vizinhas ≤ 0,6 em log2
 - parametros: a resposta trouxe a linha de parâmetros resolvidos (verificado no rollout)
 """
 import sys, os, json, math
@@ -20,7 +21,7 @@ from scipy import ndimage as ndi
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PIXELY = os.path.abspath(os.path.join(AQUI, '..', '..', '..', 'pixely'))
-PESOS = {'pixel_art': 2.5, 'formato': 2.0, 'fundo': 1.0, 'limpeza': 1.0, 'riqueza': 1.5, 'pixely': 1.5, 'atmosfera': 2.0, 'parametros': 0.5}
+PESOS = {'pixel_art': 2.5, 'formato': 2.0, 'fundo': 1.0, 'limpeza': 1.0, 'riqueza': 1.5, 'pixely': 1.5, 'atmosfera': 2.0, 'transicao': 1.5, 'parametros': 0.5}
 
 def native_scale(a):
     H, W = a.shape[:2]
@@ -145,10 +146,21 @@ def main(png, tarefa_path):
         p = planos(rgb)
         rc = p['fundo']['contraste'] / max(p['frente']['contraste'], 1e-6)
         rd = p['fundo']['detalhe'] / max(p['frente']['detalhe'], 1e-6)
-        comp['atmosfera'] = (rampa(rc, 0.5, 1.0) + rampa(rd, 0.5, 1.0)) / 2
-        if rc > 0.5: falhas.append(f'fundo com {rc:.2f}x o contraste da frente: sem perspectiva atmosférica (alvo ≤ 0,5)')
-        if rd > 0.5: falhas.append(f'fundo com {rd:.2f}x o detalhe da frente: planos distantes devem ser massas simples (alvo ≤ 0,5)')
+        # skill 0.5.0: faixa com piso e teto (fundo vazio também é defeito)
+        def faixa_rel(v, lo, hi): return rampa(v, hi, 2 * hi) if v >= lo else max(0.0, v / lo)
+        comp['atmosfera'] = (faixa_rel(rc, 0.3, 0.5) + faixa_rel(rd, 0.25, 0.5)) / 2
+        if rc > 0.5: falhas.append(f'fundo com {rc:.2f}x o contraste da frente: sem perspectiva atmosférica (alvo 0,3–0,5)')
+        if rd > 0.5: falhas.append(f'fundo com {rd:.2f}x o detalhe da frente: planos distantes devem ser massas simples (alvo 0,25–0,5)')
+        if rc < 0.3: falhas.append(f'fundo com só {rc:.2f}x o contraste da frente: fundo apagado demais (alvo 0,3–0,5)')
+        if rd < 0.25: falhas.append(f'fundo com só {rd:.2f}x o detalhe da frente: fundo simples demais, sem estrutura nem continuidade (alvo 0,25–0,5)')
         comp['planos'] = p
+        # perfil de profundidade: maior salto de detalhe entre 12 faixas vizinhas (alvo ≤ 0,6 em log2)
+        r_ = rgb.astype(int); code_ = r_[..., 0] * 65536 + r_[..., 1] * 256 + r_[..., 2]
+        ch = np.zeros((H, W), bool); ch[:, :-1] |= code_[:, :-1] != code_[:, 1:]; ch[:-1] |= code_[:-1] != code_[1:]
+        d = [max(float(ch[H * i // 12:H * (i + 1) // 12].mean()), 1e-3) for i in range(12)]
+        salto = max(abs(math.log2(d[i + 1] / d[i])) for i in range(11))
+        comp['transicao'] = rampa(salto, 0.6, 1.5)
+        if salto > 0.6: falhas.append(f'salto de detalhe de {salto:.2f} (log2) entre faixas vizinhas: quebra entre planos, falta transição (alvo ≤ 0,6)')
     pesos = {k2: w for k2, w in PESOS.items() if k2 in comp and isinstance(comp[k2], float)}
     return {'comp': comp, 'pesos': pesos, 'falhas': falhas, 'tamanho': [W, H], 'cores': cores}
 
