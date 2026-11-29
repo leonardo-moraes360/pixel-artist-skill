@@ -74,7 +74,7 @@ Os padrões da skill dão consistência e, sozinhos, levam sempre à mesma solu�
 2. Inspecione assets e scripts geradores existentes para manter nomes, tamanhos, grade, pivô e layout de spritesheet.
 3. Se houver referência, produza a **ficha de referência** (seção 4) antes de qualquer pixel.
 4. Se não houver guia, proponha um (tile, paleta, modo, resolução, luz) e peça aprovação antes de produzir em escala.
-5. Paleta mestre: todas as cores do projeto saem de uma única paleta, definida e testada num esboço antes da arte final; nunca escolha cor a olho, nem tons ligeiramente diferentes para o mesmo material em sprites diferentes. Faixas de referência: 4–8 cores (retrô restrito), 16 (retrô equilibrado), 32–64 (moderno coeso); acima de ~128 a arte deixa de se comportar como pixel art. Quantize tudo à paleta antes de salvar: gradientes, luz e textura podem ser calculados em float, mas a imagem final contém só cores da paleta mestre; confira por código o número de cores distintas do PNG. Cores a meio caminho entre tons da rampa viram ruído de paleta.
+5. Paleta mestre: todas as cores do projeto saem de uma única paleta, definida e testada num esboço antes da arte final; nunca escolha cor a olho, nem tons ligeiramente diferentes para o mesmo material em sprites diferentes. Faixas de referência: 4–8 cores (retrô restrito), 16 (retrô equilibrado), 32–64 (moderno coeso); acima de ~128 a arte deixa de se comportar como pixel art. Quantize tudo à paleta antes de salvar: gradientes, luz e textura podem ser calculados em float, mas a imagem final contém só cores da paleta mestre; confira por código o número de cores distintas do PNG. Cores a meio caminho entre tons da rampa viram ruído de paleta. Em cena, a paleta mestre fica em ≤ 64 cores, salvo justificativa declarada: tons a mais viram gradiente e a arte perde a leitura de pixel art.
 6. Compare a escala com um sprite de referência do projeto (normalmente o protagonista) para manter proporções coerentes entre personagens, props e tiles.
 7. Com `criatividade` `média` ou `alta`, **divirja antes de convergir**:
    1. Escreva de 3 a 5 **roteiros de cena** curtos que montam e descrevem a cena a partir do pedido, cada um fixando enquadramento, ponto de vista, momento e luz, clima de paleta, escala do personagem, um padrão a quebrar (§6) e **um detalhe que conte uma história**. Varie o roteiro, não só a imagem: cada roteiro vira o prompt da arte daquela variante (pedido original + roteiro). `tools/roteiro.py` sorteia roteiros afastados entre si e monta os prompts; trave com `--fixar` o que o pedido ou o guia já definiram.
@@ -110,6 +110,14 @@ Respeitar proporção e anatomia é obrigatório em todos os modos. Para `realis
 - Em resoluções baixas, preserve na ordem: largura de ombros, cintura/pelve, joelho, olhos. Marcos menores podem colapsar no mesmo pixel.
 - Ao mudar de modo ou de proporção, refaça a anatomia inteira (cabeça, rosto, ombros, pelve, joelhos, mãos, roupas). Não apenas estique membros.
 - Pernas e braços variam entre personagens; o tronco (cabeça→pelve ≈ 4 cabeças) varia pouco. Variações de biotipo vão nos membros, largura e massa, não no tronco.
+
+**Pose** (o cânone cuida da proporção; a pose precisa de regras próprias)
+- Linha de ação: uma curva clara do tronco à cabeça define a pose; desenhe-a na camada `bones` antes de qualquer peça.
+- Peso e apoio: marque os pontos de contato (pelve no chão, costas num tronco, pés, mão no joelho) e faça o corpo responder a eles: a coluna curva contra o apoio, os ombros caem, o peso afunda grama ou roupa no contato.
+- Ângulos plausíveis: articulações com ângulo de verdade (joelho dobrado de 60° a 120°, quadril aberto, cotovelo apoiado); nenhum membro reto e paralelo a outro sem motivo.
+- Escorço: o que aponta para a câmera encurta (coxa vista de frente, antebraço estendido para o observador); o que se afasta afina. Confira com o ponto de vista do roteiro.
+- Assimetria e sobreposição: braços e pernas em posições diferentes; ordem de sobreposição clara (o da frente cobre o de trás) e espaço negativo entre membros para a silhueta ler.
+- Check: overlay dos ossos na resolução nativa — linha de ação visível, pontos de apoio encostando em algo, ângulos nas faixas acima, segmentos dentro do cânone (±1 px) já considerando o escorço.
 
 ## 4. Referências: ficha de referência
 
@@ -151,7 +159,7 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 4. Sombras, depois highlights, depois tons intermediários.
 5. AA manual, textura, brilhos especulares e limpeza (doubles, órfãos).
 
-**Padrões a questionar** (com `criatividade=alta`, quebre pelo menos dois de forma consciente e declare quais, desde que o guia de estilo não os fixe): luz do alto à esquerda; perfil virado para a direita; objeto centralizado; horizonte no meio; árvore ou massa principal emoldurando a lateral esquerda; caminho entrando pela borda de baixo. A quebra serve à composição; não é aleatória.
+**Padrões a questionar** (com `criatividade=alta`, quebre pelo menos dois de forma consciente e declare quais, desde que o guia de estilo não os fixe): luz do alto à esquerda; perfil virado para a direita; objeto centralizado; horizonte no meio; árvore ou massa principal emoldurando a lateral esquerda; caminho entrando pela borda de baixo. A quebra serve à composição; não é aleatória. Espelhar a composição padrão não conta como quebra: o padrão a quebrar é o que o roteiro sorteou (`tools/roteiro.py`), e a posição da massa principal varia entre os roteiros.
 
 **Linhas e curvas**
 - Linhas de 1 px sem "doubles" (pixels redundantes em L que engrossam o traço); espessura constante em toda a peça.
@@ -190,7 +198,10 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 
 **Cena** (tipo `cena`)
 - Perspectiva atmosférica é o "desfoque" do pixel art: pixel art não usa blur. Cada plano mais distante tem menos contraste, menos saturação, valores puxados para a cor do céu/névoa, menos tons por material (1–2 no plano mais distante), silhuetas simplificadas e nenhuma textura pixel a pixel.
-- Alvos medidos (`tools/planos.py`): no plano mais distante, contraste (desvio de L*) ≤ 0,5× e densidade de detalhe (mudanças de cor por pixel) ≤ 0,5× os do primeiro plano; saturação ≤ 0,6×. Se o fundo passar de 1,0× em contraste ou detalhe, refaça-o com massas maiores e menos tons. Alvos iniciais, a recalibrar com mais cenas de referência.
+- Alvos medidos (`tools/planos.py`): no plano mais distante, densidade de detalhe (mudanças de cor por pixel) entre 0,25× e 0,5× e contraste (desvio de L*) entre 0,3× e 0,5× os do primeiro plano; saturação ≤ 0,6×. Fundo abaixo do piso é tão errado quanto acima do teto. Se o fundo passar de 1,0× em contraste ou detalhe, refaça-o com massas maiores e menos tons. Alvos iniciais, a recalibrar com mais cenas de referência.
+- Fundo com estrutura própria em escala menor: campos com divisas e sulcos, sebes, árvores isoladas e grupos de copas, telhados com variação, muralhas com ameias e sombra — simplificados (1–2 tons, sem textura pixel a pixel), mas presentes.
+- Continuidade: pelo menos um elemento atravessa os planos e costura a profundidade — o caminho que estreita progressivamente, uma fileira de árvores ou cercas que diminui com a distância, um rio, o mesmo motivo (flores, arbustos, pedras) repetido em tamanho cada vez menor.
+- Transição contínua entre planos, não degraus: um plano intermediário de verdade (meio-campo com detalhe médio: arbustos, sebes, prado em densidade média) entre a frente e o fundo; a mesma textura com célula cada vez menor e densidade decrescente com a distância (ex.: tufos de 3 px perto, 2 px no meio, 1 px adiante, massa lisa só no horizonte); névoa em gradiente, com a mistura com a cor do céu crescendo de forma contínua com a distância (não um tom fixo por plano); silhuetas de planos vizinhos sobrepostas e, na linha de encontro, dithering leve ou uma faixa de tom intermediário — só na transição. Check: `tools/planos.py --perfil` — nenhum salto de detalhe maior que 0,6 (log2) entre faixas vizinhas, salvo bordas de silhueta intencionais, e perfil crescendo de forma aproximadamente monotônica do horizonte para a frente.
 - Contorno só no primeiro e no segundo plano; planos distantes sem contorno ou com contorno na cor de sombra do próprio plano.
 - Orçamento de detalhe: o detalhe mais fino e o maior contraste ficam no ponto focal (personagem) e no primeiro plano; o fundo recebe massas. Nada no fundo tem contraste local maior que o ponto focal.
 - Vegetação (o que funcionou): textura em aglomerados de 3–5 tons, variação de tamanho, flores multicoloridas espalhadas sem padrão regular. Use o mesmo cuidado nos outros materiais da cena.
@@ -218,7 +229,7 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 ## 8. Fluxo de cada rodada
 
 1. Publique os parâmetros resolvidos e, se houver referência, a ficha de referência.
-2. Valide uma vista (frente, idle) com a camada `bones` visível antes do set inteiro. Em cena com `criatividade` `média` ou `alta`, mostre antes os roteiros e as miniaturas (§2, item 7).
+2. Valide uma vista (frente, idle) com a camada `bones` visível antes do set inteiro; confira a pose pelo overlay dos ossos (§3 Pose). Em cena com `criatividade` `média` ou `alta`, mostre antes os roteiros e as miniaturas (§2, item 7).
 3. Verifique a proporção por código ou overlay: marque os marcos do cânone sobre o sprite e confira desvios de mais de 1 px. Ao replicar uma referência, compare também por região (cabeça, tronco, pernas, acessórios) com erro de cor após redução 4× e ataque a pior região a cada rodada; meça também as regiões vizinhas e a peça inteira antes e depois, porque num sombreamento que conserva a proporção de tons o defeito costuma migrar em vez de sumir. IoU de silhueta sozinho não mede a melhora interna. Textura fora de fase engana a métrica por pixel: confirme a textura visualmente ou por histograma local.
 4. Rode os checks automáticos e mostre o painel cor / silhueta preta / escala de cinza:
    - silhueta: 0 px transparentes cercados pela silhueta (buracos);
@@ -226,7 +237,7 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
    - linhas: cantos em L na borda da silhueta ≤ 2% sem referência; com referência, mostre a razão gerado/referência e exija ≤ 1,0×;
    - paleta: nenhuma cor fora da paleta mestre; nenhum pixel semitransparente;
    - entrega: sprite, prop e personagem com fundo transparente (alfa 0) e silhueta ocupando 10–90% do quadro; cena e tile opacos; nenhuma cor cobrindo mais de ~40% da silhueta (área chapada); nenhum pixel isolado fora de AA ou textura intencional;
-   - cena: razões fundo/frente de contraste, saturação e detalhe (`tools/planos.py`, alvos da seção Cena), contraste local do ponto focal ≥ o do fundo, e sombra projetada presente sob personagem e objetos;
+   - cena: razões fundo/frente de contraste, saturação e detalhe dentro das faixas da seção Cena, perfil de profundidade sem saltos (`tools/planos.py --perfil`), pelo menos um elemento de continuidade entre planos, contraste local do ponto focal ≥ o do fundo, e sombra projetada presente sob personagem e objetos;
    - com referência medida: marcos (olhos, nariz, boca, pés) a ±2 px e inclinações a ±3°; fração de transições suaves e largura das bandas a ±15% por material;
    - **dois verificadores independentes** quando houver otimização automática ou ferramentas disponíveis: (a) um discriminador da referência (distância até ela; P(real) em blocos de validação ≥ versão anterior) e (b) um crítico treinado em dataset amplo, como o pixely (`tools/README.md`). Leia o crítico de forma **relativa**: nenhum defeito sobe mais de 10% em relação à versão anterior e chuvisco fica ≤ 1,1× o da referência. Não reprove por limite fixo (o crítico pode acusar defeito na própria referência) e não use a classificação de modo dele como juiz. Em cena e tile opacos, o pixely v0.2 só vale pela classe `reamostrado` ("parece pixel art": perto de 0 em pixel art, alta em imagem borrada ou reamostrada); a classe `limpo` sai da distribuição nesses casos. Mudança que só um verificador aprova (ex.: ruído que engana o discriminador) é rejeitada.
 5. Mostre prévias ampliadas (3x/6x, nearest neighbor) e GIF das animações.

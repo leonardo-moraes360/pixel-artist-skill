@@ -1,15 +1,18 @@
 """Checks de cena: perspectiva atmosférica e ponto focal (contraste, saturação e detalhe por plano).
 
-Uso: python3 -I planos.py cena.png [--frente y0,y1] [--fundo x0,y0,x1,y1] [--foco x0,y0,x1,y1]
+Uso: python3 -I planos.py cena.png [--frente y0,y1] [--fundo x0,y0,x1,y1] [--foco x0,y0,x1,y1] [--perfil [--faixas 12]]
 - frente: faixa de linhas do primeiro plano (padrão: 80–100% da altura)
 - fundo: caixa do plano mais distante (padrão: faixa 20–45% da altura, largura toda). Prefira passar a caixa certa
   (ex.: só a colina e o castelo), porque copa de árvore ou céu na faixa padrão distorcem a medida.
 - foco: caixa do ponto focal (ex.: o personagem), para comparar o contraste dele com o do fundo
 Coordenadas em pixels da imagem; fim exclusivo. Métricas:
   contraste = desvio de L*; saturação = croma médio C*ab; detalhe = fração de pixels com cor diferente do vizinho
-Alvos (SKILL.md, seção Cena): fundo/frente ≤ 0,5 em contraste e detalhe, ≤ 0,6 em saturação; contraste do foco ≥ o do fundo.
+Alvos (SKILL.md, seção Cena): no plano mais distante, detalhe entre 0,25× e 0,5× o da frente, contraste entre 0,3× e 0,5×,
+saturação ≤ 0,6×; contraste do foco ≥ o do fundo.
+--perfil: detalhe por faixa horizontal (de cima, longe, para baixo, perto); salto_max = maior salto de detalhe entre faixas
+vizinhas em log2 (alvo ≤ 0,6, salvo bordas de silhueta intencionais); vale = faixa com menos detalhe abaixo do céu.
 """
-import sys, json, argparse
+import sys, json, math, argparse
 import numpy as np
 from PIL import Image
 
@@ -25,11 +28,21 @@ def medir(rgb, m):
     return {'contraste': round(float(L[..., 0][m].std()), 2), 'saturacao': round(float(np.hypot(L[..., 1], L[..., 2])[m].mean()), 2),
             'detalhe': round(float(ch[m].mean()), 3)}
 
+def perfil(rgb, n):
+    H, W = rgb.shape[:2]; r = rgb.astype(int); code = r[..., 0] * 65536 + r[..., 1] * 256 + r[..., 2]
+    ch = np.zeros((H, W), bool); ch[:, :-1] |= code[:, :-1] != code[:, 1:]; ch[:-1] |= code[:-1] != code[1:]
+    d = [max(float(ch[H * i // n:H * (i + 1) // n].mean()), 1e-3) for i in range(n)]
+    saltos = [abs(math.log2(d[i + 1] / d[i])) for i in range(n - 1)]
+    k = int(np.argmax(saltos))
+    return {'detalhe_por_faixa': [round(x, 3) for x in d], 'salto_max_log2': round(max(saltos), 2),
+            'salto_max_entre_faixas': [k, k + 1], 'passa_salto': max(saltos) <= 0.6}
+
 def caixa(txt, H, W):
     x0, y0, x1, y1 = map(int, txt.split(',')); m = np.zeros((H, W), bool); m[y0:y1, x0:x1] = True; return m
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('png'); ap.add_argument('--frente'); ap.add_argument('--fundo'); ap.add_argument('--foco')
+    ap.add_argument('--perfil', action='store_true'); ap.add_argument('--faixas', type=int, default=12)
     a = ap.parse_args()
     im = np.array(Image.open(a.png).convert('RGBA')); rgb, op = im[..., :3], im[..., 3] >= 128; H, W = op.shape
     fr = np.zeros((H, W), bool)
@@ -40,11 +53,14 @@ def main():
     F, B = medir(rgb, fr & op), medir(rgb, fu & op)
     razao = {k: round(B[k] / max(F[k], 1e-6), 2) for k in F}
     alvo = {'contraste': 0.5, 'saturacao': 0.6, 'detalhe': 0.5}
+    piso = {'contraste': 0.3, 'detalhe': 0.25}
     out = {'frente': F, 'fundo': B, 'razao_fundo_frente': razao,
-           'passa': {k: razao[k] <= alvo[k] for k in alvo}}
+           'passa': {k: piso.get(k, 0) <= razao[k] <= alvo[k] for k in alvo}}
     if a.foco:
         Fo = medir(rgb, caixa(a.foco, H, W) & op); out['foco'] = Fo
         out['passa']['foco_mais_contrastado_que_fundo'] = Fo['contraste'] >= B['contraste']
+    if a.perfil:
+        out['perfil'] = perfil(rgb, a.faixas)
     print(json.dumps(out, ensure_ascii=False))
 
 if __name__ == '__main__':
