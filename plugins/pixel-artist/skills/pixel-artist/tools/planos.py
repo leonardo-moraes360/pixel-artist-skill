@@ -2,8 +2,10 @@
 
 Uso: python3 -I planos.py cena.png [--frente y0,y1] [--fundo x0,y0,x1,y1] [--foco x0,y0,x1,y1] [--perfil [--faixas 12]]
 - frente: faixa de linhas do primeiro plano (padrão: 80–100% da altura)
-- fundo: caixa do plano mais distante (padrão: faixa 20–45% da altura, largura toda). Prefira passar a caixa certa
-  (ex.: só a colina e o castelo), porque copa de árvore ou céu na faixa padrão distorcem a medida.
+- fundo: caixa do plano mais distante. Padrão: 25% da altura a partir da linha onde o terreno começa (primeira linha,
+  abaixo do topo, em que as cores exclusivas do céu cobrem menos da metade; cai para 20–45% da altura se não achar), largura
+  toda. A saída mostra a caixa usada (`caixa_fundo`). Prefira passar a caixa certa (ex.: só a colina e o castelo): na largura
+  toda, copa e tronco de árvore entram na faixa e inflam o contraste.
 - foco: caixa do ponto focal (ex.: o personagem), para comparar o contraste dele com o do fundo
 Coordenadas em pixels da imagem; fim exclusivo. Métricas:
   contraste = desvio de L*; saturação = croma médio C*ab; detalhe = fração de pixels com cor diferente do vizinho
@@ -37,6 +39,15 @@ def perfil(rgb, n):
     return {'detalhe_por_faixa': [round(x, 3) for x in d], 'salto_max_log2': round(max(saltos), 2),
             'salto_max_entre_faixas': [k, k + 1], 'passa_salto': max(saltos) <= 0.6}
 
+def inicio_do_terreno(rgb):
+    """Primeira linha (abaixo dos 10% de cima) em que as cores só do céu cobrem < 50% por 3 linhas seguidas; None se não achar.
+    Cores do céu = cores das linhas do topo que não aparecem na metade de baixo."""
+    H = rgb.shape[0]; r = rgb.astype(int); code = r[..., 0] * 65536 + r[..., 1] * 256 + r[..., 2]
+    ceu = np.setdiff1d(np.unique(code[:max(2, H // 10)]), np.unique(code[H // 2:]))
+    if not len(ceu): return None
+    frac = np.isin(code, ceu).mean(1)
+    return next((y for y in range(H // 10, H - 3) if frac[y:y + 3].max() < 0.5), None)
+
 def caixa(txt, H, W):
     x0, y0, x1, y1 = map(int, txt.split(',')); m = np.zeros((H, W), bool); m[y0:y1, x0:x1] = True; return m
 
@@ -48,13 +59,16 @@ def main():
     fr = np.zeros((H, W), bool)
     if a.frente: y0, y1 = map(int, a.frente.split(',')); fr[y0:y1] = True
     else: fr[int(H * 0.8):] = True
-    fu = caixa(a.fundo, H, W) if a.fundo else np.zeros((H, W), bool)
-    if not a.fundo: fu[int(H * 0.2):int(H * 0.45)] = True
+    if a.fundo:
+        fu = caixa(a.fundo, H, W); cx = [int(v) for v in a.fundo.split(',')]
+    else:
+        y0 = inicio_do_terreno(rgb); y0, y1 = (y0, min(H, y0 + H // 4)) if y0 is not None else (int(H * 0.2), int(H * 0.45))
+        fu = np.zeros((H, W), bool); fu[y0:y1] = True; cx = [0, y0, W, y1]
     F, B = medir(rgb, fr & op), medir(rgb, fu & op)
     razao = {k: round(B[k] / max(F[k], 1e-6), 2) for k in F}
     alvo = {'contraste': 0.5, 'saturacao': 0.6, 'detalhe': 0.5}
     piso = {'contraste': 0.3, 'detalhe': 0.25}
-    out = {'frente': F, 'fundo': B, 'razao_fundo_frente': razao,
+    out = {'frente': F, 'fundo': B, 'caixa_fundo': cx, 'caixa_fundo_automatica': not a.fundo, 'razao_fundo_frente': razao,
            'passa': {k: piso.get(k, 0) <= razao[k] <= alvo[k] for k in alvo}}
     if a.foco:
         Fo = medir(rgb, caixa(a.foco, H, W) & op); out['foco'] = Fo

@@ -1,14 +1,14 @@
 """Roteiro de cena: monta e descreve a cena a partir do pedido, em N variantes deliberadamente diferentes.
 
 Cada variante é um roteiro curto (enquadramento, ponto de vista, momento e luz, clima de paleta, escala do personagem,
-padrão quebrado e um DETALHE NARRATIVO) mais um prompt de arte pronto para o passo de miniaturas. O roteiro não inventa o
+lado da massa principal, direção do olhar, padrão quebrado e um DETALHE NARRATIVO) mais um prompt de arte pronto para o passo de miniaturas. O roteiro não inventa o
 conteúdo do detalhe: ele sorteia a CATEGORIA e pede ao artista (agente) um detalhe concreto, específico do pedido, que conte
 o que aconteceu antes ou depois do instante desenhado.
 
 Uso:
   python3 -I roteiro.py "um cavaleiro sentado sob uma árvore..." [--n 4] [--seed 7] [--fixar luz=entardecer ...] [--json]
 --fixar eixo=valor trava um eixo que o pedido ou o guia de estilo já definiu (valor livre). Eixos: enquadramento,
-ponto_de_vista, luz, paleta, escala, padrao_quebrado, detalhe.
+ponto_de_vista, luz, paleta, escala, massa, olhar, padrao_quebrado, detalhe.
 
 As variantes são escolhidas para ficarem longe umas das outras (cada par difere em pelo menos MIN_DIF eixos livres).
 """
@@ -27,8 +27,11 @@ EIXOS = {
                'tons pastel de manhã'],
     'escala': ['personagem grande, ocupando boa parte da altura', 'personagem médio, equilibrado com o cenário',
                'personagem pequeno numa paisagem enorme'],
-    'padrao_quebrado': ['luz vindo da direita, e não do alto à esquerda', 'personagem virado para a esquerda',
-                        'árvore ou massa principal do lado direito', 'horizonte fora do meio da imagem',
+    'massa': ['massa principal (árvore, rocha, construção) do lado esquerdo', 'massa principal no centro, com o ponto focal junto dela',
+              'massa principal do lado direito', 'sem massa dominante: a paisagem aberta ou o céu ocupa o peso da cena'],
+    'olhar': ['personagem olhando para dentro da cena (para o fundo ou para o elemento principal)',
+              'personagem olhando para fora da cena, para a borda mais próxima', 'personagem olhando para o observador'],
+    'padrao_quebrado': ['luz vindo da direita, e não do alto à esquerda', 'horizonte fora do meio da imagem',
                         'ponto focal fora do centro, com espaço negativo amplo', 'caminho entrando pela lateral, e não pela borda de baixo'],
     'detalhe': ['marca do tempo — algo parado há tanto tempo que a natureza ou os bichos se apropriaram (ex.: o elmo virando ninho de pássaro)',
                 'natureza tomando conta — plantas crescendo em algo feito pelo homem (ex.: flores enroscadas na espada)',
@@ -55,15 +58,18 @@ def escolher(n, fixos, rng, tentativas=4000):
             break
         escolhidas.append(melhor)
     # detalhes narrativos sem repetir categoria, quando o eixo está livre
-    if 'detalhe' in livres:
-        cats = rng.sample(EIXOS['detalhe'], k=min(len(escolhidas), len(EIXOS['detalhe'])))
-        for v, c in zip(escolhidas, cats): v['detalhe'] = c
+    # detalhe narrativo e lado da massa sem repetir entre as variantes, quando o eixo está livre
+    for eixo in ('detalhe', 'massa'):
+        if eixo in livres:
+            cats = rng.sample(EIXOS[eixo], k=min(len(escolhidas), len(EIXOS[eixo])))
+            for v, c in zip(escolhidas, cats): v[eixo] = c
     return escolhidas, livres
 
 def prompt_de_arte(pedido, v):
     return (f"{pedido.strip()}\n\nRoteiro desta variante:\n"
             f"- Enquadramento: {v['enquadramento']}.\n- Ponto de vista: {v['ponto_de_vista']}.\n"
             f"- Momento e luz: {v['luz']}.\n- Clima de paleta: {v['paleta']}.\n- Escala do personagem: {v['escala']}.\n"
+            f"- Lado da massa principal: {v['massa']}.\n- Olhar: {v['olhar']}.\n"
             f"- Padrão a quebrar: {v['padrao_quebrado']}.\n"
             f"- Detalhe narrativo ({v['detalhe']}): invente UM detalhe concreto desta categoria, específico deste pedido, "
             f"que conte o que aconteceu antes ou depois do instante desenhado; ele deve ler no tamanho nativo e não pode competir "
