@@ -33,3 +33,8 @@
 ## Atualização sugerida após o pixely (2026-11-29)
 
 Substituir o discriminador de imagem única (`tools/disc.py`) pelo crítico do pixely como verificador principal de estilo: ele foi treinado em 3.045 sprites e generaliza para além de uma referência. O discriminador de imagem única continua útil para medir a distância até uma referência específica.
+
+## Acréscimo após a rodada 12 (2026-11-29)
+
+9. **Dois verificadores independentes.** Em loops de otimização, use o discriminador da referência **e** um crítico treinado em dataset amplo (pixely). Um exploit (ex.: ruído Bayer) pode enganar o primeiro e ser pego pelo segundo. Critério de aceite: P(real) do discriminador ≥ versão anterior **e** crítico com "limpo" como defeito mais provável, com chuvisco ≤ 1,1× o da referência.
+10. **Detalhe com cor fixa vira peça.** Áreas desenhadas por cima com cor fixa (interior de orelha, ponta de cauda) ficam fora do ajuste de forma e do sombreamento. Torne-as peças do material correto: na raposa, o malva do interior da orelha surgiu sozinho pela distribuição local de tons, e a IoU das áreas creme foi de 0,66 para 0,88.

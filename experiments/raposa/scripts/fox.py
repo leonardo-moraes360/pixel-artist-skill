@@ -29,6 +29,10 @@ def ell(box):   return lambda d: d.ellipse(box, fill=1)
 def multi(*fs): return lambda d: [f(d) for f in fs]
 
 POLY_DEFAULT = {
+    'muzzle': [(33,67),(40,64),(50,68),(60,74),(72,77),(86,75),(98,72),(111,72),(104,77),(94,84),(84,89),(74,91),(60,88),(48,81),(40,73)],
+    'ear_in_l': [(42,12),(45,5),(50,12),(57,28),(54,38),(52,44),(47,45),(42,40)],
+    'ear_in_r': [(91,24),(99,12),(102,18),(102,40),(99,47),(94,47),(91,40)],
+    'tail_tip': [(1,118),(2,104),(8,106),(16,112),(22,118),(19,120),(17,124),(13,121),(11,127),(8,123),(5,129),(1,127)],
     'boot_l': [(50,185),(63,185),(62,197),(61,203),(43,203),(40,201),(41,197),(44,196),(51,194)],
     'boot_r': [(76,180),(89,180),(88,190),(95,193),(99,196),(100,199),(99,201),(78,201),(77,195)],
     'sleeve_r': [(84,102),(91,104),(96,114),(96,124),(88,125),(84,116)],
@@ -46,6 +50,7 @@ def parts(v):
     PP = lambda n: [tuple(p) for p in v.get('poly', {}).get(n, POLY_DEFAULT[n])]
     # cauda (atrás de tudo), ponta creme no alto à esquerda
     P.append(('tail', 'fur', mask(poly([(2,104),(8,106),(18,114),(30,124),(44,134),(50,150),(48,164),(40,174),(28,176),(14,170),(5,158),(1,140),(1,118)]))))
+    P.append(('tail_tip', 'cream', mask(poly(PP('tail_tip')))))
     P.append(('ear_r', 'fur', mask(poly([(80+hx,30),(92+hx,16),(101+hx,6),(104+hx,14),(105+hx,40),(99+hx,54),(86+hx,46)]))))
     P.append(('ear_l', 'fur', mask(poly([(38,36),(40,10),(45,1),(52,10),(61,27),(57,40),(46,50)]))))
     # pernas (canelas de pelo) e botas
@@ -80,7 +85,9 @@ def parts(v):
     P.append(('glove_r', 'glove', mask(ell((97,121,108,132)))))
     # cabeça (por cima da gola)
     P.append(('head', 'fur', mask(poly([(39+hx,46),(44+hx,38),(52+hx,33),(62+hx,31),(72+hx,31),(82+hx,33),(92+hx,38),(100+hx,46),(102+hx,52),(104+hx,60),(108+hx,64),(106+hx,66),(112+hx,69),(108+hx,71),(113+hx,74),(105+hx,76),(96+hx,82),(86+hx,88),(74+hx,90),(62+hx,88),(50+hx,82),(42+hx,74),(35+hx,72),(37+hx,70),(30+hx,68),(35+hx,66),(32+hx,63),(38+hx,60),(38+hx,50)]))))
-    P.append(('muzzle', 'cream', mask(poly([(33+hx,67),(40+hx,64),(50+hx,68),(60+hx,74),(72+hx,77),(86+hx,75),(98+hx,72),(111+hx,72),(104+hx,77),(94+hx,84),(84+hx,89),(74+hx,91),(60+hx,88),(48+hx,81),(40+hx,73)]))))
+    P.append(('ear_in_l', 'cream', mask(poly(PP('ear_in_l')))))
+    P.append(('ear_in_r', 'cream', mask(poly(PP('ear_in_r')))))
+    P.append(('muzzle', 'cream', mask(poly(PP('muzzle')))))
     return P
 
 def shade_part(m, ramp, img, light=(-1,-1), vol=True, k=0.28):
@@ -236,7 +243,7 @@ def _next_darker(c, tones):
     return max(darker, key=_lum) if darker else min(tones, key=_lum)
 
 # oclusão só entre objetos diferentes: partes do mesmo corpo não se sombreiam por proximidade
-BODY_GROUP = {'head': 'cabeca', 'muzzle': 'cabeca', 'ear_l': 'cabeca', 'ear_r': 'cabeca', 'neck': 'cabeca', 'chest': 'cabeca'}
+BODY_GROUP = {'ear_in_l': 'cabeca', 'ear_in_r': 'cabeca', 'tail': 'cauda', 'tail_tip': 'cauda', 'head': 'cabeca', 'muzzle': 'cabeca', 'ear_l': 'cabeca', 'ear_r': 'cabeca', 'neck': 'cabeca', 'chest': 'cabeca'}
 
 LAST_LAYERS = []
 
@@ -286,47 +293,36 @@ def render(v):
     d = ImageDraw.Draw(img)
     # ---- detalhes desenhados à mão ----
     hx = v.get('head_dx', 0)
-    # interior das orelhas
-    d.polygon([(42,12),(45,5),(50,12),(57,28),(54,38),(47,44),(42,36)], fill=(147,89,89))
-    d.polygon([(45,12),(47,9),(53,26),(51,34),(46,28)], fill=(158,106,100))
-    d.polygon([(42,38),(44,33),(46,36),(48,31),(50,36),(53,34),(54,40),(48,45),(43,42)], fill=R['cream'][0])
-    d.line([(44,40),(49,41)], fill=R['cream'][1+1])
-    d.polygon([(91+hx,24),(99+hx,12),(102+hx,18),(102+hx,40),(98+hx,48),(91+hx,40)], fill=(147,89,89))
-    d.polygon([(96+hx,22),(100+hx,17),(100+hx,34),(97+hx,36)], fill=(158,106,100))
-    d.polygon([(91+hx,42),(94+hx,37),(96+hx,40),(99+hx,35),(101+hx,42),(97+hx,48),(92+hx,46)], fill=R['cream'][0])
-    # ponta da cauda creme
-    d.polygon([(1,118),(2,104),(8,106),(16,112),(22,118),(19,120),(17,124),(13,121),(11,127),(8,123),(5,129),(1,127)], fill=R['cream'][0])
-    d.line([(2,126),(5,127),(8,122),(11,126),(13,120),(17,123)], fill=R['cream'][2])
-    d.line([(3,106),(8,108)], fill=(255,255,255))
+    # interior das orelhas e ponta da cauda: agora são peças (tail_tip, ear_in_l, ear_in_r) com sombreamento aprendido
     # ---- rosto (medidas extraídas: ml/extract.py marcos + ampliação da referência) ----
     # olhos inclinados para dentro: canto externo mais alto, pálpebra desce em direção ao focinho;
     # íris do lado interno, esclera clara do lado externo
     SCL, IRIS, IRIS2, HL = (201,151,130), (70,26,22), (127,69,59), (255,255,255)
-    BROW, LOWLID = (170,62,41), (127,41,29)
+    BROW, LOWLID = (202,86,43), (170,62,41)   # sobrancelha e pálpebra inferior mais suaves (referência)
     # olho esquerdo (pálpebra +~11°)
-    d.polygon([(55,65),(59,65),(60,69),(56,69)], fill=SCL)
-    d.polygon([(60,65),(65,65),(67,67),(66,70),(61,70),(59,67)], fill=IRIS)
-    d.line([(61,70),(65,70)], fill=IRIS2)
+    d.polygon([(55,65),(59,65),(60,70),(56,70)], fill=SCL)
+    d.polygon([(59,64),(65,64),(67,67),(66,71),(61,71),(58,68)], fill=IRIS)
+    d.line([(60,70),(66,70)], fill=IRIS2); d.line([(62,71),(65,71)], fill=IRIS2)
     d.line([(53,63),(57,63),(62,64),(66,65),(68,66)], fill=OUTLINE)
-    d.line([(54,64),(58,64),(61,65)], fill=OUTLINE)
-    d.line([(56,71),(62,71),(66,71)], fill=LOWLID)
+    d.line([(54,64),(57,64)], fill=OUTLINE)
+    d.line([(56,72),(62,72),(66,72)], fill=LOWLID)
     p[64,66] = HL + (255,); p[65,66] = HL + (255,)
-    d.line([(58,59),(63,59),(69,62)], fill=BROW); d.line([(59,60),(64,60)], fill=BROW)
+    d.line([(58,59),(63,59),(69,62)], fill=BROW)
     # olho direito (pálpebra -~6°, espelhado)
-    d.polygon([(93,67),(97,66),(97,71),(93,71)], fill=SCL)
-    d.polygon([(86,67),(92,66),(93,70),(91,72),(87,72),(85,70)], fill=IRIS)
-    d.line([(87,72),(91,72)], fill=IRIS2)
+    d.polygon([(93,67),(97,66),(97,72),(93,72)], fill=SCL)
+    d.polygon([(86,66),(92,66),(93,71),(91,73),(87,73),(85,70)], fill=IRIS)
+    d.line([(86,72),(92,72)], fill=IRIS2); d.line([(87,73),(91,73)], fill=IRIS2)
     d.line([(98,65),(94,65),(90,66),(87,67),(85,67)], fill=OUTLINE)
-    d.line([(97,66),(93,66),(90,67)], fill=OUTLINE)
-    d.line([(88,73),(95,73)], fill=LOWLID)
+    d.line([(97,66),(94,66)], fill=OUTLINE)
+    d.line([(88,74),(95,74)], fill=LOWLID)
     p[88,68] = HL + (255,); p[89,68] = HL + (255,)
-    d.line([(85,63),(90,61),(96,60)], fill=BROW); d.line([(89,62),(94,61)], fill=BROW)
+    d.line([(85,63),(90,61),(96,60)], fill=BROW)
     # nariz 10x5, arredondado, com reflexo
     d.polygon([(75,77),(85,77),(86,79),(83,82),(77,82),(74,79)], fill=OUTLINE)
     d.line([(77,78),(82,78)], fill=(108,56,52)); d.line([(78,79),(81,79)], fill=(112,46,50))
     # boca: traço central e sorriso subindo da esquerda para a direita
-    MOUTH = (170,122,111)
-    d.line([(80,83),(80,84)], fill=(147,89,89))
+    MOUTH = (147,89,89)   # mais escuro que o creme sombreado, para a boca não sumir
+    d.line([(80,83),(80,84)], fill=(112,46,50))
     d.line([(68,86),(73,87),(77,86),(80,84),(83,85),(87,84),(91,82)], fill=MOUTH)
     # textura de tricô na túnica: grade diagonal de losangos 4x4 em tom de sombra
     for y in range(H):
@@ -354,11 +350,14 @@ def render(v):
     d.line([(70,150),(70,168)], fill=R['teal'][3])
     for (x,y) in [(54+i//3,152+i) for i in range(10)] + [(84+i//5,150+i) for i in range(10)]:
         if owner[y][x] and owner[y][x][0] == 'pants': p[x,y] = R['teal'][2] + (255,)
-    # botas: cano dobrado e brilho frontal
-    d.rectangle([50,185,63,188], fill=R['leath'][3]); d.line([(50,185),(63,185)], fill=R['leath'][2])
-    d.rectangle([76,180,89,183], fill=R['leath'][3]); d.line([(76,180),(89,180)], fill=R['leath'][2])
-    d.line([(53,190),(53,197)], fill=R['leath'][0]); d.line([(80,186),(80,195)], fill=R['leath'][0])
-    d.line([(44,198),(48,197)], fill=R['leath'][0]); d.line([(92,195),(96,196)], fill=R['leath'][0])
+    # botas: cano dobrado derivado da forma (4 linhas do topo de cada bota), sem coordenadas fixas
+    for bn in ('boot_l', 'boot_r'):
+        pts = [(x, y) for y in range(H) for x in range(W) if owner[y][x] and owner[y][x][0] == bn]
+        if not pts: continue
+        top = min(y for _, y in pts)
+        for x, y in pts:
+            if y == top: p[x, y] = R['leath'][2] + (255,)
+            elif y <= top + 3: p[x, y] = R['leath'][3] + (255,)
     # cartuchos laranja no bolso
     for x in (62,64,66,68): d.line([(x,142),(x,146)], fill=R['fur'][1]); p[x,142] = (219,150,94,255)
     # lâmina: fio claro e lombada escura
