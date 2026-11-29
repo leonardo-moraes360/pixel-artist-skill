@@ -236,5 +236,107 @@
    ],
    "max_cores": 24
   }
+ },
+ {
+  "id": "t15",
+  "task_type": "animal",
+  "pedido": "Desenhe uma raposa vermelha correndo, de perfil, em pixel art realista para um jogo de plataforma.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    24,
+    120
+   ],
+   "h": [
+    16,
+    96
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "t16",
+  "task_type": "antropomorfico",
+  "pedido": "Desenhe um minotauro guerreiro com machado, de frente, estilo realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    32,
+    140
+   ],
+   "h": [
+    40,
+    160
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "t17",
+  "task_type": "sprite",
+  "pedido": "Desenhe uma ladra encapuzada agachada, vista 3/4, estilo realista, para um RPG top-down.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    80
+   ],
+   "h": [
+    16,
+    96
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "t18",
+  "task_type": "prop",
+  "pedido": "Desenhe um barril de madeira com aros de ferro.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    12,
+    48
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "t19",
+  "task_type": "tile",
+  "pedido": "Desenhe um tile de areia de deserto de 32x32, repetível.",
+  "restricoes": {
+   "tipo": "tile",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "t20",
+  "task_type": "cena",
+  "pedido": "Desenhe uma ponte de pedra sobre um rio com uma cachoeira ao fundo e colinas ao longe, de manhã.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
  }
 ]

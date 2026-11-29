@@ -134,5 +134,209 @@
    ],
    "max_cores": 32
   }
+ },
+ {
+  "id": "v09",
+  "task_type": "animal",
+  "pedido": "Desenhe uma serpente enrolada em pixel art realista, vista de cima.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    24,
+    96
+   ],
+   "h": [
+    24,
+    96
+   ],
+   "max_cores": 32
+  }
+ },
+ {
+  "id": "v10",
+  "task_type": "antropomorfico",
+  "pedido": "Desenhe um javali antropomórfico mercador com mochila de mercadorias, estilo chibi, de frente.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    24,
+    128
+   ],
+   "h": [
+    32,
+    160
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "v11",
+  "task_type": "sprite",
+  "pedido": "Desenhe um necromante com capuz e cajado de osso, de frente, idle, estilo realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    96
+   ],
+   "h": [
+    32,
+    128
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "v12",
+  "task_type": "prop",
+  "pedido": "Desenhe um escudo redondo de madeira com bossa de metal.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "v13",
+  "task_type": "tile",
+  "pedido": "Desenhe um tile de telhado de cerâmica de 32x32, repetível.",
+  "restricoes": {
+   "tipo": "tile",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "v14",
+  "task_type": "cena",
+  "pedido": "Desenhe um pântano à noite com vaga-lumes em primeiro plano, árvores retorcidas no meio e lua ao fundo.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "v15",
+  "task_type": "animal",
+  "pedido": "Desenhe uma coruja-das-neves pousada, de frente, em pixel art realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    96
+   ],
+   "h": [
+    24,
+    112
+   ],
+   "max_cores": 32
+  }
+ },
+ {
+  "id": "v16",
+  "task_type": "antropomorfico",
+  "pedido": "Desenhe um sapo antropomórfico monge com bastão, estilo chibi, vista 3/4.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    24,
+    128
+   ],
+   "h": [
+    32,
+    160
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "v17",
+  "task_type": "sprite",
+  "pedido": "Desenhe um ferreiro humano martelando, de perfil, estilo realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    96
+   ],
+   "h": [
+    32,
+    128
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "v18",
+  "task_type": "prop",
+  "pedido": "Desenhe um livro de feitiços aberto com runas brilhando.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    12,
+    64
+   ],
+   "max_cores": 32
+  }
+ },
+ {
+  "id": "v19",
+  "task_type": "cena",
+  "pedido": "Desenhe uma rua de cidade medieval sob chuva, com lampiões em primeiro plano e uma catedral ao fundo.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "v20",
+  "task_type": "tile",
+  "pedido": "Desenhe um tile de grama com flores de 32x32, repetível.",
+  "restricoes": {
+   "tipo": "tile",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
  }
 ]

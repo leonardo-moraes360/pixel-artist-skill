@@ -134,5 +134,209 @@
    ],
    "max_cores": 64
   }
+ },
+ {
+  "id": "x09",
+  "task_type": "animal",
+  "pedido": "Desenhe um cervo com galhada, parado, de perfil, em pixel art realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    32,
+    160
+   ],
+   "h": [
+    32,
+    160
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "x10",
+  "task_type": "antropomorfico",
+  "pedido": "Desenhe um lobo antropomórfico caçador com arco, estilo realista, de perfil.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    24,
+    120
+   ],
+   "h": [
+    32,
+    140
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "x11",
+  "task_type": "sprite",
+  "pedido": "Desenhe uma curandeira com bolsa de ervas, de frente, estilo chibi.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    96
+   ],
+   "h": [
+    24,
+    128
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "x12",
+  "task_type": "prop",
+  "pedido": "Desenhe uma bigorna de ferreiro com um martelo apoiado.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "x13",
+  "task_type": "tile",
+  "pedido": "Desenhe um tile de lava de 32x32, repetível.",
+  "restricoes": {
+   "tipo": "tile",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "x14",
+  "task_type": "cena",
+  "pedido": "Desenhe o topo de uma montanha nevada ao amanhecer, com um acampamento em primeiro plano e picos ao longe.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "x15",
+  "task_type": "animal",
+  "pedido": "Desenhe um polvo gigante saindo da água, em pixel art realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    32,
+    160
+   ],
+   "h": [
+    32,
+    160
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "x16",
+  "task_type": "antropomorfico",
+  "pedido": "Desenhe um rato antropomórfico ladrão com adaga, estilo chibi, de frente.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    24,
+    128
+   ],
+   "h": [
+    32,
+    160
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "x17",
+  "task_type": "sprite",
+  "pedido": "Desenhe um samurai em postura de guarda, de perfil, estilo realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    96
+   ],
+   "h": [
+    32,
+    128
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "x18",
+  "task_type": "prop",
+  "pedido": "Desenhe um cristal mágico azul flutuando com brilho.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    8,
+    48
+   ],
+   "h": [
+    12,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "x19",
+  "task_type": "cena",
+  "pedido": "Desenhe um jardim japonês com ponte vermelha em primeiro plano, lago no meio e pagode ao fundo.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "x20",
+  "task_type": "tile",
+  "pedido": "Desenhe um tile de paralelepípedo de rua de 32x32, repetível.",
+  "restricoes": {
+   "tipo": "tile",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
  }
 ]
