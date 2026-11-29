@@ -2,7 +2,8 @@
 da parte *visível* de um material contra a máscara do mesmo material na referência.
 
 Uso: python3 -I fit_shapes.py ref.png anchors.json params.json saida_params.json grupo [grupo ...]
-Grupos: green (tunic, sleeve_l, sleeve_r, collar), blade, boots (boot_l, boot_r), chest
+Grupos: green (tunic, sleeve_l, sleeve_r, collar), blade, boots (boot_l, boot_r), chest, ears, muzzle, tailtip,
+        ears_out (v14: orelhas inteiras contra a silhueta)
 O resultado é gravado em params['poly'] (o gerador lê dali). Não altera nada além dos polígonos listados.
 Regularização: cada vértice fica a no máximo MAX_DESLOC px da posição inicial (não vira um traçado livre),
 e o perímetro não pode crescer mais que 15% (evita serrilhado e franjas).
@@ -25,6 +26,8 @@ GROUPS = {
     'ears': (['ear_in_l', 'ear_in_r'], 'cream', (0, 52)),
     'muzzle': (['muzzle'], 'cream', (58, 94)),
     'tailtip': (['tail_tip'], 'cream', (100, 140), (0, 34)),
+    # v14: orelhas inteiras contra a SILHUETA da referência (material None = qualquer pixel opaco), acima do crânio
+    'ears_out': (['ear_l', 'ear_r', 'ear_in_l', 'ear_in_r'], None, (0, 32)),
 }
 
 def poly_mask(pts):
@@ -58,7 +61,7 @@ def main():
     report = {}
     for g in groups:
         names, mname, yr, *xr = GROUPS[g]
-        target = (mat == mn.index(mname))[OY:OY + fox.H, OX:OX + fox.W]
+        target = (alpha if mname is None else (mat == mn.index(mname)))[OY:OY + fox.H, OX:OX + fox.W]
         region = np.ones_like(target)
         if yr: region[:yr[0]] = False; region[yr[1]:] = False
         if xr: region[:, :xr[0][0]] = False; region[:, xr[0][1]:] = False
