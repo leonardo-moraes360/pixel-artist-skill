@@ -1,0 +1,113 @@
+{
+ "w16": {
+  "width": 16,
+  "params": 73423,
+  "frac": 1.0,
+  "n_treino": 2138,
+  "best_ep": 27,
+  "critic": {
+   "train_acc": 0.469,
+   "val_acc": 0.432,
+   "val_f1": 0.401,
+   "baseline": 0.172,
+   "diagnostico": "underfitting (treino 0.47, gap 0.04)"
+  },
+  "cat": {
+   "train_acc": 0.86,
+   "val_acc": 0.722,
+   "val_f1": 0.732,
+   "baseline": 0.268,
+   "diagnostico": "overfitting (gap treino−val 0.14)"
+  }
+ },
+ "w32": {
+  "width": 32,
+  "params": 289679,
+  "frac": 1.0,
+  "n_treino": 2138,
+  "best_ep": 25,
+  "critic": {
+   "train_acc": 0.483,
+   "val_acc": 0.454,
+   "val_f1": 0.431,
+   "baseline": 0.172,
+   "diagnostico": "underfitting (treino 0.48, gap 0.03)"
+  },
+  "cat": {
+   "train_acc": 0.903,
+   "val_acc": 0.746,
+   "val_f1": 0.757,
+   "baseline": 0.268,
+   "diagnostico": "overfitting (gap treino−val 0.16)"
+  },
+  "test_critic": {
+   "acc": 0.464,
+   "macro_f1": 0.439,
+   "f1_por_classe": [
+    0.234,
+    0.292,
+    0.35,
+    0.292,
+    0.495,
+    0.576,
+    0.834
+   ]
+  },
+  "test_cat": {
+   "acc": 0.787,
+   "macro_f1": 0.78,
+   "f1_por_classe": [
+    0.827,
+    0.588,
+    0.75,
+    0.5,
+    0.887,
+    0.769,
+    1.0,
+    0.922
+   ]
+  }
+ },
+ "w32_f25": {
+  "width": 32,
+  "params": 289679,
+  "frac": 0.25,
+  "n_treino": 515,
+  "best_ep": 1,
+  "critic": {
+   "train_acc": 0.25,
+   "val_acc": 0.244,
+   "val_f1": 0.184,
+   "baseline": 0.172,
+   "diagnostico": "underfitting forte (perto do baseline)"
+  },
+  "cat": {
+   "train_acc": 0.656,
+   "val_acc": 0.54,
+   "val_f1": 0.394,
+   "baseline": 0.268,
+   "diagnostico": "overfitting (gap treino−val 0.12)"
+  }
+ },
+ "w32_f50": {
+  "width": 32,
+  "params": 289679,
+  "frac": 0.5,
+  "n_treino": 1097,
+  "best_ep": 17,
+  "critic": {
+   "train_acc": 0.448,
+   "val_acc": 0.437,
+   "val_f1": 0.398,
+   "baseline": 0.172,
+   "diagnostico": "underfitting (treino 0.45, gap 0.01)"
+  },
+  "cat": {
+   "train_acc": 0.922,
+   "val_acc": 0.757,
+   "val_f1": 0.769,
+   "baseline": 0.268,
+   "diagnostico": "overfitting (gap treino−val 0.17)"
+  }
+ }
+}
