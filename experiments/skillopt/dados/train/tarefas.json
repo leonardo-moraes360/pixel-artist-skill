@@ -1,0 +1,240 @@
+[
+ {
+  "id": "t01",
+  "task_type": "cena",
+  "pedido": "Usando a skill pixel-artist quero que desenhe para mim: um cavaleiro com armadura; ele está sentado, escorado em uma árvore em segundo plano; em primeiro plano um campo florido colorido com grama cor de esmeralda; em último plano um caminho que se estende até uma vila no pé de uma colina; no topo da colina um castelo medieval fortificado.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "t02",
+  "task_type": "sprite",
+  "pedido": "Desenhe um guerreiro anão de frente, idle, estilo realista, para um RPG top-down.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    80
+   ],
+   "h": [
+    24,
+    96
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "t03",
+  "task_type": "animal",
+  "pedido": "Desenhe um lobo cinzento de perfil, parado, em pixel art realista para um jogo de plataforma.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    24,
+    120
+   ],
+   "h": [
+    16,
+    96
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "t04",
+  "task_type": "cena",
+  "pedido": "Desenhe uma cena de praia ao pôr do sol com coqueiros em primeiro plano, mar no meio e ilhas ao longe.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "t05",
+  "task_type": "tile",
+  "pedido": "Desenhe um tile de grama de 32x32 que repita sem emenda, para um jogo top-down.",
+  "restricoes": {
+   "tipo": "tile",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "t06",
+  "task_type": "antropomorfico",
+  "pedido": "Desenhe uma raposa antropomórfica aventureira em estilo chibi, de frente, com mochila e espada curta.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    24,
+    128
+   ],
+   "h": [
+    32,
+    160
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "t07",
+  "task_type": "sprite",
+  "pedido": "Desenhe uma maga com cajado em estilo chibi, vista 3/4, para um RPG.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    96
+   ],
+   "h": [
+    24,
+    128
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "t08",
+  "task_type": "prop",
+  "pedido": "Desenhe um baú de tesouro de madeira com ferragens douradas, aberto, mostrando moedas.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 32
+  }
+ },
+ {
+  "id": "t09",
+  "task_type": "cena",
+  "pedido": "Desenhe o interior de uma taverna medieval à luz de velas, com balcão em primeiro plano e lareira ao fundo.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "t10",
+  "task_type": "animal",
+  "pedido": "Desenhe um cavalo marrom de perfil, em pé, em pixel art realista de resolução alta.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    64,
+    200
+   ],
+   "h": [
+    48,
+    160
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "t11",
+  "task_type": "cena",
+  "pedido": "Desenhe uma floresta de pinheiros na neve com montanhas ao fundo e um lago congelado no meio.",
+  "restricoes": {
+   "tipo": "cena",
+   "w": [
+    200,
+    400
+   ],
+   "h": [
+    112,
+    240
+   ],
+   "max_cores": 64
+  }
+ },
+ {
+  "id": "t12",
+  "task_type": "antropomorfico",
+  "pedido": "Desenhe um homem-lagarto guerreiro com lança, de perfil, estilo realista.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    24,
+    120
+   ],
+   "h": [
+    32,
+    140
+   ],
+   "max_cores": 48
+  }
+ },
+ {
+  "id": "t13",
+  "task_type": "prop",
+  "pedido": "Desenhe uma poção de cura vermelha em frasco de vidro com rolha.",
+  "restricoes": {
+   "tipo": "sprite",
+   "w": [
+    8,
+    48
+   ],
+   "h": [
+    12,
+    64
+   ],
+   "max_cores": 24
+  }
+ },
+ {
+  "id": "t14",
+  "task_type": "tile",
+  "pedido": "Desenhe um tile de parede de pedra de masmorra de 32x32, repetível.",
+  "restricoes": {
+   "tipo": "tile",
+   "w": [
+    16,
+    64
+   ],
+   "h": [
+    16,
+    64
+   ],
+   "max_cores": 24
+  }
+ }
+]

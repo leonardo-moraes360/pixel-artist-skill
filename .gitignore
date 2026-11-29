@@ -12,3 +12,5 @@ pixely/.venv/
 pixely/runs_v2/
 experiments/raposa/ml/shading_model_tonemap.npz
 geracoes/
+experiments/skillopt/skill_inicial.md
+experiments/skillopt/.env.skillopt
