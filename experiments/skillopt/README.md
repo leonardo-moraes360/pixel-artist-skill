@@ -7,10 +7,12 @@ automaticamente — as edições viram proposta em `docs/propostas/`.
 
 ## Como funciona
 
-1. Cada tarefa (`dados/{train,val,test}/tarefas.json`, 14/8/8) é um pedido de pixel art: sprite, animal, antropomórfico,
-   prop, tile ou cena (inclui o pedido do cavaleiro).
+1. Cada tarefa (`dados/{train,val,test}/tarefas.json`, 20/20/20, com 3–5 de cada tipo por split) é um pedido de pixel art:
+   sprite, animal, antropomórfico, prop, tile ou cena (inclui o pedido do cavaleiro).
 2. O alvo recebe a skill como system prompt e responde com a linha de parâmetros + um script Python que salva `saida.png`.
-3. O script roda **isolado** (`bwrap`: sem rede, só a pasta de trabalho e o Python visíveis, 90 s, 4 GB).
+3. O script roda **isolado** (`bwrap`: sem rede, só a pasta de trabalho e o Python visíveis, 90 s, 4 GB). Se quebrar, o
+   alvo recebe as últimas linhas do erro do Python e devolve o script inteiro corrigido, como no uso real
+   (`PIXELART_CORRECOES`, padrão 1); cada correção usada multiplica a nota por `PIXELART_PENALIDADE_CORRECAO` (0,9).
 4. `pixelart/pontuar.py` dá a nota (0..1) com:
 
 | componente | peso | o que mede |
@@ -67,9 +69,25 @@ Evidência moderada (diferença ≈ 2,3× o erro com n = 3). Comparação visual
 A skill otimizada está em `skill_otimizada_r4.md`; a revisão das edições está em
 `docs/propostas/2026-11-29-skillopt-inkling.md`.
 
+## Ruído e correção (`resultados_v03/`)
+
+Antes do ajuste, ~30% dos scripts quebravam e cada quebra valia 0: a mesma skill variava até 0,2 entre repetições, e o ganho
+da r4 não se repetiu numa segunda medição (0,690 → 0,485 com a mesma skill; `v020_v030_r4_teste_antes_da_correcao.json`).
+Com a rodada de correção e 20 tarefas por split (`v020_x_v030_teste.json`, 3 repetições):
+
+| skill | médias | média ± desvio | sem imagem após correção (de 20) | correções usadas |
+|---|---|---|---|---|
+| 0.2.0 | 0,741 / 0,737 / 0,760 | 0,746 ± 0,012 | 1 / 1 / 1 | 4 / 7 / 4 |
+| 0.3.0 | 0,793 / 0,751 / 0,755 | 0,766 ± 0,023 | 0 / 1 / 2 | 9 / 6 / 7 |
+
+- O desvio entre repetições caiu de 0,05–0,22 para 0,01–0,02: o benchmark agora separa ganhos de ~0,05.
+- 0.3.0 × 0.2.0: +0,020 pareado por tarefa (vence em 13 de 20), não significativo (t = 0,58). Por componente, as regras da
+  0.3.0 fizeram o que miravam: fundo certo 0,70 → 0,93, formato 0,78 → 0,86, perspectiva atmosférica 0,26 → 0,34.
+- Por tipo, a 0.3.0 perde em tile (0,93 → 0,85) e animal (0,56 → 0,51).
+
 ## Limitações
 
 - A nota mede higiene de pixel art, "parece pixel art" (pixely) e perspectiva atmosférica; não mede gosto (ver os votos do
-  cavaleiro em `experiments/cavaleiro/`).
+  cavaleiro em `experiments/cavaleiro/`) nem diversidade (`experiments/cavaleiro/diversidade.py` mede, fora do benchmark).
 - O otimizador aprende os critérios da nota: regras numéricas que aparecem na skill otimizada vieram da própria nota.
-- 8 tarefas por split: poucas para separar ganhos pequenos do ruído.
+- O "limpo" do pixely nos sprites fica em 0,20–0,25 e não separa versões da skill.

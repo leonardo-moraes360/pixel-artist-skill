@@ -6,6 +6,10 @@ Variáveis de ambiente:
   PIXELART_PY        Python com numpy/scipy/Pillow para rodar o script gerado (padrão: venv do pixely)
   PIXELART_SCORE_PY  Python que roda pontuar.py (precisa de torch para o pixely; padrão: o mesmo)
   PIXELART_TIMEOUT   segundos para o script gerado (padrão 90)
+  PIXELART_CORRECOES rodadas de correção quando o script quebra: o modelo recebe o erro do Python e devolve o script
+                     inteiro corrigido, como no uso real (padrão 1; 0 = nota só da primeira tentativa)
+  PIXELART_PENALIDADE_CORRECAO fator aplicado à nota por correção usada (padrão 0,9: robustez ainda conta, mas a nota
+                     passa a medir principalmente a arte)
 """
 from __future__ import annotations
 
@@ -13,7 +17,7 @@ import json, os, re, subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from skillopt.model import chat_target
+from skillopt.model import chat_target_messages
 from skillopt.envs.task_output import confined_task_output_dir
 
 AQUI = Path(__file__).resolve().parent
@@ -23,6 +27,8 @@ SCORE_PY = os.environ.get('PIXELART_SCORE_PY', PY)
 TIMEOUT = int(os.environ.get('PIXELART_TIMEOUT', '90'))
 UV_PY = Path.home() / '.local' / 'share' / 'uv' / 'python'
 LIMITE_RESPOSTA = int(os.environ.get('PIXELART_LIMITE_RESPOSTA', '6000'))   # caracteres da resposta mantidos para a reflexão
+CORRECOES = int(os.environ.get('PIXELART_CORRECOES', '1'))
+PENALIDADE = float(os.environ.get('PIXELART_PENALIDADE_CORRECAO', '0.9'))
 PESO_PARAMETROS = 0.5   # mesmo peso de pontuar.PESOS['parametros']
 
 REGRAS = """
@@ -45,6 +51,7 @@ def _tem_parametros(texto: str) -> bool:
 
 def _executar(codigo: str, pasta: Path) -> tuple[bool, str]:
     pasta.mkdir(parents=True, exist_ok=True)
+    (pasta / 'saida.png').unlink(missing_ok=True)
     (pasta / 'gerar.py').write_text(codigo, encoding='utf-8')
     venv = Path(PY).parents[1]
     cmd = ['prlimit', '--as=4294967296', '--',
@@ -58,7 +65,7 @@ def _executar(codigo: str, pasta: Path) -> tuple[bool, str]:
         return False, f'script passou de {TIMEOUT} s'
     if not (pasta / 'saida.png').exists():
         err = (p.stderr or p.stdout or '').strip().splitlines()
-        return False, 'script não gerou saida.png' + (': ' + err[-1][:300] if err else '')
+        return False, 'script não gerou saida.png' + (':\n' + '\n'.join(err[-25:])[-2500:] if err else ' (sem mensagem de erro)')
     return True, ''
 
 def _pontuar(png: Path, tarefa: dict, pasta: Path) -> dict:
@@ -70,41 +77,58 @@ def _pontuar(png: Path, tarefa: dict, pasta: Path) -> dict:
         return {'comp': {}, 'pesos': {}, 'falhas': ['erro na avaliação: ' + (p.stderr.strip().splitlines() or [''])[-1][:200]]}
     return json.loads(p.stdout)
 
+def _cortar(t: str) -> str:
+    t = t or ''
+    return t if len(t) <= LIMITE_RESPOSTA else t[:LIMITE_RESPOSTA] + f'\n[... {len(t) - LIMITE_RESPOSTA} caracteres cortados]'
+
 def _rollout_one(item: dict, skill: str, out_root: Path, max_tokens: int) -> dict:
     user = item['pedido'] + REGRAS.format(t=TIMEOUT)
-    resposta, _ = chat_target(system=skill, user=user, max_completion_tokens=max_tokens)
-    pasta = confined_task_output_dir(str(out_root), str(item['id']), map_unsafe=True)   # já é <out_root>/predictions/<id>
-    pasta = Path(pasta); pasta.mkdir(parents=True, exist_ok=True)
-    codigo = _codigo(resposta)
-    params = _tem_parametros(resposta)
+    pasta = Path(confined_task_output_dir(str(out_root), str(item['id']), map_unsafe=True))   # <out_root>/predictions/<id>
+    pasta.mkdir(parents=True, exist_ok=True)
+    msgs = [{'role': 'system', 'content': skill}, {'role': 'user', 'content': user}]
+    conversa = [{'role': 'user', 'content': user}]      # a skill não entra na conversa salva (o otimizador já a recebe)
+    respostas, erros_exec, ok, codigo = [], [], False, None
+    for tentativa in range(CORRECOES + 1):
+        resposta, _ = chat_target_messages(msgs, max_completion_tokens=max_tokens)
+        resposta = resposta if isinstance(resposta, str) else str(resposta or '')
+        respostas.append(resposta); conversa.append({'role': 'assistant', 'content': _cortar(resposta)})
+        codigo = _codigo(resposta)
+        if codigo is None:
+            erro = 'resposta sem bloco de código Python'
+        else:
+            ok, erro = _executar(codigo, pasta / 'exec')
+        if ok: break
+        erros_exec.append(erro.splitlines()[0] if erro else '')
+        if tentativa < CORRECOES:
+            pedido_corr = (f'O script falhou ao rodar no ambiente isolado:\n{erro}\n\nCorrija e responda de novo com a linha de '
+                           'parâmetros e o script INTEIRO corrigido num único bloco ```python.')
+            msgs += [{'role': 'assistant', 'content': resposta}, {'role': 'user', 'content': pedido_corr}]
+            conversa.append({'role': 'user', 'content': pedido_corr})
+    params = _tem_parametros(respostas[0]) or _tem_parametros(respostas[-1])
+    correcoes = len(respostas) - 1
     falhas, comp = [], {}
     if not params: falhas.append('faltou a linha de parâmetros resolvidos antes do código')
-    if codigo is None:
-        falhas.append('resposta sem bloco de código Python'); ok = False
-    else:
-        ok, erro = _executar(codigo, pasta / 'exec')
-        if not ok: falhas.append(erro)
+    if correcoes: falhas.append(f'o script precisou de {correcoes} correção(ões): ' + ' | '.join(erros_exec)[:300])
     if ok:
         av = _pontuar(pasta / 'exec' / 'saida.png', item['restricoes'], pasta)
         comp = {k: v for k, v in av.get('comp', {}).items() if isinstance(v, float)}
         falhas += av.get('falhas', [])
         comp['parametros'] = 1.0 if params else 0.0
         pesos = dict(av.get('pesos', {})); pesos['parametros'] = PESO_PARAMETROS
-        soft = sum(comp[k] * pesos[k] for k in comp) / sum(pesos[k] for k in comp)
+        soft = sum(comp[k] * pesos[k] for k in comp) / sum(pesos[k] for k in comp) * (PENALIDADE ** correcoes)
     else:
+        falhas.append('nenhuma tentativa gerou saida.png')
         soft = 0.0
     soft = round(float(soft), 4)
     hard = int(soft >= 0.75)
     avaliacao = (f"Avaliação automática: nota {soft:.2f} (aprovado se ≥ 0,75). Componentes: "
                  + ', '.join(f'{k}={v:.2f}' for k, v in comp.items()) + '. Falhas: ' + ('; '.join(falhas) or 'nenhuma') + '.')
-    # a skill não entra na conversa salva: o otimizador já recebe a skill à parte e o contexto do modelo local é curto
-    resp = resposta or ''
-    if len(resp) > LIMITE_RESPOSTA: resp = resp[:LIMITE_RESPOSTA] + f'\n[... {len(resposta) - LIMITE_RESPOSTA} caracteres cortados]'
-    conversa = [{'role': 'user', 'content': user}, {'role': 'assistant', 'content': resp}, {'role': 'user', 'content': avaliacao}]
+    conversa.append({'role': 'user', 'content': avaliacao})
     (pasta / 'conversation.json').write_text(json.dumps(conversa, ensure_ascii=False, indent=1), encoding='utf-8')
-    return {'id': str(item['id']), 'hard': hard, 'soft': soft, 'predicted_answer': (resposta or '')[-4000:],
+    return {'id': str(item['id']), 'hard': hard, 'soft': soft, 'predicted_answer': respostas[-1][-4000:],
             'task_description': item['pedido'], 'question': item['pedido'], 'task_type': item.get('task_type', 'pixelart'),
-            'fail_reason': '; '.join(falhas), 'componentes': comp, 'target_user_prompt': user, 'n_turns': 1}
+            'fail_reason': '; '.join(falhas), 'componentes': comp, 'correcoes': correcoes, 'gerou': ok,
+            'target_user_prompt': user, 'n_turns': len(respostas)}
 
 def run_batch(*, items: list[dict], skill_content: str, out_root: str, workers: int = 2,
               max_completion_tokens: int = 24000) -> list[dict]:
