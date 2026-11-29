@@ -1,6 +1,6 @@
-# Proposta (pendente de aprovação): continuidade entre planos, transição suave e pose
+# Proposta (aprovada e aplicada): continuidade entre planos, transição suave e pose
 
-**Status:** não aplicada ao `SKILL.md`. Aguarda aprovação do dono.
+**Status:** aprovada e aplicada ao `SKILL.md` (plugin 0.5.0) em 2026-11-29; perfil de profundidade em `tools/planos.py --perfil`.
 **Origem:** lote do cavaleiro com criatividade alta (skill 0.4.0, `experiments/cavaleiro_criativo/`). O dono aprovou g01,
 g03 (vegetação), g04, g05 (vegetação) e g09, e apontou três problemas no conjunto:
 1. os planos de trás ficam simples demais, sem detalhes de continuidade e integração entre os planos;
