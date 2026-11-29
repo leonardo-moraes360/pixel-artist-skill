@@ -7,7 +7,7 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from pixely.corrupt import DEFEITOS
-CATS = ['personagem', 'npc_monstro', 'prop', 'tile', 'efeito', 'ui', 'retrato', 'cenario']
+CATS_V01 = ['personagem', 'npc_monstro', 'prop', 'tile', 'efeito', 'ui', 'retrato', 'cenario']
 
 def diag(train_acc, val_acc, base):
     gap = train_acc - val_acc
@@ -23,13 +23,19 @@ def main(d):
     out = {}
     for r, res in runs.items():
         b = res['baseline_majoritaria']
-        out[r] = {'width': res['width'], 'params': res['params'], 'frac': res['frac'], 'n_treino': res['n_treino'], 'best_ep': res['best_ep'],
+        out[r] = {'width': res['width'], 'depth': res.get('depth', 3), 'critic_input': f"{res.get('critic_input', 'patch')}{res.get('critic_canvas', '') if res.get('critic_input') == 'whole' else ''}",
+                  'params': res['params'], 'frac': res['frac'], 'n_treino': res['n_treino'], 'best_ep_critic': res.get('best_ep_critic', res['best_ep']), 'best_ep_cat': res.get('best_ep_cat', res['best_ep']),
                   'critic': {'train_acc': round(res['train_critic']['acc'], 3), 'val_acc': round(res['val_critic']['acc'], 3), 'val_f1': round(res['val_critic']['macro_f1'], 3),
                              'baseline': round(b['critic_acc'], 3), 'diagnostico': diag(res['train_critic']['acc'], res['val_critic']['acc'], b['critic_acc'])},
                   'cat': {'train_acc': round(res['train_cat']['acc'], 3), 'val_acc': round(res['val_cat']['acc'], 3), 'val_f1': round(res['val_cat']['macro_f1'], 3),
                           'baseline': round(b['cat_acc'], 3), 'diagnostico': diag(res['train_cat']['acc'], res['val_cat']['acc'], b['cat_acc'])}}
-        for k in ('test_critic', 'test_cat'):
-            if k in res: out[r][k] = {'acc': round(res[k]['acc'], 3), 'macro_f1': round(res[k]['macro_f1'], 3), 'f1_por_classe': res[k]['f1']}
+        if res.get('val_modo'):
+            out[r]['modo'] = {'train_acc': round(res['train_modo']['acc'], 3), 'val_acc': round(res['val_modo']['acc'], 3), 'val_f1': round(res['val_modo']['macro_f1'], 3),
+                              'baseline': round(b.get('modo_acc', 0), 3), 'diagnostico': diag(res['train_modo']['acc'], res['val_modo']['acc'], b.get('modo_acc', 0))}
+        out[r]['val_f1_critic_por_classe'] = dict(zip(DEFEITOS, res['val_critic']['f1']))
+        out[r]['val_f1_cat_por_classe'] = dict(zip(res.get('categorias', CATS_V01), res['val_cat']['f1']))
+        for k in ('test_critic', 'test_cat', 'test_modo'):
+            if res.get(k): out[r][k] = {'acc': round(res[k]['acc'], 3), 'macro_f1': round(res[k]['macro_f1'], 3), 'f1_por_classe': res[k]['f1']}
     json.dump(out, open(os.path.join(d, 'relatorio.json'), 'w'), ensure_ascii=False, indent=1)
     fig, ax = plt.subplots(2, 3, figsize=(17, 9.5))
     for r, h in hists.items():
@@ -44,15 +50,16 @@ def main(d):
     for key, mk in (('critic', 'o'), ('cat', 's')):
         ax[0, 2].plot([out[r]['params'] for r in cap], [out[r][key]['train_acc'] for r in cap], mk + '--', label=f'{key} treino')
         ax[0, 2].plot([out[r]['params'] for r in cap], [out[r][key]['val_acc'] for r in cap], mk + '-', label=f'{key} val')
-    ax[0, 2].set_xscale('log'); ax[0, 2].set_title('Capacidade (largura 16/32/64)'); ax[0, 2].set_xlabel('parâmetros'); ax[0, 2].legend(fontsize=7); ax[0, 2].grid(alpha=.3)
-    lc = sorted([r for r in out if out[r]['width'] == 32], key=lambda r: out[r]['frac'])
+    ax[0, 2].set_xscale('log'); ax[0, 2].set_title('Capacidade (parâmetros)'); ax[0, 2].set_xlabel('parâmetros'); ax[0, 2].legend(fontsize=7); ax[0, 2].grid(alpha=.3)
+    wref = max((out[r]['width'] for r in out if out[r]['frac'] < 1.0), default=32)
+    lc = sorted([r for r in out if out[r]['width'] == wref and out[r]['critic_input'] == min((out[q]['critic_input'] for q in out if out[q]['frac'] < 1.0), default=out[r]['critic_input'])], key=lambda r: out[r]['frac'])
     for key, mk in (('critic', 'o'), ('cat', 's')):
         ax[1, 0].plot([out[r]['n_treino'] for r in lc], [out[r][key]['train_acc'] for r in lc], mk + '--', label=f'{key} treino')
         ax[1, 0].plot([out[r]['n_treino'] for r in lc], [out[r][key]['val_acc'] for r in lc], mk + '-', label=f'{key} val')
-    ax[1, 0].set_title('Curva de aprendizado (largura 32)'); ax[1, 0].set_xlabel('sprites de treino'); ax[1, 0].legend(fontsize=7); ax[1, 0].grid(alpha=.3)
+    ax[1, 0].set_title(f'Curva de aprendizado (largura {wref})'); ax[1, 0].set_xlabel('sprites de treino'); ax[1, 0].legend(fontsize=7); ax[1, 0].grid(alpha=.3)
     best = max(out, key=lambda r: out[r]['critic']['val_acc'] + out[r]['cat']['val_acc'] if out[r]['frac'] == 1.0 else -1)
     res = runs[best]
-    for a, key, labels in ((ax[1, 1], 'test_critic' if 'test_critic' in res else 'val_critic', DEFEITOS), (ax[1, 2], 'test_cat' if 'test_cat' in res else 'val_cat', CATS)):
+    for a, key, labels in ((ax[1, 1], 'test_critic' if res.get('test_critic') else 'val_critic', DEFEITOS), (ax[1, 2], 'test_cat' if res.get('test_cat') else 'val_cat', res.get('categorias', CATS_V01))):
         cm = np.array(res[key]['cm'], float); cm = cm / np.maximum(cm.sum(1, keepdims=True), 1)
         a.imshow(cm, cmap='Blues', vmin=0, vmax=1)
         a.set_xticks(range(len(labels))); a.set_xticklabels(labels, rotation=45, ha='right', fontsize=7)
