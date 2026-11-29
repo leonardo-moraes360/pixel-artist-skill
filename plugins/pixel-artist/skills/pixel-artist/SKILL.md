@@ -7,7 +7,7 @@ description: "Use ao criar ou revisar pixel art de jogos (personagens, NPCs, til
 
 ## 1. Parâmetros do pedido
 
-Todo pedido é resolvido em cinco parâmetros. Use o que o usuário disse; o que faltar vem do guia de estilo do projeto; se nem ele definir, use o padrão marcado (*) e declare a suposição.
+Todo pedido é resolvido nos parâmetros abaixo. Use o que o usuário disse; o que faltar vem do guia de estilo do projeto; se nem ele definir, use o padrão marcado (*) e declare a suposição — exceto o que a `criatividade` manda explorar.
 
 | Parâmetro | Valores |
 | --- | --- |
@@ -15,10 +15,11 @@ Todo pedido é resolvido em cinco parâmetros. Use o que o usuário disse; o que
 | Detalhamento | `baixo`, `médio`*, `alto`, `complexo` |
 | Resolução | `baixa`, `média`*, `alta` |
 | Tipo | `2D`*, `2.5D`, `cena` (ilustração com vários planos) |
+| Criatividade | `baixa`* (assets de jogo), `média`, `alta` (padrão para `tipo=cena`) |
 | Ferramenta | Aseprite (base de ossos) |
 
 Antes de produzir, publique a linha de parâmetros resolvidos, por exemplo:
-`modo=realista · detalhe=alto · res=alta (96 px) · tipo=2D top-down · paleta=projeto (24 cores)`.
+`modo=realista · detalhe=alto · res=alta (96 px) · tipo=2D top-down · paleta=projeto (24 cores) · criatividade=baixa`.
 
 ### Modo (proporção em cabeças)
 
@@ -59,6 +60,14 @@ Nem toda combinação cabe em pixels. Se o pedido for incompatível, avise e pro
 - **2.5D**: identifique qual é. Isométrico usa linhas 2:1 (2 px horizontais por 1 vertical) e 8 direções. Billboard em engine 3D alinha pixels por unidade e a altura do billboard ao tile. Em ambos, mantenha o ponto de pivô nos pés.
 - **cena**: pedido de ilustração composta (vários planos, cenário, personagem como parte da composição). Padrão `detalhe=alto`; a resolução é a da cena (ex.: 320×180 ou 256×144), não a altura do personagem; declare na linha de parâmetros `tipo=cena (N planos)` e siga a seção Cena da §6.
 
+### Criatividade
+
+Os padrões da skill dão consistência e, sozinhos, levam sempre à mesma solução (10 gerações independentes de uma cena saíram com a mesma composição). A `criatividade` diz o que o pedido deixou em aberto deve ser **explorado** em vez de preenchido pelo padrão:
+- `baixa` (padrão para sprites, tiles, props, UI e qualquer asset de jogo): padrões e guia de estilo decidem o que faltou.
+- `média`: explora composição e detalhe narrativo; luz e paleta seguem o padrão.
+- `alta` (padrão para `tipo=cena` e ilustração): explora composição, ponto de vista, momento e luz, clima de paleta, escala e detalhe narrativo, e quebra padrões conscientemente (§6).
+- Nunca varia: o que o usuário pediu explicitamente, o guia de estilo (paleta mestre, tile, resolução, luz do jogo) e a consistência com os assets existentes. Declare na linha de parâmetros o que foi variado.
+
 ## 2. Antes de desenhar
 
 1. Leia o guia de estilo do projeto (ex.: `docs/arte/GUIA_DE_ESTILO.md`, `DESIGN.md`) e as referências anexadas. A referência do usuário prevalece sobre padrões anteriores.
@@ -67,6 +76,11 @@ Nem toda combinação cabe em pixels. Se o pedido for incompatível, avise e pro
 4. Se não houver guia, proponha um (tile, paleta, modo, resolução, luz) e peça aprovação antes de produzir em escala.
 5. Paleta mestre: todas as cores do projeto saem de uma única paleta, definida e testada num esboço antes da arte final; nunca escolha cor a olho, nem tons ligeiramente diferentes para o mesmo material em sprites diferentes. Faixas de referência: 4–8 cores (retrô restrito), 16 (retrô equilibrado), 32–64 (moderno coeso); acima de ~128 a arte deixa de se comportar como pixel art. Quantize tudo à paleta antes de salvar: gradientes, luz e textura podem ser calculados em float, mas a imagem final contém só cores da paleta mestre; confira por código o número de cores distintas do PNG. Cores a meio caminho entre tons da rampa viram ruído de paleta.
 6. Compare a escala com um sprite de referência do projeto (normalmente o protagonista) para manter proporções coerentes entre personagens, props e tiles.
+7. Com `criatividade` `média` ou `alta`, **divirja antes de convergir**:
+   1. Escreva de 3 a 5 **roteiros de cena** curtos que montam e descrevem a cena a partir do pedido, cada um fixando enquadramento, ponto de vista, momento e luz, clima de paleta, escala do personagem, um padrão a quebrar (§6) e **um detalhe que conte uma história**. Varie o roteiro, não só a imagem: cada roteiro vira o prompt da arte daquela variante (pedido original + roteiro). `tools/roteiro.py` sorteia roteiros afastados entre si e monta os prompts; trave com `--fixar` o que o pedido ou o guia já definiram.
+   2. **Detalhe narrativo:** um elemento concreto, específico do pedido, que conte o que aconteceu antes ou depois do instante desenhado; lê no tamanho nativo e não compete com o ponto focal. Categorias para variar: marca do tempo (o elmo virando ninho de pássaro), natureza tomando conta (flores enroscadas na espada), companheiro inesperado (um corvo no ombro), rastro de ação recente (escudo amassado, flecha cravada no tronco), objeto pessoal (uma carta no colo), contraste de escala (uma joaninha na manopla), elemento em movimento (pétalas levadas pelo vento).
+   3. Desenhe uma **miniatura** de cada roteiro: só silhueta e 3–4 valores, pequena (ex.: 48×27 para uma cena 16:9).
+   4. Escolha por critérios declarados — silhueta legível, ponto focal claro, leitura em cinza e distância da solução óbvia — ou, com o usuário presente, mostre as miniaturas lado a lado e deixe-o escolher ou combinar. Só então siga a §6.
 
 ## 3. Anatomia: cânone de 7,5 cabeças
 
@@ -110,7 +124,7 @@ Quando o usuário passar uma referência, extraia as features generalizáveis e 
 - **Silhueta e forma**: formas dominantes, exageros de estilo.
 - **Animação** (se houver): número de frames, timing, squash/stretch.
 
-Separe na ficha o que é **generalizável** (paleta, regras de luz, proporção, técnicas) do que é **específico** da obra (personagem, logotipo, design reconhecível). Reaproveite o generalizável; não reproduza personagens, mascotes ou artes protegidos de terceiros.
+Separe na ficha o que é **generalizável** (paleta, regras de luz, proporção, técnicas) do que é **específico** da obra (personagem, logotipo, design reconhecível). Reaproveite o generalizável; não reproduza personagens, mascotes ou artes protegidos de terceiros. Originalidade é recombinar princípios (paleta, luz, técnica), não composição e personagem: confira que o resultado não é quase-cópia da referência (distância de dHash e da silhueta em baixa resolução contra as referências usadas).
 
 Referência não é dado: imagem apenas visível (Pinterest, repostagens, buscas de imagem) pode orientar o estilo, mas não vira dataset, ajuste de modelo nem asset distribuído. Para dataset, só fontes com licença por item (CC0, CC BY, CC BY-SA, OGA-BY, GPL), com autoria e licença registradas por item; licenças NC e ND ficam de fora.
 
@@ -136,6 +150,8 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 3. Cores base chapadas.
 4. Sombras, depois highlights, depois tons intermediários.
 5. AA manual, textura, brilhos especulares e limpeza (doubles, órfãos).
+
+**Padrões a questionar** (com `criatividade=alta`, quebre pelo menos dois de forma consciente e declare quais, desde que o guia de estilo não os fixe): luz do alto à esquerda; perfil virado para a direita; objeto centralizado; horizonte no meio; árvore ou massa principal emoldurando a lateral esquerda; caminho entrando pela borda de baixo. A quebra serve à composição; não é aleatória.
 
 **Linhas e curvas**
 - Linhas de 1 px sem "doubles" (pixels redundantes em L que engrossam o traço); espessura constante em toda a peça.
@@ -202,7 +218,7 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 ## 8. Fluxo de cada rodada
 
 1. Publique os parâmetros resolvidos e, se houver referência, a ficha de referência.
-2. Valide uma vista (frente, idle) com a camada `bones` visível antes do set inteiro.
+2. Valide uma vista (frente, idle) com a camada `bones` visível antes do set inteiro. Em cena com `criatividade` `média` ou `alta`, mostre antes os roteiros e as miniaturas (§2, item 7).
 3. Verifique a proporção por código ou overlay: marque os marcos do cânone sobre o sprite e confira desvios de mais de 1 px. Ao replicar uma referência, compare também por região (cabeça, tronco, pernas, acessórios) com erro de cor após redução 4× e ataque a pior região a cada rodada; meça também as regiões vizinhas e a peça inteira antes e depois, porque num sombreamento que conserva a proporção de tons o defeito costuma migrar em vez de sumir. IoU de silhueta sozinho não mede a melhora interna. Textura fora de fase engana a métrica por pixel: confirme a textura visualmente ou por histograma local.
 4. Rode os checks automáticos e mostre o painel cor / silhueta preta / escala de cinza:
    - silhueta: 0 px transparentes cercados pela silhueta (buracos);
@@ -239,6 +255,7 @@ Quando houver Python (numpy, scipy, Pillow), meça com as ferramentas em `tools/
 - `zoom.py` e `overlay.py`: ampliação lado a lado de uma região; borda de um material da referência sobre a gerada, com IoU e chamfer.
 - `disc.py`: discriminador de estilo da referência (patches 8×8, regressão logística).
 - `planos.py`: checks de cena (contraste, saturação e detalhe por plano; ponto focal × fundo).
+- `roteiro.py`: roteiros de cena afastados entre si, com detalhe narrativo, e o prompt de arte de cada variante.
 - pixely: crítico de defeitos (flat, pillow, bandas, chuvisco, contorno preto, reamostrado) treinado em ~15,8 mil sprites, distribuído na Release `pixely-v0.2` do repositório da skill. Confira o SHA256 antes de usar.
 - As caixas das ferramentas são relativas ao recorte (padrão: caixa da silhueta da referência); confira a origem que cada script imprime.
 

@@ -1,11 +1,11 @@
-# Proposta (pendente de aprovação): criatividade e originalidade
+# Proposta (aprovada e aplicada): criatividade e originalidade
 
-**Status:** não aplicada ao `SKILL.md`. Aguarda aprovação do dono.
+**Status:** aprovada e aplicada ao `SKILL.md` (plugin 0.4.0) em 2026-11-29; `roteiro.py` movido para `tools/`. O item 36 (diversidade no benchmark) é do benchmark, não da skill.
 **Origem:** lote do cavaleiro (`experiments/cavaleiro/`): 10 gerações independentes do mesmo pedido convergiram para quase a
 mesma imagem — árvore à esquerda, castelo no alto à direita, caminho saindo da borda de baixo, cavaleiro de perfil olhando
 para a direita, luz do alto à esquerda. A causa é a própria skill: "o que faltar vem dos padrões (*) e declare a suposição".
 Isso é o certo para consistência de assets de jogo e mata a originalidade de uma ilustração.
-**Ferramenta de apoio (experimental):** `experiments/criatividade/roteiro.py`.
+**Ferramenta de apoio:** `plugins/pixel-artist/skills/pixel-artist/tools/roteiro.py`.
 
 ## 31. Parâmetro `criatividade` (§1)
 Novo parâmetro do pedido: `criatividade = baixa | média | alta`.
