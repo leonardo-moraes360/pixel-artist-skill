@@ -1,0 +1,147 @@
+# Publica o modelo pixely como artefato do workflow e, por tag ou pedido explícito, como asset de Release.
+#
+# - Tag `pixely-v0.2` (git tag pixely-v0.2 && git push origin pixely-v0.2): empacota runs/v02 e cria a Release.
+# - Manual (Actions > Publicar pixely > Run workflow): escolhe o run e a versão; publica Release só se marcado.
+#
+# O pacote (pixely/pixely/export.py) carrega os checkpoints e roda uma inferência de fumaça antes de empacotar.
+name: Publicar pixely
+
+on:
+  push:
+    tags: ['pixely-v*']
+  workflow_dispatch:
+    inputs:
+      run:
+        description: 'Pasta do run, relativa a pixely/ (ex.: runs/v02)'
+        required: true
+        default: 'runs/v02'
+      versao:
+        description: 'Versão do pacote (ex.: v0.2)'
+        required: true
+        default: 'v0.2'
+      release:
+        description: 'Também criar/atualizar a Release pixely-<versao>'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-pixely-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  empacotar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      versao: ${{ steps.cfg.outputs.versao }}
+    defaults:
+      run:
+        working-directory: pixely
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configuração
+        id: cfg
+        env:
+          EVENTO: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          IN_RUN: ${{ inputs.run }}
+          IN_VERSAO: ${{ inputs.versao }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENTO" = "push" ]; then
+            versao="${REF_NAME#pixely-}"
+            run="runs/${versao//./}"          # pixely-v0.2 -> runs/v02
+          else
+            versao="$IN_VERSAO"; run="$IN_RUN"
+          fi
+          [[ "$versao" =~ ^v[0-9]+(\.[0-9]+)*$ ]] || { echo "versão inválida: $versao"; exit 1; }
+          [[ "$run" =~ ^runs/[A-Za-z0-9._-]+$ ]] || { echo "run inválido: $run"; exit 1; }
+          [ -f "$run/best_critic.pt" ] && [ -f "$run/best_cat.pt" ] || { echo "faltam best_critic.pt/best_cat.pt em $run"; exit 1; }
+          echo "versao=$versao" >> "$GITHUB_OUTPUT"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Dependências (torch CPU)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'numpy>=1.26' 'scipy>=1.11' 'Pillow>=10'
+
+      - name: Empacotar e testar
+        env:
+          PIXELY_CPU: '1'
+          RUN_DIR: ${{ steps.cfg.outputs.run }}
+          VERSAO: ${{ steps.cfg.outputs.versao }}
+        run: python -I pixely/export.py "$RUN_DIR" dist --versao "$VERSAO"
+
+      - name: Notas da Release
+        env:
+          RUN_DIR: ${{ steps.cfg.outputs.run }}
+          VERSAO: ${{ steps.cfg.outputs.versao }}
+        run: |
+          python -I - <<'EOF'
+          import json, os
+          r = json.load(open(os.path.join(os.environ['RUN_DIR'], 'result.json')))
+          def m(k):
+              v = r.get(k)
+              return f"{v['acc']:.3f} / {v['macro_f1']:.3f}" if v else 'não avaliado'
+          txt = f"""Modelo pixely {os.environ['VERSAO']}: crítico de defeitos, categoria e modo para pixel art.
+
+          | tarefa (teste, avaliado uma vez) | acurácia / macro-F1 |
+          |---|---|
+          | crítico | {m('test_critic')} |
+          | categoria | {m('test_cat')} |
+          | modo | {m('test_modo')} |
+
+          Configuração: largura {r.get('width')}, profundidade {r.get('depth', 3)}, crítico `{r.get('critic_input', 'patch')}` {r.get('critic_canvas', '')}, dataset `{r.get('data')}`.
+          Uso, limitações e licenças dos dados de treino: `MODEL_CARD.md` e `LICENCAS.md` dentro do zip. Verifique o zip com o `.sha256`.
+          """
+          open('dist/NOTAS.md', 'w').write('\n'.join(l.strip() if l.startswith('          ') else l for l in txt.splitlines()) + '\n')
+          EOF
+          cat dist/NOTAS.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixely-${{ steps.cfg.outputs.versao }}
+          path: |
+            pixely/dist/pixely-${{ steps.cfg.outputs.versao }}.zip
+            pixely/dist/pixely-${{ steps.cfg.outputs.versao }}.zip.sha256
+            pixely/dist/NOTAS.md
+          retention-days: 30
+          if-no-files-found: error
+
+  release:
+    needs: empacotar
+    if: github.event_name == 'push' || inputs.release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pixely-${{ needs.empacotar.outputs.versao }}
+          path: dist
+
+      - name: Criar ou atualizar a Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSAO: ${{ needs.empacotar.outputs.versao }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          tag="pixely-$VERSAO"
+          files=("dist/pixely-$VERSAO.zip" "dist/pixely-$VERSAO.zip.sha256")
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --clobber
+          else
+            gh release create "$tag" "${files[@]}" --title "pixely $VERSAO" --notes-file dist/NOTAS.md --target "$SHA"
+          fi

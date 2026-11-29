@@ -1,0 +1,106 @@
+{
+ "d3_drop5": {
+  "width": 32,
+  "depth": 3,
+  "critic_input": "whole64",
+  "params": 290324,
+  "frac": 1.0,
+  "n_treino": 5648,
+  "best_ep_critic": 54,
+  "best_ep_cat": 48,
+  "critic": {
+   "train_acc": 0.817,
+   "val_acc": 0.78,
+   "val_f1": 0.774,
+   "baseline": 0.155,
+   "diagnostico": "ajuste adequado (gap 0.04)"
+  },
+  "cat": {
+   "train_acc": 0.961,
+   "val_acc": 0.743,
+   "val_f1": 0.726,
+   "baseline": 0.249,
+   "diagnostico": "overfitting (gap treino−val 0.22)"
+  },
+  "modo": {
+   "train_acc": 0.967,
+   "val_acc": 0.953,
+   "val_f1": 0.769,
+   "baseline": 0.77,
+   "diagnostico": "ajuste adequado (gap 0.01)"
+  },
+  "val_f1_critic_por_classe": {
+   "limpo": 0.623,
+   "flat": 0.68,
+   "pillow": 0.728,
+   "bandas": 0.689,
+   "chuvisco": 0.767,
+   "contorno_preto": 0.978,
+   "reamostrado": 0.953
+  },
+  "val_f1_cat_por_classe": {
+   "personagem": 0.857,
+   "npc_monstro": 0.603,
+   "prop": 0.581,
+   "tile": 0.873,
+   "efeito": 0.831,
+   "ui": 0.348,
+   "retrato": 0.769,
+   "cenario": 0.933,
+   "animal": 0.649,
+   "antropomorfico": 0.82
+  }
+ },
+ "d3_drop5_wd2": {
+  "width": 32,
+  "depth": 3,
+  "critic_input": "whole64",
+  "params": 290324,
+  "frac": 1.0,
+  "n_treino": 5648,
+  "best_ep_critic": 54,
+  "best_ep_cat": 44,
+  "critic": {
+   "train_acc": 0.818,
+   "val_acc": 0.791,
+   "val_f1": 0.787,
+   "baseline": 0.155,
+   "diagnostico": "ajuste adequado (gap 0.03)"
+  },
+  "cat": {
+   "train_acc": 0.947,
+   "val_acc": 0.743,
+   "val_f1": 0.702,
+   "baseline": 0.249,
+   "diagnostico": "overfitting (gap treino−val 0.20)"
+  },
+  "modo": {
+   "train_acc": 0.967,
+   "val_acc": 0.949,
+   "val_f1": 0.757,
+   "baseline": 0.77,
+   "diagnostico": "ajuste adequado (gap 0.02)"
+  },
+  "val_f1_critic_por_classe": {
+   "limpo": 0.632,
+   "flat": 0.7,
+   "pillow": 0.746,
+   "bandas": 0.7,
+   "chuvisco": 0.791,
+   "contorno_preto": 0.988,
+   "reamostrado": 0.955
+  },
+  "val_f1_cat_por_classe": {
+   "personagem": 0.861,
+   "npc_monstro": 0.63,
+   "prop": 0.541,
+   "tile": 0.898,
+   "efeito": 0.773,
+   "ui": 0.276,
+   "retrato": 0.625,
+   "cenario": 0.942,
+   "animal": 0.649,
+   "antropomorfico": 0.827
+  }
+ }
+}

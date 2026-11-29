@@ -2,68 +2,80 @@
 
 Modelo pequeno de visão computacional para pixel art, treinado localmente (CPU ou GPU), que apoia a skill `pixel-artist`.
 
-- **Crítico de defeitos** (autossupervisionado): recebe um recorte 32×32 em escala nativa e classifica em `limpo`, `flat`, `pillow`, `bandas`, `chuvisco`, `contorno_preto` ou `reamostrado`. Os exemplos com defeito são gerados corrompendo sprites reais (`pixely/corrupt.py`), então o modelo aprende com o dataset inteiro em vez de uma única referência.
-- **Categoria** (supervisionado pelas pastas de origem): `personagem`, `npc_monstro`, `prop`, `tile`, `efeito`, `ui`, `retrato`, `cenario`.
+- **Crítico de defeitos** (autossupervisionado): classifica o sprite em `limpo`, `flat`, `pillow`, `bandas`, `chuvisco`,
+  `contorno_preto` ou `reamostrado`. Os exemplos com defeito são gerados corrompendo sprites reais (`pixely/corrupt.py`).
+  Na v0.2 o crítico vê o sprite inteiro em escala nativa (canvas 64×64); na v0.1, um recorte 32×32.
+- **Categoria** (supervisionada por regra de pasta, revisada visualmente): `personagem`, `npc_monstro`, `prop`, `tile`,
+  `efeito`, `ui`, `retrato`, `cenario`, `animal`, `antropomorfico`.
+- **Modo** (rótulo fraco por fonte): `chibi`, `realista`, `hiper_realista`.
 
 Resolução (baixa ≤32, média ≤64, alta >64 px) é regra determinística pela altura, não tarefa de aprendizado.
+Resultados e limitações: [MODEL_CARD.md](MODEL_CARD.md).
 
-## Dataset
+## Datasets
 
-`data/` — 3.045 sprites, 927 grupos de origem, split **por grupo** (todos os quadros de uma folha no mesmo split) ~70/15/15. Ver [data/DATASHEET.md](data/DATASHEET.md) e [data/ATRIBUICOES.md](data/ATRIBUICOES.md).
+| pasta | sprites | conteúdo |
+| --- | --- | --- |
+| `data/` | 3.045 | v1: Crawl, Superpowers, LPC (8 categorias). Base do v0.1. |
+| `data_v2/` | 15.838 | v2: v1 + Battle for Wesnoth (core, campanhas e 22 add-ons), Cataclysm DDA, Crawl atual, Tuxemon, LPC antropomórficos. Ver [data_v2/DATASHEET.md](data_v2/DATASHEET.md) e [data_v2/ATRIBUICOES.md](data_v2/ATRIBUICOES.md). |
 
-As imagens da v1 estão versionadas (`data/images/`, `data/metadata.csv`) para o treino ser reprodutível offline. Para gerar uma versão nova a partir das fontes (commits fixados):
+Split **por grupo** (folha, unidade ou personagem; quadros do mesmo personagem nunca ficam em splits diferentes) ~70/15/15.
+No v2, os grupos do v1 mantêm o split do v1. Para reconstruir a partir das fontes (commits fixados):
 
 ```bash
-./fetch_sources.sh raw          # crawl/tiles, superpowers-asset-packs, Universal-LPC (sparse)
-python3 build_dataset.py raw data_v2
+./fetch_sources.sh raw                 # Crawl, Superpowers, LPC, Wesnoth, CDDA UltiCa, Tuxemon (sparse)
+./fetch_sources_extra.sh raw_extra     # add-ons do Wesnoth, Crawl principal, outros tilesets do CDDA
+python3 -I build_dataset.py raw data_v2 --v1-splits data/metadata.csv --extra raw_extra
+python3 -I contato.py data_v2          # folhas de contato por categoria (revisão visual dos rótulos)
+python3 -I atribuicoes.py data_v2      # regenera ATRIBUICOES.md a partir do metadata.csv
+```
+
+## Ambiente
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate      # Python 3.12 testado
+pip install torch --index-url https://download.pytorch.org/whl/cu128   # GPU Blackwell (sm_120) precisa de CUDA >= 12.8
+pip install -r requirements.txt
 ```
 
 ## Treinar
 
 ```bash
-pip install -r requirements.txt
-python3 pixely/train.py --out runs/w32 --width 32 --epochs 30 --per-epoch 2000
-python3 pixely/report.py runs                 # curvas, capacidade, curva de aprendizado, matriz de confusão
-python3 pixely/train.py --out runs/w32 --width 32 --epochs 30 --per-epoch 2000 --final-test   # teste: só no fim, uma vez
+export PIXELY_WORKERS=28     # gera os lotes (corrupções na CPU) em paralelo
+# configuração do v0.2
+python3 -I pixely/train.py --out runs/v02 --data data_v2 --width 64 --depth 4 --critic-input whole --critic-canvas 64 \
+  --epochs 60 --per-epoch 16384 --batch 128 --patience 10
+python3 -I pixely/report.py runs_v2/final        # curvas, capacidade, curva de aprendizado, confusão, diagnóstico
+python3 -I pixely/eval_test.py runs/v02          # teste: uma vez, depois de escolher pela validação
 ```
 
-Variáveis de ambiente:
+Opções principais de `train.py`: `--data`, `--width`, `--depth 3|4`, `--critic-input patch|whole`, `--critic-canvas`,
+`--frac` (curva de aprendizado por grupo), `--modo-weight` (0 desliga a cabeça de modo), `--merge-cats tile+cenario`,
+`--drop`, `--wd`, `--cat-smooth`. O early stopping e o checkpoint são **por cabeça** (`best_critic.pt`, `best_cat.pt`);
+o run só para quando as duas esgotam a paciência.
 
 | Variável | Efeito |
 | --- | --- |
-| `PIXELY_WORKERS=N` | gera os lotes de treino em N processos (as corrupções rodam na CPU; com GPU use 8–16) |
+| `PIXELY_WORKERS=N` | processos que geram os lotes de treino (na RTX 5090 + 16 núcleos, 28 deixou a GPU ocupada) |
 | `PIXELY_THREADS=N` | threads do PyTorch na CPU |
 | `PIXELY_CPU=1` | força CPU mesmo com GPU disponível |
 
-Na GPU (CUDA) o script usa precisão mista (bf16) automaticamente. **O caminho CUDA não foi testado na máquina de treino original (só CPU)**; se falhar, rode com `PIXELY_CPU=1` e reporte o erro.
-
-Sugestão para uma GPU grande (ex.: RTX 5090 + CPU de 16 núcleos) — varredura completa de capacidade e de dados:
-
-```bash
-export PIXELY_WORKERS=14
-for w in 16 32 64 96; do python3 pixely/train.py --out runs/w$w --width $w --epochs 60 --per-epoch 8000 --patience 10; done
-for f in 0.25 0.5; do python3 pixely/train.py --out runs/w64_f$f --width 64 --frac $f --epochs 60 --per-epoch 8000 --patience 10; done
-python3 pixely/report.py runs
-```
-
-## Boas práticas aplicadas
-
-- Split por grupo (sem vazamento de quadros da mesma folha) e estratificado por categoria; teste avaliado uma única vez.
-- Escala nativa (desfaz ampliação inteira), sem reamostragem fracionária; categoria usa encaixe 64×64 por fator inteiro.
-- Augmentation: flip horizontal, rotação de matiz da paleta, posição do recorte. Sem flip vertical (a luz vem de cima).
-- AdamW + weight decay, LR cosseno com warmup, label smoothing, pesos de classe, gradient clipping, early stopping pela perda de validação.
-- Baseline de classe majoritária, varredura de capacidade e curva de aprendizado para diagnosticar over/underfitting.
+Na GPU o treino usa bf16. Um run do v0.2 leva ~3–5 min numa RTX 5090 (o v0.1 levava ~18 min na CPU com 8× menos amostras).
 
 ## Usar (inferência)
 
 ```bash
-python3 pixely/predict.py sprite.png                                   # pesos padrão: runs/w32/best.pt
-python3 pixely/predict.py sprite.png --weights runs/w32/pixely_weights.json
-python3 pixely/eval_test.py runs/<nome>                                # teste: uma vez por configuração escolhida
+python3 -I pixely/predict.py sprite.png                             # v0.2 (runs/v02)
+python3 -I pixely/predict.py sprite.png --run runs/v02
+python3 -I pixely/predict.py sprite.png --weights runs/w32/best.pt  # v0.1
 ```
 
-Saída: probabilidade média de cada defeito sobre os recortes 32×32 do sprite, defeito mais provável e top-3 de categoria. **Na v0.1 o crítico ainda não é confiável para flat, pillow e bandas** (ver `MODEL_CARD.md`): trate a saída como indício, não como veredito.
+Saída: probabilidade média de cada defeito, defeito mais provável, top-3 de categoria e distribuição de modo.
+`hiper_realista` não é confiável (ver `MODEL_CARD.md`).
 
 ## Saídas de um treino
 
-`runs/<nome>/`: `best.pt` (PyTorch), `pixely_weights.json` (mesmos pesos em JSON), `history.json` (curvas por época), `result.json` (métricas, matrizes de confusão, baseline).
+`runs/<nome>/`: `best_critic.pt` e `best_cat.pt` (pesos + metadados: categorias, modos, entrada), `pixely_weights.json`
+(mesmos pesos em JSON; não versionado no v0.2 por ter 102 MB), `history.json` (curvas por época), `result.json`
+(métricas, matrizes de confusão, baseline, argumentos). `runs/v02/varredura/` guarda os relatórios das varreduras que
+escolheram a configuração.

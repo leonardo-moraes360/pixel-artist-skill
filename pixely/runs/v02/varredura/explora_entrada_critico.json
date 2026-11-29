@@ -1,0 +1,261 @@
+{
+ "patch32": {
+  "width": 32,
+  "depth": 3,
+  "critic_input": "patch",
+  "params": 290324,
+  "frac": 1.0,
+  "n_treino": 5648,
+  "best_ep_critic": 27,
+  "best_ep_cat": 29,
+  "critic": {
+   "train_acc": 0.664,
+   "val_acc": 0.642,
+   "val_f1": 0.643,
+   "baseline": 0.158,
+   "diagnostico": "underfitting (treino 0.66, gap 0.02)"
+  },
+  "cat": {
+   "train_acc": 0.789,
+   "val_acc": 0.676,
+   "val_f1": 0.634,
+   "baseline": 0.249,
+   "diagnostico": "overfitting (gap treino−val 0.11)"
+  },
+  "modo": {
+   "train_acc": 0.931,
+   "val_acc": 0.935,
+   "val_f1": 0.733,
+   "baseline": 0.77,
+   "diagnostico": "ajuste adequado (gap -0.00)"
+  },
+  "val_f1_critic_por_classe": {
+   "limpo": 0.427,
+   "flat": 0.592,
+   "pillow": 0.598,
+   "bandas": 0.647,
+   "chuvisco": 0.6,
+   "contorno_preto": 0.81,
+   "reamostrado": 0.826
+  },
+  "val_f1_cat_por_classe": {
+   "personagem": 0.789,
+   "npc_monstro": 0.571,
+   "prop": 0.484,
+   "tile": 0.728,
+   "efeito": 0.662,
+   "ui": 0.444,
+   "retrato": 0.5,
+   "cenario": 0.868,
+   "animal": 0.5,
+   "antropomorfico": 0.792
+  }
+ },
+ "whole128_d4": {
+  "width": 32,
+  "depth": 4,
+  "critic_input": "whole128",
+  "params": 585748,
+  "frac": 1.0,
+  "n_treino": 5648,
+  "best_ep_critic": 5,
+  "best_ep_cat": 18,
+  "critic": {
+   "train_acc": 0.387,
+   "val_acc": 0.419,
+   "val_f1": 0.404,
+   "baseline": 0.155,
+   "diagnostico": "underfitting (treino 0.39, gap -0.03)"
+  },
+  "cat": {
+   "train_acc": 0.636,
+   "val_acc": 0.531,
+   "val_f1": 0.549,
+   "baseline": 0.249,
+   "diagnostico": "overfitting (gap treino−val 0.10)"
+  },
+  "modo": {
+   "train_acc": 0.901,
+   "val_acc": 0.887,
+   "val_f1": 0.549,
+   "baseline": 0.77,
+   "diagnostico": "ajuste adequado (gap 0.01)"
+  },
+  "val_f1_critic_por_classe": {
+   "limpo": 0.324,
+   "flat": 0.265,
+   "pillow": 0.353,
+   "bandas": 0.422,
+   "chuvisco": 0.386,
+   "contorno_preto": 0.346,
+   "reamostrado": 0.734
+  },
+  "val_f1_cat_por_classe": {
+   "personagem": 0.633,
+   "npc_monstro": 0.162,
+   "prop": 0.352,
+   "tile": 0.84,
+   "efeito": 0.667,
+   "ui": 0.533,
+   "retrato": 0.526,
+   "cenario": 0.68,
+   "animal": 0.516,
+   "antropomorfico": 0.584
+  }
+ },
+ "whole128_d4_tc": {
+  "width": 32,
+  "depth": 4,
+  "critic_input": "whole128",
+  "params": 585619,
+  "frac": 1.0,
+  "n_treino": 5648,
+  "best_ep_critic": 1,
+  "best_ep_cat": 2,
+  "critic": {
+   "train_acc": 0.194,
+   "val_acc": 0.185,
+   "val_f1": 0.124,
+   "baseline": 0.155,
+   "diagnostico": "underfitting forte (perto do baseline)"
+  },
+  "cat": {
+   "train_acc": 0.445,
+   "val_acc": 0.407,
+   "val_f1": 0.354,
+   "baseline": 0.249,
+   "diagnostico": "underfitting (treino 0.44, gap 0.04)"
+  },
+  "modo": {
+   "train_acc": 0.831,
+   "val_acc": 0.836,
+   "val_f1": 0.505,
+   "baseline": 0.77,
+   "diagnostico": "underfitting forte (perto do baseline)"
+  },
+  "val_f1_critic_por_classe": {
+   "limpo": 0.233,
+   "flat": 0.155,
+   "pillow": 0.0,
+   "bandas": 0.384,
+   "chuvisco": 0.0,
+   "contorno_preto": 0.095,
+   "reamostrado": 0.0
+  },
+  "val_f1_cat_por_classe": {
+   "personagem": 0.465,
+   "npc_monstro": 0.414,
+   "prop": 0.317,
+   "tile": 0.777,
+   "efeito": 0.627,
+   "ui": 0.333,
+   "retrato": 0.0,
+   "animal": 0.251,
+   "antropomorfico": 0.0
+  }
+ },
+ "whole64_d3": {
+  "width": 32,
+  "depth": 3,
+  "critic_input": "whole64",
+  "params": 290324,
+  "frac": 1.0,
+  "n_treino": 5648,
+  "best_ep_critic": 54,
+  "best_ep_cat": 48,
+  "critic": {
+   "train_acc": 0.823,
+   "val_acc": 0.79,
+   "val_f1": 0.784,
+   "baseline": 0.155,
+   "diagnostico": "ajuste adequado (gap 0.03)"
+  },
+  "cat": {
+   "train_acc": 0.968,
+   "val_acc": 0.752,
+   "val_f1": 0.738,
+   "baseline": 0.249,
+   "diagnostico": "overfitting (gap treino−val 0.22)"
+  },
+  "modo": {
+   "train_acc": 0.969,
+   "val_acc": 0.954,
+   "val_f1": 0.781,
+   "baseline": 0.77,
+   "diagnostico": "ajuste adequado (gap 0.02)"
+  },
+  "val_f1_critic_por_classe": {
+   "limpo": 0.618,
+   "flat": 0.696,
+   "pillow": 0.745,
+   "bandas": 0.7,
+   "chuvisco": 0.787,
+   "contorno_preto": 0.982,
+   "reamostrado": 0.957
+  },
+  "val_f1_cat_por_classe": {
+   "personagem": 0.893,
+   "npc_monstro": 0.62,
+   "prop": 0.527,
+   "tile": 0.865,
+   "efeito": 0.828,
+   "ui": 0.381,
+   "retrato": 0.833,
+   "cenario": 0.951,
+   "animal": 0.664,
+   "antropomorfico": 0.818
+  }
+ },
+ "whole64_d4": {
+  "width": 32,
+  "depth": 4,
+  "critic_input": "whole64",
+  "params": 585748,
+  "frac": 1.0,
+  "n_treino": 5648,
+  "best_ep_critic": 54,
+  "best_ep_cat": 45,
+  "critic": {
+   "train_acc": 0.84,
+   "val_acc": 0.796,
+   "val_f1": 0.789,
+   "baseline": 0.155,
+   "diagnostico": "ajuste adequado (gap 0.04)"
+  },
+  "cat": {
+   "train_acc": 0.989,
+   "val_acc": 0.766,
+   "val_f1": 0.735,
+   "baseline": 0.249,
+   "diagnostico": "overfitting (gap treino−val 0.22)"
+  },
+  "modo": {
+   "train_acc": 0.977,
+   "val_acc": 0.961,
+   "val_f1": 0.768,
+   "baseline": 0.77,
+   "diagnostico": "ajuste adequado (gap 0.02)"
+  },
+  "val_f1_critic_por_classe": {
+   "limpo": 0.606,
+   "flat": 0.704,
+   "pillow": 0.764,
+   "bandas": 0.702,
+   "chuvisco": 0.805,
+   "contorno_preto": 0.985,
+   "reamostrado": 0.96
+  },
+  "val_f1_cat_por_classe": {
+   "personagem": 0.861,
+   "npc_monstro": 0.661,
+   "prop": 0.637,
+   "tile": 0.948,
+   "efeito": 0.809,
+   "ui": 0.244,
+   "retrato": 0.769,
+   "cenario": 0.917,
+   "animal": 0.695,
+   "antropomorfico": 0.811
+  }
+ }
+}
