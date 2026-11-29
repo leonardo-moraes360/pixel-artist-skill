@@ -1,0 +1,264 @@
+
+============================================================
+  SkillOpt — Executive Strategy for Self-Evolving Agent Skills
+============================================================
+  env:            pixelart
+  optimizer_model:  /models/Inkling-2-Mini
+  target_model:  /models/Inkling-2-Mini
+  optimizer_backend:openai_compatible
+  target_backend:openai_compatible
+  reasoning:      medium
+  rewrite_effort: off
+  epochs:         2
+  train_size:     from dataset
+  steps/epoch:    auto
+  batch_size:     7
+  edit_budget:    3
+  lr_scheduler:   cosine
+  update_mode:    patch
+  min_edit_budget:1
+  minibatch_size: 2
+  seed:           42
+  meta_skill:     False
+  skill_aware_reflection: False
+  slow_update:    True
+  out_root:       /home/leonardo/workspace/pessoal/SkillOpt/outputs/pixelart_r5
+============================================================
+
+  [PixelArtDataLoader] train=20 val=20 test=20  (from /home/leonardo/workspace/pessoal/pixel-artist-skill/experiments/skillopt/dados)
+  [model config] backend=openai_compatible  optimizer=/models/Inkling-2-Mini (openai_compatible)  target=/models/Inkling-2-Mini (openai_compatible)  reasoning=medium
+  [initial skill] /home/leonardo/workspace/pessoal/pixel-artist-skill/experiments/skillopt/skill_inicial.md (31106 chars)
+
+  [config] epochs=2 steps/epoch=3 (auto) accum=1 batch_size=7
+  [config] train_size=20
+  [config] batches/epoch=3 total_steps=6 games/epoch=20
+  [config] lr_scheduler=cosine edit_budget=3 min_edit_budget=1
+  [config] skill_update_mode=patch lr_control_mode=fixed rewrite_reasoning_effort=off rewrite_max_completion_tokens=64000
+  [config] longitudinal_pair_policy=mixed
+  [config] base_seeds=[43, 44, 45]
+  [gate] metric=soft
+  [slow update] acceptance=gated (selection-set validation)
+  [longitudinal] traj_char_budget=24000  parse_retries=0
+
+============================================================
+  BASELINE — evaluate initial skill on Selection set (valid_seen)
+============================================================
+  Selection items: 20
+  [baseline result] selection hard=0.6500 soft=0.7439 gate[soft]=0.7439
+
+  [EPOCH 1/2] shuffled_seeds=[1043, 1044, 1045]
+
+  [STEP 1/6] epoch=1 step_in_epoch=0 ==============================
+    [1/6 ROLLOUT] train items=7 (from pool, batch_seed=1043)
+    [1/6 done] hard=0.8571 soft=0.7151
+    [2/6 REFLECT minibatch] failure=1→1 groups  success=6→3 groups  (M=2, L=3, workers=2)
+      [analyst] 1/4 minibatch_fail_000 (1 trajs) → 1 edits
+      [analyst] 2/4 minibatch_succ_000 (2 trajs) → 3 edits
+      [analyst] 3/4 minibatch_succ_001 (2 trajs) → 2 edits
+      [analyst] 4/4 minibatch_succ_002 (2 trajs) → 2 edits
+    [2/6 done] failure_patches=1 success_patches=3
+    [3/6 AGGREGATE] failure=1 success=3 (parallel, workers=2)
+    [aggregate success] level=1  3 patches → 2 batches (parallel, batch_size=2)
+      [aggregate success] level=1 batch [0:2] → 1 patch (4 edits)
+    [aggregate success] level=2  2 patches → 1 batches (parallel, batch_size=2)
+      [aggregate success] level=2 batch [0:2] → 1 patch (6 edits)
+    [aggregate final] 1+6 → 6 edits
+    [3/6 done] merged 6 edits
+    [4/6 SELECT] 6 -> 3 edits (budget=3, lr_control=fixed)
+    [5/6 UPDATE] skill_len 31106 -> 32183
+    [6/6 EVALUATE] selection items=20
+    [6/6 EVALUATE] REJECT soft=0.6743 <= current=0.7439
+
+  [STEP 1 done] epoch=1 action=reject current=0.7439 best=0.7439 dt=412.0s
+    timing: rollout=96.5s reflect=52.0s aggregate=42.9s select=7.8s evaluate=212.8s
+
+  [STEP 2/6] epoch=1 step_in_epoch=1 ==============================
+    [1/6 ROLLOUT] train items=7 (from pool, batch_seed=1044)
+    [1/6 done] hard=1.0000 soft=0.8607
+    [2/6 REFLECT minibatch] failure=0→0 groups  success=7→4 groups  (M=2, L=3, workers=2)
+      [analyst] 1/4 minibatch_succ_000 (2 trajs) → 3 edits
+      [analyst] 2/4 minibatch_succ_001 (2 trajs) → 2 edits
+      [analyst] 3/4 minibatch_succ_002 (2 trajs) → 3 edits
+      [analyst] 4/4 minibatch_succ_003 (1 trajs) → 1 edits
+    [2/6 done] failure_patches=0 success_patches=4
+    [3/6 AGGREGATE] failure=0 success=4 (parallel, workers=2)
+    [aggregate success] level=1  4 patches → 2 batches (parallel, batch_size=2)
+      [aggregate success] level=1 batch [2:4] → 1 patch (4 edits)
+      [aggregate success] level=1 batch [0:2] → 1 patch (5 edits)
+    [aggregate success] level=2  2 patches → 1 batches (parallel, batch_size=2)
+      [aggregate success] level=2 batch [0:2] → 1 patch (7 edits)
+    [3/6 done] merged 7 edits
+    [4/6 SELECT] 7 -> 2 edits (budget=2, lr_control=fixed)
+    [5/6 UPDATE] skill_len 31106 -> 31842
+    [6/6 EVALUATE] selection items=20
+    [6/6 EVALUATE] ACCEPT (new best) soft=0.7443 > prev best 0.7439
+
+  [STEP 2 done] epoch=1 action=accept_new_best current=0.7443 best=0.7443 dt=376.1s
+    timing: rollout=56.9s reflect=66.2s aggregate=48.1s select=10.2s evaluate=194.7s
+
+  [STEP 3/6] epoch=1 step_in_epoch=2 ==============================
+    [1/6 ROLLOUT] train items=6 (from pool, batch_seed=1045)
+    [1/6 done] hard=0.8333 soft=0.8606
+    [2/6 REFLECT minibatch] failure=1→1 groups  success=5→3 groups  (M=2, L=3, workers=2)
+      [analyst] 1/4 minibatch_fail_000 (1 trajs) → 3 edits
+      [analyst] 2/4 minibatch_succ_000 (2 trajs) → 2 edits
+      [analyst] 3/4 minibatch_succ_002 (1 trajs) → 2 edits
+      [analyst] 4/4 minibatch_succ_001 (2 trajs) → 3 edits
+    [2/6 done] failure_patches=1 success_patches=3
+    [3/6 AGGREGATE] failure=1 success=3 (parallel, workers=2)
+    [aggregate success] level=1  3 patches → 2 batches (parallel, batch_size=2)
+      [aggregate success] level=1 batch [0:2] → 1 patch (4 edits)
+    [aggregate success] level=2  2 patches → 1 batches (parallel, batch_size=2)
+      [aggregate success] level=2 batch [0:2] → 1 patch (4 edits)
+    [aggregate final] 3+4 → 7 edits
+    [3/6 done] merged 7 edits
+    [4/6 SELECT] 7 -> 2 edits (budget=2, lr_control=fixed)
+    [5/6 UPDATE] skill_len 31842 -> 33094
+    [6/6 EVALUATE] selection items=20
+    [6/6 EVALUATE] ACCEPT (new best) soft=0.8144 > prev best 0.7443
+
+  [STEP 3 done] epoch=1 action=accept_new_best current=0.8144 best=0.8144 dt=417.3s
+    timing: rollout=52.1s reflect=63.3s aggregate=66.2s select=6.0s evaluate=229.8s
+
+  [SLOW UPDATE epoch 1] injected empty placeholder
+
+  [EPOCH 2/2] shuffled_seeds=[2043, 2044, 2045]
+
+  [STEP 4/6] epoch=2 step_in_epoch=0 ==============================
+    [1/6 ROLLOUT] train items=7 (from pool, batch_seed=2043)
+    [1/6 done] hard=0.7143 soft=0.6910
+    [2/6 REFLECT minibatch] failure=2→1 groups  success=5→3 groups  (M=2, L=3, workers=2)
+      [analyst] 1/4 minibatch_succ_000 (2 trajs) → 2 edits
+      [analyst] 2/4 minibatch_fail_000 (2 trajs) → 2 edits
+      [analyst] 3/4 minibatch_succ_001 (2 trajs) → 2 edits
+      [analyst] 4/4 minibatch_succ_002 (1 trajs) → 2 edits
+    [2/6 done] failure_patches=1 success_patches=3
+    [3/6 AGGREGATE] failure=1 success=3 (parallel, workers=2)
+    [aggregate success] level=1  3 patches → 2 batches (parallel, batch_size=2)
+      [aggregate success] level=1 batch [0:2] → 1 patch (3 edits)
+    [aggregate success] level=2  2 patches → 1 batches (parallel, batch_size=2)
+      [aggregate success] level=2 batch [0:2] → 1 patch (3 edits)
+    [aggregate final] 2+3 → 3 edits
+    [3/6 done] merged 3 edits
+    [4/6 SELECT] 3 -> 2 edits (budget=2, lr_control=fixed)
+    [5/6 UPDATE] skill_len 33146 -> 36469
+    [6/6 EVALUATE] selection items=20
+    [6/6 EVALUATE] ACCEPT (new best) soft=0.8682 > prev best 0.8144
+
+  [STEP 4 done] epoch=2 action=accept_new_best current=0.8682 best=0.8682 dt=448.0s
+    timing: rollout=101.5s reflect=64.8s aggregate=62.6s select=6.0s evaluate=213.2s
+
+  [STEP 5/6] epoch=2 step_in_epoch=1 ==============================
+    [1/6 ROLLOUT] train items=7 (from pool, batch_seed=2044)
+    [1/6 done] hard=0.7143 soft=0.7321
+    [2/6 REFLECT minibatch] failure=2→1 groups  success=5→3 groups  (M=2, L=3, workers=2)
+      [analyst] 1/4 minibatch_succ_000 (2 trajs) → 3 edits
+      [analyst] 2/4 minibatch_fail_000 (2 trajs) → 2 edits
+      [analyst] 3/4 minibatch_succ_001 (2 trajs) → 2 edits
+      [analyst] 4/4 minibatch_succ_002 (1 trajs) → 2 edits
+    [2/6 done] failure_patches=1 success_patches=3
+    [3/6 AGGREGATE] failure=1 success=3 (parallel, workers=2)
+    [aggregate success] level=1  3 patches → 2 batches (parallel, batch_size=2)
+      [aggregate success] level=1 batch [0:2] → 1 patch (3 edits)
+    [aggregate success] level=2  2 patches → 1 batches (parallel, batch_size=2)
+      [aggregate success] level=2 batch [0:2] → 1 patch (3 edits)
+    [aggregate final] 2+3 → 5 edits
+    [3/6 done] merged 5 edits
+    [4/6 SELECT] 5 -> 1 edits (budget=1, lr_control=fixed)
+    [5/6 UPDATE] skill_len 36469 -> 36469
+    [6/6 EVALUATE] cache hit b67bee38cae366ca: hard=1.0000
+    [6/6 EVALUATE] REJECT soft=0.8682 <= current=0.8682
+
+  [STEP 5 done] epoch=2 action=reject current=0.8682 best=0.8682 dt=208.1s
+    timing: rollout=87.7s reflect=59.6s aggregate=51.0s select=9.8s evaluate=0.0s
+
+  [STEP 6/6] epoch=2 step_in_epoch=2 ==============================
+    [1/6 ROLLOUT] train items=6 (from pool, batch_seed=2045)
+    [1/6 done] hard=0.8333 soft=0.7331
+    [2/6 REFLECT minibatch] failure=1→1 groups  success=5→3 groups  (M=2, L=3, workers=2)
+      [analyst] 1/4 minibatch_fail_000 (1 trajs) → 1 edits
+      [analyst] 2/4 minibatch_succ_000 (2 trajs) → 2 edits
+      [analyst] 3/4 minibatch_succ_002 (1 trajs) → 1 edits
+      [analyst] 4/4 minibatch_succ_001 (2 trajs) → 2 edits
+    [2/6 done] failure_patches=1 success_patches=3
+    [3/6 AGGREGATE] failure=1 success=3 (parallel, workers=2)
+    [aggregate success] level=1  3 patches → 2 batches (parallel, batch_size=2)
+      [aggregate success] level=1 batch [0:2] → 1 patch (3 edits)
+    [aggregate success] level=2  2 patches → 1 batches (parallel, batch_size=2)
+      [aggregate success] level=2 batch [0:2] → 1 patch (3 edits)
+    [aggregate final] 1+3 → 4 edits
+    [3/6 done] merged 4 edits
+    [4/6 SELECT] 4 -> 1 edits (budget=1, lr_control=fixed)
+    [5/6 UPDATE] skill_len 36469 -> 37562
+    [6/6 EVALUATE] selection items=20
+    [6/6 EVALUATE] REJECT soft=0.7949 <= current=0.8682
+
+  [STEP 6 done] epoch=2 action=reject current=0.8682 best=0.8682 dt=378.2s
+    timing: rollout=69.7s reflect=60.9s aggregate=46.2s select=3.7s evaluate=197.7s
+
+  ============================================================
+  SLOW UPDATE — Epoch 2 (comparing epoch 1 vs 2)
+  ============================================================
+    [slow update] sampled 4 train items (seed=4042)
+    [slow update] prev epoch hard=0.7500  curr epoch hard=1.0000
+    [slow update] comparison: regressed=0 improved=1 persistent_fail=0 stable_success=3 policy=mixed kept=4/4
+    [slow gate] selection items=20
+    [slow gate] REJECT hard=0.8000 <= current=0.8682
+    [slow update] guidance written (3141 chars), 113.8s
+
+  [SLOW UPDATE epoch 2 done] current=0.8682 best=0.8682
+
+  [done] best skill from step 4, score=0.8682
+
+  [final skill == best skill] final_selection_hard=1.0000 (reused)
+
+============================================================
+  BASELINE TEST — evaluate initial skill on Test set (valid_unseen)
+============================================================
+  Test items: 20
+
+  === Baseline Test Results (S_0) ===
+    cena                                    : hard=2.0/5=0.4000
+    sprite                                  : hard=3.0/3=1.0000
+    animal                                  : hard=2.0/3=0.6667
+    tile                                    : hard=3.0/3=1.0000
+    antropomorfico                          : hard=3.0/3=1.0000
+    prop                                    : hard=2.0/3=0.6667
+    overall                                 : hard=15.0/20=0.7500
+
+============================================================
+  BEST SKILL TEST — evaluate best skill on Test set (valid_unseen)
+============================================================
+  Test items: 20
+
+  === Best Skill Test Results ===
+    cena                                    : hard=2.0/5=0.4000
+    sprite                                  : hard=3.0/3=1.0000
+    animal                                  : hard=2.0/3=0.6667
+    tile                                    : hard=2.0/3=0.6667
+    antropomorfico                          : hard=3.0/3=1.0000
+    prop                                    : hard=3.0/3=1.0000
+    overall                                 : hard=15.0/20=0.7500
+
+  [final skill == best skill] final_test_hard=0.7500 (reused)
+
+  === Improvement vs baseline (init S_0) ===
+    [2] best-on-val hard: 0.7500 -> 0.7500  (delta=+0.0000)
+    [3] final/last  hard: 0.7500 -> 0.7500  (delta=+0.0000)
+
+============================================================
+  Final Summary
+============================================================
+  steps=6 accept=3 reject=3 skip=0
+  best_score=0.8682 (step 4)  wall=3011s
+    epoch 1: accept=2 reject=1 best=0.8144
+    epoch 2: accept=1 reject=2 best=0.8682
+
+  === TEST scores (3 skills, split=valid_unseen) ===
+    [1] init/baseline (S_0)          : test_hard=0.7500
+    [2] best-on-val (step 4)         : test_hard=0.7500 test_soft=0.8043
+    [3] final/last skill             : test_hard=0.7500 test_soft=0.8043
+  total tokens: 4,942,469 (prompt=3,915,266 completion=1,027,203 calls=341)
+
+  Output saved to: /home/leonardo/workspace/pessoal/SkillOpt/outputs/pixelart_r5
+  Final test: 0.7500

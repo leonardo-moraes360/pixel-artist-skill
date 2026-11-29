@@ -69,7 +69,7 @@ env:
   skill_init: $AQUI/skill_inicial.md
   split_mode: split_dir
   split_dir: $AQUI/dados
-  workers: 3
+  workers: 4
   analyst_workers: 2
   max_completion_tokens: 24000
   exec_timeout: 900

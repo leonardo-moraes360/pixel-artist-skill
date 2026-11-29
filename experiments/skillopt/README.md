@@ -19,7 +19,8 @@ automaticamente — as edições viram proposta em `docs/propostas/`.
 |---|---|---|
 | `pixel_art` | 2,5 | pixely v0.2: 1 − P(reamostrado) — a imagem parece pixel art (sem borrão, reamostragem, AA difuso) |
 | `formato` | 2,0 | tamanho na faixa da tarefa, alfa binário, escala nativa, nº de cores |
-| `atmosfera` | 2,0 | só cena: contraste e detalhe do fundo ≤ 0,5× os da frente |
+| `atmosfera` | 2,0 | só cena: contraste do fundo entre 0,3× e 0,5× o da frente e detalhe entre 0,25× e 0,5× (piso e teto, como na skill 0.5.0) |
+| `transicao` | 1,5 | só cena: maior salto de detalhe entre 12 faixas horizontais vizinhas ≤ 0,6 em log2 (nota cai até 0 em 1,5) |
 | `riqueza` | 1,5 | tons suficientes para volume; nenhuma cor cobrindo > 45% |
 | `pixely` | 1,5 | só sprite: P(limpo) do crítico (em cena opaca ele sai da distribuição) |
 | `fundo` | 1,0 | sprite transparente com silhueta 10–90%; cena/tile opaco |
@@ -84,6 +85,28 @@ Com a rodada de correção e 20 tarefas por split (`v020_x_v030_teste.json`, 3 r
 - 0.3.0 × 0.2.0: +0,020 pareado por tarefa (vence em 13 de 20), não significativo (t = 0,58). Por componente, as regras da
   0.3.0 fizeram o que miravam: fundo certo 0,70 → 0,93, formato 0,78 → 0,86, perspectiva atmosférica 0,26 → 0,34.
 - Por tipo, a 0.3.0 perde em tile (0,93 → 0,85) e animal (0,56 → 0,51).
+
+## Resultado da rodada r5 (`resultados_r5/`): sem ganho
+
+Ponto de partida: skill 0.5.0, com o benchmark já pontuando piso do fundo e transição entre planos. Treino: 6 passos, 3
+aceitos e 3 rejeitados; 50 min; ~4,9 milhões de tokens; 341 chamadas. Validação 0,744 → 0,868 e teste (uma rodada)
+0,759 → 0,804. A skill está em `skill_otimizada_r5.md`.
+
+**Teste, 3 repetições por skill** (`resultados_r5/avaliacao_repetida_teste.json`):
+
+| skill | médias | média ± desvio | sem imagem após correção (de 20) | nota quando gera |
+|---|---|---|---|---|
+| 0.5.0 | 0,632 / 0,799 / 0,732 | 0,721 ± 0,084 | 4 / 0 / 2 | 0,801 |
+| otimizada r5 | 0,706 / 0,713 / 0,702 | 0,707 ± 0,005 | 2 / 3 / 3 | 0,816 |
+
+- Pareado por tarefa: −0,014; a otimizada vence em 9 de 20 (t = −0,54). Os ganhos de validação e teste da rodada foram
+  ruído aceito pelo gate.
+- O desvio da 0.5.0 voltou a 0,08 por causa de scripts que quebram mesmo após a correção (cada um vale 0). Quando a imagem
+  sai, as duas skills dão quase a mesma nota.
+- As edições não viraram proposta. Uma delas (mínimo de 16 cores por sprite) contraria as paletas retrô de 4–8 cores da
+  skill; as regras numéricas de cor e contorno vieram da própria nota.
+- Próximo passo, se houver r6: reduzir a falha de script do modelo-alvo (mais de uma rodada de correção, ou exemplos de
+  script que funcionam no prompt) antes de otimizar a skill; com 2–4 falhas por rodada, o ruído é maior que os ganhos.
 
 ## Limitações
 
