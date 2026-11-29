@@ -1,6 +1,6 @@
 # Proposta (pendente de aprovação): medir por código, projetar sombra e ferramentas de ML local
 
-**Status:** não aplicada ao `SKILL.md`. Mostrada ao dono em 2026-11-29; aguarda aprovação.
+**Status:** aprovada e aplicada ao `SKILL.md` (plugin 0.2.0) em 2026-11-29.
 **Origem:** rodada 11 do experimento da raposa (`experiments/raposa/skill-feedback.jsonl`).
 
 ## Resumo das mudanças propostas

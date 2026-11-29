@@ -162,16 +162,25 @@ def principal_angle(ys, xs):
     if a < -90: a += 180
     return round(float(a), 1)
 
-def landmarks(names, mat, rgb, alpha, crop_box):
-    """crop_box = (x0, y0) do recorte do personagem no canvas. Marcos em coordenadas do recorte."""
+def bbox(alpha):
+    """Recorte do personagem = caixa da silhueta (pixels opacos): (x0, y0, x1, y1), x1/y1 exclusivos."""
+    ys, xs = np.nonzero(alpha)
+    if len(ys) == 0: raise SystemExit('imagem sem pixels opacos')
+    return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+def landmarks(names, mat, rgb, alpha, crop_box, caixas):
+    """crop_box = (x0, y0) do recorte do personagem no canvas. Marcos em coordenadas do recorte.
+    caixas = dict de --marcos (coordenadas do recorte): 'olhos', 'nariz', 'boca' = [x0, y0, x1, y1];
+    'botas_y' = linha a partir da qual o couro conta como bota. Marco sem caixa não é medido."""
     ox, oy = crop_box
     L = srgb_to_lab(rgb)[..., 0]
     H, W = alpha.shape
     res = {}
     # olhos: blobs escuros (L<35) dentro da faixa do rosto, fora da borda da silhueta
     sil = edge_mask(alpha)
-    fy0, fy1 = oy + 52, oy + 76
-    face = np.zeros_like(alpha); face[fy0:fy1, ox + 40:ox + 106] = True
+    if 'olhos' not in caixas: caixas = dict(caixas, olhos=None)
+    fx0, fy0, fx1, fy1 = caixas['olhos'] or (0, 0, 0, 0)
+    face = np.zeros_like(alpha); face[oy + fy0:oy + fy1, ox + fx0:ox + fx1] = True
     dk = face & alpha & (L < 35) & ~ndi.binary_dilation(sil, iterations=2)
     bl = [b for b in blobs(dk) if b[0] >= 6][:2]
     eyes = []
@@ -186,7 +195,8 @@ def landmarks(names, mat, rgb, alpha, crop_box):
                      'inclinacao_palpebra_graus': round(float(np.degrees(np.arctan(slope))), 1)})
     res['olhos'] = eyes
     # nariz + boca: maior blob escuro abaixo dos olhos, centro do rosto
-    nb = np.zeros_like(alpha); nb[oy + 72:oy + 88, ox + 66:ox + 94] = True
+    nx0, ny0, nx1, ny1 = caixas.get('nariz') or (0, 0, 0, 0)
+    nb = np.zeros_like(alpha); nb[oy + ny0:oy + ny1, ox + nx0:ox + nx1] = True
     dk2 = nb & alpha & (L < 35) & ~ndi.binary_dilation(sil, iterations=2)
     bl2 = blobs(dk2)
     if bl2:
@@ -194,15 +204,16 @@ def landmarks(names, mat, rgb, alpha, crop_box):
         res['nariz'] = {'centro': [round(float(xs.mean()) - ox, 1), round(float(ys.mean()) - oy, 1)],
                         'larg': int(np.ptp(xs) + 1), 'alt': int(np.ptp(ys) + 1), 'px': int(size)}
     # boca: pixels médio-escuros (35<=L<55) em creme logo abaixo do nariz -> inclinação
-    mb = np.zeros_like(alpha); mb[oy + 80:oy + 92, ox + 62:ox + 100] = True
+    mx0, my0, mx1, my1 = caixas.get('boca') or (0, 0, 0, 0)
+    mb = np.zeros_like(alpha); mb[oy + my0:oy + my1, ox + mx0:ox + mx1] = True
     mouth = mb & alpha & (L >= 30) & (L < 60)
     ys, xs = np.nonzero(mouth)
     if len(xs) > 3:
         res['boca'] = {'larg': int(np.ptp(xs) + 1), 'inclinacao_graus': round(float(np.degrees(np.arctan(np.polyfit(xs, ys, 1)[0]))), 1), 'px': int(len(xs))}
     # botas: material couro abaixo de y=178 no recorte, componentes esquerda/direita
-    if 'leather' in names:
+    if 'leather' in names and caixas.get('botas_y') is not None:
         k = names.index('leather')
-        bm = (mat == k); bm[:oy + 178] = False
+        bm = (mat == k); bm[:oy + int(caixas['botas_y'])] = False
         bb = sorted([b for b in blobs(bm) if b[0] > 30], key=lambda b: b[2].mean())[:2]
         boots = []
         for size, ys, xs in bb:
@@ -216,15 +227,24 @@ def landmarks(names, mat, rgb, alpha, crop_box):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('png'); ap.add_argument('prefix')
-    ap.add_argument('--anchors'); ap.add_argument('--crop', default='57,30')
+    ap.add_argument('--anchors')
+    ap.add_argument('--crop', help='x0,y0 do recorte no canvas; padrão: caixa da silhueta')
+    ap.add_argument('--marcos', help='JSON com caixas de olhos/nariz/boca (coordenadas do recorte) e botas_y; sem ele, marcos não são medidos')
     a = ap.parse_args()
-    anchors = json.load(open(a.anchors)) if a.anchors else DEFAULT_ANCHORS
+    if a.anchors: anchors = json.load(open(a.anchors))
+    else:
+        anchors = DEFAULT_ANCHORS
+        print('aviso: sem --anchors, usando as rampas do experimento da raposa; passe as rampas da ficha do seu personagem', file=sys.stderr)
     rgb, alpha = load(a.png)
     names, mat, lab_img, dark = segment(rgb, alpha, anchors)
     mf, levels, sil = material_features(names, mat, lab_img, alpha, dark)
     of = outline_features(names, mat, rgb, alpha, sil)
-    ox, oy = map(int, a.crop.split(','))
-    lm = landmarks(names, mat, rgb, alpha, (ox, oy))
+    ox, oy = map(int, a.crop.split(',')) if a.crop else bbox(alpha)[:2]
+    if a.marcos:
+        lm = landmarks(names, mat, rgb, alpha, (ox, oy), json.load(open(a.marcos)))
+    else:
+        lm = {}; print('aviso: sem --marcos, olhos/nariz/boca/botas não foram medidos', file=sys.stderr)
+    lm['recorte_origem'] = [ox, oy]
     json.dump({'materiais': mf, 'contorno': of, 'marcos': lm}, open(a.prefix + '_features.json', 'w'), ensure_ascii=False, indent=1)
     np.save(a.prefix + '_mat.npy', mat); np.save(a.prefix + '_levels.npy', levels)
     pal = np.array([(anchors[n][0] if isinstance(anchors[n][0], (list, tuple)) else anchors[n]) for n in names] + [[0, 0, 0]])

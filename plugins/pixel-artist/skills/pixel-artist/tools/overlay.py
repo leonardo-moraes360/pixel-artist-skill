@@ -1,7 +1,7 @@
 """Sobrepõe a borda de um material da referência (magenta) e a do gerado (ciano) sobre o sprite gerado.
 Mede IoU por material e a distância média entre bordas (chamfer), para guiar correções de contorno.
 Uso: python3 -I overlay.py ref.png gen.png anchors.json material x0,y0,x1,y1 escala saida.png
-(caixa em coordenadas do recorte; offset do recorte 57,30)"""
+(caixa em coordenadas do recorte = caixa da silhueta da referência; a mesma origem vale para as duas imagens)"""
 import sys, json
 import numpy as np
 from PIL import Image
@@ -24,12 +24,13 @@ def chamfer(a, b):
 if __name__ == '__main__':
     ref, gen, anc, name, box, k, out = sys.argv[1:8]
     anchors = json.load(open(anc)); k = int(k)
-    x0, y0, x1, y1 = map(int, box.split(',')); OX, OY = 57, 30
+    x0, y0, x1, y1 = map(int, box.split(','))
+    OX, OY = ex.bbox(ex.load(ref)[1])[:2]
     sl = (slice(y0 + OY, y1 + OY), slice(x0 + OX, x1 + OX))
     mr, _, _ = mat_mask(ref, anchors, name); mg, rgb, alpha = mat_mask(gen, anchors, name)
     mr, mg = mr[sl], mg[sl]
     iou = (mr & mg).sum() / max((mr | mg).sum(), 1)
-    print(json.dumps({'material': name, 'iou': round(float(iou), 3), 'chamfer_px': round(chamfer(mr, mg), 2)}))
+    print(json.dumps({'material': name, 'iou': round(float(iou), 3), 'chamfer_px': round(chamfer(mr, mg), 2), 'recorte_origem': [OX, OY]}))
     base = np.where(alpha[sl][..., None], rgb[sl], 200).astype(np.uint8)
     img = Image.fromarray(base).resize((base.shape[1] * k, base.shape[0] * k), Image.NEAREST)
     px = img.load()
