@@ -1,4 +1,4 @@
--- Monta raposa_v12.aseprite: aseprite -b --script build.lua (rodar dentro desta pasta)
+-- Monta raposa_v13.aseprite: aseprite -b --script build.lua (rodar dentro desta pasta)
 local dir = app.fs.filePath(debug.getinfo(1, "S").source:sub(2))
 local spr = Sprite(256, 256, ColorMode.RGB)
 local first = spr.layers[1]
@@ -42,5 +42,5 @@ add("bones", "layers/bones.png", false)
 spr:deleteLayer(first)
 spr.frames[1].duration = 0.2
 spr:newTag(1, 1).name = "idle"
-spr:saveAs(app.fs.joinPath(dir, "raposa_v12.aseprite"))
-print("ok: raposa_v12.aseprite")
+spr:saveAs(app.fs.joinPath(dir, "raposa_v13.aseprite"))
+print("ok: raposa_v13.aseprite")
