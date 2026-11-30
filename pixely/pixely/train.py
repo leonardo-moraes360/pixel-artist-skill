@@ -13,6 +13,11 @@ Uso:
 - Early stopping e checkpoint POR CABEÇA (best_critic.pt, best_cat.pt): o run só para quando as duas esgotam
   a paciência. A cabeça 'modo' (rótulo fraco) treina com peso menor e é escolhida junto com a categoria.
 - Teste só com eval_test.py (ou --final-test), uma vez, depois de escolhida a configuração pela validação.
+- v0.3 (higiene compatível com opaco): o crítico treina só com itens `pixel_estrito` (pixel art de alfa binário e paleta
+  pequena; render e pintura digital não servem de exemplo 'limpo'); imagem maior que o canvas é RECORTADA em escala nativa
+  ANTES da corrupção (cena/tile/fundo opacos viram recortes opacos 64x64); `--opaque-frac` controla a fração de amostras
+  do crítico vindas de itens opacos (tile opaco menor que o canvas é repetido em grade até cobrir o canvas, 80% das vezes);
+  métricas do crítico também separadas em transparente x opaco.
 """
 import os, sys, csv, json, math, time, argparse, colorsys
 import numpy as np
@@ -29,7 +34,7 @@ PATCH, CANVAS = 32, 64
 MIN_CHANGE = {'chuvisco': 0.02}
 torch.set_num_threads(int(os.environ.get("PIXELY_THREADS", "2")))
 DEV = torch.device('cuda' if torch.cuda.is_available() and os.environ.get('PIXELY_CPU') != '1' else 'cpu')
-CFG = {'critic_input': 'patch', 'critic_canvas': 64}
+CFG = {'critic_input': 'patch', 'critic_canvas': 64, 'opaque_frac': 0.0}
 
 def set_labels(cats):
     global CATS; CATS = list(cats)
@@ -50,8 +55,9 @@ def modo_idx(r):
 
 class TrainStream(torch.utils.data.IterableDataset):
     """Gera lotes de treino (corrupção + augmentation) em workers paralelos: na GPU o gargalo é a CPU."""
-    def __init__(self, rows, steps, seed, bs, cfg, cats):
+    def __init__(self, rows, steps, seed, bs, cfg, cats, crit_tr=None, crit_op=None):
         self.rows, self.steps, self.seed, self.bs, self.cfg, self.cats = rows, steps, seed, bs, cfg, cats
+        self.crit_tr = crit_tr if crit_tr is not None else rows; self.crit_op = crit_op or []
     def __iter__(self):
         CFG.update(self.cfg); set_labels(self.cats)
         info = torch.utils.data.get_worker_info()
@@ -59,7 +65,9 @@ class TrainStream(torch.utils.data.IterableDataset):
         rng = np.random.default_rng(self.seed * 1000 + wid)
         for _ in range(wid, self.steps, nw):
             batch = [self.rows[i] for i in rng.integers(0, len(self.rows), self.bs)]
-            xc, yc = zip(*[critic_sample(r['img'], rng, True) for r in batch])
+            cb = [self.crit_op[int(rng.integers(0, len(self.crit_op)))] if (self.crit_op and rng.random() < self.cfg.get('opaque_frac', 0))
+                  else self.crit_tr[int(rng.integers(0, len(self.crit_tr)))] for _ in range(self.bs)]
+            xc, yc = zip(*[critic_sample(r['img'], rng, True) for r in cb])
             xk = [cat_sample(r['img'], rng, True) for r in batch]
             yield (torch.stack(xc), torch.tensor(yc), torch.stack(xk), torch.tensor([CATS.index(r['categoria']) for r in batch]),
                    torch.tensor([modo_idx(r) for r in batch]))
@@ -67,8 +75,15 @@ class TrainStream(torch.utils.data.IterableDataset):
 def load_meta(data=None):
     data = data or os.path.join(ROOT, 'data')
     rows = list(csv.DictReader(open(os.path.join(data, 'metadata.csv'))))
-    for r in rows: r['img'] = np.array(Image.open(os.path.join(data, 'images', r['id'] + '.png')).convert('RGBA'))
+    for r in rows:
+        r['img'] = np.array(Image.open(os.path.join(data, 'images', r['id'] + '.png')).convert('RGBA'))
+        r['op'] = int(r['opaco']) if r.get('opaco', '') != '' else int((r['img'][..., 3] > 0).mean() > 0.98)
+        r['estrito'] = int(r.get('pixel_estrito') or 1)
     return rows
+
+def critic_rows(rows):
+    """Itens que servem de exemplo para o crítico (pixel art estrita)."""
+    return [r for r in rows if r.get('estrito', 1)]
 
 def hue_rotate(a, dh):
     m = a[..., 3] > 0
@@ -128,13 +143,38 @@ def critic_view(b, rng, augment):
     if CFG['critic_input'] == 'whole': return place_native(b, CFG['critic_canvas'], rng if augment else None)
     return patch_of(b, rng)
 
+def native_crop(a, rng, size):
+    """Imagem maior que o canvas: recorte size x size em escala nativa ANTES da corrupção. Opaca: posição sorteada
+    (fixa sem rng); transparente: recorte com mais cobertura, como no v0.2."""
+    H, W = a.shape[:2]
+    if H <= size and W <= size: return a
+    if (a[..., 3] > 0).mean() > 0.98:
+        r = rng if rng is not None else np.random.default_rng(0)
+        y, x = int(r.integers(0, max(1, H - size + 1))), int(r.integers(0, max(1, W - size + 1)))
+        return a[y:y + size, x:x + size]
+    return patch_of(a, rng if rng is not None else np.random.default_rng(0), size)[:size, :size]
+
+def tile_fill(a, size, rng):
+    """Tile/textura OPACA menor que o canvas: repete em grade (deslocamento sorteado) até cobrir size x size, para o
+    crítico ver um recorte opaco do tamanho do canvas (tiles de terreno são feitos para emendar). Aumentação: não é item."""
+    H, W = a.shape[:2]
+    t = np.tile(a, (size // H + 2, size // W + 2, 1))
+    r = rng if rng is not None else np.random.default_rng(0)
+    y, x = int(r.integers(0, H)), int(r.integers(0, W))
+    return t[y:y + size, x:x + size].copy()
+
 def critic_sample(a, rng, augment):
+    if CFG['critic_input'] == 'whole':
+        S = CFG['critic_canvas']; a = native_crop(a, rng, S)
+        if (a.shape[0] < S or a.shape[1] < S) and (a[..., 3] > 0).mean() > 0.98 and (rng is None or rng.random() < 0.8):
+            a = tile_fill(a, S, rng)
     if augment:
         if rng.random() < 0.5: a = a[:, ::-1].copy()
         if rng.random() < 0.5: a = hue_rotate(a, rng.uniform(-0.5, 0.5))
-    for _ in range(4):
+    for _ in range(6):
         d = int(rng.integers(0, len(C.DEFEITOS)))
         name = C.DEFEITOS[d]
+        if not C.aplicavel(a, name): continue
         b = C.apply(a, name, rng)
         if name == 'limpo' or C.changed_frac(a, b) >= MIN_CHANGE.get(name, 0.03): break
     else:
@@ -167,14 +207,27 @@ class Net(nn.Module):
         if head == 'both': return self.cat(f), (self.modo(f) if self.modo is not None else None)
         return self.critic(f) if head == 'critic' else self.cat(f)
 
+LAST_OPAQUE = {}
+
 def fixed_set(rows, seed, reps=3):
+    """Conjunto fixo. O crítico usa só itens pixel_estrito; a máscara de opacidade das amostras do crítico fica em
+    LAST_OPAQUE[seed] (para as métricas transparente x opaco)."""
     rng = np.random.default_rng(seed)
-    Xc, yc, Xk, yk, ym = [], [], [], [], []
+    Xc, yc, Xk, yk, ym, op = [], [], [], [], [], []
     for r in rows:
-        for _ in range(reps):
-            x, d = critic_sample(r['img'], rng, augment=False); Xc.append(x); yc.append(d)
+        if r.get('estrito', 1):
+            for _ in range(reps):
+                x, d = critic_sample(r['img'], rng, augment=False); Xc.append(x); yc.append(d); op.append(r.get('op', 0))
         Xk.append(cat_sample(r['img'], rng, False)); yk.append(CATS.index(r['categoria'])); ym.append(modo_idx(r))
+    LAST_OPAQUE[seed] = torch.tensor(op, dtype=torch.bool)
     return torch.stack(Xc), torch.tensor(yc), torch.stack(Xk), torch.tensor(yk), torch.tensor(ym)
+
+def evaluate_por_opacidade(net, X, y, opaque):
+    """Métricas do crítico separadas em transparente x opaco."""
+    out = {}
+    for nome, m in (('transparente', ~opaque), ('opaco', opaque)):
+        if m.any(): out[nome] = evaluate(net, X[m], y[m], 'critic'); out[nome]['n'] = int(m.sum())
+    return out
 
 def evaluate(net, X, y, head, bs=512):
     """head: critic | cat | modo. Amostras com rótulo -1 (modo ausente) são ignoradas."""
@@ -196,6 +249,7 @@ def evaluate(net, X, y, head, bs=512):
 
 def meta_of(a, n_params):
     return {'width': a.width, 'drop': a.drop, 'depth': a.depth, 'critic_input': a.critic_input, 'critic_canvas': a.critic_canvas,
+            'opaque_frac': a.opaque_frac, 'versao': 'v0.3' if a.opaque_frac > 0 else 'v0.2',
             'critic_patch': PATCH, 'cat_canvas': CANVAS, 'categorias': CATS, 'modos': MODOS if a.modo_weight > 0 else [],
             'defeitos': C.DEFEITOS, 'merge_cats': a.merge_cats, 'params': n_params}
 
@@ -221,8 +275,10 @@ def main():
     ap.add_argument('--cat-smooth', type=float, default=0.05); ap.add_argument('--modo-weight', type=float, default=0.3)
     ap.add_argument('--merge-cats', default='', help="ex.: 'tile+cenario' junta as duas classes")
     ap.add_argument('--final-test', action='store_true'); ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--opaque-frac', type=float, default=0.0, help='fração das amostras do crítico vindas de itens opacos (v0.3: 0.4)')
+    ap.add_argument('--val-reps', type=int, default=3, help='amostras do crítico por item na validação')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    CFG.update({'critic_input': a.critic_input, 'critic_canvas': a.critic_canvas})
+    CFG.update({'critic_input': a.critic_input, 'critic_canvas': a.critic_canvas, 'opaque_frac': a.opaque_frac})
     torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed)
     rows = load_meta(a.data); set_labels(labels_from(rows, a.merge_cats))
     use_modo = a.modo_weight > 0 and any(modo_idx(r) >= 0 for r in rows)
@@ -231,7 +287,10 @@ def main():
     if a.frac < 1.0:   # curva de aprendizado: subamostra por GRUPO
         gs = sorted({r['grupo'] for r in tr}); rng.shuffle(gs); keep = set(gs[:max(1, int(len(gs) * a.frac))])
         tr = [r for r in tr if r['grupo'] in keep]
-    Vc, vyc, Vk, vyk, vym = fixed_set(va, 101)
+    t_fs = time.time(); Vc, vyc, Vk, vyk, vym = fixed_set(va, 101, a.val_reps); vop = LAST_OPAQUE[101]
+    ctr = critic_rows(tr); cop = [r for r in ctr if r['op']]
+    print(json.dumps({'val_fixo_s': round(time.time() - t_fs), 'n_val_critico': len(vyc), 'val_opacas': int(vop.sum()),
+                      'treino_critico': len(ctr), 'treino_critico_opacos': len(cop)})); sys.stdout.flush()
     cnt = np.bincount([CATS.index(r['categoria']) for r in tr], minlength=len(CATS)).astype(float)
     cw = torch.tensor((cnt.sum() / np.maximum(cnt, 1) / len(CATS)) ** 0.5, dtype=torch.float32).to(DEV)
     mcnt = np.bincount([modo_idx(r) for r in tr if modo_idx(r) >= 0], minlength=len(MODOS)).astype(float)
@@ -248,7 +307,7 @@ def main():
     t0 = time.time()
     for ep in range(1, a.epochs + 1):
         net.train(); tl_c = tl_k = n_c = n_k = 0; corr_c = corr_k = 0
-        loader = torch.utils.data.DataLoader(TrainStream(tr, steps_ep, a.seed * 100 + ep, a.batch, dict(CFG), CATS), batch_size=None,
+        loader = torch.utils.data.DataLoader(TrainStream(tr, steps_ep, a.seed * 100 + ep, a.batch, dict(CFG), CATS, ctr, cop), batch_size=None,
                                              num_workers=workers, persistent_workers=False, prefetch_factor=4 if workers else None)
         for xc, yc, xk, yk, ym in loader:
             xc, yc, xk, yk, ym = xc.to(DEV, non_blocking=True), yc.to(DEV), xk.to(DEV, non_blocking=True), yk.to(DEV), ym.to(DEV)
@@ -268,6 +327,9 @@ def main():
              'val_loss_critic': ec['loss'], 'val_acc_critic': ec['acc'], 'val_f1_critic': ec['macro_f1'],
              'val_loss_cat': ek['loss'], 'val_acc_cat': ek['acc'], 'val_f1_cat': ek['macro_f1'], 'lr': sched.get_last_lr()[0], 't': round(time.time() - t0)}
         if em: h.update({'val_acc_modo': em['acc'], 'val_f1_modo': em['macro_f1']})
+        if vop.any() and (~vop).any():
+            eo = evaluate_por_opacidade(net, Vc, vyc, vop)
+            h.update({'val_acc_critic_transp': eo['transparente']['acc'], 'val_acc_critic_opaco': eo['opaco']['acc']})
         hist.append(h); print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in h.items()})); sys.stdout.flush()
         for head, vl in (('critic', ec['loss']), ('cat', ek['loss'])):
             if vl < best[head][0] - 1e-4:
@@ -286,6 +348,7 @@ def main():
     for head in ('critic', 'cat'):
         _, sd = load_checkpoint(os.path.join(a.out, f'best_{head}.pt')); n = build_net(meta).to(DEV); n.load_state_dict(sd); nets[head] = n
     res['val_critic'] = evaluate(nets['critic'], Vc, vyc, 'critic'); res['train_critic'] = evaluate(nets['critic'], Tc, tyc, 'critic')
+    res['val_critic_por_opacidade'] = evaluate_por_opacidade(nets['critic'], Vc, vyc, vop)
     res['val_cat'] = evaluate(nets['cat'], Vk, vyk, 'cat'); res['train_cat'] = evaluate(nets['cat'], Tk, tyk, 'cat')
     if use_modo: res['val_modo'] = evaluate(nets['cat'], Vk, vym, 'modo'); res['train_modo'] = evaluate(nets['cat'], Tk, tym, 'modo')
     res['baseline_majoritaria'] = {'critic_acc': float((vyc == torch.mode(vyc).values).float().mean()),
@@ -295,6 +358,7 @@ def main():
     if a.final_test:
         Ec, eyc, Ek, eyk, eym = fixed_set(te, 303)
         res['test_critic'] = evaluate(nets['critic'], Ec, eyc, 'critic'); res['test_cat'] = evaluate(nets['cat'], Ek, eyk, 'cat')
+        res['test_critic_por_opacidade'] = evaluate_por_opacidade(nets['critic'], Ec, eyc, LAST_OPAQUE[303])
         if use_modo: res['test_modo'] = evaluate(nets['cat'], Ek, eym, 'modo')
     json.dump(res, open(os.path.join(a.out, 'result.json'), 'w'), indent=1)
     sd = {h: {k: v.detach().cpu().float().numpy().round(6).tolist() for k, v in nets[h].state_dict().items() if v.dtype.is_floating_point} for h in nets}

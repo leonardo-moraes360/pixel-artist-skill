@@ -9,7 +9,12 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 CORES_FONTE = {'crawl': (230, 80, 60), 'superpowers': (240, 200, 40), 'lpc': (60, 170, 80), 'wesnoth': (60, 120, 230),
-               'cdda': (150, 90, 200), 'tuxemon': (240, 130, 200)}
+               'cdda': (150, 90, 200), 'tuxemon': (240, 130, 200),
+               # v2 extras e v3
+               'wesnoth_addons': (60, 200, 230), 'crawl_main': (230, 120, 60), 'cdda_extra': (180, 120, 230),
+               'cdda_v3': (120, 60, 160), 'wesnoth_v3': (30, 70, 160), 'tuxemon_v3': (250, 170, 220), 'lpc_v3': (40, 120, 50),
+               'pixel_dungeon': (200, 200, 200), 'mindustry': (250, 150, 0), 'opengfx': (0, 160, 140), 'freeciv': (140, 70, 20),
+               'oga': (255, 255, 255)}
 CELL = 64
 
 def cell(a):

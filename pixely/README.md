@@ -4,7 +4,9 @@ Modelo pequeno de visão computacional para pixel art, treinado localmente (CPU 
 
 - **Crítico de defeitos** (autossupervisionado): classifica o sprite em `limpo`, `flat`, `pillow`, `bandas`, `chuvisco`,
   `contorno_preto` ou `reamostrado`. Os exemplos com defeito são gerados corrompendo sprites reais (`pixely/corrupt.py`).
-  Na v0.2 o crítico vê o sprite inteiro em escala nativa (canvas 64×64); na v0.1, um recorte 32×32.
+  Na v0.2 o crítico vê o sprite inteiro em escala nativa (canvas 64×64); na v0.1, um recorte 32×32. Na v0.3 ele também
+  treina com recortes **opacos** em escala nativa (tiles, cenas, fundos) e serve de guarda de higiene em imagem opaca;
+  `reamostrado` cobre bilinear, desfoque, JPEG e redução bicúbica.
 - **Categoria** (supervisionada por regra de pasta, revisada visualmente): `personagem`, `npc_monstro`, `prop`, `tile`,
   `efeito`, `ui`, `retrato`, `cenario`, `animal`, `antropomorfico`.
 - **Modo** (rótulo fraco por fonte): `chibi`, `realista`, `hiper_realista`.
@@ -18,6 +20,7 @@ Resultados e limitações: [MODEL_CARD.md](MODEL_CARD.md).
 | --- | --- | --- |
 | `data/` | 3.045 | v1: Crawl, Superpowers, LPC (8 categorias). Base do v0.1. |
 | `data_v2/` | 15.838 | v2: v1 + Battle for Wesnoth (core, campanhas e 22 add-ons), Cataclysm DDA, Crawl atual, Tuxemon, LPC antropomórficos. Ver [data_v2/DATASHEET.md](data_v2/DATASHEET.md) e [data_v2/ATRIBUICOES.md](data_v2/ATRIBUICOES.md). |
+| `data_v3/` | 89.813 | v3: v2 inteiro (mesmo split) + o que os CAPS do v2 cortavam + CDDA (terreno, móveis, itens), Crawl (dngn/item/gui), Tuxemon (tiles e recortes de mapas renderizados), Pixel Dungeon/Shattered, Mindustry, OpenGFX, Freeciv, LPC (mais animações), 21 add-ons do Wesnoth e 80 pacotes do OpenGameArt. 21.406 opacos. Ver [data_v3/DATASHEET.md](data_v3/DATASHEET.md), [data_v3/FONTES_V3.md](data_v3/FONTES_V3.md) e [data_v3/ATRIBUICOES.md](data_v3/ATRIBUICOES.md). |
 
 Split **por grupo** (folha, unidade ou personagem; quadros do mesmo personagem nunca ficam em splits diferentes) ~70/15/15.
 No v2, os grupos do v1 mantêm o split do v1. Para reconstruir a partir das fontes (commits fixados):
@@ -28,7 +31,15 @@ No v2, os grupos do v1 mantêm o split do v1. Para reconstruir a partir das font
 python3 -I build_dataset.py raw data_v2 --v1-splits data/metadata.csv --extra raw_extra
 python3 -I contato.py data_v2          # folhas de contato por categoria (revisão visual dos rótulos)
 python3 -I atribuicoes.py data_v2      # regenera ATRIBUICOES.md a partir do metadata.csv
+# v3 (pool de 141 mil itens -> seleção com animal + antropomórfico >= 25%; detalhes em data_v3/DATASHEET.md)
+./fetch_sources_v3.sh raw_v3 && python3 -I oga_fetch.py oga_lista_v3.txt raw_v3/oga
+python3 -I build_v3.py coleta raw raw_extra raw_v3 raw_v3/pool --v2 data_v2
+python3 -I build_v3.py seleciona raw_v3/pool data_v3 --v2 data_v2
+python3 -I atribuicoes.py data_v3 && python3 -I contato.py data_v3 --n 192
 ```
+
+No v3 o split segue por grupo; os grupos do v2 mantêm o split do v2, e o v2 inteiro está contido no v3 (coluna `id_v2`).
+Colunas novas do `metadata.csv`: `tipo` (sprite/tile/cena), `opaco`, `pixel_estrito`, `versao` (commit ou sha256).
 
 ## Ambiente
 
@@ -47,11 +58,18 @@ python3 -I pixely/train.py --out runs/v02 --data data_v2 --width 64 --depth 4 --
   --epochs 60 --per-epoch 16384 --batch 128 --patience 10
 python3 -I pixely/report.py runs_v2/final        # curvas, capacidade, curva de aprendizado, confusão, diagnóstico
 python3 -I pixely/eval_test.py runs/v02          # teste: uma vez, depois de escolher pela validação
+# configuração do v0.3 (crítico compatível com opaco; dataset v3)
+python3 -I pixely/train.py --out runs/v03 --data data_v3 --width 64 --depth 4 --critic-input whole --critic-canvas 64 \
+  --epochs 90 --per-epoch 32768 --batch 128 --patience 12 --opaque-frac 0.4 --val-reps 2
+python3 -I pixely/eval_test.py runs/v03
+python3 -I pixely/eval_test.py runs/v02 --data data_v3 --saida runs/v03/v02_no_teste_v3.json   # v0.2 no teste do v3
+python3 -I pixely/avaliar_higiene.py --runs runs/v02 runs/v03 --data data_v3 --saida runs/v03/higiene.json  # cenas e raposa
 ```
 
 Opções principais de `train.py`: `--data`, `--width`, `--depth 3|4`, `--critic-input patch|whole`, `--critic-canvas`,
 `--frac` (curva de aprendizado por grupo), `--modo-weight` (0 desliga a cabeça de modo), `--merge-cats tile+cenario`,
-`--drop`, `--wd`, `--cat-smooth`. O early stopping e o checkpoint são **por cabeça** (`best_critic.pt`, `best_cat.pt`);
+`--drop`, `--wd`, `--cat-smooth`, `--opaque-frac` (v0.3: fração das amostras do crítico vindas de itens opacos),
+`--val-reps` (amostras do crítico por item na validação). O early stopping e o checkpoint são **por cabeça** (`best_critic.pt`, `best_cat.pt`);
 o run só para quando as duas esgotam a paciência.
 
 | Variável | Efeito |
@@ -60,17 +78,21 @@ o run só para quando as duas esgotam a paciência.
 | `PIXELY_THREADS=N` | threads do PyTorch na CPU |
 | `PIXELY_CPU=1` | força CPU mesmo com GPU disponível |
 
-Na GPU o treino usa bf16. Um run do v0.2 leva ~3–5 min numa RTX 5090 (o v0.1 levava ~18 min na CPU com 8× menos amostras).
+Na GPU o treino usa bf16. Um run do v0.2 leva ~3–5 min numa RTX 5090 (o v0.1 levava ~18 min na CPU com 8× menos amostras);
+o do v0.3, ~27 min (dataset 6× maior, 90 épocas × 32.768 amostras, ~1 GB de VRAM com lote 128).
 
 ## Usar (inferência)
 
 ```bash
-python3 -I pixely/predict.py sprite.png                             # v0.2 (runs/v02)
+python3 -I pixely/predict.py sprite.png                             # v0.3 (runs/v03; cai para runs/v02 se não houver)
+python3 -I pixely/predict.py cena.png --run runs/v03                # imagem opaca grande: janelas 64x64 em escala nativa
 python3 -I pixely/predict.py sprite.png --run runs/v02
 python3 -I pixely/predict.py sprite.png --weights runs/w32/best.pt  # v0.1
 ```
 
-Saída: probabilidade média de cada defeito, defeito mais provável, top-3 de categoria e distribuição de modo.
+Saída: probabilidade média de cada defeito (`defeitos`; `defeitos_max` = máximo entre janelas), defeito mais provável,
+top-3 de categoria e distribuição de modo. Em cena opaca, use o v0.3 como detector de regressão (comparar com versão
+limpa ou com o lote): P(limpo) absoluto em cena limpa ainda é baixo (~0,17) e o falso positivo típico é `chuvisco`.
 `hiper_realista` não é confiável (ver `MODEL_CARD.md`).
 
 ## Saídas de um treino
@@ -78,4 +100,5 @@ Saída: probabilidade média de cada defeito, defeito mais provável, top-3 de c
 `runs/<nome>/`: `best_critic.pt` e `best_cat.pt` (pesos + metadados: categorias, modos, entrada), `pixely_weights.json`
 (mesmos pesos em JSON; não versionado no v0.2 por ter 102 MB), `history.json` (curvas por época), `result.json`
 (métricas, matrizes de confusão, baseline, argumentos). `runs/v02/varredura/` guarda os relatórios das varreduras que
-escolheram a configuração.
+escolheram a configuração. `runs/v03/`: `RELATORIO.md` (v0.2 × v0.3), `higiene.json`, `v02_no_teste_v3.json`,
+`pixely_votos_v03.json` e `varredura/varredura_v03.json`.

@@ -1,10 +1,74 @@
-# Model card — pixely v0.2 (largura 64, profundidade 4)
+# Model card: pixely v0.3 (largura 64, profundidade 4, crítico compatível com opaco)
 
 ## Uso pretendido
+Guarda de higiene local para a skill `pixel-artist`, em sprites transparentes **e** em imagens opacas (cenas, tiles,
+fundos). Aponta reamostragem, desfoque, JPEG, chuvisco, pillow shading, bandas, sombreamento chapado e contorno preto
+uniforme, e dá categoria e modo. **Não** é juiz de gosto: nas 30 cenas do cavaleiro nenhuma classe acompanha o voto do
+dono. **Não** é gerador.
+
+## Arquitetura
+A mesma do v0.2: CNN de 4 blocos, 2.332.692 parâmetros, cabeças de crítico, categoria e modo, e checkpoint por cabeça
+(`runs/v03/best_critic.pt`, época 78; `runs/v03/best_cat.pt`, época 34). Entrada RGBA, com transparente = 0 (um
+recorte opaco tem alfa todo 1, então o modelo vê a opacidade sem flag extra).
+
+## O que mudou no treino (v0.2 → v0.3)
+- **Dados:** `data_v3` (89.813 itens; 21.406 opacos; ver `data_v3/DATASHEET.md`) no lugar de `data_v2`.
+- **Exemplos do crítico:** só itens `pixel_estrito`. Os 1.530 sprites pintados/renderizados do v2 continuam na
+  categoria, mas deixam de servir de exemplo `limpo`.
+- **Recorte antes da corrupção:** imagem maior que o canvas vira um recorte 64×64 em escala nativa (posição sorteada
+  se opaca) e só depois é corrompida. Tile opaco menor que o canvas é repetido em grade até cobrir 64×64 (80% das vezes).
+- **`--opaque-frac 0.4`:** 40% das amostras do crítico vêm de itens opacos.
+- **Corrupções compatíveis com opaco** (`corrupt.py`): o pillow usa a distância à borda de cada região de material
+  (não à borda do recorte), e o contorno preto não é sorteado em recorte opaco. O `reamostrado` cobre bilinear não
+  inteiro, desfoque gaussiano, JPEG (q30–85) e redução bicúbica.
+- **Inferência** (`predict.py`): desfaz ampliação inteira (`native_scale`), cobre imagens grandes com janelas 64×64 em
+  escala nativa (passo 32) e agrega pela média; `defeitos_max` traz o máximo entre janelas.
+- 90 épocas × 32.768 amostras (v0.2: 60 × 16.384), paciência 12. O resto igual ao v0.2 (AdamW 2e-3, cosseno, bf16).
+  Cerca de 27 min numa RTX 5090.
+
+## Resultados (teste do v3, avaliado uma vez; v0.2 no mesmo teste)
+
+| tarefa | v0.2 | v0.3 |
+|---|---|---|
+| crítico acc / macro-F1 | 0,691 / 0,687 | **0,818 / 0,820** |
+| crítico em transparentes | 0,771 / 0,765 | **0,841 / 0,838** |
+| crítico em opacos | 0,458 / 0,434 | **0,753 / 0,734** |
+| categoria acc / macro-F1 | 0,591 / 0,449 | **0,818 / 0,710** |
+| modo acc / macro-F1 | 0,817 / 0,636 | **0,934 / 0,753** |
+
+F1 do `limpo`: transparente 0,58 → 0,72, opaco 0,23 → 0,60. Por classe e por opacidade: `runs/v03/RELATORIO.md`.
+No teste do próprio v2, o v0.2 dava crítico 0,858. O teste do v3 é mais difícil (opacos e `reamostrado` mais amplo).
+
+**Cenas do cavaleiro (30, limpas e corrompidas)**: P(limpo) médio na cena limpa 0,098 → 0,166; P(reamostrado) 0,012 → 0,016.
+AUC limpa × corrompida pela classe esperada: borrão, bilinear, JPEG, chuvisco e pillow = 1,00; bandas 0,81 (v0.2: JPEG
+detectado só pela classe, pillow 0,61). **Raposa:** fox_v14 limpo 0,51 → 0,67; ref.png limpo 0,39 → 0,60 (pillow 0,33 → 0,19).
+
+## Limitações
+- **Cena limpa ainda não parece "limpa"**: P(limpo) 0,17 contra 0,52 em sprite limpo e 0,46 em tile opaco limpo do teste.
+  Em 26 das 30 cenas o defeito mais provável é `chuvisco` (P 0,42): vegetação e textura pontilhada são lidas como ruído.
+  Use o crítico como **detector de regressão**: compare com uma versão limpa ou com o lote, ou use limiar por classe
+  (reamostrado, pillow). Não exija P(limpo) alto em absoluto em cena.
+- O opaco de treino é sobretudo tile (16.904). Cena/fundo de verdade são só 678 itens, e mapas renderizados só vêm do
+  Tuxemon.
+- `bandas` em opaco segue fraco (F1 0,44), e bandas em cena tem AUC 0,81.
+- Categoria: `efeito` (0,43), `ui` (0,51) e `npc_monstro` (0,58) são as classes fracas, com ruído de rótulo por nome de pasta
+  nos pacotes do OpenGameArt. `hiper_realista` segue não confiável (F1 0,38).
+- Antropomórficos: 73% são personagens compostos do LPC (10 tipos de cabeça).
+
+## Próximos passos
+1. Mais cena opaca real (mapas abertos renderizados de outros jogos com tilesets livres) e corrupção de chuvisco que
+   respeite textura (só pixel isolado de luminância destoante), para baixar o falso chuvisco em cena.
+2. Calibrar limiares por classe para o uso como guarda (falso positivo × detecção) nas cenas da skill.
+
+---
+
+## Histórico: v0.2 (largura 64, profundidade 4, dataset v2)
+
+### Uso pretendido
 Verificador local de estilo, categoria e modo para a skill `pixel-artist`: pontuar sprites gerados (por exemplo, no loop
 gerador × discriminador) e apontar o tipo de defeito. **Não** é gerador de imagens.
 
-## Arquitetura
+### Arquitetura
 CNN de 4 blocos (conv3×3+BN+ReLU ×2, max-pool entre blocos; campo receptivo ~61 px), pooling global, dropout 0,3 e três
 cabeças lineares (crítico, categoria, modo). 2.332.692 parâmetros. Entrada RGBA normalizada (transparente = 0).
 - **Crítico:** sprite inteiro em escala **nativa** num canvas 64×64 (sem reamostrar); sprites maiores viram recortes 64×64
@@ -13,16 +77,16 @@ cabeças lineares (crítico, categoria, modo). 2.332.692 parâmetros. Entrada RG
 - Checkpoint **por cabeça**: `runs/v02/best_critic.pt` (época 48) e `runs/v02/best_cat.pt` (época 37; inclui a cabeça
   de modo). Categorias, modos e configuração ficam gravados no checkpoint.
 
-## Dados
+### Dados
 Dataset pixely v2: 15.838 sprites com licença aberta, 2.855 grupos; split por grupo: treino 11.111, validação 2.510,
 teste 2.217. 10 categorias (as 8 do v1 + `animal` e `antropomorfico`) e 3 modos. Ver `data_v2/DATASHEET.md`.
 
-## Treino
+### Treino
 AdamW (lr 2e-3, wd 5e-4), cosseno com warmup, label smoothing 0,05, pesos de classe na categoria e no modo, modo com
 peso 0,3 na perda, gradient clipping 2,0, lote 128, até 60 épocas × 16.384 amostras geradas, early stopping por cabeça
 (paciência 10). RTX 5090 (bf16), 28 workers gerando corrupções na CPU; ~3–5 min por run.
 
-## Resultados (teste, avaliado uma vez)
+### Resultados (teste, avaliado uma vez)
 
 | Tarefa | Acurácia | Macro-F1 | v0.1 no mesmo teste |
 |---|---|---|---|
@@ -44,7 +108,7 @@ As categorias novas ficam de fora da conta do v0.1.
 validação ficou com grupos mais difíceis (mais `animal`/`npc_monstro` ambíguos dos add-ons). Trate a diferença como
 variância de split: a estimativa honesta da categoria está entre esses dois números.
 
-## Seleção (validação)
+### Seleção (validação)
 
 Exploração da entrada do crítico (dataset v2 antes das fontes extras, 8.109 sprites, largura 32, 60 épocas × 8.192):
 
@@ -71,7 +135,7 @@ Varredura final no v2 completo (inteiro 64, 60 épocas × 16.384, paciência 10)
 | w64, 25% dos grupos | 1.152.020 | 2.321 | 0.88 / 0.81 | 1.00 / 0.60 | 0.86 | |
 | w64, 50% dos grupos | 1.152.020 | 5.793 | 0.87 / 0.82 | 0.90 / 0.57 | 0.87 | |
 
-## Diagnóstico
+### Diagnóstico
 - **Crítico: resolvido o gargalo do v0.1.** Ver o sprite inteiro em escala nativa levou a validação de 0.64 (recorte 32)
   para 0.79–0.85. O gap treino−val é pequeno (0.03–0.06) e a curva de aprendizado está plana (25% → 100% dos dados: 0.81 →
   0.82): mais capacidade/profundidade ajuda mais que mais dados.
@@ -83,14 +147,14 @@ Varredura final no v2 completo (inteiro 64, 60 épocas × 16.384, paciência 10)
   (0.80 val) mostra que chibi × realista é aprendido. `hiper_realista` (F1 0.46 no teste) não é confiável: rótulo fraco,
   quase só unidades montadas do Wesnoth.
 
-## Limitações
+### Limitações
 - Corrupções sintéticas aproximam os defeitos reais; `limpo` ainda é a classe mais fraca do crítico (F1 0.69): o modelo
   às vezes acusa defeito em sprite limpo.
 - Sprites maiores que 64 px são avaliados por janelas; defeitos de forma em escala maior que a janela podem passar.
 - 63% do dataset é Wesnoth: estilo 3/4 de hexágono domina. Estilo chibi de alta resolução (como a raposa) continua raro.
 - Pesos em JSON (`pixely_weights.json`, 102 MB) não estão versionados; gere com `train.py` ou publique como asset de Release.
 
-## Próximos passos
+### Próximos passos
 1. Categoria: revisar a fronteira `animal` × `npc_monstro` e `antropomorfico` × `personagem` (critério escrito + revisão
    por grupo), em vez de mais dados ou regularização.
 2. `hiper_realista`: rotular por item com critério da skill, ou retirar o eixo até haver dados.
@@ -99,6 +163,6 @@ Varredura final no v2 completo (inteiro 64, 60 épocas × 16.384, paciência 10)
 
 ---
 
-## Histórico: v0.1 (largura 32, profundidade 3, dataset v1)
+### Histórico: v0.1 (largura 32, profundidade 3, dataset v1)
 Teste do v1: crítico 0.464 (macro-F1 0.439), categoria 0.787 (0.780). Pesos em `runs/w32/best.pt`. Diagnóstico da época:
 crítico em underfitting por ver só recortes 32×32; categoria em overfitting (gap 0.14–0.17).

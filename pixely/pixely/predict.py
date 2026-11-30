@@ -1,11 +1,13 @@
 """Inferência do pixely num sprite: probabilidade média de cada defeito, categoria (top-3) e modo.
 
-Uso: python3 -I pixely/predict.py sprite.png [--run runs/<nome>]        # v0.2: best_critic.pt + best_cat.pt
+Uso: python3 -I pixely/predict.py sprite.png [--run runs/<nome>]        # v0.3/v0.2: best_critic.pt + best_cat.pt (padrão: runs/v03)
      python3 -I pixely/predict.py sprite.png --weights runs/w32/best.pt  # v0.1 (checkpoint único, 8 categorias)
 Saída: JSON com 'defeitos' (média por classe), 'defeito_provavel', 'categoria' (top-3), 'modo' e 'n_recortes'.
 
-Crítico 'patch' (v0.1): média sobre recortes 32x32 com passo 8. Crítico 'whole' (v0.2): sprite inteiro em escala
-nativa no canvas; sprites maiores que o canvas são cobertos por janelas com passo de meio canvas.
+Crítico 'patch' (v0.1): média sobre recortes 32x32 com passo 8. Crítico 'whole' (v0.2/v0.3): sprite inteiro em escala
+nativa no canvas; imagens maiores que o canvas (cenas, tiles, fundos) são cobertas por janelas em escala NATIVA com passo
+de meio canvas, e as probabilidades são agregadas (média; 'defeitos_max' traz o máximo entre janelas, para defeito local).
+v0.3: a imagem passa antes por `native_scale` (desfaz ampliação inteira por nearest), como no build do dataset.
 """
 import os, sys, json, argparse
 import numpy as np
@@ -13,6 +15,15 @@ from PIL import Image
 import torch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from pixely.train import to_tensor, fit_canvas, place_native, load_checkpoint, build_net, DEV, PATCH
+
+def native_scale(a):
+    """Maior fator inteiro k tal que a imagem é ampliação nearest exata por k (igual ao build_dataset)."""
+    H, W = a.shape[:2]
+    for k in (8, 6, 5, 4, 3, 2):
+        if H % k or W % k: continue
+        small = a[::k, ::k]
+        if np.array_equal(np.repeat(np.repeat(small, k, 0), k, 1), a): return k
+    return 1
 from pixely import corrupt as C
 
 def load(path):
@@ -40,19 +51,23 @@ def windows(a, meta, stride=8):
     ps = [a[y:y + PATCH, x:x + PATCH] for y in range(0, H - PATCH + 1, stride) for x in range(0, W - PATCH + 1, stride)]
     return [p for p in ps if (p[..., 3] > 0).mean() >= 0.4] or ps[:1]
 
-def score(models, a):
+def score(models, a, nativo=True):
     mc, nc, mk, nk = models
     a = a.copy(); a[a[..., 3] < 128] = 0; a[..., 3] = np.where(a[..., 3] >= 128, 255, 0)
     ys, xs = np.nonzero(a[..., 3])
     a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    k = native_scale(a) if nativo else 1
+    if k > 1: a = a[::k, ::k]
     ps = windows(a, mc)
     with torch.no_grad():
-        pc = torch.softmax(nc(torch.stack([to_tensor(p) for p in ps]).to(DEV), 'critic').float(), 1).mean(0).cpu().numpy()
+        P = torch.cat([torch.softmax(nc(torch.stack([to_tensor(p) for p in ps[i:i + 512]]).to(DEV), 'critic').float(), 1) for i in range(0, len(ps), 512)])
+        pc = P.mean(0).cpu().numpy(); pmax = P.max(0).values.cpu().numpy()
         ok, om = nk(to_tensor(fit_canvas(a))[None].to(DEV), 'both')
         pk = torch.softmax(ok.float(), 1)[0].cpu().numpy()
     cats = mk['categorias']; top = np.argsort(-pk)[:3]
     out = {'defeitos': {d: round(float(v), 3) for d, v in zip(C.DEFEITOS, pc)}, 'defeito_provavel': C.DEFEITOS[int(pc.argmax())],
-           'categoria': [[cats[i], round(float(pk[i]), 3)] for i in top], 'n_recortes': len(ps)}
+           'categoria': [[cats[i], round(float(pk[i]), 3)] for i in top], 'n_recortes': len(ps), 'escala_desfeita': k,
+           'defeitos_max': {d: round(float(v), 3) for d, v in zip(C.DEFEITOS, pmax)}}
     if om is not None and mk.get('modos'):
         pm = torch.softmax(om.float(), 1)[0].cpu().numpy(); out['modo'] = {m: round(float(v), 3) for m, v in zip(mk['modos'], pm)}
     return out
@@ -64,6 +79,6 @@ if __name__ == '__main__':
     ap.add_argument('--weights', help='checkpoint único (.pt), ex. v0.1 runs/w32/best.pt')
     a = ap.parse_args()
     if not a.run and not a.weights:
-        a.run = os.path.join(here, 'runs', 'v02') if os.path.exists(os.path.join(here, 'runs', 'v02', 'best_cat.pt')) else None
+        a.run = next((os.path.join(here, 'runs', v) for v in ('v03', 'v02') if os.path.exists(os.path.join(here, 'runs', v, 'best_cat.pt'))), None)
         if not a.run: a.weights = os.path.join(here, 'runs', 'w32', 'best.pt')
     print(json.dumps(score(load_run(a.run, a.weights), np.array(Image.open(a.png).convert('RGBA'))), ensure_ascii=False))

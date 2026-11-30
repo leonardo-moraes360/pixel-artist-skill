@@ -1,0 +1,441 @@
+{
+ "total": 89813,
+ "v2": 15838,
+ "novos": 73975,
+ "pool": 141215,
+ "cortados": {
+  "max_por_fonte": 23813,
+  "mistura_tile": 11413,
+  "mistura_prop": 14184,
+  "mistura_personagem": 1992
+ },
+ "grupos": 9053,
+ "fonte": {
+  "oga": 33285,
+  "lpc_v3": 14680,
+  "wesnoth_addons": 11645,
+  "wesnoth": 7209,
+  "superpowers": 3096,
+  "opengfx": 2937,
+  "crawl_main": 2924,
+  "tuxemon_v3": 2481,
+  "crawl": 2474,
+  "cdda_v3": 2360,
+  "pixel_dungeon": 1870,
+  "lpc": 1110,
+  "cdda_extra": 1076,
+  "mindustry": 887,
+  "cdda": 821,
+  "freeciv": 724,
+  "tuxemon": 120,
+  "wesnoth_v3": 114
+ },
+ "categoria": {
+  "tile": 19030,
+  "prop": 17366,
+  "antropomorfico": 16965,
+  "personagem": 14912,
+  "npc_monstro": 10453,
+  "animal": 5491,
+  "ui": 2576,
+  "efeito": 2067,
+  "cenario": 831,
+  "retrato": 122
+ },
+ "resolucao": {
+  "baixa": 49186,
+  "media": 35046,
+  "alta": 5581
+ },
+ "split": {
+  "treino": 63176,
+  "validacao": 13974,
+  "teste": 12663
+ },
+ "modo": {
+  "realista": 63872,
+  "chibi": 24125,
+  "hiper_realista": 1816
+ },
+ "tipo": {
+  "sprite": 68881,
+  "tile": 20254,
+  "cena": 678
+ },
+ "opaco": {
+  "0": 68407,
+  "1": 21406
+ },
+ "pixel_estrito": {
+  "1": 88283,
+  "0": 1530
+ },
+ "licenca": {
+  "CC-BY-SA-3.0": 19243,
+  "CC-BY-SA-4.0": 18853,
+  "GPL-2.0-or-later": 18370,
+  "CC0-1.0": 17615,
+  "CC-BY-SA 3.0": 15790,
+  "GPL 3.0": 15790,
+  "OGA-BY 3.0": 15790,
+  "GPL-3.0": 15450,
+  "CC-BY 3.0": 9368,
+  "GPL-2.0": 8633,
+  "CC-BY-4.0": 7453,
+  "GPL 2.0": 4794,
+  "CC-BY 3.0+": 3986,
+  "CC-BY-3.0": 3488,
+  "OGA-BY 3.0+": 3373,
+  "OGA-BY-3.0": 2908,
+  "CC BY-SA 4.0": 114,
+  "CC0": 96,
+  "CC-BY 4.0": 10,
+  "GPL 3.0+": 6,
+  "CC BY-SA 3.0": 2,
+  "CC BY 4.0": 2,
+  "CC BY 3.0": 2
+ },
+ "fonte_x_categoria": {
+  "cdda": {
+   "npc_monstro": 479,
+   "animal": 315,
+   "antropomorfico": 4,
+   "personagem": 23
+  },
+  "cdda_extra": {
+   "npc_monstro": 703,
+   "personagem": 76,
+   "animal": 272,
+   "antropomorfico": 25
+  },
+  "cdda_v3": {
+   "efeito": 95,
+   "retrato": 7,
+   "tile": 1330,
+   "prop": 924,
+   "personagem": 3,
+   "npc_monstro": 1
+  },
+  "crawl": {
+   "npc_monstro": 542,
+   "ui": 225,
+   "prop": 759,
+   "tile": 644,
+   "efeito": 125,
+   "personagem": 83,
+   "animal": 80,
+   "antropomorfico": 16
+  },
+  "crawl_main": {
+   "npc_monstro": 754,
+   "animal": 96,
+   "antropomorfico": 109,
+   "personagem": 4,
+   "ui": 713,
+   "cenario": 3,
+   "efeito": 154,
+   "tile": 557,
+   "prop": 534
+  },
+  "freeciv": {
+   "ui": 176,
+   "efeito": 4,
+   "tile": 269,
+   "prop": 148,
+   "personagem": 127
+  },
+  "lpc": {
+   "personagem": 530,
+   "antropomorfico": 580
+  },
+  "lpc_v3": {
+   "antropomorfico": 12384,
+   "personagem": 2296
+  },
+  "mindustry": {
+   "ui": 45,
+   "tile": 126,
+   "prop": 574,
+   "npc_monstro": 142
+  },
+  "oga": {
+   "animal": 2861,
+   "cenario": 64,
+   "efeito": 1343,
+   "ui": 719,
+   "tile": 12716,
+   "prop": 11588,
+   "personagem": 2475,
+   "npc_monstro": 1519
+  },
+  "opengfx": {
+   "retrato": 76,
+   "ui": 607,
+   "tile": 1330,
+   "prop": 924
+  },
+  "pixel_dungeon": {
+   "ui": 50,
+   "antropomorfico": 129,
+   "cenario": 4,
+   "animal": 160,
+   "efeito": 1,
+   "tile": 645,
+   "prop": 297,
+   "personagem": 339,
+   "npc_monstro": 245
+  },
+  "superpowers": {
+   "cenario": 533,
+   "personagem": 964,
+   "efeito": 345,
+   "ui": 41,
+   "prop": 279,
+   "npc_monstro": 895,
+   "retrato": 39
+  },
+  "tuxemon": {
+   "animal": 92,
+   "antropomorfico": 10,
+   "npc_monstro": 18
+  },
+  "tuxemon_v3": {
+   "cenario": 227,
+   "tile": 1330,
+   "prop": 924
+  },
+  "wesnoth": {
+   "antropomorfico": 1480,
+   "npc_monstro": 1094,
+   "personagem": 3696,
+   "animal": 692,
+   "prop": 247
+  },
+  "wesnoth_addons": {
+   "npc_monstro": 4061,
+   "personagem": 4296,
+   "antropomorfico": 2228,
+   "animal": 923,
+   "prop": 137
+  },
+  "wesnoth_v3": {
+   "tile": 83,
+   "prop": 31
+  }
+ },
+ "categoria_x_split": {
+  "animal": {
+   "validacao": 1021,
+   "treino": 3863,
+   "teste": 607
+  },
+  "antropomorfico": {
+   "treino": 11850,
+   "teste": 2615,
+   "validacao": 2500
+  },
+  "cenario": {
+   "treino": 586,
+   "teste": 90,
+   "validacao": 155
+  },
+  "efeito": {
+   "treino": 1683,
+   "validacao": 115,
+   "teste": 269
+  },
+  "npc_monstro": {
+   "treino": 7465,
+   "teste": 1324,
+   "validacao": 1664
+  },
+  "personagem": {
+   "treino": 10473,
+   "validacao": 2137,
+   "teste": 2302
+  },
+  "prop": {
+   "treino": 11810,
+   "validacao": 3272,
+   "teste": 2284
+  },
+  "retrato": {
+   "treino": 87,
+   "teste": 17,
+   "validacao": 18
+  },
+  "tile": {
+   "treino": 13358,
+   "validacao": 2607,
+   "teste": 3065
+  },
+  "ui": {
+   "treino": 2001,
+   "teste": 90,
+   "validacao": 485
+  }
+ },
+ "fonte_x_opaco": {
+  "cdda": {
+   "0": 821
+  },
+  "cdda_extra": {
+   "0": 1075,
+   "1": 1
+  },
+  "cdda_v3": {
+   "0": 1230,
+   "1": 1130
+  },
+  "crawl": {
+   "0": 1716,
+   "1": 758
+  },
+  "crawl_main": {
+   "0": 1848,
+   "1": 1076
+  },
+  "freeciv": {
+   "0": 526,
+   "1": 198
+  },
+  "lpc": {
+   "0": 1110
+  },
+  "lpc_v3": {
+   "0": 14680
+  },
+  "mindustry": {
+   "0": 580,
+   "1": 307
+  },
+  "oga": {
+   "0": 18227,
+   "1": 15058
+  },
+  "opengfx": {
+   "0": 2822,
+   "1": 115
+  },
+  "pixel_dungeon": {
+   "0": 1134,
+   "1": 736
+  },
+  "superpowers": {
+   "1": 438,
+   "0": 2658
+  },
+  "tuxemon": {
+   "0": 120
+  },
+  "tuxemon_v3": {
+   "1": 1589,
+   "0": 892
+  },
+  "wesnoth": {
+   "0": 7209
+  },
+  "wesnoth_addons": {
+   "0": 11645
+  },
+  "wesnoth_v3": {
+   "0": 114
+  }
+ },
+ "categoria_x_opaco": {
+  "animal": {
+   "0": 5487,
+   "1": 4
+  },
+  "antropomorfico": {
+   "0": 16965
+  },
+  "cenario": {
+   "1": 648,
+   "0": 183
+  },
+  "efeito": {
+   "0": 1715,
+   "1": 352
+  },
+  "npc_monstro": {
+   "0": 10287,
+   "1": 166
+  },
+  "personagem": {
+   "0": 14897,
+   "1": 15
+  },
+  "prop": {
+   "0": 15212,
+   "1": 2154
+  },
+  "retrato": {
+   "1": 73,
+   "0": 49
+  },
+  "tile": {
+   "1": 16904,
+   "0": 2126
+  },
+  "ui": {
+   "1": 1090,
+   "0": 1486
+  }
+ },
+ "tipo_x_split": {
+  "cena": {
+   "treino": 467,
+   "teste": 73,
+   "validacao": 138
+  },
+  "sprite": {
+   "treino": 48277,
+   "teste": 9455,
+   "validacao": 11149
+  },
+  "tile": {
+   "treino": 14432,
+   "validacao": 2687,
+   "teste": 3135
+  }
+ },
+ "modo_x_split": {
+  "chibi": {
+   "treino": 17414,
+   "teste": 3927,
+   "validacao": 2784
+  },
+  "hiper_realista": {
+   "treino": 1319,
+   "teste": 103,
+   "validacao": 394
+  },
+  "realista": {
+   "treino": 44443,
+   "teste": 8633,
+   "validacao": 10796
+  }
+ },
+ "resolucao_x_split": {
+  "alta": {
+   "treino": 4052,
+   "validacao": 972,
+   "teste": 557
+  },
+  "baixa": {
+   "treino": 34626,
+   "teste": 7235,
+   "validacao": 7325
+  },
+  "media": {
+   "treino": 24498,
+   "validacao": 5677,
+   "teste": 4871
+  }
+ },
+ "animal_mais_antropomorfico": [
+  22456,
+  0.25
+ ]
+}

@@ -1,6 +1,7 @@
 """O pixely (ou outra medida) separa as cenas que o dono aprovou das que ele não escolheu?
 
-Uso (na raiz do repositório): pixely/.venv/bin/python -I experiments/pixely_votos/testar.py [saida.json]
+Uso (na raiz do repositório): pixely/.venv/bin/python -I experiments/pixely_votos/testar.py [saida.json] [run]
+(run padrão: pixely/runs/v02; ex.: pixely/runs/v03)
 Lê as 30 cenas dos três lotes do cavaleiro, roda o pixely v0.2 e o perfil de profundidade, e mede para cada medida a AUC
 aprovada × não escolhida (0,5 = acaso) e o p de uma permutação dos votos dentro de cada lote (votos são relativos ao lote).
 """
@@ -18,8 +19,8 @@ VOTOS = {'cavaleiro': {1, 6, 8, 9, 10}, 'cavaleiro_criativo': {1, 3, 4, 5, 9}, '
 def auc(pos, neg):
     return sum((a > b) + 0.5 * (a == b) for a in pos for b in neg) / (len(pos) * len(neg))
 
-def main(saida):
-    m = load_run(os.path.join(RAIZ, 'pixely', 'runs', 'v02')); rows = []
+def main(saida, run=None):
+    m = load_run(run or os.path.join(RAIZ, 'pixely', 'runs', 'v02')); rows = []
     for lote, ok in VOTOS.items():
         for i in range(1, 11):
             f = os.path.join(RAIZ, 'experiments', lote, f'g{i:02d}', 'cena.png')
@@ -42,4 +43,4 @@ def main(saida):
     json.dump({'cenas': rows, 'resultado': res}, open(saida, 'w'), ensure_ascii=False, indent=1)
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), 'resultado.json'))
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), 'resultado.json'), sys.argv[2] if len(sys.argv) > 2 else None)
