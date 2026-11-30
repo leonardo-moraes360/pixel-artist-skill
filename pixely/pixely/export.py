@@ -21,11 +21,13 @@ HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 LICENCAS = """# Licenças do pacote pixely {versao}
 
 - **Código** do pixely: MIT (LICENSE do repositório).
-- **Pesos**: treinados no dataset `{data}` (ver `data_v2/DATASHEET.md` e `data_v2/ATRIBUICOES.md` no repositório).
-  Os dados de treino incluem obras CC BY-SA 3.0/4.0 e GPL 2.0+/3.0 (Battle for Wesnoth e add-ons, Cataclysm DDA,
-  Universal LPC, Tuxemon), além de CC0 e CC BY/OGA-BY. O pacote **não contém** imagens do dataset. Ao redistribuir os
-  pesos, mantenha este arquivo e o link para as atribuições:
-  https://github.com/leonardo-moraes360/pixel-artist-skill/blob/main/pixely/data_v2/ATRIBUICOES.md
+- **Pesos**: treinados no dataset `{data}` (ver `{data}/DATASHEET.md`, `{data}/ATRIBUICOES.md` e, no v3 e no v4,
+  `{data}/FONTES_*.md` no repositório). Os dados de treino incluem obras CC BY-SA 3.0/4.0 e GPL 2.0+/3.0 (Battle for
+  Wesnoth e add-ons, Cataclysm DDA, Universal LPC, Tuxemon, Pixel Dungeon, Mindustry, OpenGFX, Freeciv, ContentDB do
+  Luanti), além de CC0, CC BY/OGA-BY e, a partir do v4, MIT, Unlicense, 0BSD, WTFPL, Apache, BSD, Zlib, ISC, LGPL, AGPL,
+  EUPL e MPL. Nenhum dado NC ou ND. O pacote **não contém** imagens do dataset. Ao redistribuir os pesos, mantenha este
+  arquivo e o link para as atribuições:
+  https://github.com/leonardo-moraes360/pixel-artist-skill/blob/main/pixely/{data}/ATRIBUICOES.md
 """
 
 def sha256(p):
@@ -56,8 +58,8 @@ def main():
         smoke(meta, sd, head); sds[head] = (meta, sd)
         shutil.copy2(os.path.join(a.run, f), stage)
     json.dump({'arquitetura': sds['cat'][0],
-               'state_dict_critic': {k: v.float().numpy().round(6).tolist() for k, v in sds['critic'][1].items() if v.dtype.is_floating_point},
-               'state_dict_cat': {k: v.float().numpy().round(6).tolist() for k, v in sds['cat'][1].items() if v.dtype.is_floating_point}},
+               'state_dict_critic': {k: v.detach().cpu().float().numpy().round(6).tolist() for k, v in sds['critic'][1].items() if v.dtype.is_floating_point},
+               'state_dict_cat': {k: v.detach().cpu().float().numpy().round(6).tolist() for k, v in sds['cat'][1].items() if v.dtype.is_floating_point}},
               open(os.path.join(stage, 'pixely_weights.json'), 'w'))
     for f in ('result.json', 'history.json'):
         if os.path.exists(os.path.join(a.run, f)): shutil.copy2(os.path.join(a.run, f), stage)

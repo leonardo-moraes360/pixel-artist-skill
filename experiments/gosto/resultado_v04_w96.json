@@ -10,7 +10,7 @@
   "lote_refs": 0.3549382716049383
  },
  "auc_media": 0.4412345679012346,
- "p_permutacao": NaN,
+ "p_permutacao": 0.746,
  "C_escolhido_por_dobra": {
   "cavaleiro": 0.01,
   "cavaleiro_criativo": 1.0,
