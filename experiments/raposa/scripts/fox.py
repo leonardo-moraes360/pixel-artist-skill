@@ -62,7 +62,7 @@ def parts(v):
     """Lista (nome, material, mask) de trás para frente. v = dict de ajustes por versão."""
     hx = v.get('head_dx', 0)
     P = []
-    PP = lambda n: [tuple(p) for p in v.get('poly', {}).get(n, POLY_DEFAULT[n])]
+    PP = lambda n: [tuple(p) for p in (v.get('poly', {}).get(n) or POLY_DEFAULT[n])]
     # cauda (atrás de tudo), ponta creme no alto à esquerda
     P.append(('tail', 'fur', mask(poly([(2,104),(8,106),(18,114),(30,124),(44,134),(50,150),(48,164),(40,174),(28,176),(14,170),(5,158),(1,140),(1,118)]))))
     P.append(('tail_tip', 'cream', mask(poly(PP('tail_tip')))))
@@ -101,6 +101,9 @@ def parts(v):
     P.append(('glove_r', 'glove', mask(ell(tuple(v.get('ell', {}).get('glove_r', (97,121,108,132)))))))
     # cabeça (por cima da gola)
     P.append(('head', 'fur', mask(poly([(39+hx,46),(44+hx,38),(52+hx,33),(62+hx,31),(72+hx,31),(82+hx,33),(92+hx,38),(100+hx,46),(102+hx,52),(104+hx,60),(108+hx,64),(106+hx,66),(112+hx,69),(108+hx,71),(113+hx,74),(105+hx,76),(96+hx,82),(86+hx,88),(74+hx,90),(62+hx,88),(50+hx,82),(42+hx,74),(35+hx,72),(37+hx,70),(30+hx,68),(35+hx,66),(32+hx,63),(38+hx,60),(38+hx,50)]))))
+    for tn in ('ear_tuft_l', 'ear_tuft_r'):   # v15: tufo creme na base das orelhas (só se definido em params['poly']);
+        # vem antes do interior da orelha para não mudar o sombreamento dele; use part[tn]['on_top'] para desenhá-lo por cima
+        if tn in v.get('poly', {}): P.append((tn, 'cream', mask(poly(PP(tn)))))
     P.append(('ear_in_l', 'cream', mask(poly(PP('ear_in_l')))))
     P.append(('ear_in_r', 'cream', mask(poly(PP('ear_in_r')))))
     P.append(('muzzle', 'cream', mask(poly(PP('muzzle')))))
@@ -182,7 +185,7 @@ def _load_model(path):
         import json as _j; _MODEL[path] = _j.load(open(path))
     return _MODEL[path]
 
-def _shade_learned(model, mask, mname, other, gain, shift, blend, light_bias, local=True, noise=0.0, clean=2, orphan_fix=True, noise_kind='hash', hist_exclude=(), drop_tones=(), shift_lum=False, pos_bias=None):
+def _shade_learned(model, mask, mname, other, gain, shift, blend, light_bias, local=True, noise=0.0, clean=2, orphan_fix=True, noise_kind='hash', hist_exclude=(), drop_tones=(), shift_lum=False, pos_bias=None, hist_exact=False, clean_lum=False):
     import numpy as np, sys as _s, os as _o
     _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'ml'))
     _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
@@ -217,7 +220,7 @@ def _shade_learned(model, mask, mname, other, gain, shift, blend, light_bias, lo
         tmz = _load_tonemap(model['tonemap']); names = list(tmz['names'])
         if mname in names:
             k = names.index(mname)
-            reg = _ndi.binary_dilation(mask, iterations=3)
+            reg = mask.copy() if hist_exact else _ndi.binary_dilation(mask, iterations=3)   # v15: cota medida na área exata da peça (regra 48)
             sub_t = tmz['tone'][30:30 + H, 57:57 + W]; sub_m = tmz['mat'][30:30 + H, 57:57 + W]
             sel = reg & (sub_m == k) & (sub_t >= 0)
             for x0, y0, x1, y1 in hist_exclude:   # áreas que viram detalhe desenhado (olhos, nariz): não contam na cota de tons
@@ -234,12 +237,24 @@ def _shade_learned(model, mask, mname, other, gain, shift, blend, light_bias, lo
     elif shift:  # desloca a distribuição para tons mais escuros (luva, cinto)
         freq = np.concatenate([np.zeros(shift), freq[:-shift]]); freq[-1] += 1 - freq.sum(); freq = np.maximum(freq, 0)
         freq = freq / freq.sum()
-    order = np.argsort(t, kind='stable'); bounds = np.round(np.cumsum(freq) * len(t)).astype(int)
-    lvl = np.full(len(t), len(tones) - 1); start = 0
-    for i, b in enumerate(bounds):
-        lvl[order[start:b]] = i; start = b
-    L2 = np.zeros(mask.shape, int); L2[mask] = lvl
-    L2 = _clean_levels(L2, mask, iters=clean, orphan_fix=orphan_fix)
+    if clean_lum:   # v15 (regra 47): cota, ordem e limpeza na rampa ordenada por luminância, só com os tons permitidos
+        drop = set(int(i) for i in drop_tones)
+        rk = [i for i in np.argsort(-(tones @ np.array([0.299, 0.587, 0.114])), kind='stable') if i not in drop]
+        fr = freq[rk]; fr = fr / fr.sum() if fr.sum() > 0 else np.ones(len(rk)) / len(rk)
+        order = np.argsort(t, kind='stable'); bounds = np.round(np.cumsum(fr) * len(t)).astype(int)
+        lvl = np.full(len(t), len(rk) - 1); start = 0
+        for i, b in enumerate(bounds):
+            lvl[order[start:b]] = i; start = b
+        R2 = np.zeros(mask.shape, int); R2[mask] = lvl
+        R2 = _clean_levels(R2, mask, iters=clean, orphan_fix=orphan_fix)   # mediana entre postos vizinhos de luminância
+        L2 = np.zeros(mask.shape, int); L2[mask] = np.array(rk)[R2[mask]]
+    else:
+        order = np.argsort(t, kind='stable'); bounds = np.round(np.cumsum(freq) * len(t)).astype(int)
+        lvl = np.full(len(t), len(tones) - 1); start = 0
+        for i, b in enumerate(bounds):
+            lvl[order[start:b]] = i; start = b
+        L2 = np.zeros(mask.shape, int); L2[mask] = lvl
+        L2 = _clean_levels(L2, mask, iters=clean, orphan_fix=orphan_fix)
     out = np.zeros(mask.shape + (3,), np.uint8); out[mask] = tones[L2[mask]]
     return out
 
@@ -270,7 +285,7 @@ def _next_darker(c, tones):
     return max(darker, key=_lum) if darker else min(tones, key=_lum)
 
 # oclusão só entre objetos diferentes: partes do mesmo corpo não se sombreiam por proximidade
-BODY_GROUP = {'ear_in_l': 'cabeca', 'ear_in_r': 'cabeca', 'tail': 'cauda', 'tail_tip': 'cauda', 'head': 'cabeca', 'muzzle': 'cabeca', 'ear_l': 'cabeca', 'ear_r': 'cabeca', 'neck': 'cabeca', 'chest': 'cabeca'}
+BODY_GROUP = {'ear_tuft_l': 'cabeca', 'ear_tuft_r': 'cabeca', 'ear_in_l': 'cabeca', 'ear_in_r': 'cabeca', 'tail': 'cauda', 'tail_tip': 'cauda', 'head': 'cabeca', 'muzzle': 'cabeca', 'ear_l': 'cabeca', 'ear_r': 'cabeca', 'neck': 'cabeca', 'chest': 'cabeca'}
 
 LAST_LAYERS = []
 
@@ -297,6 +312,7 @@ def render(v):
                 if seen: later |= masks[n2]
                 if n2 == name: seen = True
             vis = mk & ~later
+            if v.get('part', {}).get(name, {}).get('on_top'): vis = mk   # v15: peça redesenhada por cima de tudo (ver abaixo)
             grp = BODY_GROUP.get(name)
             other = union & ~mk
             if grp:
@@ -309,7 +325,7 @@ def render(v):
                                  pc.get('light_bias', v.get('light_bias', [0.0, 0.0])), local=pc.get('local_hist', v.get('local_hist', True)),
                                  noise=v.get('noise', {}).get(mat, 0.0), clean=pc.get('clean', v.get('clean', 2)), orphan_fix=v.get('orphan_fix', True), noise_kind=v.get('noise_kind', 'hash'),
                                  hist_exclude=[tuple(b) for b in pc.get('hist_exclude', [])],
-                                 drop_tones=pc.get('drop_tones', v.get('drop_tones', {}).get(mat, [])), shift_lum=v.get('shift_lum', False), pos_bias=pc.get('pos_bias'))
+                                 drop_tones=pc.get('drop_tones', v.get('drop_tones', {}).get(mat, [])), shift_lum=v.get('shift_lum', False), pos_bias=pc.get('pos_bias'), hist_exact=pc.get('hist_exact', False), clean_lum=v.get('clean_lum', False))
             if vis.sum() >= 6:   # área escondida recebe o tom base (não aparece no final)
                 arr[mk & ~vis] = model['materiais'][lm[0]]['tons'][0]
             la = np.zeros((H, W, 4), np.uint8); la[..., :3] = arr; la[..., 3] = mk * 255
@@ -319,6 +335,12 @@ def render(v):
         img.alpha_composite(layer)
         LAST_LAYERS.append((name, layer))
         mp = m.load()
+        for y in range(H):
+            for x in range(W):
+                if mp[x, y]: owner[y][x] = (name, mat)
+    for name, mat, m in plist:   # v15: peças marcadas on_top (ex.: peito creme sobre a ponta do focinho) vão por cima
+        if not v.get('part', {}).get(name, {}).get('on_top'): continue
+        img.alpha_composite(dict(LAST_LAYERS)[name]); mp = m.load()
         for y in range(H):
             for x in range(W):
                 if mp[x, y]: owner[y][x] = (name, mat)
@@ -332,6 +354,7 @@ def render(v):
     # íris do lado interno, esclera clara do lado externo
     if v.get('face') == 'v13':
         _face_v13(d, p)
+        if v.get('face_fix'): _face_fix(d, p, v['face_fix'])
     else:
         _face_v12(d, p)
     _rest(v, img, owner, p, d)
@@ -373,6 +396,15 @@ def _face_v13(d, p):
     d.line([(66,83),(67,84),(69,84)], fill=(147,89,89)); d.line([(86,84),(87,83)], fill=(147,89,89))
     d.line([(68,88),(73,89),(81,89),(88,88)], fill=(127,69,59))   # contorno do queixo
 
+def _face_fix(d, p, ff):
+    """v15: correções de forma do rosto por cima do v13: listas de (pontos, tom) desenhadas como linha ou pixel."""
+    for pts, tone in ff.get('lines', []):
+        q = [tuple(a) for a in pts]
+        if len(q) == 1: p[q[0][0], q[0][1]] = tuple(tone) + (255,)
+        else: d.line(q, fill=tuple(tone))
+    for box, tone in ff.get('rects', []):
+        d.rectangle(box, fill=tuple(tone))
+
 def _face_v12(d, p):
     SCL, IRIS, IRIS2, HL = (201,151,130), (70,26,22), (127,69,59), (255,255,255)
     BROW, LOWLID = (202,86,43), (170,62,41)   # sobrancelha e pálpebra inferior mais suaves (referência)
@@ -404,10 +436,11 @@ def _face_v12(d, p):
 
 def _rest(v, img, owner, p, d):
     # textura de tricô na túnica: grade diagonal de losangos 4x4 em tom de sombra
+    KNIT_ON = set(v.get('knit_on', ['tunic', 'sleeve_l', 'sleeve_r', 'collar']))   # v15: peças com tricô
     for y in range(H):
         for x in range(W):
             o = owner[y][x]
-            if not (o and o[0] in ('tunic', 'sleeve_l', 'sleeve_r', 'collar')): continue
+            if not (o and o[0] in KNIT_ON): continue
             row = y // 3; off = 2 if row % 2 else 0
             if y % 3 == 0 or (x + off) % 4 == 0:
                 c = p[x, y][:3]
@@ -441,6 +474,15 @@ def _rest(v, img, owner, p, d):
         for x in range(W):
             if slp[x, y][3] and not (owner[y][x] and owner[y][x][0] in under): p[x, y] = slp[x, y]
     # aba da bolsa
+    bf = v.get('bag_flap')   # v15: borda inferior da aba (linha escura + filete claro acima), recortada na bolsa
+    if bf:
+        fl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fd = ImageDraw.Draw(fl)
+        for pts, tone in bf.get('lines', []):
+            fd.line([tuple(q) for q in pts], fill=tuple(tone) + (255,), width=1)
+        flp = fl.load(); on = set(bf.get('on', ['bag', 'bagflap']))
+        for y in range(H):
+            for x in range(W):
+                if flp[x, y][3] and owner[y][x] and owner[y][x][0] in on: p[x, y] = flp[x, y]
     # fivela
     bk = v.get('buckle', [66,134,72,140]); bi = v.get('buckle_in', R['belt'][1])
     if v.get('buckle_style') == 'ring':   # v14: argola redonda clara com miolo escuro (referência)
@@ -489,6 +531,9 @@ def _outline(v, img, owner, p):
             if p[x, y][3] and owner[y][x] is None: p[x, y] = (0, 0, 0, 0)
     # ---- contorno ----
     out = img.copy(); op = out.load()
+    SKIP = [set(q) for q in v.get('inner_skip', [])]   # v15: pares de peças sem contorno interno (ex.: bochecha creme x pelo)
+    FORCE = [set(q) for q in v.get('inner_force', [])]   # v15: contorno interno entre peças do MESMO material (ex.: gola x túnica)
+    ITONE = {frozenset(k.split('|')): t for k, t in v.get('inner_tone', {}).items()}   # v15: tom do contorno interno por par de peças
     for y in range(H):
         for x in range(W):
             if p[x, y][3] == 0: continue
@@ -510,9 +555,9 @@ def _outline(v, img, owner, p):
                 for dx, dy in ((0,1),(1,0)):
                     if 0 <= x+dx < W and 0 <= y+dy < H:
                         o2 = owner[y+dy][x+dx]
-                        if o and o2 and o[1] != o2[1] and o2[1] not in ('blade',):
+                        if o and o2 and (o[1] != o2[1] or {o[0], o2[0]} in FORCE) and o[0] != o2[0] and o2[1] not in ('blade',) and not ({o[0], o2[0]} in SKIP):
                             ramp = R[o2[1]]
-                            op[x+dx, y+dy] = ramp[-1] + (255,)
+                            op[x+dx, y+dy] = tuple(ITONE.get(frozenset((o[0], o2[0])), ramp[-1])) + (255,)
     return out
 
 def to_canvas(sprite):
