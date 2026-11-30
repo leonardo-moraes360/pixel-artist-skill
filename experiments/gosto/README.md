@@ -51,3 +51,26 @@ voto julga a cena inteira, não só o personagem.
 Detalhes em `experiments/lote_vivos/README.md`. P(`limpo`) volta a sair **inverso** ao gosto (ρ −0,71 nos itens do
 Claude, p = 0,01). O modelo de gosto dá o primeiro sinal positivo fora da amostra (ρ +0,55 e +0,68 dentro de cada
 origem), a confirmar.
+
+## Rodada 4 (2026-11-30): 410–610 votos de 4 níveis e features novas
+
+Com os lotes de 100, 200 e 300 produzidos por outro agente, o banco passou a ter variância de verdade (0: 100,
+1: 169, 2: 105, 3: 36 com 410 votos; 610 depois do lote_300). Mesmo protocolo: validação deixando um lote de fora e
+nota ≥ 2 como positivo.
+
+| features (`treinar.py`) | AUC fora da amostra |
+|---|---|
+| embeddings do crítico pixely v0.4 + probabilidades (PCA 16) | 0,56 (p = 0,19) |
+| embedding de estilo auto-supervisionado (`pixely/ssl.py`, `--ssl`) | 0,46 |
+| só as 13 probabilidades de defeito | 0,49 |
+| **DINOv2-small** (`dino.py`, `--dino`; pesos Apache-2.0 em `pixely/raw_v4/modelos/`, fora do git) | **0,66 (média) / 0,69 (ponderada); p < 0,005** |
+
+- O pixely enxerga higiene e o SSL aprendeu sobretudo paleta. O gosto do dono julga forma, legibilidade e anatomia, que
+  um modelo de visão pré-treinado em escala já representa. Lotes grandes: lote_100 0,71, lote_200 0,70, lote_300 0,75.
+- **Curva de aprendizado** (DINOv2, teste nos lotes grandes): ~107 votos 0,688; ~214 0,707; ~321 0,725; ~429 0,726. Achata
+  entre 300 e 430 votos. Com este modelo, mais volume rende pouco; o próximo ganho vem do modelo (menos compressão,
+  ordinal, backbone maior), dos lotes `_teste` e do teto de consistência (`_repeticao`).
+- Por categoria (lotes de 100 e 200): seres vivos têm as menores notas (animal 0,75, antropomórfico 0,83, personagem 0,92)
+  e prop, efeito e UI as maiores (1,35–1,40). Os lotes de 100 e 200, com 10 itens por subagente, tiveram média 0,97, contra
+  2,17 no lote misto, que teve 3 por subagente.
+- Classificador novo: `votar_classificador.py --dino --modelo modelo_w96_banco_dino.npz` (votante `classificador:gosto_dino`).

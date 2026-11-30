@@ -27,7 +27,16 @@ VOTOS = {
 CS = [0.01, 0.1, 1.0]
 
 
+SSL = None      # --ssl runs/.../best.pt: embedding de estilo auto-supervisionado (pixely/ssl.py) no lugar das features do crítico
+BANCO = False   # --banco: usa os votos de 4 níveis do voto cego (nota >= 2 = positivo), grupo = lote
+
+
 def load_items():
+    if BANCO:
+        sys.path.insert(0, HERE); import banco as B
+        con = B.conectar(); pasta = B._dados() / 'imagens'
+        rows = con.execute("select i.asset, i.lote, v.nota from itens i join votos v on v.item_id = i.id and v.votante = 'dono'").fetchall()
+        return [{'path': str(pasta / r['asset']), 'group': r['lote'], 'pos': r['nota'] >= 2} for r in rows]
     items = []
     for lote, idxs in VOTOS.items():
         for i in range(1, 11):
@@ -81,7 +90,8 @@ def extract(run):
             emb_k = nk.features(to_tensor(fit_canvas(a))[None].to(DEV)).cpu().numpy()[0]
         out = score(models, raw)
         probs = np.array([out['defeitos'][d] for d in defeitos], dtype=np.float32)
-        X_list.append(np.concatenate([emb_c, emb_k, probs]))
+        if SSL is not None: X_list.append(np.concatenate([SSL(raw), probs]))     # v0.5: embedding de estilo + probabilidades
+        else: X_list.append(np.concatenate([emb_c, emb_k, probs]))
         y_list.append(1 if it['pos'] else 0)
         g_list.append(it['group'])
         p_list.append(probs)
@@ -184,9 +194,17 @@ def main():
     ap.add_argument('--saida', required=True)
     ap.add_argument('--perm', type=int, default=500)
     ap.add_argument('--pca', type=int, default=16)
+    ap.add_argument('--dino', action='store_true', help='usa o embedding do DINOv2-small (dino.py)')
+    ap.add_argument('--ssl', default='', help='checkpoint do pixely/ssl.py: usa o embedding de estilo')
+    ap.add_argument('--banco', action='store_true', help='treina com os votos de 4 níveis do voto cego (dados/votos.db)')
     a = ap.parse_args()
 
-    run_name = os.path.basename(os.path.normpath(a.run))
+    global BANCO, SSL; BANCO = a.banco
+    if a.ssl:
+        from pixely.ssl import carregar_embedding; SSL = carregar_embedding(a.ssl)
+    if a.dino:   # v0.5: embedding do DINOv2-small (experiments/gosto/dino.py) no lugar das features do crítico
+        sys.path.insert(0, HERE); import dino; SSL = dino.carregar()
+    run_name = os.path.basename(os.path.normpath(a.run)) + ('_banco' if a.banco else '') + ('_ssl' if a.ssl else '') + ('_dino' if a.dino else '')
     cache = os.path.join(HERE, f'features_{run_name}.npz')
     if os.path.exists(cache):
         d = np.load(cache)

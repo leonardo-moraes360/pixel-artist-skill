@@ -78,6 +78,11 @@ python3 -I pixely/train.py --out runs/v04 --data data_v4 --width 96 --depth 4 --
   --opaque-frac 0.4 --epochs 90 --patience 12 --per-epoch 65536 --batch 128 --val-reps 2 \
   --defeitos v4 --multi --aa-min 0.25 --fonte-pow 0.5
 python3 -I pixely/eval_test.py runs/v04
+# configuração do v0.5 (= v0.4 + mapa de defeito por pixel; grade recalibrada) e o embedding de estilo
+python3 -I pixely/train.py --out runs/v05 --data data_v4 --width 96 --depth 4 --critic-input whole --critic-canvas 64 \
+  --opaque-frac 0.4 --epochs 90 --patience 12 --per-epoch 65536 --batch 128 --val-reps 2 \
+  --defeitos v4 --multi --mapa --aa-min 0.25 --fonte-pow 0.5
+python3 -I pixely/ssl.py --data data_v4 --out runs/ssl_v05 --width 64 --depth 4 --epochs 30 --per-epoch 65536 --batch 256
 (cd .. && pixely/.venv/bin/python -I pixely/avaliar_sinteticos.py --run pixely/runs/v04 --n 1000 --saida pixely/runs/v04/sinteticos.json)  # gerado por IA x feito à mão
 python3 -I pixely/eval_test.py runs/v02 --data data_v3 --saida runs/v03/v02_no_teste_v3.json   # v0.2 no teste do v3
 python3 -I pixely/avaliar_higiene.py --runs runs/v02 runs/v03 --data data_v3 --saida runs/v03/higiene.json  # cenas e raposa
@@ -101,7 +106,7 @@ o do v0.3, ~27 min (dataset 6× maior, 90 épocas × 32.768 amostras, ~1 GB de V
 ## Usar (inferência)
 
 ```bash
-python3 -I pixely/predict.py sprite.png --realismo realista         # v0.4 (runs/v04; cai para v03/v02 se não houver)
+python3 -I pixely/predict.py sprite.png --realismo realista         # v0.5 (runs/v05; cai para v04/v03/v02 se não houver)
 python3 -I pixely/predict.py sprite.png --run runs/v03              # v0.3
 python3 -I pixely/predict.py cena.png --run runs/v03                # imagem opaca grande: janelas 64x64 em escala nativa
 python3 -I pixely/predict.py sprite.png --run runs/v02

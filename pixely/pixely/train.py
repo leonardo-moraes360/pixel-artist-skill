@@ -42,6 +42,8 @@ DEPENDE = {'contorno_preto': {'desconhecido', 'estilizado', 'realista', 'hiper_r
            'bandas': {'desconhecido', 'realista', 'hiper_realista'}}
 N_DEFEITOS_P = [0.25, 0.45, 0.22, 0.08]    # quantos defeitos por amostra (0 = limpo)
 LAST_COND = {}
+LAST_MAPA = {}      # v0.5: máscaras de defeito por pixel de parte do conjunto fixo (as primeiras N_MAPA amostras)
+N_MAPA = 3000
 
 def set_defeitos(nomes):
     """Lista de classes do crítico (v0.4: C.DEFEITOS_V4, com as regras da §6 da skill)."""
@@ -79,14 +81,18 @@ class TrainStream(torch.utils.data.IterableDataset):
             batch = [self.rows[i] for i in rng.choice(len(self.rows), self.bs, p=self.p_rows)]
             cb = [self.crit_op[int(rng.choice(len(self.crit_op), p=self.p_op))] if (self.crit_op and rng.random() < self.cfg.get('opaque_frac', 0))
                   else self.crit_tr[int(rng.choice(len(self.crit_tr), p=self.p_tr))] for _ in range(self.bs)]
+            mc = None
             if self.cfg.get('multi'):
-                xc, yc, cc = zip(*[critic_sample_multi(r['img'], rng, True, r.get('modo')) for r in cb])
+                amostras = [critic_sample_multi(r['img'], rng, True, r.get('modo')) for r in cb]
+                if self.cfg.get('mapa'): xc, yc, cc, mc = zip(*amostras); mc = torch.stack(mc)
+                else: xc, yc, cc = zip(*amostras)
                 yc = torch.tensor(np.stack(yc)); cc = torch.tensor(cc)
             else:
                 xc, yc = zip(*[critic_sample(r['img'], rng, True) for r in cb]); yc = torch.tensor(yc); cc = torch.zeros(len(cb), dtype=torch.long)
             xk = [cat_sample(r['img'], rng, True) for r in batch]
-            yield (torch.stack(xc), yc, cc, torch.stack(xk), torch.tensor([CATS.index(r['categoria']) for r in batch]),
+            out = (torch.stack(xc), yc, cc, torch.stack(xk), torch.tensor([CATS.index(r['categoria']) for r in batch]),
                    torch.tensor([modo_idx(r) for r in batch]))
+            yield out + ((mc,) if self.cfg.get('mapa') else ())
 
 def load_meta(data=None):
     data = data or os.path.join(ROOT, 'data')
@@ -139,7 +145,7 @@ def place_native(a, size, rng=None):
     H, W = a.shape[:2]
     if H > size or W > size:
         a = patch_of(a, rng if rng is not None else np.random.default_rng(0), size)[:size, :size]; H, W = a.shape[:2]
-    c = np.zeros((size, size, 4), np.uint8)
+    c = np.zeros((size, size, a.shape[2]), np.uint8)
     if rng is not None: y0, x0 = int(rng.integers(0, size - H + 1)), int(rng.integers(0, size - W + 1))
     else: y0, x0 = (size - H) // 2, (size - W) // 2
     c[y0:y0 + H, x0:x0 + W] = a
@@ -222,16 +228,24 @@ def critic_sample_multi(a, rng, augment, modo=None):
     cond = cond_de(modo, rng)
     k = int(rng.choice(len(N_DEFEITOS_P), p=N_DEFEITOS_P))
     b = a; aplicados = 0
+    M = np.zeros(a.shape[:2] + (len(nomes),), np.uint8) if CFG.get('mapa') else None
     for i in rng.permutation(len(nomes)):
         if aplicados >= k: break
         nome = nomes[i]
         if not C.aplicavel(b, nome): continue
         c = C.apply(b, nome, rng)
         if C.changed_frac(b, c) < MIN_CHANGE.get(nome, 0.03) or (c[..., 3] > 0).sum() < 16: continue
-        b = c; aplicados += 1
         # aplicado mas correto neste nível (ex.: contorno completo em chibi) -> rótulo 0
         y[i] = 1 if (nome not in DEPENDE or NIVEIS[cond] in DEPENDE[nome]) else 0
-    return to_tensor(critic_view(b, rng, augment)), y, cond
+        if M is not None:
+            mud = np.any(b != c, -1)
+            # 'grade' desloca linhas/colunas: as máscaras dos defeitos anteriores ficam aproximadas (aceito)
+            if y[i]: M[..., i] |= mud.astype(np.uint8)
+        b = c; aplicados += 1
+    if M is None:
+        return to_tensor(critic_view(b, rng, augment)), y, cond
+    z = critic_view(np.concatenate([b, M * 255], -1), rng, augment)   # mesmo recorte/posição para imagem e máscara
+    return to_tensor(np.ascontiguousarray(z[..., :4])), y, cond, torch.from_numpy(np.ascontiguousarray((z[..., 4:] > 0).transpose(2, 0, 1)))
 
 def cat_sample(a, rng, augment):
     if augment:
@@ -241,7 +255,7 @@ def cat_sample(a, rng, augment):
     return to_tensor(fit_canvas(a))
 
 class Net(nn.Module):
-    def __init__(self, w=32, p_drop=0.3, n_cats=8, depth=3, n_modos=0, n_def=None, n_cond=0):
+    def __init__(self, w=32, p_drop=0.3, n_cats=8, depth=3, n_modos=0, n_def=None, n_cond=0, n_mapa=0):
         super().__init__()
         def blk(i, o): return nn.Sequential(nn.Conv2d(i, o, 3, padding=1, bias=False), nn.BatchNorm2d(o), nn.ReLU(inplace=True),
                                             nn.Conv2d(o, o, 3, padding=1, bias=False), nn.BatchNorm2d(o), nn.ReLU(inplace=True))
@@ -252,6 +266,22 @@ class Net(nn.Module):
         self.modo = nn.Linear(4 * w, n_modos) if n_modos else None
         self.film = nn.Embedding(n_cond, 8 * w) if n_cond else None     # v0.4: (gama, beta) por canal do último bloco
         if self.film is not None: nn.init.zeros_(self.film.weight)      # começa neutro (identidade)
+        self.n_mapa = n_mapa
+        if n_mapa:   # v0.5: decodificador tipo FPN -> logits por pixel e por defeito, na resolução de entrada
+            d = 32
+            self.lat = nn.ModuleList([nn.Conv2d(c, d, 1) for c in (w, 2 * w, 4 * w, 4 * w)])
+            self.dec = nn.Sequential(nn.Conv2d(d, d, 3, padding=1, bias=False), nn.BatchNorm2d(d), nn.ReLU(inplace=True), nn.Conv2d(d, n_mapa, 1))
+    def critic_e_mapa(self, x, cond=None):
+        """Uma passada: logits do crítico (B, K) e do mapa (B, K, H, W)."""
+        f1 = self.b1(x); f2 = self.b2(F.max_pool2d(f1, 2)); f3 = self.b3(F.max_pool2d(f2, 2)); f4 = self.b4(F.max_pool2d(f3, 2))
+        if self.film is not None:
+            if cond is None: cond = torch.zeros(x.shape[0], dtype=torch.long, device=x.device)
+            g, b = self.film(cond).chunk(2, 1); f4 = f4 * (1 + g[:, :, None, None]) + b[:, :, None, None]
+        crit = self.critic(self.drop(F.adaptive_avg_pool2d(f4, 1).flatten(1)))
+        t = self.lat[3](f4)
+        for lat, f in ((self.lat[2], f3), (self.lat[1], f2), (self.lat[0], f1)):
+            t = F.interpolate(t, size=f.shape[-2:], mode='nearest') + lat(f)
+        return crit, self.dec(t)
     def features(self, x, cond=None):
         x = F.max_pool2d(self.b1(x), 2); x = F.max_pool2d(self.b2(x), 2); x = self.b3(x)
         if self.b4 is not None: x = self.b4(F.max_pool2d(x, 2))
@@ -271,16 +301,18 @@ def fixed_set(rows, seed, reps=3):
     """Conjunto fixo. O crítico usa só itens pixel_estrito; a máscara de opacidade das amostras do crítico fica em
     LAST_OPAQUE[seed] (para as métricas transparente x opaco)."""
     rng = np.random.default_rng(seed)
-    Xc, yc, Xk, yk, ym, op, cc = [], [], [], [], [], [], []
+    Xc, yc, Xk, yk, ym, op, cc, mm = [], [], [], [], [], [], [], []
     for r in rows:
         if r.get('estrito', 1):
             for _ in range(reps):
                 if CFG.get('multi'):
-                    x, d, c = critic_sample_multi(r['img'], rng, False, r.get('modo')); cc.append(c)
+                    o = critic_sample_multi(r['img'], rng, False, r.get('modo')); x, d, c = o[:3]; cc.append(c)
+                    if CFG.get('mapa') and len(mm) < N_MAPA: mm.append(o[3])
                 else: x, d = critic_sample(r['img'], rng, augment=False); cc.append(0)
                 Xc.append(x); yc.append(d); op.append(r.get('op', 0))
         Xk.append(cat_sample(r['img'], rng, False)); yk.append(CATS.index(r['categoria'])); ym.append(modo_idx(r))
     LAST_OPAQUE[seed] = torch.tensor(op, dtype=torch.bool); LAST_COND[seed] = torch.tensor(cc, dtype=torch.long)
+    if mm: LAST_MAPA[seed] = torch.stack(mm)
     return torch.stack(Xc), (torch.tensor(np.stack(yc)) if CFG.get('multi') else torch.tensor(yc)), torch.stack(Xk), torch.tensor(yk), torch.tensor(ym)
 
 def fonte_chave(r):
@@ -325,6 +357,18 @@ def evaluate_multi(net, X, y, cond, bs=512):
             'acc_limpo': float((limpo_p == limpo_t).float().mean()), 'f1_limpo': round(f1l, 3), 'f1': f1.round(3).tolist(),
             'suporte': Y.sum(0).tolist()}
 
+def evaluate_mapa(net, X, y, M, cond, bs=256):
+    """v0.5: mapa de defeito. IoU por defeito (só amostras com o defeito, limiar 0,5) e média; perda BCE por pixel."""
+    net.eval(); inter = torch.zeros(M.shape[1]); uni = torch.zeros(M.shape[1]); loss = 0.0
+    with torch.no_grad():
+        for i in range(0, len(M), bs):
+            _, mp = net.critic_e_mapa(X[i:i + bs].to(DEV), cond[i:i + bs].to(DEV)); mp = mp.float()
+            t = M[i:i + bs].to(DEV).float(); loss += F.binary_cross_entropy_with_logits(mp, t, reduction='sum').item()
+            q = (mp > 0); tb = t > 0.5; tem = y[i:i + bs].to(DEV).bool()[:, :, None, None]
+            inter += ((q & tb) & tem).sum((0, 2, 3)).float().cpu(); uni += ((q | tb) & tem).sum((0, 2, 3)).float().cpu()
+    iou = (inter / uni.clamp(min=1)).numpy()
+    return {'loss': loss / M.numel(), 'miou': float(iou[uni.numpy() > 0].mean()), 'iou': iou.round(3).tolist()}
+
 def evaluate(net, X, y, head, bs=512, cond=None):
     """head: critic | cat | modo. Amostras com rótulo -1 (modo ausente) são ignoradas."""
     if head == 'critic' and y.dim() == 2:
@@ -348,7 +392,7 @@ def evaluate(net, X, y, head, bs=512, cond=None):
 def meta_of(a, n_params):
     return {'width': a.width, 'drop': a.drop, 'depth': a.depth, 'critic_input': a.critic_input, 'critic_canvas': a.critic_canvas,
             'opaque_frac': a.opaque_frac, 'versao': 'v0.4' if a.defeitos == 'v4' else ('v0.3' if a.opaque_frac > 0 else 'v0.2'),
-            'aa_min': a.aa_min, 'fonte_pow': a.fonte_pow, 'multirrotulo': bool(a.multi),
+            'aa_min': a.aa_min, 'fonte_pow': a.fonte_pow, 'multirrotulo': bool(a.multi), 'mapa': bool(a.mapa),
             'condicoes': NIVEIS if a.multi else [], 'dependentes': {k: sorted(v) for k, v in DEPENDE.items()} if a.multi else {},
             'critic_patch': PATCH, 'cat_canvas': CANVAS, 'categorias': CATS, 'modos': MODOS if a.modo_weight > 0 else [],
             'defeitos': C.DEFEITOS, 'merge_cats': a.merge_cats, 'params': n_params}
@@ -357,7 +401,7 @@ def build_net(meta):
     if meta.get('defeitos'): set_defeitos(meta['defeitos'])
     nd = len(meta.get('defeitos') or C.DEFEITOS) - (1 if meta.get('multirrotulo') else 0)
     return Net(meta['width'], meta.get('drop', 0.3), len(meta['categorias']), meta.get('depth', 3), len(meta.get('modos') or []),
-               nd, len(meta.get('condicoes') or []))
+               nd, len(meta.get('condicoes') or []), nd if meta.get('mapa') else 0)
 
 def load_checkpoint(path):
     """Checkpoint v0.2: {'meta', 'state_dict'}; v0.1: só state_dict (8 categorias, crítico 32x32)."""
@@ -382,10 +426,12 @@ def main():
     ap.add_argument('--val-reps', type=int, default=3, help='amostras do crítico por item na validação')
     ap.add_argument('--defeitos', choices=['v3', 'v4'], default='v3', help='v4: + doubles, degraus, alfa_parcial, rgb_float, preto_puro (regras da skill)')
     ap.add_argument('--aa-min', type=float, default=0.0, help='v0.4: fração mínima de animal+antropomórfico nos lotes (peso de amostragem)')
+    ap.add_argument('--mapa', action='store_true', help='v0.5: cabeça de mapa de defeito por pixel (exige --multi)')
+    ap.add_argument('--mapa-peso', type=float, default=1.0, help='peso da perda do mapa')
     ap.add_argument('--multi', action='store_true', help='v0.4: crítico multirrótulo (sigmoide) condicionado pelo nível de realismo')
     ap.add_argument('--fonte-pow', type=float, default=0.0, help='v0.4: peso de amostragem 1/n_fonte^pow (0 = uniforme; 0.5 = raiz)')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    CFG.update({'critic_input': a.critic_input, 'critic_canvas': a.critic_canvas, 'opaque_frac': a.opaque_frac, 'multi': bool(a.multi)})
+    CFG.update({'critic_input': a.critic_input, 'critic_canvas': a.critic_canvas, 'opaque_frac': a.opaque_frac, 'multi': bool(a.multi), 'mapa': bool(a.mapa)})
     set_defeitos(C.DEFEITOS_V4 if a.defeitos == 'v4' else C.DEFEITOS)
     torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed)
     rows = load_meta(a.data); set_labels(labels_from(rows, a.merge_cats))
@@ -412,7 +458,7 @@ def main():
     print(json.dumps({'device': str(DEV), 'workers': workers, 'gpu': torch.cuda.get_device_name(0) if DEV.type == 'cuda' else None,
                       'categorias': CATS, 'modo': use_modo, 'n_treino': len(tr), 'n_val': len(va)}))
     net = Net(a.width, a.drop, len(CATS), a.depth, len(MODOS) if use_modo else 0, len(C.DEFEITOS) - (1 if a.multi else 0),
-              len(NIVEIS) if a.multi else 0).to(DEV); nparams = sum(p.numel() for p in net.parameters())
+              len(NIVEIS) if a.multi else 0, (len(C.DEFEITOS) - 1) if a.mapa else 0).to(DEV); nparams = sum(p.numel() for p in net.parameters())
     meta = meta_of(a, nparams)
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=a.wd)
     steps_ep = math.ceil(a.per_epoch / a.batch); total = steps_ep * a.epochs; warm = steps_ep
@@ -423,15 +469,21 @@ def main():
         net.train(); tl_c = tl_k = n_c = n_k = 0; corr_c = corr_k = 0
         loader = torch.utils.data.DataLoader(TrainStream(tr, steps_ep, a.seed * 100 + ep, a.batch, dict(CFG), CATS, ctr, cop, *pesos), batch_size=None,
                                              num_workers=workers, persistent_workers=False, prefetch_factor=4 if workers else None)
-        for xc, yc, cc, xk, yk, ym in loader:
+        for lote in loader:
+            xc, yc, cc, xk, yk, ym = lote[:6]
             xc, yc, cc, xk, yk, ym = xc.to(DEV, non_blocking=True), yc.to(DEV), cc.to(DEV), xk.to(DEV, non_blocking=True), yk.to(DEV), ym.to(DEV)
             with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
-                oc = net(xc, 'critic', cc); ok, om = net(xk, 'both')
+                if a.mapa:
+                    oc, omp = net.critic_e_mapa(xc, cc); mt = lote[6].to(DEV, non_blocking=True).float()
+                    # BCE por pixel somada nos canais (mesma escala da perda do crítico), média nos pixels e no lote
+                    lm = F.binary_cross_entropy_with_logits(omp.float(), mt, reduction='none').sum(1).mean()
+                else: oc = net(xc, 'critic', cc)
+                ok, om = net(xk, 'both')
                 # multirrótulo: BCE SOMADA nas classes (média no lote): com a média nas 12 classes a perda do crítico ficava
                 # ~4x menor que a de categoria e o backbone compartilhado aprendia só categoria (v0.4, 1ª tentativa)
                 lc = (F.binary_cross_entropy_with_logits(oc.float(), yc * 0.95 + 0.025, reduction='none').sum(1).mean() if a.multi
                       else F.cross_entropy(oc.float(), yc, label_smoothing=0.05)); lk = F.cross_entropy(ok.float(), yk, weight=cw, label_smoothing=a.cat_smooth)
-                loss = lc + lk
+                loss = lc + lk + (a.mapa_peso * lm if a.mapa else 0)
                 if use_modo and (ym >= 0).any():
                     loss = loss + a.modo_weight * F.cross_entropy(om.float(), ym, weight=mw, ignore_index=-1, label_smoothing=0.1)
             opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 2.0)
@@ -439,11 +491,13 @@ def main():
             tl_c += lc.item() * len(yc); tl_k += lk.item() * len(yk); n_c += len(yc); n_k += len(yk)
             corr_c += (((oc > 0) == (yc > 0.5)).all(1) if a.multi else (oc.argmax(1) == yc)).sum().item(); corr_k += (ok.argmax(1) == yk).sum().item()
         ec, ek = evaluate(net, Vc, vyc, 'critic', cond=vcc), evaluate(net, Vk, vyk, 'cat')
+        emap = evaluate_mapa(net, Vc[:len(LAST_MAPA[101])], vyc[:len(LAST_MAPA[101])], LAST_MAPA[101], vcc[:len(LAST_MAPA[101])]) if a.mapa else None
         em = evaluate(net, Vk, vym, 'modo') if use_modo else None
         h = {'ep': ep, 'train_loss_critic': tl_c / n_c, 'train_acc_critic': corr_c / n_c, 'train_loss_cat': tl_k / n_k, 'train_acc_cat': corr_k / n_k,
              'val_loss_critic': ec['loss'], 'val_acc_critic': ec['acc'], 'val_f1_critic': ec['macro_f1'],
              'val_loss_cat': ek['loss'], 'val_acc_cat': ek['acc'], 'val_f1_cat': ek['macro_f1'], 'lr': sched.get_last_lr()[0], 't': round(time.time() - t0)}
         if em: h.update({'val_acc_modo': em['acc'], 'val_f1_modo': em['macro_f1']})
+        if emap: h.update({'val_loss_mapa': emap['loss'], 'val_miou_mapa': emap['miou']})
         if vop.any() and (~vop).any():
             eo = evaluate_por_opacidade(net, Vc, vyc, vop, vcc)
             h.update({'val_acc_critic_transp': eo['transparente']['acc'], 'val_acc_critic_opaco': eo['opaco']['acc']})
@@ -466,6 +520,8 @@ def main():
         _, sd = load_checkpoint(os.path.join(a.out, f'best_{head}.pt')); n = build_net(meta).to(DEV); n.load_state_dict(sd); nets[head] = n
     res['val_critic'] = evaluate(nets['critic'], Vc, vyc, 'critic', cond=vcc); res['train_critic'] = evaluate(nets['critic'], Tc, tyc, 'critic', cond=tcc)
     res['val_critic_por_opacidade'] = evaluate_por_opacidade(nets['critic'], Vc, vyc, vop, vcc)
+    if a.mapa:
+        nm = len(LAST_MAPA[101]); res['val_mapa'] = evaluate_mapa(nets['critic'], Vc[:nm], vyc[:nm], LAST_MAPA[101], vcc[:nm])
     res['val_cat'] = evaluate(nets['cat'], Vk, vyk, 'cat'); res['train_cat'] = evaluate(nets['cat'], Tk, tyk, 'cat')
     if use_modo: res['val_modo'] = evaluate(nets['cat'], Vk, vym, 'modo'); res['train_modo'] = evaluate(nets['cat'], Tk, tym, 'modo')
     res['baseline_majoritaria'] = {'critic_acc': (float((~vyc.bool().any(1)).float().mean()) if vyc.dim() == 2 else float((vyc == torch.mode(vyc).values).float().mean())),
