@@ -1,0 +1,346 @@
+{
+ "v02": {
+  "run": "runs/v02",
+  "n_cenas": 30,
+  "cenas_limpas": {
+   "limpo": 0.0978,
+   "flat": 0.2205,
+   "pillow": 0.1713,
+   "bandas": 0.2629,
+   "chuvisco": 0.1593,
+   "contorno_preto": 0.0759,
+   "reamostrado": 0.0124
+  },
+  "cenas_limpas_defeito_provavel": {
+   "limpo": 0,
+   "flat": 4,
+   "pillow": 7,
+   "bandas": 13,
+   "chuvisco": 6,
+   "contorno_preto": 0,
+   "reamostrado": 0
+  },
+  "corrompidas": {
+   "borrao": {
+    "p_limpo": 0.0054,
+    "p_alvo": 0.9538,
+    "alvo": "reamostrado",
+    "auc_1_menos_limpo": 1.0,
+    "auc_alvo": 1.0,
+    "detectado_argmax": 30
+   },
+   "bilinear": {
+    "p_limpo": 0.078,
+    "p_alvo": 0.807,
+    "alvo": "reamostrado",
+    "auc_1_menos_limpo": 0.648,
+    "auc_alvo": 1.0,
+    "detectado_argmax": 30
+   },
+   "jpeg": {
+    "p_limpo": 0.3438,
+    "p_alvo": 0.1293,
+    "alvo": "reamostrado",
+    "auc_1_menos_limpo": 0.007,
+    "auc_alvo": 0.993,
+    "detectado_argmax": 5
+   },
+   "chuvisco": {
+    "p_limpo": 0.0068,
+    "p_alvo": 0.8836,
+    "alvo": "chuvisco",
+    "auc_1_menos_limpo": 1.0,
+    "auc_alvo": 1.0,
+    "detectado_argmax": 30
+   },
+   "pillow": {
+    "p_limpo": 0.242,
+    "p_alvo": 0.1954,
+    "alvo": "pillow",
+    "auc_1_menos_limpo": 0.052,
+    "auc_alvo": 0.606,
+    "detectado_argmax": 24
+   },
+   "bandas": {
+    "p_limpo": 0.0377,
+    "p_alvo": 0.3696,
+    "alvo": "bandas",
+    "auc_1_menos_limpo": 0.932,
+    "auc_alvo": 0.823,
+    "detectado_argmax": 30
+   }
+  },
+  "sprites_ref": {
+   "fox_v14": {
+    "defeitos": {
+     "limpo": 0.506,
+     "flat": 0.204,
+     "pillow": 0.129,
+     "bandas": 0.12,
+     "chuvisco": 0.006,
+     "contorno_preto": 0.016,
+     "reamostrado": 0.019
+    },
+    "defeito_provavel": "limpo",
+    "categoria": [
+     [
+      "npc_monstro",
+      0.392
+     ],
+     [
+      "retrato",
+      0.136
+     ],
+     [
+      "ui",
+      0.091
+     ]
+    ],
+    "n_recortes": 24,
+    "escala_desfeita": 1,
+    "defeitos_max": {
+     "limpo": 0.952,
+     "flat": 0.679,
+     "pillow": 0.428,
+     "bandas": 0.445,
+     "chuvisco": 0.032,
+     "contorno_preto": 0.039,
+     "reamostrado": 0.108
+    },
+    "modo": {
+     "chibi": 0.084,
+     "realista": 0.392,
+     "hiper_realista": 0.524
+    }
+   },
+   "ref": {
+    "defeitos": {
+     "limpo": 0.388,
+     "flat": 0.11,
+     "pillow": 0.329,
+     "bandas": 0.118,
+     "chuvisco": 0.005,
+     "contorno_preto": 0.029,
+     "reamostrado": 0.021
+    },
+    "defeito_provavel": "limpo",
+    "categoria": [
+     [
+      "npc_monstro",
+      0.421
+     ],
+     [
+      "personagem",
+      0.108
+     ],
+     [
+      "retrato",
+      0.104
+     ]
+    ],
+    "n_recortes": 24,
+    "escala_desfeita": 1,
+    "defeitos_max": {
+     "limpo": 0.955,
+     "flat": 0.282,
+     "pillow": 0.691,
+     "bandas": 0.283,
+     "chuvisco": 0.016,
+     "contorno_preto": 0.099,
+     "reamostrado": 0.05
+    },
+    "modo": {
+     "chibi": 0.123,
+     "realista": 0.096,
+     "hiper_realista": 0.781
+    }
+   }
+  },
+  "teste_sprites_transparentes": {
+   "n": 600,
+   "p_limpo_media": 0.3861,
+   "p_limpo_mediana": 0.3125,
+   "p_reamostrado_media": 0.0501,
+   "acerto_limpo_argmax": 0.48
+  },
+  "teste_opacos": {
+   "n": 600,
+   "p_limpo_media": 0.2035,
+   "p_limpo_mediana": 0.15,
+   "p_reamostrado_media": 0.0941,
+   "acerto_limpo_argmax": 0.2067
+  }
+ },
+ "v03": {
+  "run": "runs/v03",
+  "n_cenas": 30,
+  "cenas_limpas": {
+   "limpo": 0.1663,
+   "flat": 0.1475,
+   "pillow": 0.0787,
+   "bandas": 0.1558,
+   "chuvisco": 0.4178,
+   "contorno_preto": 0.0178,
+   "reamostrado": 0.0161
+  },
+  "cenas_limpas_defeito_provavel": {
+   "limpo": 3,
+   "flat": 1,
+   "pillow": 0,
+   "bandas": 0,
+   "chuvisco": 26,
+   "contorno_preto": 0,
+   "reamostrado": 0
+  },
+  "corrompidas": {
+   "borrao": {
+    "p_limpo": 0.0058,
+    "p_alvo": 0.9553,
+    "alvo": "reamostrado",
+    "auc_1_menos_limpo": 1.0,
+    "auc_alvo": 1.0,
+    "detectado_argmax": 30
+   },
+   "bilinear": {
+    "p_limpo": 0.0067,
+    "p_alvo": 0.9451,
+    "alvo": "reamostrado",
+    "auc_1_menos_limpo": 1.0,
+    "auc_alvo": 1.0,
+    "detectado_argmax": 30
+   },
+   "jpeg": {
+    "p_limpo": 0.0036,
+    "p_alvo": 0.9578,
+    "alvo": "reamostrado",
+    "auc_1_menos_limpo": 1.0,
+    "auc_alvo": 1.0,
+    "detectado_argmax": 30
+   },
+   "chuvisco": {
+    "p_limpo": 0.007,
+    "p_alvo": 0.9544,
+    "alvo": "chuvisco",
+    "auc_1_menos_limpo": 1.0,
+    "auc_alvo": 1.0,
+    "detectado_argmax": 30
+   },
+   "pillow": {
+    "p_limpo": 0.176,
+    "p_alvo": 0.5521,
+    "alvo": "pillow",
+    "auc_1_menos_limpo": 0.438,
+    "auc_alvo": 1.0,
+    "detectado_argmax": 30
+   },
+   "bandas": {
+    "p_limpo": 0.0354,
+    "p_alvo": 0.2299,
+    "alvo": "bandas",
+    "auc_1_menos_limpo": 1.0,
+    "auc_alvo": 0.811,
+    "detectado_argmax": 30
+   }
+  },
+  "sprites_ref": {
+   "fox_v14": {
+    "defeitos": {
+     "limpo": 0.672,
+     "flat": 0.038,
+     "pillow": 0.15,
+     "bandas": 0.12,
+     "chuvisco": 0.003,
+     "contorno_preto": 0.006,
+     "reamostrado": 0.012
+    },
+    "defeito_provavel": "limpo",
+    "categoria": [
+     [
+      "npc_monstro",
+      0.34
+     ],
+     [
+      "antropomorfico",
+      0.19
+     ],
+     [
+      "retrato",
+      0.094
+     ]
+    ],
+    "n_recortes": 24,
+    "escala_desfeita": 1,
+    "defeitos_max": {
+     "limpo": 0.897,
+     "flat": 0.13,
+     "pillow": 0.456,
+     "bandas": 0.209,
+     "chuvisco": 0.014,
+     "contorno_preto": 0.023,
+     "reamostrado": 0.029
+    },
+    "modo": {
+     "chibi": 0.201,
+     "realista": 0.247,
+     "hiper_realista": 0.553
+    }
+   },
+   "ref": {
+    "defeitos": {
+     "limpo": 0.596,
+     "flat": 0.032,
+     "pillow": 0.189,
+     "bandas": 0.155,
+     "chuvisco": 0.006,
+     "contorno_preto": 0.008,
+     "reamostrado": 0.015
+    },
+    "defeito_provavel": "limpo",
+    "categoria": [
+     [
+      "antropomorfico",
+      0.281
+     ],
+     [
+      "npc_monstro",
+      0.263
+     ],
+     [
+      "personagem",
+      0.118
+     ]
+    ],
+    "n_recortes": 24,
+    "escala_desfeita": 1,
+    "defeitos_max": {
+     "limpo": 0.887,
+     "flat": 0.086,
+     "pillow": 0.661,
+     "bandas": 0.346,
+     "chuvisco": 0.033,
+     "contorno_preto": 0.02,
+     "reamostrado": 0.037
+    },
+    "modo": {
+     "chibi": 0.176,
+     "realista": 0.11,
+     "hiper_realista": 0.714
+    }
+   }
+  },
+  "teste_sprites_transparentes": {
+   "n": 600,
+   "p_limpo_media": 0.5209,
+   "p_limpo_mediana": 0.5355,
+   "p_reamostrado_media": 0.0379,
+   "acerto_limpo_argmax": 0.6883
+  },
+  "teste_opacos": {
+   "n": 600,
+   "p_limpo_media": 0.4627,
+   "p_limpo_mediana": 0.457,
+   "p_reamostrado_media": 0.033,
+   "acerto_limpo_argmax": 0.63
+  }
+ }
+}

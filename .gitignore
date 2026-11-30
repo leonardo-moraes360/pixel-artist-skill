@@ -14,3 +14,8 @@ experiments/raposa/ml/shading_model_tonemap.npz
 geracoes/
 experiments/skillopt/skill_inicial.md
 experiments/skillopt/.env.skillopt
+pixely/raw_v3/
+pixely/runs_v3/
+pixely/runs/*/pixely_weights.json
+pixely/data_v3/images/
+pixely/data_v3/contato/
