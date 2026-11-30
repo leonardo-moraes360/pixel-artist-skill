@@ -55,7 +55,7 @@ def _img_html(item, kind, label):
     dims = _png_dims(path)
     if dims:
         w, h = dims
-        factor = max(1, _MAX_H // h) if h < _MAX_H else 1
+        factor = max(1, min(_MAX_H // h, 560 // w)) if h < _MAX_H else 1    # sheets largos: limita também pela largura
         style = 'width:%dpx;height:%dpx;' % (w * factor, h * factor)
     else:
         style = 'max-width:384px;'

@@ -45,3 +45,9 @@ antigos, que não viu esses itens) acertou 6/8 exatos, mas é artefato: deu "raz
 para 6 (kappa 0). `classificador:w96` (P(`limpo`)) deu "ruim" para todas. Excelente do dono: `cavaleiro_hiper_pm`.
 A `construcao_v2`, chamada de "sensacional" quando foi avaliado o personagem, recebeu "razoável" como cena completa: o
 voto julga a cena inteira, não só o personagem.
+
+## Rodada 3 (2026-11-30, 24 itens: lote de seres vivos)
+
+Detalhes em `experiments/lote_vivos/README.md`. P(`limpo`) volta a sair **inverso** ao gosto (ρ −0,71 nos itens do
+Claude, p = 0,01). O modelo de gosto dá o primeiro sinal positivo fora da amostra (ρ +0,55 e +0,68 dentro de cada
+origem), a confirmar.
