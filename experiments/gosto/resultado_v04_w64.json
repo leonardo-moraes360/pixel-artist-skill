@@ -1,0 +1,48 @@
+{
+ "run": "pixely/runs_v4/w64",
+ "n": 66,
+ "n_pos": 32,
+ "faltando": 0,
+ "auc_por_lote": {
+  "cavaleiro": 0.44,
+  "cavaleiro_criativo": 0.84,
+  "cavaleiro_v05": 0.20833333333333334,
+  "lote_refs": 0.4074074074074074
+ },
+ "auc_media": 0.4739351851851852,
+ "p_permutacao": 0.622,
+ "C_escolhido_por_dobra": {
+  "cavaleiro": 0.01,
+  "cavaleiro_criativo": 1.0,
+  "cavaleiro_v05": 0.01,
+  "lote_refs": 0.1
+ },
+ "linha_de_base": {
+  "limpo": 0.38620370370370366,
+  "limpo_neg": 0.6137962962962963,
+  "flat": 0.5448302469135803,
+  "flat_neg": 0.4551697530864198,
+  "pillow": 0.5779938271604939,
+  "pillow_neg": 0.42200617283950614,
+  "bandas": 0.476388888888889,
+  "bandas_neg": 0.5236111111111111,
+  "chuvisco": 0.5485493827160494,
+  "chuvisco_neg": 0.45145061728395064,
+  "contorno_preto": 0.4461574074074074,
+  "contorno_preto_neg": 0.5538425925925926,
+  "reamostrado": 0.5906481481481481,
+  "reamostrado_neg": 0.40935185185185186,
+  "doubles": 0.5736265432098766,
+  "doubles_neg": 0.42637345679012345,
+  "degraus": 0.43100308641975305,
+  "degraus_neg": 0.5689969135802468,
+  "alfa_parcial": 0.6470987654320988,
+  "alfa_parcial_neg": 0.35290123456790123,
+  "rgb_float": 0.5109413580246913,
+  "rgb_float_neg": 0.48905864197530863,
+  "preto_puro": 0.742307098765432,
+  "preto_puro_neg": 0.2576929012345679,
+  "grade": 0.5083796296296297,
+  "grade_neg": 0.4916203703703704
+ }
+}

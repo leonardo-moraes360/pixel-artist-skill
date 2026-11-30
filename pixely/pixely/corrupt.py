@@ -13,6 +13,10 @@ import numpy as np
 from scipy import ndimage as ndi
 
 DEFEITOS = ['limpo', 'flat', 'pillow', 'bandas', 'chuvisco', 'contorno_preto', 'reamostrado']
+# v0.4: regras da §6 da skill como defeitos sintéticos (o crítico passa a reforçar as regras de estilo)
+# 'grade': grade de pixel desalinhada, o defeito típico do pseudo pixel art de geradores de difusão (amostragem do
+# centro do bloco com período errado: linhas/colunas duplicadas ou puladas e pixels misturados na fronteira)
+DEFEITOS_V4 = DEFEITOS + ['doubles', 'degraus', 'alfa_parcial', 'rgb_float', 'preto_puro', 'grade']
 
 def _lab(rgb):
     c = rgb.astype(float) / 255.0
@@ -134,14 +138,134 @@ def reamostrado(a, rng, modo=None):
         return b
     return _rebin(np.array(im.convert('RGBA')), a)
 
-FUNCS = {'flat': flat, 'pillow': pillow, 'bandas': bandas, 'chuvisco': chuvisco, 'contorno_preto': contorno_preto, 'reamostrado': reamostrado}
+# ------------------------------------------------------------------ v0.4: regras da skill (§6)
+def _borda(m):
+    return m & ~ndi.binary_erosion(m)
+
+def doubles(a, rng):
+    """'Linhas de 1 px sem doubles': engrossa trechos do contorno/linhas de 1 px com pixels redundantes em L, na cor
+    do próprio traço (do lado de dentro em sprite; ao longo das linhas finas em recorte opaco)."""
+    b = a.copy(); m = a[..., 3] > 0
+    L = _lab(a[..., :3])[..., 0]
+    if is_opaque(a):   # linhas: pixel bem mais escuro que a vizinhança
+        loc = ndi.uniform_filter(L, 3); linha = (L < loc - 12)
+    else: linha = _borda(m)
+    ys, xs = np.nonzero(linha)
+    if len(ys) < 4: return b
+    H, W = m.shape; n = max(2, int(len(ys) * rng.uniform(0.15, 0.35)))
+    idx = rng.choice(len(ys), n, replace=False)
+    viz = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+    for i in idx:
+        y, x = ys[i], xs[i]
+        for dy, dx in [viz[j] for j in rng.permutation(4)]:
+            yy, xx = y + dy, x + dx
+            if 0 <= yy < H and 0 <= xx < W and m[yy, xx] and not linha[yy, xx]:
+                b[yy, xx, :3] = a[y, x, :3]; break
+    return b
+
+def degraus(a, rng):
+    """'Diagonais e curvas com degraus regulares': desloca a silhueta em ±1 px em trechos aleatórios de borda,
+    tornando a sequência de degraus errática (jaggies). Recorte opaco: o mesmo nas fronteiras entre materiais."""
+    b = a.copy(); m = a[..., 3] > 0; H, W = m.shape
+    if is_opaque(a):
+        mat, *_ = materials(a, rng=rng)
+        fr = np.zeros_like(m)
+        fr[:, 1:] |= mat[:, 1:] != mat[:, :-1]; fr[1:] |= mat[1:] != mat[:-1]
+        ys, xs = np.nonzero(fr)
+        if len(ys) < 4: return b
+        idx = rng.choice(len(ys), max(2, len(ys) // 5), replace=False)
+        for i in idx:
+            y, x = ys[i], xs[i]; dy, dx = [(0, 1), (1, 0), (0, -1), (-1, 0)][int(rng.integers(0, 4))]
+            if 0 <= y + dy < H and 0 <= x + dx < W: b[y + dy, x + dx] = a[y, x]
+        return b
+    e = _borda(m); ys, xs = np.nonzero(e)
+    if len(ys) < 6: return b
+    inner = ndi.binary_erosion(m)
+    for i in rng.choice(len(ys), max(2, len(ys) // 5), replace=False):
+        y, x = ys[i], xs[i]
+        if rng.random() < 0.5:   # morde: o pixel de borda some
+            if inner[max(0, y - 1):y + 2, max(0, x - 1):x + 2].any(): b[y, x] = 0
+        else:                    # cresce: um pixel novo para fora, com a cor da borda
+            for dy, dx in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
+                yy, xx = y + dy, x + dx
+                if 0 <= yy < H and 0 <= xx < W and not m[yy, xx]: b[yy, xx] = a[y, x]; break
+    return b
+
+def alfa_parcial(a, rng):
+    """'Alfa binário em tudo': borda com alfa intermediário (AA por transparência), glow/sombra semitransparente.
+    Recorte opaco: tom misturado com o vizinho (equivalente a camada semitransparente achatada)."""
+    b = a.copy(); m = a[..., 3] > 0
+    if is_opaque(a):
+        cor = rng.integers(0, 256, 3); w = rng.uniform(0.25, 0.6)
+        yy, xx = np.mgrid[:m.shape[0], :m.shape[1]]
+        cy, cx, r = rng.uniform(0, m.shape[0]), rng.uniform(0, m.shape[1]), rng.uniform(6, 20)
+        g = np.clip(1 - np.hypot(yy - cy, xx - cx) / r, 0, 1)[..., None] * w
+        b[..., :3] = np.round(a[..., :3] * (1 - g) + cor * g).astype(np.uint8); return b
+    fora = ndi.binary_dilation(m, iterations=int(rng.integers(1, 3))) & ~m
+    e = _borda(m)
+    b[e, 3] = rng.integers(90, 200, e.sum())
+    if rng.random() < 0.6:   # halo/sombra semitransparente
+        ys, xs = np.nonzero(fora)
+        b[ys, xs, :3] = a[m][:, :3].mean(0).astype(np.uint8) // 2; b[ys, xs, 3] = rng.integers(40, 140, len(ys))
+    return b
+
+def rgb_float(a, rng):
+    """'Nunca multiplique ou ajuste RGB em float na imagem toda': gradiente multiplicativo contínuo sobre a peça,
+    gerando dezenas de cores fora da rampa (sem perder a grade, ao contrário do reamostrado)."""
+    b = a.copy(); m = a[..., 3] > 0; H, W = m.shape
+    yy, xx = np.mgrid[:H, :W].astype(float)
+    ang = rng.uniform(0, 2 * np.pi)
+    t = (np.cos(ang) * xx + np.sin(ang) * yy); t = (t - t.min()) / max(np.ptp(t), 1)
+    k = rng.uniform(0.55, 0.8) + t * rng.uniform(0.4, 0.7)
+    tint = 1 + rng.uniform(-0.12, 0.12, 3)
+    v = a[..., :3].astype(float) * k[..., None] * tint
+    b[m, :3] = np.clip(np.round(v[m]), 0, 255).astype(np.uint8)
+    return b
+
+def preto_puro(a, rng):
+    """'Sombras com tons da paleta, nunca preto puro': o tom mais escuro de cada material vira preto puro, e a
+    sombra cresce 1 px para dentro do material."""
+    b = a.copy(); mat, *_ = materials(a, rng=rng)
+    for j in np.unique(mat[mat >= 0]):
+        msk = mat == j
+        cols, cnt = _tones(a, msk)
+        if len(cols) < 3: continue
+        esc = msk & np.all(a[..., :3] == cols[-1], -1)
+        fr = esc.sum() / msk.sum()
+        if fr > 0.35: continue                     # tom mais escuro é a cor base: não é sombra
+        if fr < 0.15: esc = ndi.binary_dilation(esc) & msk & ~np.all(a[..., :3] == cols[0], -1)
+        b[esc, :3] = 0
+    return b
+
+def grade(a, rng):
+    """Grade desalinhada: reamostra linhas e colunas com período 0,8-1,25 e fase sorteada (duplica ou pula
+    linhas/colunas, como extrair `img[c::k, c::k]` com k errado) e, metade das vezes, mistura ~10% dos pixels de
+    fronteira com o vizinho (bloco amostrado na transição)."""
+    H, W = a.shape[:2]
+    def idx(n):
+        p = rng.uniform(0.8, 1.25)
+        while abs(p - 1) < 0.08: p = rng.uniform(0.8, 1.25)
+        return np.clip(np.floor((np.arange(n) + rng.uniform(0, 1)) * p).astype(int), 0, n - 1)
+    b = a[idx(H)][:, idx(W)].copy()
+    if rng.random() < 0.5:
+        m = b[..., 3] > 0
+        dif = np.zeros(m.shape, bool); dif[:, 1:] |= np.any(b[:, 1:] != b[:, :-1], -1); dif[1:] |= np.any(b[1:] != b[:-1], -1)
+        ys, xs = np.nonzero(dif & m & np.roll(m, 1, 1))
+        if len(ys):
+            sel = rng.random(len(ys)) < 0.10
+            ys, xs = ys[sel], xs[sel]
+            b[ys, xs, :3] = ((b[ys, xs, :3].astype(int) + b[ys, np.maximum(xs - 1, 0), :3]) // 2).astype(np.uint8)
+    return b
+
+FUNCS = {'flat': flat, 'pillow': pillow, 'bandas': bandas, 'chuvisco': chuvisco, 'contorno_preto': contorno_preto, 'reamostrado': reamostrado,
+         'doubles': doubles, 'degraus': degraus, 'alfa_parcial': alfa_parcial, 'rgb_float': rgb_float, 'preto_puro': preto_puro, 'grade': grade}
 
 def aplicavel(a, defeito):
     """Contorno preto não se aplica a recorte opaco (não há silhueta)."""
     return not (defeito == 'contorno_preto' and is_opaque(a))
 
 def apply(a, defeito, rng):
-    if defeito == 'limpo': return a
+    if defeito == 'limpo' or not (a[..., 3] > 0).any(): return a     # imagem vazia: nada a corromper
     return FUNCS[defeito](a, rng)
 
 def changed_frac(a, b):

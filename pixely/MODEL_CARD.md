@@ -1,17 +1,83 @@
-# Model card: pixely v0.3 (largura 64, profundidade 4, crítico compatível com opaco)
+# Model card: pixely v0.4 (largura 96, profundidade 4, crítico multirrótulo condicionado ao realismo)
 
 ## Uso pretendido
+Guarda de higiene e de regras de estilo para a skill `pixel-artist`, em sprites, tiles e cenas. Aponta 12 defeitos, que
+podem aparecer juntos, e julga cada um **relativo ao nível de realismo pedido à skill** (`--realismo chibi | estilizado |
+realista | hiper_realista`). Também dá categoria e modo. **Não** é juiz de gosto (ver "Gosto" abaixo) e **não** é gerador.
+O modelo é pequeno (5,2M parâmetros) e roda em CPU: é um auxiliar do LLM, não o substitui.
+
+## O que mudou (v0.3 → v0.4)
+- **Dados:** `data_v4`, com 248.542 itens contra 89.813 do v3 (`data_v4/DATASHEET.md`, `data_v4/FONTES_V4.md`). Entram
+  +58.209 itens de 475 add-ons do servidor oficial do Wesnoth e +49.118 do ContentDB do Luanti, e o pool do v3 volta
+  sem os limites de mistura. A regra animal + antropomórfico ≥ 25% passou da seleção para o sampler do treino
+  (`--aa-min 0.25`), com peso 1/√(tamanho da fonte ou do pacote) (`--fonte-pow 0.5`).
+- **Regras da skill como classes** (§6 do `SKILL.md`; `--defeitos v4`): `doubles` (traço de 1 px engrossado em L),
+  `degraus` (degraus irregulares na silhueta), `alfa_parcial` (alfa intermediário, halo), `rgb_float` (ajuste
+  multiplicativo em float, cores fora da rampa), `preto_puro` (sombra em preto puro) e `grade` (grade de pixel
+  desalinhada, típica do pseudo pixel art de geradores de difusão).
+- **Multirrótulo** (`--multi`): sigmoide por defeito, com até 3 defeitos sorteados por amostra (0: 25%, 1: 45%, 2: 22%,
+  3: 8%). P(`limpo`) = P(nenhum defeito). A perda é BCE **somada** nas classes: com a média, a perda do crítico ficava
+  ~4× menor que a de categoria, e o backbone aprendia só categoria (1ª rodada, F1 0,11 na época 15).
+- **Condicionamento por realismo** (FiLM no último bloco): `contorno_preto` só é defeito a partir de `estilizado`, e
+  `bandas` só em `realista` e `hiper_realista` (§6). Com contorno preto uniforme num sprite de teste, P(`contorno_preto`)
+  fica em 0,02 com `chibi` e em 0,94 com os outros níveis (sprite original: 0,04).
+- Largura 96 (5.246.617 parâmetros). A largura 64 (2.336.537) ficou subajustada: F1 de treino 0,613 contra 0,606 na
+  validação. Na 96, o F1 macro de validação foi 0,661 contra 0,606. Época 84 de 90, 65.536 amostras por época, ~60 min
+  numa RTX 5090.
+
+## Resultados (teste do v4, avaliado uma vez)
+
+| medida | valor |
+|---|---|
+| crítico: F1 macro / acerto exato do vetor / F1 `limpo` | **0,674** / 0,593 / 0,713 |
+| crítico: F1 macro em transparentes × opacos | 0,664 × 0,656 (v0.3: 0,84 × 0,73) |
+| categoria: acurácia / F1 macro | 0,757 / 0,518 |
+| modo: acurácia | 0,860 |
+
+F1 por defeito no teste: `contorno_preto` 0,94 · `alfa_parcial` 0,91 · `reamostrado` 0,88 · `grade` 0,84 · `degraus`
+0,72 · `chuvisco` 0,71 · `pillow` 0,70 · `preto_puro` 0,59 · `doubles` 0,57 · `rgb_float` 0,43 · `flat` 0,42 · `bandas` 0,38.
+Os números do v0.3 vêm de outra tarefa (um defeito por amostra) e de outro teste, então não são comparáveis linha a linha.
+Itens do teste do v3 podem estar no treino do v4 (split refeito para os grupos novos).
+
+**Pseudo pixel art** (`avaliar_sinteticos.py`; 1.000 sprites gerados por difusão, de `Angais/pixel-art-atlas-1.4m` e
+`azygod/pixelart-172k`, contra 1.000 reais; só avaliação, porque a licença é incerta): P(`limpo`) separa feito à mão de
+gerado com AUC de 0,67 (v0.3: 0,73), e `contorno_preto` com 0,83 (os gerados usam mais contorno preto uniforme). A classe
+`grade` sai invertida (0,36): a arte feita à mão tem degraus e linhas irregulares de propósito, e os sintéticos foram
+encaixados na grade por construção. `grade` mede desalinhamento sintético, não "parecer gerado".
+
+**Gosto:** a regressão logística sobre as features do v0.4, validada deixando um lote de fora, não separa os 66 votos do
+dono (AUC 0,44, p = 0,75 por permutação dentro de cada lote), assim como no v0.3 (0,39). O gosto passa a ser medido com
+voto cego em 4 níveis (`experiments/gosto/`).
+
+## Limitações
+- `bandas`, `flat` e `rgb_float` são fracos quando misturados a outros defeitos. O `rgb_float` sutil parece variação
+  de luz.
+- Cena opaca real continua com 678 itens. O equilíbrio opaco × transparente melhorou sobretudo com tiles e texturas.
+- Rótulos de categoria do ContentDB vêm de heurística por nome de arquivo (ruído prop × ui × tile).
+- `grade` acusa irregularidade legítima de arte feita à mão; calibrar no v0.5.
+- `modo` continua rótulo fraco por fonte.
+
+## Próximos passos (v0.5)
+Mapa de defeito por pixel, pré-treino auto-supervisionado (embedding de estilo para o gosto), especialistas sprite / tile
+/ cena (só se superarem o generalista), revisor em 3 camadas (`pixely/revisor.py`) e gerador pequeno ajustado com o
+crítico e o gosto como recompensa.
+
+---
+
+## Histórico: v0.3 (largura 64, profundidade 4, crítico compatível com opaco)
+
+### Uso pretendido
 Guarda de higiene local para a skill `pixel-artist`, em sprites transparentes **e** em imagens opacas (cenas, tiles,
 fundos). Aponta reamostragem, desfoque, JPEG, chuvisco, pillow shading, bandas, sombreamento chapado e contorno preto
 uniforme, e dá categoria e modo. **Não** é juiz de gosto: nas 30 cenas do cavaleiro nenhuma classe acompanha o voto do
 dono. **Não** é gerador.
 
-## Arquitetura
+### Arquitetura
 A mesma do v0.2: CNN de 4 blocos, 2.332.692 parâmetros, cabeças de crítico, categoria e modo, e checkpoint por cabeça
 (`runs/v03/best_critic.pt`, época 78; `runs/v03/best_cat.pt`, época 34). Entrada RGBA, com transparente = 0 (um
 recorte opaco tem alfa todo 1, então o modelo vê a opacidade sem flag extra).
 
-## O que mudou no treino (v0.2 → v0.3)
+### O que mudou no treino (v0.2 → v0.3)
 - **Dados:** `data_v3` (89.813 itens; 21.406 opacos; ver `data_v3/DATASHEET.md`) no lugar de `data_v2`.
 - **Exemplos do crítico:** só itens `pixel_estrito`. Os 1.530 sprites pintados/renderizados do v2 continuam na
   categoria, mas deixam de servir de exemplo `limpo`.
@@ -26,7 +92,7 @@ recorte opaco tem alfa todo 1, então o modelo vê a opacidade sem flag extra).
 - 90 épocas × 32.768 amostras (v0.2: 60 × 16.384), paciência 12. O resto igual ao v0.2 (AdamW 2e-3, cosseno, bf16).
   Cerca de 27 min numa RTX 5090.
 
-## Resultados (teste do v3, avaliado uma vez; v0.2 no mesmo teste)
+### Resultados (teste do v3, avaliado uma vez; v0.2 no mesmo teste)
 
 | tarefa | v0.2 | v0.3 |
 |---|---|---|
@@ -43,7 +109,7 @@ No teste do próprio v2, o v0.2 dava crítico 0,858. O teste do v3 é mais difí
 AUC limpa × corrompida pela classe esperada: borrão, bilinear, JPEG, chuvisco e pillow = 1,00; bandas 0,81 (v0.2: JPEG
 detectado só pela classe, pillow 0,61). **Raposa:** fox_v14 limpo 0,51 → 0,67; ref.png limpo 0,39 → 0,60 (pillow 0,33 → 0,19).
 
-## Limitações
+### Limitações
 - **Cena limpa ainda não parece "limpa"**: P(limpo) 0,17 contra 0,52 em sprite limpo e 0,46 em tile opaco limpo do teste.
   Em 26 das 30 cenas o defeito mais provável é `chuvisco` (P 0,42): vegetação e textura pontilhada são lidas como ruído.
   Use o crítico como **detector de regressão**: compare com uma versão limpa ou com o lote, ou use limiar por classe
@@ -55,7 +121,7 @@ detectado só pela classe, pillow 0,61). **Raposa:** fox_v14 limpo 0,51 → 0,67
   nos pacotes do OpenGameArt. `hiper_realista` segue não confiável (F1 0,38).
 - Antropomórficos: 73% são personagens compostos do LPC (10 tipos de cabeça).
 
-## Próximos passos
+### Próximos passos
 1. Mais cena opaca real (mapas abertos renderizados de outros jogos com tilesets livres) e corrupção de chuvisco que
    respeite textura (só pixel isolado de luminância destoante), para baixar o falso chuvisco em cena.
 2. Calibrar limiares por classe para o uso como guarda (falso positivo × detecção) nas cenas da skill.

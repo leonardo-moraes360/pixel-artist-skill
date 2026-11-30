@@ -1,0 +1,108 @@
+{
+  "run": "pixely/runs_v4/w64",
+  "n": 1000,
+  "medias": {
+    "atlas": {
+      "alfa_parcial": 0.0405,
+      "bandas": 0.08,
+      "chuvisco": 0.0954,
+      "contorno_preto": 0.3494,
+      "degraus": 0.0458,
+      "doubles": 0.0472,
+      "flat": 0.0683,
+      "grade": 0.0261,
+      "limpo": 0.2862,
+      "pillow": 0.1009,
+      "preto_puro": 0.0651,
+      "reamostrado": 0.0502,
+      "rgb_float": 0.1572
+    },
+    "azygod": {
+      "alfa_parcial": 0.044,
+      "bandas": 0.0783,
+      "chuvisco": 0.0713,
+      "contorno_preto": 0.0804,
+      "degraus": 0.0459,
+      "doubles": 0.0315,
+      "flat": 0.0691,
+      "grade": 0.0213,
+      "limpo": 0.4614,
+      "pillow": 0.0649,
+      "preto_puro": 0.0379,
+      "reamostrado": 0.0415,
+      "rgb_float": 0.1582
+    },
+    "real": {
+      "alfa_parcial": 0.0498,
+      "bandas": 0.0773,
+      "chuvisco": 0.0636,
+      "contorno_preto": 0.0359,
+      "degraus": 0.0611,
+      "doubles": 0.0618,
+      "flat": 0.0651,
+      "grade": 0.0416,
+      "limpo": 0.4691,
+      "pillow": 0.0692,
+      "preto_puro": 0.0565,
+      "reamostrado": 0.0399,
+      "rgb_float": 0.1258
+    }
+  },
+  "cores_medias": {
+    "atlas": 23.1,
+    "azygod": 25.32,
+    "real": 24.99
+  },
+  "auc": {
+    "atlas": {
+      "alfa_parcial": 0.42867849999999996,
+      "bandas": 0.578847,
+      "chuvisco": 0.7623595000000001,
+      "contorno_preto": 0.9326045,
+      "degraus": 0.41754399999999997,
+      "doubles": 0.43521950000000004,
+      "flat": 0.6487375,
+      "grade": 0.30256050000000007,
+      "limpo": 0.1968075,
+      "pillow": 0.7473844999999999,
+      "preto_puro": 0.7235060000000001,
+      "reamostrado": 0.598048,
+      "rgb_float": 0.660376
+    },
+    "azygod": {
+      "alfa_parcial": 0.4615975,
+      "bandas": 0.5242745,
+      "chuvisco": 0.5209575,
+      "contorno_preto": 0.7407480000000001,
+      "degraus": 0.43262900000000004,
+      "doubles": 0.23509400000000005,
+      "flat": 0.5944025,
+      "grade": 0.2287635,
+      "limpo": 0.4865995,
+      "pillow": 0.570943,
+      "preto_puro": 0.36860799999999994,
+      "reamostrado": 0.432115,
+      "rgb_float": 0.60625
+    },
+    "sinteticos": {
+      "alfa_parcial": 0.4451379999999999,
+      "bandas": 0.55156075,
+      "chuvisco": 0.6416585,
+      "contorno_preto": 0.83667625,
+      "degraus": 0.42508649999999987,
+      "doubles": 0.3351567500000001,
+      "flat": 0.62157,
+      "grade": 0.265662,
+      "limpo": 0.34170350000000005,
+      "pillow": 0.6591637499999999,
+      "preto_puro": 0.546057,
+      "reamostrado": 0.5150815,
+      "rgb_float": 0.6333130000000001
+    }
+  },
+  "falhas": {
+    "atlas": 0,
+    "azygod": 0,
+    "real": 0
+  }
+}

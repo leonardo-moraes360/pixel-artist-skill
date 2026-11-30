@@ -6,7 +6,10 @@ Modelo pequeno de visão computacional para pixel art, treinado localmente (CPU 
   `contorno_preto` ou `reamostrado`. Os exemplos com defeito são gerados corrompendo sprites reais (`pixely/corrupt.py`).
   Na v0.2 o crítico vê o sprite inteiro em escala nativa (canvas 64×64); na v0.1, um recorte 32×32. Na v0.3 ele também
   treina com recortes **opacos** em escala nativa (tiles, cenas, fundos) e serve de guarda de higiene em imagem opaca;
-  `reamostrado` cobre bilinear, desfoque, JPEG e redução bicúbica.
+  `reamostrado` cobre bilinear, desfoque, JPEG e redução bicúbica. Na **v0.4** o crítico é **multirrótulo** (vários
+  defeitos ao mesmo tempo), ganha 6 classes tiradas das regras da §6 da skill (`doubles`, `degraus`, `alfa_parcial`,
+  `rgb_float`, `preto_puro`, `grade`) e é **condicionado ao nível de realismo** pedido (`--realismo`): contorno completo,
+  por exemplo, é correto em `chibi` e defeito nos outros níveis.
 - **Categoria** (supervisionada por regra de pasta, revisada visualmente): `personagem`, `npc_monstro`, `prop`, `tile`,
   `efeito`, `ui`, `retrato`, `cenario`, `animal`, `antropomorfico`.
 - **Modo** (rótulo fraco por fonte): `chibi`, `realista`, `hiper_realista`.
@@ -20,6 +23,7 @@ Resultados e limitações: [MODEL_CARD.md](MODEL_CARD.md).
 | --- | --- | --- |
 | `data/` | 3.045 | v1: Crawl, Superpowers, LPC (8 categorias). Base do v0.1. |
 | `data_v2/` | 15.838 | v2: v1 + Battle for Wesnoth (core, campanhas e 22 add-ons), Cataclysm DDA, Crawl atual, Tuxemon, LPC antropomórficos. Ver [data_v2/DATASHEET.md](data_v2/DATASHEET.md) e [data_v2/ATRIBUICOES.md](data_v2/ATRIBUICOES.md). |
+| `data_v4/` | 248.542 | v4: pool do v3 sem limites de mistura + 475 add-ons do servidor oficial do Wesnoth (+58.209) + ContentDB do Luanti (+49.118, licenças livres por pacote). A regra animal + antropomórfico ≥ 25% vai para o sampler do treino. O git guarda `metadata.csv.gz`. Ver [data_v4/DATASHEET.md](data_v4/DATASHEET.md), [data_v4/FONTES_V4.md](data_v4/FONTES_V4.md) e [data_v4/ATRIBUICOES.md](data_v4/ATRIBUICOES.md). |
 | `data_v3/` | 89.813 | v3: v2 inteiro (mesmo split) + o que os CAPS do v2 cortavam + CDDA (terreno, móveis, itens), Crawl (dngn/item/gui), Tuxemon (tiles e recortes de mapas renderizados), Pixel Dungeon/Shattered, Mindustry, OpenGFX, Freeciv, LPC (mais animações), 21 add-ons do Wesnoth e 80 pacotes do OpenGameArt. 21.406 opacos. Ver [data_v3/DATASHEET.md](data_v3/DATASHEET.md), [data_v3/FONTES_V3.md](data_v3/FONTES_V3.md) e [data_v3/ATRIBUICOES.md](data_v3/ATRIBUICOES.md). |
 
 Split **por grupo** (folha, unidade ou personagem; quadros do mesmo personagem nunca ficam em splits diferentes) ~70/15/15.
@@ -36,6 +40,13 @@ python3 -I atribuicoes.py data_v2      # regenera ATRIBUICOES.md a partir do met
 python3 -I build_v3.py coleta raw raw_extra raw_v3 raw_v3/pool --v2 data_v2
 python3 -I build_v3.py seleciona raw_v3/pool data_v3 --v2 data_v2
 python3 -I atribuicoes.py data_v3 && python3 -I contato.py data_v3 --n 192
+# v4 (crawlers com licença por pacote; o pool parte de uma cópia de raw_v3/pool; seleção sem limites de mistura)
+python3 -I contentdb_fetch.py lista raw_v4/contentdb && python3 -I contentdb_fetch.py baixa raw_v4/contentdb
+python3 -I wesnoth_addons_fetch.py raw_v4/wes_addons
+cp -a raw_v3/pool raw_v4/pool
+python3 -I build_v3.py coleta raw raw_extra raw_v3 raw_v4/pool --v2 data_v2 --raw-v4 raw_v4 --anexar --so wesnoth_addons_v4
+python3 -I build_v3.py coleta raw raw_extra raw_v3 raw_v4/pool --v2 data_v2 --raw-v4 raw_v4 --anexar --so contentdb
+python3 -I build_v3.py seleciona raw_v4/pool data_v4 --v2 data_v2 --tudo && python3 -I atribuicoes.py data_v4
 ```
 
 No v3 o split segue por grupo; os grupos do v2 mantêm o split do v2, e o v2 inteiro está contido no v3 (coluna `id_v2`).
@@ -62,6 +73,12 @@ python3 -I pixely/eval_test.py runs/v02          # teste: uma vez, depois de esc
 python3 -I pixely/train.py --out runs/v03 --data data_v3 --width 64 --depth 4 --critic-input whole --critic-canvas 64 \
   --epochs 90 --per-epoch 32768 --batch 128 --patience 12 --opaque-frac 0.4 --val-reps 2
 python3 -I pixely/eval_test.py runs/v03
+# configuração do v0.4 (multirrótulo condicionado ao realismo, regras da skill, sampler com A+A >= 25%; dataset v4)
+python3 -I pixely/train.py --out runs/v04 --data data_v4 --width 96 --depth 4 --critic-input whole --critic-canvas 64 \
+  --opaque-frac 0.4 --epochs 90 --patience 12 --per-epoch 65536 --batch 128 --val-reps 2 \
+  --defeitos v4 --multi --aa-min 0.25 --fonte-pow 0.5
+python3 -I pixely/eval_test.py runs/v04
+(cd .. && pixely/.venv/bin/python -I pixely/avaliar_sinteticos.py --run pixely/runs/v04 --n 1000 --saida pixely/runs/v04/sinteticos.json)  # gerado por IA x feito à mão
 python3 -I pixely/eval_test.py runs/v02 --data data_v3 --saida runs/v03/v02_no_teste_v3.json   # v0.2 no teste do v3
 python3 -I pixely/avaliar_higiene.py --runs runs/v02 runs/v03 --data data_v3 --saida runs/v03/higiene.json  # cenas e raposa
 ```
@@ -84,7 +101,8 @@ o do v0.3, ~27 min (dataset 6× maior, 90 épocas × 32.768 amostras, ~1 GB de V
 ## Usar (inferência)
 
 ```bash
-python3 -I pixely/predict.py sprite.png                             # v0.3 (runs/v03; cai para runs/v02 se não houver)
+python3 -I pixely/predict.py sprite.png --realismo realista         # v0.4 (runs/v04; cai para v03/v02 se não houver)
+python3 -I pixely/predict.py sprite.png --run runs/v03              # v0.3
 python3 -I pixely/predict.py cena.png --run runs/v03                # imagem opaca grande: janelas 64x64 em escala nativa
 python3 -I pixely/predict.py sprite.png --run runs/v02
 python3 -I pixely/predict.py sprite.png --weights runs/w32/best.pt  # v0.1
@@ -101,4 +119,5 @@ limpa ou com o lote): P(limpo) absoluto em cena limpa ainda é baixo (~0,17) e o
 (mesmos pesos em JSON; não versionado no v0.2 por ter 102 MB), `history.json` (curvas por época), `result.json`
 (métricas, matrizes de confusão, baseline, argumentos). `runs/v02/varredura/` guarda os relatórios das varreduras que
 escolheram a configuração. `runs/v03/`: `RELATORIO.md` (v0.2 × v0.3), `higiene.json`, `v02_no_teste_v3.json`,
-`pixely_votos_v03.json` e `varredura/varredura_v03.json`.
+`pixely_votos_v03.json` e `varredura/varredura_v03.json`. `runs/v04/`: pesos, `result.json` (validação e teste),
+`history.json`, `train.log`, `sinteticos.json` e os mesmos dados da largura 64 (`w64_result.json`, `w64_sinteticos.json`).

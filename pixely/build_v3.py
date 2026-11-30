@@ -193,6 +193,9 @@ def coleta(a):
             ('freeciv', lambda: F3.freeciv(a.raw_v3, rng2)), ('oga', lambda: F3.oga(a.raw_v3, rng2)),
             ('lpc_v3', lambda: F3.lpc_anim(a.raw_v3, rng2, n=a.lpc_n, ini=a.lpc_ini)),
             ('wesnoth_addons_v3', lambda: F3.wesnoth_addons_v3(a.raw_v3, rng2, a.raw))]
+    if a.raw_v4:   # fontes do v4 (fontes_v4.py; crawlers contentdb_fetch.py e wesnoth_addons_fetch.py)
+        import fontes_v4 as F4
+        gens += [('contentdb', lambda: F4.contentdb(a.raw_v4, rng2)), ('wesnoth_addons_v4', lambda: F4.wesnoth_addons_v4(a.raw_v4, rng2, a.raw))]
     so = set(a.so.split(',')) if a.so else None
     for name, g in gens:
         if so and name not in so: continue
@@ -279,6 +282,8 @@ def seleciona(a):
             if usado[f] < cota[f]: usado[f] += 1; keep.append(r)
             else: cortados['mistura_' + cat] += 1
     print(json.dumps({'aa': aa, 'orcamento_tile_prop_pers_npc': orcamento, 'cortados': dict(cortados)}))
+    if a.tudo:   # v4: a regra de mistura (A+A >= 25%) vai para o sampler do treino; o dataset guarda todo o pool
+        keep = list(ordem); cortados = collections.Counter()
     items = v2 + keep
     # split por grupo: grupos do v2 mantêm o split do v2; grupos novos 70/15/15 estratificado pela categoria dominante
     split_of = {r['grupo']: r['split'] for r in v2}
@@ -325,8 +330,10 @@ def main():
     c = sub.add_parser('coleta'); c.add_argument('raw'); c.add_argument('raw_extra'); c.add_argument('raw_v3'); c.add_argument('pool')
     c.add_argument('--v2', default='data_v2'); c.add_argument('--so', default=''); c.add_argument('--lpc-n', type=int, default=300); c.add_argument('--lpc-ini', type=int, default=0); c.add_argument('--teste', action='store_true')
     c.add_argument('--anexar', action='store_true', help='acrescenta ao pool existente (use com --so)')
+    c.add_argument('--raw-v4', default='', help='pasta das fontes do v4 (habilita os geradores contentdb e wesnoth_addons_v4)')
     c.add_argument('--refazer', default='', help='com --anexar: tira estas fontes do pool antes de coletar')
     s = sub.add_parser('seleciona'); s.add_argument('pool'); s.add_argument('out'); s.add_argument('--v2', default='data_v2')
+    s.add_argument('--tudo', action='store_true', help='v4: sem limites de mistura (o balanceamento fica no sampler do treino)')
     a = ap.parse_args()
     coleta(a) if a.cmd == 'coleta' else seleciona(a)
 

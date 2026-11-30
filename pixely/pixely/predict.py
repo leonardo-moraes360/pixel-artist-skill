@@ -1,6 +1,7 @@
 """Inferência do pixely num sprite: probabilidade média de cada defeito, categoria (top-3) e modo.
 
-Uso: python3 -I pixely/predict.py sprite.png [--run runs/<nome>]        # v0.3/v0.2: best_critic.pt + best_cat.pt (padrão: runs/v03)
+Uso: python3 -I pixely/predict.py sprite.png [--run runs/<nome>]        # v0.4/v0.3/v0.2: best_critic.pt + best_cat.pt (padrão: runs/v04)
+     python3 -I pixely/predict.py sprite.png --realismo chibi             # v0.4: julga relativo ao nível de realismo pedido
      python3 -I pixely/predict.py sprite.png --weights runs/w32/best.pt  # v0.1 (checkpoint único, 8 categorias)
 Saída: JSON com 'defeitos' (média por classe), 'defeito_provavel', 'categoria' (top-3), 'modo' e 'n_recortes'.
 
@@ -51,23 +52,34 @@ def windows(a, meta, stride=8):
     ps = [a[y:y + PATCH, x:x + PATCH] for y in range(0, H - PATCH + 1, stride) for x in range(0, W - PATCH + 1, stride)]
     return [p for p in ps if (p[..., 3] > 0).mean() >= 0.4] or ps[:1]
 
-def score(models, a, nativo=True):
+def score(models, a, nativo=True, realismo='desconhecido'):
     mc, nc, mk, nk = models
-    a = a.copy(); a[a[..., 3] < 128] = 0; a[..., 3] = np.where(a[..., 3] >= 128, 255, 0)
+    a = a.copy()
+    if 'alfa_parcial' in (mc.get('defeitos') or []): a[a[..., 3] == 0] = 0     # v0.4: alfa intermediário é defeito a detectar
+    else: a[a[..., 3] < 128] = 0; a[..., 3] = np.where(a[..., 3] >= 128, 255, 0)
     ys, xs = np.nonzero(a[..., 3])
     a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     k = native_scale(a) if nativo else 1
     if k > 1: a = a[::k, ::k]
     ps = windows(a, mc)
     with torch.no_grad():
-        P = torch.cat([torch.softmax(nc(torch.stack([to_tensor(p) for p in ps[i:i + 512]]).to(DEV), 'critic').float(), 1) for i in range(0, len(ps), 512)])
+        multi = bool(mc.get('multirrotulo'))
+        conds = mc.get('condicoes') or []
+        ci = conds.index(realismo) if realismo in conds else 0
+        def crit(x):
+            c = torch.full((len(x),), ci, dtype=torch.long, device=DEV)
+            o = nc(x, 'critic', c).float()
+            if not multi: return torch.softmax(o, 1)
+            p = torch.sigmoid(o)                                   # v0.4: P(limpo) = P(nenhum defeito)
+            return torch.cat([torch.prod(1 - p, 1, keepdim=True), p], 1)
+        P = torch.cat([crit(torch.stack([to_tensor(p) for p in ps[i:i + 512]]).to(DEV)) for i in range(0, len(ps), 512)])
         pc = P.mean(0).cpu().numpy(); pmax = P.max(0).values.cpu().numpy()
         ok, om = nk(to_tensor(fit_canvas(a))[None].to(DEV), 'both')
         pk = torch.softmax(ok.float(), 1)[0].cpu().numpy()
     cats = mk['categorias']; top = np.argsort(-pk)[:3]
-    out = {'defeitos': {d: round(float(v), 3) for d, v in zip(C.DEFEITOS, pc)}, 'defeito_provavel': C.DEFEITOS[int(pc.argmax())],
+    out = {'defeitos': {d: round(float(v), 3) for d, v in zip(mc.get('defeitos') or C.DEFEITOS, pc)}, 'defeito_provavel': (mc.get('defeitos') or C.DEFEITOS)[int(pc.argmax())],
            'categoria': [[cats[i], round(float(pk[i]), 3)] for i in top], 'n_recortes': len(ps), 'escala_desfeita': k,
-           'defeitos_max': {d: round(float(v), 3) for d, v in zip(C.DEFEITOS, pmax)}}
+           'defeitos_max': {d: round(float(v), 3) for d, v in zip(mc.get('defeitos') or C.DEFEITOS, pmax)}}
     if om is not None and mk.get('modos'):
         pm = torch.softmax(om.float(), 1)[0].cpu().numpy(); out['modo'] = {m: round(float(v), 3) for m, v in zip(mk['modos'], pm)}
     return out
@@ -77,8 +89,9 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('png')
     ap.add_argument('--run', help='pasta do run v0.2 (best_critic.pt e best_cat.pt)')
     ap.add_argument('--weights', help='checkpoint único (.pt), ex. v0.1 runs/w32/best.pt')
+    ap.add_argument('--realismo', default='desconhecido', help='v0.4: chibi | estilizado | realista | hiper_realista (nível pedido à skill)')
     a = ap.parse_args()
     if not a.run and not a.weights:
-        a.run = next((os.path.join(here, 'runs', v) for v in ('v03', 'v02') if os.path.exists(os.path.join(here, 'runs', v, 'best_cat.pt'))), None)
+        a.run = next((os.path.join(here, 'runs', v) for v in ('v04', 'v03', 'v02') if os.path.exists(os.path.join(here, 'runs', v, 'best_cat.pt'))), None)
         if not a.run: a.weights = os.path.join(here, 'runs', 'w32', 'best.pt')
-    print(json.dumps(score(load_run(a.run, a.weights), np.array(Image.open(a.png).convert('RGBA'))), ensure_ascii=False))
+    print(json.dumps(score(load_run(a.run, a.weights), np.array(Image.open(a.png).convert('RGBA')), realismo=a.realismo), ensure_ascii=False))
