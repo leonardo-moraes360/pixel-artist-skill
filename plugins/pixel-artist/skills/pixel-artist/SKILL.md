@@ -144,6 +144,24 @@ Respeitar proporção e anatomia é obrigatório em todos os níveis de realismo
 - Planos de luz e sombra próprios: testa, sombra da órbita, nariz com lado claro, lado escuro e sombra projetada, maçã acesa, sombra sob o lábio, linha da mandíbula. Cabelo e barba como volume com mechas irregulares.
 - Check: marcos sobre as linhas de construção projetadas (±1 px); proporções a ±1 px no tamanho nativo; no rosto, ≥ 2 manchas de ≥ 3 px em luz e sombra e maior mancha ≤ ~50% (`tools/regioes.py`).
 
+**Quadrúpedes e animais** (a partir de `realista`; em `estilizado` e `chibi`, use as mesmas massas e dobras simplificadas)
+- Três massas antes de tudo (§6 sólidos): caixa torácica (ovoide fundo, a maior massa), pelve/garupa e o lombo ligando as duas; o pescoço sai do alto e da frente do peito, e o peito fica **à frente** das patas dianteiras. Proibido corpo de raio constante ("tubo sobre colunas").
+- Proporções pela família, em comprimentos de cabeça (focinho à nuca); declare a família na ficha:
+
+| família | corpo (peito à garupa) | altura na cernelha | traços que identificam |
+|---|---|---|---|
+| equino | ~2,5 cabeças | ≈ comprimento do corpo; perna ≈ profundidade do peito | pescoço grosso e arqueado, garupa redonda, jarrete alto |
+| canídeo (lobo, raposa) | ~3 | ≈ comprimento (menor na raposa) | peito fundo até o cotovelo, cintura recolhida, cauda espessa |
+| felino | ~3,5 | menor que o comprimento | cabeça pequena, corpo longo, peito raso |
+| ursídeo | ~2,5 | baixa | **corcova** sobre os ombros, cabeça larga, membros curtos e grossos, plantígrado |
+| cervídeo | ~2,5 | maior que o comprimento | pernas finas e longas, pescoço longo, garupa mais alta que a cernelha |
+
+- Membros em zigue-zague, nunca "pernas de mesa": dianteiro ombro → **cotovelo** junto ao peito (aponta para trás) → **pulso** (para a frente) → mão; traseiro quadril → **joelho** junto à barriga (para a frente) → **jarrete** alto (para trás) → pata. Pelo menos duas dobras por membro, afinando para a pata; apoio digitígrado, ungulado ou plantígrado conforme a família. A dobra aparece no contorno e no plano de luz da coxa ou do antebraço, não só na borda.
+- Dorso em curva (cernelha → lombo → garupa), nunca reto. Vão entre barriga, pernas e chão aberto (≥ 2 px, salvo animal deitado), com a sombra no chão separada da barriga. A silhueta toda preta identifica a espécie.
+- Animal em pé ou bípede (urso em pé, antropomórfico realista): quadril estreito e baixo, pernas curtas com joelho para a frente, pés largos, braços pendendo **à frente** do peito com as garras para baixo. Proibido quadril humano e "mãos na cintura"; os traços da família (corcova, cabeça larga) vêm antes da pose.
+- Pelo: primeiro as massas de luz e sombra de cada sólido (peito, garupa, coxa, pescoço); depois as mechas, na direção de crescimento e da forma (ver Textura por arranjo, §6). A textura não muda o valor médio da massa: desvio de L* da textura ≤ metade do contraste entre as massas de luz e de sombra.
+- Check: com a máscara de peças, razão comprimento do corpo / altura na cernelha e profundidade do peito / altura total a ±20% da linha da família; ≥ 2 mudanças de direção do eixo (≥ 25°) por membro; vão sob a barriga aberto.
+
 ## 4. Referências: ficha de referência
 
 Quando o usuário passar uma referência, extraia as features generalizáveis e registre-as antes de desenhar.
@@ -219,6 +237,7 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 - Peça plana com variação mínima: toda peça recebe pelo menos um gradiente fraco na direção da luz (ou a seção do sólido) antes de aplicar a cota de tons; com campo constante, a cota cai em ordem de varredura e vira listras horizontais.
 - Deslocamento de tom por código (textura, escurecer ou clarear uma peça, deslocar a distribuição de tons) anda na rampa do material **ordenada por luminância** e para o próximo tom *distinto*, nunca por índice fixo ou numa lista extraída por frequência: rampas com tons repetidos (highlight = base) fazem a textura sumir, e listas fora de ordem trazem tom de outro matiz, sem erro aparente. Estar na paleta da referência não é estar na rampa do material (na raposa, a luva recebeu o verde-azulado da lista do couro da v11 à v13). Check: todo tom da peça fica a menos de ~25° de matiz da base do material, salvo hue-shift declarado na ficha; depois de mudar uma rampa, confira se as texturas continuam visíveis.
 - Dithering com moderação: xadrez 2×2 ou pontos espalhados, para gradiente ou textura em tecido, pedra, pelo áspero; nunca em superfícies lisas (pele, metal polido).
+- Textura por arranjo: material repetitivo (casca, escama, pena, telha, pelo, folhagem, pedra) é feito com um **elemento** pequeno (2–5 px) que representa o traço do material, repetido e orientado pelas linhas de fluxo, nunca pixel a pixel aleatório. Com Python, `tools/textura.py` sobre a peça já sombreada: `--fluxo traços.json` (as linhas de fluxo da passada 1), `--fluxo-auto contorno` (escama, pena, telha) ou `eixo` (casca, pelo comprido); `--posicao aleatoria` para material natural, `empacotada` (tijolo) para padrão regular; `--cor escuro` (o tom vizinho mais escuro da rampa; nenhuma cor nova); densidade 0,6–0,9, ou 0,3–0,5 (ou nada) em peça com menos de 10 px no menor lado e em `chibi`. Vem **depois** do valor pela forma e não muda o valor médio da massa. Sem Python, faça o mesmo à mão.
 - AA manual só em curvas e diagonais, com tons intermediários da rampa (nunca alfa); evite em resoluções `baixa` e em estilos retrô de borda nítida; sem AA acidental.
 - Decida cor, detalhe e AA no tamanho real: detalhe que vira borrão a 100% sai.
 - Alfa binário (0 ou 255) em tudo, inclusive em efeitos: sombra projetada, brilho, glow e blush usam uma cor opaca da paleta ou saem.
@@ -279,6 +298,7 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
    - valor: materiais adjacentes com diferença de luminância da base ≥ 12 e distinguíveis em cinza. Dentro de uma rampa, compare só os tons realmente usados e com a referência: o menor degrau não pode ser menor que o da referência para o mesmo material (não use limite fixo; a própria referência pode ter degraus de 9–10);
    - linhas (a borda cortada pelo quadro em `retrato` e `plano médio` não conta): cantos em L na borda da silhueta ≤ 2% sem referência; com referência, mostre a razão gerado/referência e exija ≤ 1,0×;
    - paleta: nenhuma cor fora da paleta mestre; nenhum pixel semitransparente;
+   - revisor (pixely v0.5, §10): rode `revisor.py <png> --realismo <nível>` em cada asset e anexe o JSON ao painel. Corrija os defeitos `confirmada` antes de entregar; trate `apenas_modelo` como dica a conferir no zoom; ignore `invalidada` e `instavel`. Nunca use P(`limpo`) como nota de qualidade: ele mede higiene, e arte rica e texturizada parece "menos limpa";
    - entrega: sprite, prop e personagem com fundo transparente (alfa 0) e silhueta ocupando 10–90% do quadro; cena e tile opacos; nenhuma cor cobrindo mais de ~40% da silhueta (área chapada); pixels isolados dentro da regra da §6;
    - cena: `tools/planos.py --realismo <nível>` (razões fundo/frente nas faixas da seção Cena, com a caixa do plano distante); assunto ocupando a fração do quadro do enquadramento (§1); aberturas na folhagem sem furos; `--perfil` sem saltos; pelo menos um elemento de continuidade; contraste local do ponto focal ≥ o do fundo; sombra projetada sob personagem e objetos; cada construção conferida no zoom nativo ×4 (base sem linha reta sobre terreno curvo, sombra ou contato escuro, caminho até a entrada, terreno sobrepondo a base);
    - com referência medida: marcos (olhos, nariz, boca, pés) a ±2 px e inclinações a ±3°; fração de transições suaves e largura das bandas a ±15% por material;
@@ -312,7 +332,9 @@ Quando houver Python (numpy, scipy, Pillow), meça com as ferramentas em `tools/
 - `volume.py`: volume por peça a partir da máscara de peças (coerência de orientação do gradiente, oclusão nas junções, sombra nas sobreposições, extremos de valor do metal).
 - `regioes.py`: superfície por região (tons, maior cor, planos de valor, tons por janela 4×4, desvio de L*, vizinhança uniforme) e ampliação ×4.
 - `roteiro.py`: roteiros de cena afastados entre si e o prompt de arte de cada variante (§2, item 7).
-- pixely: crítico de defeitos (flat, pillow, bandas, chuvisco, contorno preto, reamostrado) treinado em ~15,8 mil sprites, distribuído na Release `pixely-v0.2` do repositório da skill. Confira o SHA256 antes de usar.
+- `textura.py`: textura procedural por arranjo de elementos, orientada pelo fluxo e colorida só com a paleta (§6, Textura por arranjo).
+- pixely v0.5 (Release `pixely-v0.5` do repositório da skill; confira o SHA256): crítico de 12 defeitos condicionado ao realismo, com mapa de defeito por pixel. Use pelo **revisor** (`python3 -I pixely/revisor.py sprite.png --realismo <nível> [--corrigido c.png --painel p.png]`): ele confirma ou invalida cada suspeita por correção contrafactual na região e devolve só defeitos confirmados ou estáveis, com a caixa da região, a evidência e a regra desta skill. Roda em CPU (~0,2 s por imagem).
+- Gosto do dono: quando houver o modelo de gosto do repositório (`experiments/gosto/`, embedding DINOv2), use o voto dele só para **ordenar variantes de um mesmo lote**, nunca como portão; o juiz de gosto continua sendo o voto do dono.
 - As caixas das ferramentas são relativas ao recorte (padrão: caixa da silhueta da referência); confira a origem que cada script imprime.
 
 Ao otimizar parâmetros automaticamente (loop tipo GAN, sem gradiente):

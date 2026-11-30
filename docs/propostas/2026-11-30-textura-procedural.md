@@ -1,6 +1,6 @@
-# Proposta (pendente de aprovação): textura procedural com `tools/textura.py`
+# Proposta (aprovada e aplicada): textura procedural com `tools/textura.py`
 
-**Status:** pendente. Nada foi aplicado ao `SKILL.md`. A ferramenta já está em `tools/textura.py`, documentada no
+**Status:** aprovada pelo dono e aplicada em 2026-11-30 (plugin 0.13.0).
 `tools/README.md`.
 **Origem:** F. Cunha, *Procedural texturing for pixel art* (TU Delft, 2025), algoritmo de arranjo de elementos com
 código MIT (`franciscunha/pixel-art-texturing`), reimplementado em numpy, scipy e Pillow, com fluxo automático e cor
