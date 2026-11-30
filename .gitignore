@@ -19,3 +19,10 @@ pixely/runs_v3/
 pixely/runs/*/pixely_weights.json
 pixely/data_v3/images/
 pixely/data_v3/contato/
+pixely/raw_v4/
+pixely/data_v4/images/
+pixely/runs_v4/
+experiments/gosto/dados/
+experiments/gosto/*.npz
+experiments/inkling_dev/log.jsonl
+pixely/data_v4/metadata.csv

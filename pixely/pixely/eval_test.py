@@ -27,13 +27,15 @@ def main():
     data = a.data or os.path.join(T.ROOT, res.get('data', 'data'))
     if res.get('data') and a.data and os.path.normpath(a.data) != os.path.normpath(os.path.join(T.ROOT, res['data'])) and not a.saida and not a.v01:
         raise SystemExit('dataset diferente do treino: use --saida para não sobrescrever o result.json')
-    T.CFG.update({'critic_input': mc.get('critic_input', 'patch'), 'critic_canvas': mc.get('critic_canvas', 64)})
+    T.CFG.update({'critic_input': mc.get('critic_input', 'patch'), 'critic_canvas': mc.get('critic_canvas', 64), 'multi': bool(mc.get('multirrotulo'))})
+    if mc.get('defeitos'): T.set_defeitos(mc['defeitos'])
     rows = T.load_meta(data); T.labels_from(rows, mk.get('merge_cats') or ''); T.set_labels(mk['categorias'])
     te = [r for r in rows if r['split'] == 'teste' and r['categoria'] in mk['categorias']]
     nc = T.build_net(mc).to(T.DEV); nc.load_state_dict(sdc); nk = T.build_net(mk).to(T.DEV); nk.load_state_dict(sdk)
     Ec, eyc, Ek, eyk, eym = T.fixed_set(te, 303)
-    res['test_critic'] = T.evaluate(nc, Ec, eyc, 'critic'); res['test_cat'] = T.evaluate(nk, Ek, eyk, 'cat')
-    res['test_critic_por_opacidade'] = T.evaluate_por_opacidade(nc, Ec, eyc, T.LAST_OPAQUE[303])
+    ecc = T.LAST_COND[303]
+    res['test_critic'] = T.evaluate(nc, Ec, eyc, 'critic', cond=ecc); res['test_cat'] = T.evaluate(nk, Ek, eyk, 'cat')
+    res['test_critic_por_opacidade'] = T.evaluate_por_opacidade(nc, Ec, eyc, T.LAST_OPAQUE[303], ecc)
     if mk.get('modos'): res['test_modo'] = T.evaluate(nk, Ek, eym, 'modo')
     res['n_teste_sprites'] = len(te)
     json.dump(res, open(out_path, 'w'), indent=1)

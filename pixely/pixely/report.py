@@ -7,6 +7,7 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from pixely.corrupt import DEFEITOS
+from pixely.train import load_checkpoint
 CATS_V01 = ['personagem', 'npc_monstro', 'prop', 'tile', 'efeito', 'ui', 'retrato', 'cenario']
 
 def diag(train_acc, val_acc, base):
@@ -32,7 +33,14 @@ def main(d):
         if res.get('val_modo'):
             out[r]['modo'] = {'train_acc': round(res['train_modo']['acc'], 3), 'val_acc': round(res['val_modo']['acc'], 3), 'val_f1': round(res['val_modo']['macro_f1'], 3),
                               'baseline': round(b.get('modo_acc', 0), 3), 'diagnostico': diag(res['train_modo']['acc'], res['val_modo']['acc'], b.get('modo_acc', 0))}
-        out[r]['val_f1_critic_por_classe'] = dict(zip(DEFEITOS, res['val_critic']['f1']))
+        meta, _ = load_checkpoint(os.path.join(d, r, 'best_critic.pt'))
+        defeitos = meta.get('defeitos') or DEFEITOS
+        if meta.get('multirrotulo'):
+            f1_por_classe = dict(zip(defeitos[1:], res['val_critic']['f1']))
+            f1_por_classe['limpo'] = res['val_critic']['f1_limpo']
+        else:
+            f1_por_classe = dict(zip(defeitos, res['val_critic']['f1']))
+        out[r]['val_f1_critic_por_classe'] = f1_por_classe
         out[r]['val_f1_cat_por_classe'] = dict(zip(res.get('categorias', CATS_V01), res['val_cat']['f1']))
         for k in ('test_critic', 'test_cat', 'test_modo'):
             if res.get(k): out[r][k] = {'acc': round(res[k]['acc'], 3), 'macro_f1': round(res[k]['macro_f1'], 3), 'f1_por_classe': res[k]['f1']}
@@ -59,14 +67,37 @@ def main(d):
     ax[1, 0].set_title(f'Curva de aprendizado (largura {wref})'); ax[1, 0].set_xlabel('sprites de treino'); ax[1, 0].legend(fontsize=7); ax[1, 0].grid(alpha=.3)
     best = max(out, key=lambda r: out[r]['critic']['val_acc'] + out[r]['cat']['val_acc'] if out[r]['frac'] == 1.0 else -1)
     res = runs[best]
-    for a, key, labels in ((ax[1, 1], 'test_critic' if res.get('test_critic') else 'val_critic', DEFEITOS), (ax[1, 2], 'test_cat' if res.get('test_cat') else 'val_cat', res.get('categorias', CATS_V01))):
-        cm = np.array(res[key]['cm'], float); cm = cm / np.maximum(cm.sum(1, keepdims=True), 1)
+    meta_best, _ = load_checkpoint(os.path.join(d, best, 'best_critic.pt'))
+    defeitos_best = meta_best.get('defeitos') or DEFEITOS
+    key_c = 'test_critic' if res.get('test_critic') else 'val_critic'
+    a = ax[1, 1]
+    if 'cm' in res[key_c]:
+        labels = defeitos_best
+        cm = np.array(res[key_c]['cm'], float); cm = cm / np.maximum(cm.sum(1, keepdims=True), 1)
         a.imshow(cm, cmap='Blues', vmin=0, vmax=1)
         a.set_xticks(range(len(labels))); a.set_xticklabels(labels, rotation=45, ha='right', fontsize=7)
         a.set_yticks(range(len(labels))); a.set_yticklabels(labels, fontsize=7)
         for i in range(len(labels)):
             for j in range(len(labels)): a.text(j, i, f'{cm[i, j]:.2f}', ha='center', va='center', fontsize=6, color='white' if cm[i, j] > .5 else 'black')
-        a.set_title(f'{best}: {key} (linhas = verdade)')
+        a.set_title(f'{best}: {key_c} (linhas = verdade)')
+    else:
+        labels = defeitos_best[1:] + ['limpo']
+        vals = list(res[key_c]['f1']) + [res[key_c]['f1_limpo']]
+        y = np.arange(len(labels))
+        a.barh(y, vals, color='steelblue')
+        a.set_yticks(y); a.set_yticklabels(labels, fontsize=7)
+        a.set_xlim(0, 1); a.set_xlabel('F1')
+        for yi, v in zip(y, vals): a.text(min(v + 0.02, 0.98), yi, f'{v:.2f}', va='center', fontsize=7)
+        a.grid(axis='x', alpha=.3)
+        a.set_title(f'{best}: {key_c} (F1 por defeito)')
+    a, key, labels = ax[1, 2], 'test_cat' if res.get('test_cat') else 'val_cat', res.get('categorias', CATS_V01)
+    cm = np.array(res[key]['cm'], float); cm = cm / np.maximum(cm.sum(1, keepdims=True), 1)
+    a.imshow(cm, cmap='Blues', vmin=0, vmax=1)
+    a.set_xticks(range(len(labels))); a.set_xticklabels(labels, rotation=45, ha='right', fontsize=7)
+    a.set_yticks(range(len(labels))); a.set_yticklabels(labels, fontsize=7)
+    for i in range(len(labels)):
+        for j in range(len(labels)): a.text(j, i, f'{cm[i, j]:.2f}', ha='center', va='center', fontsize=6, color='white' if cm[i, j] > .5 else 'black')
+    a.set_title(f'{best}: {key} (linhas = verdade)')
     plt.tight_layout(); plt.savefig(os.path.join(d, 'relatorio.png'), dpi=90)
     print(json.dumps(out, ensure_ascii=False, indent=1)); print('melhor:', best)
 

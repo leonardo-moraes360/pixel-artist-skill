@@ -45,7 +45,9 @@ Envie `dist/pixel-artist.zip` em Configurações → Capacidades → Skills.
 | --- | --- |
 | `.claude-plugin/marketplace.json` | catálogo do marketplace (1 plugin) |
 | `plugins/pixel-artist/` | plugin: `plugin.json` + `skills/pixel-artist/SKILL.md` + `tools/` (scripts opcionais) |
-| `pixely/` | datasets v1 (3.045) e v2 (15.838 sprites com licença aberta), treino e pesos do modelo local pixely (v0.1 e v0.2) |
+| `pixely/` | datasets v1 a v4 (3.045 → 248.542 itens com licença aberta por item), treino e pesos do modelo local pixely (v0.1 a v0.4) |
+| `experiments/gosto/` | voto cego do dono × classificador (web local + MCP mínimo) |
+| `experiments/inkling_dev/` | delegação de código ao LLM local (inkling) com teste automático |
 | `experiments/raposa/` | rodadas de replicação de referência que alimentaram a skill (scripts, saídas, log) |
 | `docs/propostas/` | propostas de edição da skill ainda **não aprovadas** pelo dono |
 
@@ -53,4 +55,4 @@ Envie `dist/pixel-artist.zip` em Configurações → Capacidades → Skills.
 
 - A skill só muda com aprovação explícita do dono (seção 9 do `SKILL.md`). Propostas vão para `docs/propostas/`.
 - Commits sem linha de coautoria.
-- Ao mexer no dataset, mantenha `ATRIBUICOES.md` (`pixely/data/` e `pixely/data_v2/`; regenerar com `atribuicoes.py`) e as colunas de licença do `metadata.csv`: itens LPC, Wesnoth, CDDA e Tuxemon exigem atribuição e CC-BY-SA/GPL.
+- Ao mexer no dataset, mantenha `ATRIBUICOES.md` (`pixely/data*/`; regenerar com `atribuicoes.py`) e as colunas de licença do `metadata.csv`: itens LPC, Wesnoth, CDDA e Tuxemon exigem atribuição e CC-BY-SA/GPL.
