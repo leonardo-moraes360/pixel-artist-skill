@@ -1,0 +1,186 @@
+{
+ "data": "2026-11-30",
+ "skill": "pixel-artist 0.11.0",
+ "votos": [
+  {
+   "ref": "r01",
+   "tema": "guarda de muralha",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r02",
+   "tema": "alquimista idoso",
+   "voto": "gostou"
+  },
+  {
+   "ref": "r03",
+   "tema": "mercenária de armadura leve",
+   "voto": "gostou"
+  },
+  {
+   "ref": "r04",
+   "tema": "gárgula",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r05",
+   "tema": "sereia do pântano",
+   "voto": "gostou"
+  },
+  {
+   "ref": "r06",
+   "tema": "golem de lodo",
+   "voto": "gostou"
+  },
+  {
+   "ref": "r07",
+   "tema": "urso pardo",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r08",
+   "tema": "lobo cinzento",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r09",
+   "tema": "raposa-do-ártico",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r10",
+   "tema": "sapo bardo",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r11",
+   "tema": "coelho arqueiro",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r12",
+   "tema": "lagarto mercador",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r13",
+   "tema": "baú com fechadura",
+   "voto": "excelente"
+  },
+  {
+   "ref": "r14",
+   "tema": "bigorna",
+   "voto": "excelente"
+  },
+  {
+   "ref": "r15",
+   "tema": "lanterna a óleo",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r16",
+   "tema": "piso de pedra com musgo",
+   "voto": "gostou"
+  },
+  {
+   "ref": "r17",
+   "tema": "telhado de palha",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r18",
+   "tema": "explosão de fogo",
+   "voto": "excelente"
+  },
+  {
+   "ref": "r19",
+   "tema": "cura mágica",
+   "voto": "excelente"
+  },
+  {
+   "ref": "r20",
+   "tema": "ícones de inventário (poção, chave, moeda, pergaminho)",
+   "voto": "excelente"
+  },
+  {
+   "ref": "r21",
+   "tema": "retrato de capitã de navio",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r22",
+   "tema": "retrato de feiticeiro",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r23",
+   "tema": "porto ao entardecer",
+   "voto": "excelente"
+  },
+  {
+   "ref": "r24",
+   "tema": "clareira com ruínas",
+   "voto": "excelente"
+  },
+  {
+   "ref": "r25",
+   "tema": "espantalho assombrado",
+   "voto": "gostou"
+  },
+  {
+   "ref": "r26",
+   "tema": "cavaleiro esqueleto",
+   "voto": "gostou"
+  },
+  {
+   "ref": "r27",
+   "tema": "ferreira",
+   "voto": "gostou"
+  },
+  {
+   "ref": "r28",
+   "tema": "gato pirata",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r29",
+   "tema": "monge peregrino",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r30",
+   "tema": "coruja",
+   "voto": "gostou"
+  },
+  {
+   "ref": "r31",
+   "tema": "tartaruga",
+   "voto": "gostou"
+  },
+  {
+   "ref": "r32",
+   "tema": "javali",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r33",
+   "tema": "fungo andante",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r34",
+   "tema": "cervo",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r35",
+   "tema": "corvo mago",
+   "voto": "nao_escolhido"
+  },
+  {
+   "ref": "r36",
+   "tema": "ladra das docas",
+   "voto": "gostou"
+  }
+ ]
+}
