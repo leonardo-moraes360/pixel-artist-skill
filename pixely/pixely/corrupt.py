@@ -239,20 +239,21 @@ def preto_puro(a, rng):
 
 def grade(a, rng):
     """Grade desalinhada: reamostra linhas e colunas com período 0,8-1,25 e fase sorteada (duplica ou pula
-    linhas/colunas, como extrair `img[c::k, c::k]` com k errado) e, metade das vezes, mistura ~10% dos pixels de
-    fronteira com o vizinho (bloco amostrado na transição)."""
+    linhas/colunas, como extrair `img[c::k, c::k]` com k errado) e mistura 10-25% dos pixels de fronteira com o
+    vizinho (bloco amostrado na transição; v0.5: sempre)."""
     H, W = a.shape[:2]
     def idx(n):
         p = rng.uniform(0.8, 1.25)
         while abs(p - 1) < 0.08: p = rng.uniform(0.8, 1.25)
         return np.clip(np.floor((np.arange(n) + rng.uniform(0, 1)) * p).astype(int), 0, n - 1)
     b = a[idx(H)][:, idx(W)].copy()
-    if rng.random() < 0.5:
+    if True:   # v0.5: a mistura na fronteira é SEMPRE aplicada; só a duplicação de linhas imitava a irregularidade legítima
+               # da arte feita à mão (no v0.4 a 'grade' saía invertida nos sintéticos: AUC 0,36)
         m = b[..., 3] > 0
         dif = np.zeros(m.shape, bool); dif[:, 1:] |= np.any(b[:, 1:] != b[:, :-1], -1); dif[1:] |= np.any(b[1:] != b[:-1], -1)
         ys, xs = np.nonzero(dif & m & np.roll(m, 1, 1))
         if len(ys):
-            sel = rng.random(len(ys)) < 0.10
+            sel = rng.random(len(ys)) < rng.uniform(0.10, 0.25)
             ys, xs = ys[sel], xs[sel]
             b[ys, xs, :3] = ((b[ys, xs, :3].astype(int) + b[ys, np.maximum(xs - 1, 0), :3]) // 2).astype(np.uint8)
     return b

@@ -1,12 +1,64 @@
-# Model card: pixely v0.4 (largura 96, profundidade 4, crítico multirrótulo condicionado ao realismo)
+# Model card: pixely v0.5 (largura 96, crítico multirrótulo + mapa de defeito por pixel; embedding de estilo)
 
 ## Uso pretendido
+O mesmo do v0.4: guarda de higiene e de regras de estilo, julgada relativa ao nível de realismo. A novidade é dizer
+**onde** está cada defeito, com um mapa por pixel na resolução da entrada. É a base do revisor em 3 camadas. **Não** é juiz
+de gosto. O gosto aprendido usa embedding DINOv2 (`experiments/gosto/`), não o pixely.
+
+## O que mudou (v0.4 → v0.5)
+- **Mapa de defeito por pixel** (`--mapa`): decodificador tipo FPN sobre os 4 blocos (lateral 1×1, soma, ampliação
+  nearest) que sai com 12 canais × 64 × 64. O rótulo vem de graça da corrupção sintética: os pixels que cada defeito
+  mudou. Perda BCE por pixel somada nos canais, com o mesmo peso da perda do crítico. Treinado junto com o crítico.
+- **`grade` recalibrada:** a mistura de cor na fronteira dos blocos passa a ser sempre aplicada (10–25% dos pixels de
+  borda). No v0.4, só a duplicação de linhas imitava a irregularidade legítima da arte feita à mão, e a classe saía
+  invertida nos sintéticos.
+- **Embedding de estilo auto-supervisionado** (`pixely/ssl.py`, `runs/v05/ssl_best.pt`): SimCLR/NT-Xent com aumentações
+  que preservam a grade de pixel (fator inteiro, flip, recorte nativo, matiz ±0,08). Recuperação top-1 de 0,87 na
+  validação. **Não** serviu para o gosto (AUC 0,46): aprendeu sobretudo paleta.
+- 5.290.213 parâmetros. 90 épocas (melhor crítico na 86), ~2h numa RTX 5090 limitada a 400 W, junto com o SSL.
+
+## Resultados (teste do v4, avaliado uma vez)
+
+| medida | v0.4 | v0.5 |
+|---|---|---|
+| crítico: F1 macro / acerto exato / F1 `limpo` | 0,674 / 0,593 / 0,713 | **0,680 / 0,602 / 0,719** |
+| F1 macro em transparentes × opacos | 0,664 × 0,656 | 0,664 × **0,685** |
+| categoria / modo | 0,757 / 0,860 | 0,739 / 0,862 |
+
+F1 por defeito no teste: `contorno_preto` 0,94 · `alfa_parcial` 0,94 · `reamostrado` 0,89 · `grade` 0,86 · `pillow` 0,69 ·
+`chuvisco` 0,69 · `degraus` 0,66 · `preto_puro` 0,57 · `doubles` 0,54 · `rgb_float` 0,50 · `flat` 0,45 · `bandas` 0,44.
+As classes mais fracas do v0.4 subiram (`bandas`, `flat`, `rgb_float`). `degraus` e `doubles` caíram um pouco: são
+defeitos de 1 px que disputam capacidade com a cabeça do mapa.
+
+**Mapa (validação, IoU por defeito presente):** mIoU 0,38. Os melhores são `reamostrado` 0,87, `contorno_preto` 0,72,
+`alfa_parcial` 0,71, `grade` 0,43, `preto_puro` 0,41 e `pillow` 0,37. Os defeitos esparsos de 1 px ainda são fracos:
+`chuvisco` 0,19, `flat` 0,10, `doubles` 0,10, `degraus` 0,06.
+
+**Gerado × feito à mão** (`avaliar_sinteticos.py`, 1.000 de cada; agora com três geradores: atlas e azygod de Krea e
+pixelgpt, um modelo tipo GPT, este sem licença, só para avaliação local):
+
+| AUC (sintético > real) | atlas | azygod | pixelgpt |
+|---|---|---|---|
+| `limpo` (invertido: menor no gerado) | 0,21 | 0,47 | **0,09** |
+| `contorno_preto` | **0,93** | 0,71 | 0,64 |
+| `grade` | 0,53 (v0.4: 0,37) | 0,46 (v0.4: 0,34) | **0,74** (v0.4: 0,64) |
+
+## Limitações
+- O mapa ainda não localiza bem defeito esparso de 1 px (doubles, degraus, chuvisco).
+- `bandas`, `flat` e `rgb_float` continuam as classes mais fracas.
+- O embedding SSL não captura gosto. Para gosto, use DINOv2 (`experiments/gosto/dino.py`).
+
+---
+
+## Histórico: v0.4 (largura 96, profundidade 4, crítico multirrótulo condicionado ao realismo)
+
+### Uso pretendido
 Guarda de higiene e de regras de estilo para a skill `pixel-artist`, em sprites, tiles e cenas. Aponta 12 defeitos, que
 podem aparecer juntos, e julga cada um **relativo ao nível de realismo pedido à skill** (`--realismo chibi | estilizado |
 realista | hiper_realista`). Também dá categoria e modo. **Não** é juiz de gosto (ver "Gosto" abaixo) e **não** é gerador.
 O modelo é pequeno (5,2M parâmetros) e roda em CPU: é um auxiliar do LLM, não o substitui.
 
-## O que mudou (v0.3 → v0.4)
+### O que mudou (v0.3 → v0.4)
 - **Dados:** `data_v4`, com 248.542 itens contra 89.813 do v3 (`data_v4/DATASHEET.md`, `data_v4/FONTES_V4.md`). Entram
   +58.209 itens de 475 add-ons do servidor oficial do Wesnoth e +49.118 do ContentDB do Luanti, e o pool do v3 volta
   sem os limites de mistura. A regra animal + antropomórfico ≥ 25% passou da seleção para o sampler do treino
@@ -25,7 +77,7 @@ O modelo é pequeno (5,2M parâmetros) e roda em CPU: é um auxiliar do LLM, nã
   validação. Na 96, o F1 macro de validação foi 0,661 contra 0,606. Época 84 de 90, 65.536 amostras por época, ~60 min
   numa RTX 5090.
 
-## Resultados (teste do v4, avaliado uma vez)
+### Resultados (teste do v4, avaliado uma vez)
 
 | medida | valor |
 |---|---|
@@ -49,7 +101,7 @@ encaixados na grade por construção. `grade` mede desalinhamento sintético, n�
 dono (AUC 0,44, p = 0,75 por permutação dentro de cada lote), assim como no v0.3 (0,39). O gosto passa a ser medido com
 voto cego em 4 níveis (`experiments/gosto/`).
 
-## Limitações
+### Limitações
 - `bandas`, `flat` e `rgb_float` são fracos quando misturados a outros defeitos. O `rgb_float` sutil parece variação
   de luz.
 - Cena opaca real continua com 678 itens. O equilíbrio opaco × transparente melhorou sobretudo com tiles e texturas.
@@ -57,7 +109,7 @@ voto cego em 4 níveis (`experiments/gosto/`).
 - `grade` acusa irregularidade legítima de arte feita à mão; calibrar no v0.5.
 - `modo` continua rótulo fraco por fonte.
 
-## Próximos passos (v0.5)
+### Próximos passos (v0.5)
 Mapa de defeito por pixel, pré-treino auto-supervisionado (embedding de estilo para o gosto), especialistas sprite / tile
 / cena (só se superarem o generalista), revisor em 3 camadas (`pixely/revisor.py`) e gerador pequeno ajustado com o
 crítico e o gosto como recompensa.

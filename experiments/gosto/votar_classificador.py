@@ -78,10 +78,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--run', required=True)
     ap.add_argument('--modelo', default=None)
+    ap.add_argument('--dino', action='store_true', help='features = embedding DINOv2 + probabilidades do pixely (use com --modelo modelo_<run>_banco_dino.npz)')
+    ap.add_argument('--votante', default=None, help="nome do votante (padrão: 'classificador:<nome do run>')")
     a = ap.parse_args()
 
     run_name = os.path.basename(os.path.normpath(a.run))
-    votante = f'classificador:{run_name}'
+    votante = a.votante or f'classificador:{run_name}'
 
     modelo = None
     if a.modelo and os.path.exists(a.modelo):
@@ -96,6 +98,9 @@ def main():
         return
 
     models = treinar.load_run(a.run)
+    dino_emb = None
+    if a.dino:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import dino; dino_emb = dino.carregar()
     mc = models[0]
     defeitos = list(mc.get('defeitos') or treinar.C.DEFEITOS)
     imagens = banco._dados() / 'imagens'
@@ -104,7 +109,12 @@ def main():
     for it in pendentes:
         path = imagens / it['asset']
         try:
-            if modelo is not None:
+            if modelo is not None and dino_emb is not None:   # mesmo vetor de treinar.py --dino: [DINOv2, probabilidades]
+                raw = np.array(Image.open(path).convert('RGBA'))
+                out = treinar.score(models, raw)
+                X = np.concatenate([dino_emb(raw), np.array([out['defeitos'][d] for d in defeitos], dtype=np.float32)])
+                p = prob_modelo(modelo, X)
+            elif modelo is not None:
                 X = features_para_imagem(path, models, defeitos)
                 p = prob_modelo(modelo, X)
             else:

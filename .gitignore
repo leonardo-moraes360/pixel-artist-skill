@@ -26,3 +26,4 @@ experiments/gosto/dados/
 experiments/gosto/*.npz
 experiments/inkling_dev/log.jsonl
 pixely/data_v4/metadata.csv
+pixely/runs_v5/

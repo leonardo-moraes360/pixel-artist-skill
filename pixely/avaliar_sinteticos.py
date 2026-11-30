@@ -16,7 +16,7 @@ from scipy.stats import rankdata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pixely.predict import load_run, score
 
-FONTES = ('atlas', 'azygod')
+FONTES = ('atlas', 'azygod', 'pixelgpt')   # pixelgpt: 24x24 gerados por modelo de imagem tipo GPT, sem licença (só avaliação)
 
 def carregar_sinteticos(fonte, n):
     """Lê todos os parquet da fonte e sorteia n linhas (sem reposição). Retorna lista de arrays RGBA."""
@@ -26,12 +26,17 @@ def carregar_sinteticos(fonte, n):
         if not f.endswith('.parquet'): continue
         t = pq.read_table(os.path.join(pasta, f))
         for r in t.to_pylist():
-            rows.append(r['image']['bytes'])
+            rows.append((r['image']['bytes'], r.get('tile_bg')))
     rng = np.random.default_rng(0)
     idx = rng.choice(len(rows), size=min(n, len(rows)), replace=False)
     imgs = []
     for i in idx:
-        imgs.append(np.array(Image.open(io.BytesIO(rows[i])).convert('RGBA')))
+        b, fundo = rows[i]
+        a = np.array(Image.open(io.BytesIO(b)).convert('RGBA'))
+        if fundo:   # fundo opaco (pixelgpt): a cor de fundo vira transparência, para comparar com sprites transparentes
+            cor = np.array(json.loads(fundo) if isinstance(fundo, str) else fundo, np.uint8)
+            a[np.all(a[..., :3] == cor, -1)] = 0
+        imgs.append(a)
     return imgs
 
 def carregar_reais(dados, n):
@@ -89,7 +94,7 @@ def main():
     real_scores = fontes['real']['scores']
     classes = sorted({c for r in real_scores for c in r['defeitos']})
     auc = {}
-    for nome, grupo in (('atlas', ['atlas']), ('azygod', ['azygod']), ('sinteticos', ['atlas', 'azygod'])):
+    for nome, grupo in (('atlas', ['atlas']), ('azygod', ['azygod']), ('pixelgpt', ['pixelgpt']), ('sinteticos', ['atlas', 'azygod'])):
         s_scores = [r for f in grupo for r in fontes[f]['scores']]
         auc[nome] = {}
         for c in classes:

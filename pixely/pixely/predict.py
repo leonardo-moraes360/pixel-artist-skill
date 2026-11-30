@@ -92,6 +92,6 @@ if __name__ == '__main__':
     ap.add_argument('--realismo', default='desconhecido', help='v0.4: chibi | estilizado | realista | hiper_realista (nível pedido à skill)')
     a = ap.parse_args()
     if not a.run and not a.weights:
-        a.run = next((os.path.join(here, 'runs', v) for v in ('v04', 'v03', 'v02') if os.path.exists(os.path.join(here, 'runs', v, 'best_cat.pt'))), None)
+        a.run = next((os.path.join(here, 'runs', v) for v in ('v05', 'v04', 'v03', 'v02') if os.path.exists(os.path.join(here, 'runs', v, 'best_cat.pt'))), None)
         if not a.run: a.weights = os.path.join(here, 'runs', 'w32', 'best.pt')
     print(json.dumps(score(load_run(a.run, a.weights), np.array(Image.open(a.png).convert('RGBA')), realismo=a.realismo), ensure_ascii=False))
