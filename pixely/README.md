@@ -126,3 +126,26 @@ limpa ou com o lote): P(limpo) absoluto em cena limpa ainda é baixo (~0,17) e o
 escolheram a configuração. `runs/v03/`: `RELATORIO.md` (v0.2 × v0.3), `higiene.json`, `v02_no_teste_v3.json`,
 `pixely_votos_v03.json` e `varredura/varredura_v03.json`. `runs/v04/`: pesos, `result.json` (validação e teste),
 `history.json`, `train.log`, `sinteticos.json` e os mesmos dados da largura 64 (`w64_result.json`, `w64_sinteticos.json`).
+
+## Revisor em 3 camadas (`pixely/revisor.py`, v0.5)
+
+```bash
+python3 -I pixely/revisor.py sprite.png --realismo realista [--corrigido corrigido.png] [--painel painel.png]
+```
+
+1. **Decodificar:** normaliza a imagem (escala nativa, alfa, recorte), roda o crítico v0.5 condicionado ao realismo e o
+   **mapa de defeito por pixel**, e abre uma hipótese para cada defeito com P ≥ 0,35, na região que o mapa aponta.
+2. **Tentar invalidar** (loop com parada): para cada hipótese testável, aplica uma **correção contrafactual só na região**
+   (`chuvisco`: tira pixels isolados; `alfa_parcial`: binariza o alfa; `contorno_preto`: troca pelo tom escuro do material;
+   `preto_puro`: tom escuro do material; `reamostrado`, `grade` e `rgb_float`: encaixa na paleta dominante) e pontua de
+   novo. Se P cai ≥ 0,15, a hipótese é **confirmada**; se cai < 0,05, é **invalidada**; no meio, volta com a imagem inteira.
+   Correções que mudariam mais de 35% da imagem não contam como teste. As correções confirmadas são aplicadas e a imagem
+   corrigida é reavaliada.
+3. **Conferir e codificar:** o defeito tem de se manter com a imagem espelhada e com o matiz girado (senão fica `instavel`
+   e volta à camada 2); `contorno_preto` em chibi é descartado (§6); `flat` com `rgb_float` é sinalizado como conflito.
+   Sai um JSON com defeito, estado (`confirmada`, `apenas_modelo`, `instavel`, `inconclusiva`, `invalidada`),
+   probabilidade antes e depois, caixa da região, evidência e a regra da skill a aplicar.
+
+0,1–0,2 s por imagem em CPU com 2 threads. Num sprite com chuvisco, contorno preto e halo injetados, confirmou os três
+(P 0,99 → 0,02, 0,76 → 0,02 e 1,00 → 0,19). Em arte rica (cena da cabana, urso hiper-realista), **invalidou** a suspeita
+de `rgb_float` que o modelo sozinho teria acusado.

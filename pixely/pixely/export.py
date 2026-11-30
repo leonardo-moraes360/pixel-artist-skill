@@ -6,7 +6,7 @@ Saída: dist/pixely-<versao>.zip e dist/pixely-<versao>.zip.sha256, com:
   pixely_weights.json           os mesmos pesos em JSON (gerado aqui a partir dos .pt; não fica no git)
   result.json, history.json     métricas e curvas do run
   MODEL_CARD.md, LICENCAS.md    uso, limitações e licenças dos dados de treino
-  pixely/                       scripts de inferência (predict.py, train.py, corrupt.py) e requirements.txt:
+  pixely/                       scripts de inferência (predict.py, revisor.py, train.py, corrupt.py) e requirements.txt:
                                 python3 -I pixely/predict.py sprite.png --run .   (dentro da pasta extraída)
   SHA256SUMS                    hash de cada arquivo
 Antes de empacotar, carrega os checkpoints e roda uma inferência de fumaça: falha se os pesos não carregarem.
@@ -65,7 +65,7 @@ def main():
         if os.path.exists(os.path.join(a.run, f)): shutil.copy2(os.path.join(a.run, f), stage)
     shutil.copy2(os.path.join(HERE, 'MODEL_CARD.md'), stage)
     code = os.path.join(stage, 'pixely'); os.makedirs(code)
-    for f in ('__init__.py', 'predict.py', 'train.py', 'corrupt.py'):
+    for f in ('__init__.py', 'predict.py', 'train.py', 'corrupt.py', 'revisor.py'):
         shutil.copy2(os.path.join(HERE, 'pixely', f), code)
     shutil.copy2(os.path.join(HERE, 'requirements.txt'), stage)
     res = json.load(open(os.path.join(a.run, 'result.json')))
