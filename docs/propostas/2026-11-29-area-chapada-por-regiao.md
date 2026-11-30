@@ -98,3 +98,10 @@ uniforme e a ampliação ×4. Os limites são iniciais, a calibrar com a próxim
 ## Próximo teste
 Refazer o cavaleiro vertical com rampas bidimensionais e cor quebrada dentro dos planos (mesma composição e pose), medir com o
 check 58 e comparar com a tabela acima: o alvo é sair de 4 para 7+ tons por janela 4×4 sem subir o desvio de L*.
+
+## Aprovação do limite de cores (2026-11-29)
+A rodada com cor quebrada (`geracoes/cavaleiro_hiper_cor/`, mesma pose e composição) passou no check 58 com 7,1–9,5 tons por
+janela 4×4, mas precisou de 220 cores: com 128, os tons por janela ficavam em 5,7–6,1 e o fundo reprovava. O dono comparou com
+a versão vertical anterior, achou melhor e aceitou as 220 cores. O limite do `hiper-realista` passa de 128 para ~256 (§1 e §2).
+Pendente medido na rodada: variação de L* nas mãos (12,2) e nos pés (10,6) acima de ~10, por causa dos sulcos entre dedos e
+placas, que são borda de forma.
