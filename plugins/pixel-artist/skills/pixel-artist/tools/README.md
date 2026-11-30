@@ -28,16 +28,17 @@ material `leather` conta como bota. Marco sem caixa não é medido. Exemplo (rap
 {"olhos": [40, 52, 106, 76], "nariz": [66, 72, 94, 88], "boca": [62, 80, 100, 92], "botas_y": 178}
 ```
 
-## pixely (crítico de defeitos treinado em 15,8 mil sprites)
+## pixely v0.5 (crítico de 12 defeitos com mapa por pixel + revisor em 3 camadas)
 
-Fica fora do plugin. Baixe o pacote da Release `pixely-v0.2` em
+Fica fora do plugin. Baixe o pacote da Release `pixely-v0.5` em
 https://github.com/leonardo-moraes360/pixel-artist-skill/releases, confira o hash com o arquivo `.sha256` e rode o
-`predict.py` que vem no pacote (precisa de PyTorch):
+revisor que vem no pacote (precisa de PyTorch, numpy, scipy e Pillow; roda em CPU):
 
 ```bash
-sha256sum -c pixely-v0.2.zip.sha256
-unzip pixely-v0.2.zip && cd pixely-v0.2
-python3 -I pixely/predict.py sprite.png --run .
+sha256sum -c pixely-v0.5.zip.sha256
+unzip pixely-v0.5.zip && cd pixely-v0.5
+python3 -I pixely/revisor.py sprite.png --run . --realismo realista --painel painel.png
 ```
 
-Leia a saída de forma relativa (versão anterior e referência), não como nota absoluta: ver a seção de verificação da skill.
+O JSON lista cada defeito com estado (`confirmada`, `apenas_modelo`, `instavel`, `inconclusiva`, `invalidada`), região,
+evidência e a regra da skill. Corrija os confirmados; P(`limpo`) não é nota de qualidade (ver §8 da skill).

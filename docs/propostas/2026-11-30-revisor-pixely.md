@@ -1,6 +1,6 @@
-# Proposta (pendente de aprovação): a skill passa a usar o revisor do pixely v0.5
+# Proposta (aprovada e aplicada): a skill passa a usar o revisor do pixely v0.5
 
-**Status:** pendente. Nada foi aplicado ao `SKILL.md`.
+**Status:** aprovada pelo dono e aplicada em 2026-11-30 (plugin 0.13.0).
 **Origem:** pixely v0.5 (`pixely/MODEL_CARD.md`), revisor em 3 camadas (`pixely/pixely/revisor.py`) e voto cego do gosto
 (`experiments/gosto/README.md`).
 

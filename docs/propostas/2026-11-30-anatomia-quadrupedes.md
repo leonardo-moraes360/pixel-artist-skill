@@ -1,6 +1,6 @@
-# Proposta (pendente de aprovação): anatomia de quadrúpedes e animais realistas
+# Proposta (aprovada e aplicada): anatomia de quadrúpedes e animais realistas
 
-**Status:** pendente. Nada foi aplicado ao `SKILL.md`.
+**Status:** aprovada pelo dono e aplicada em 2026-11-30 (plugin 0.13.0).
 **Origem:** `experiments/lote_vivos/`: 12 briefs de seres vivos desenhados por subagentes Claude com a skill 0.12.0 e votados
 às cegas pelo dono em 4 níveis.
 
