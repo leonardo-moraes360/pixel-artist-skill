@@ -1,7 +1,7 @@
 # Proposta: como a skill passa a chamar o pixely (revisor e gerador)
 
-Status: **proposta, aguarda aprovação do dono** (seção 9 do `SKILL.md`). Base: medições em `pixely/integracao/README.md`
-e `pixely/quantizacao/README.md` (2026-12-01).
+Status: **proposta, aguarda aprovação do dono** (seção 9 do `SKILL.md`). Base: medições em `docs/resultados/integracao.md`
+e `docs/resultados/quantizacao.md` (2026-12-01).
 
 ## Situação hoje
 A skill manda rodar `python3 -I pixely/revisor.py sprite.png --realismo <nível>` a cada asset (§ verificação e § pixely
@@ -31,7 +31,7 @@ gerador (`amostrar.py`) leva 4,9 s por sprite. A skill ainda não usa o gerador,
 Um agente não consegue manter um pipe aberto entre comandos do shell. Quem mantém um processo vivo e conversa com ele é
 o cliente MCP. Por isso o processo persistente certo para a skill é um **servidor MCP stdio**. O `servico.py` já fala
 uma requisição JSON por linha; falta embrulhá-lo em JSON-RPC do MCP, como já foi feito no MCP mínimo de
-`experiments/gosto/`.
+`experiments/avaliacao/gosto/`.
 - Ferramentas: `revisar_sprite(png, realismo)`, `gerar_direcao(png, de, para, sementes)`,
   `proximo_quadro(png, direcao, sementes)`. Entrada e saída por caminho de arquivo (menos tokens que base64).
 - Declarado no `.mcp.json` do plugin `pixel-artist`, para o Claude Code subir o servidor junto com a skill.

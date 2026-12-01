@@ -26,5 +26,5 @@ Este repositório contém instruções para agentes (a skill), scripts Python ex
 
 ## Fora do escopo
 
-- Licenciamento dos itens do dataset (trate em issue normal; ver `pixely/data/ATRIBUICOES.md`).
-- Qualidade das previsões do pixely (ver `pixely/MODEL_CARD.md`).
+- Licenciamento dos itens do dataset (trate em issue normal; ver `datasets/v1/ATRIBUICOES.md`).
+- Qualidade das previsões do pixely (ver `treino/MODEL_CARD.md`).

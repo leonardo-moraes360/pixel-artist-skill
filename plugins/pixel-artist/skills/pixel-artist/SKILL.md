@@ -334,7 +334,7 @@ Quando houver Python (numpy, scipy, Pillow), meça com as ferramentas em `tools/
 - `roteiro.py`: roteiros de cena afastados entre si e o prompt de arte de cada variante (§2, item 7).
 - `textura.py`: textura procedural por arranjo de elementos, orientada pelo fluxo e colorida só com a paleta (§6, Textura por arranjo).
 - pixely v0.5 (Release `pixely-v0.5` do repositório da skill; confira o SHA256): crítico de 12 defeitos condicionado ao realismo, com mapa de defeito por pixel. Use pelo **revisor** (`python3 -I pixely/revisor.py sprite.png --realismo <nível> [--corrigido c.png --painel p.png]`): ele confirma ou invalida cada suspeita por correção contrafactual na região e devolve só defeitos confirmados ou estáveis, com a caixa da região, a evidência e a regra desta skill. Roda em CPU (~0,2 s por imagem).
-- Gosto do dono: quando houver o modelo de gosto do repositório (`experiments/gosto/`, embedding DINOv2), use o voto dele só para **ordenar variantes de um mesmo lote**, nunca como portão; o juiz de gosto continua sendo o voto do dono.
+- Gosto do dono: quando houver o modelo de gosto do repositório (`experiments/avaliacao/gosto/`, embedding DINOv2), use o voto dele só para **ordenar variantes de um mesmo lote**, nunca como portão; o juiz de gosto continua sendo o voto do dono.
 - As caixas das ferramentas são relativas ao recorte (padrão: caixa da silhueta da referência); confira a origem que cada script imprime.
 
 Ao otimizar parâmetros automaticamente (loop tipo GAN, sem gradiente):

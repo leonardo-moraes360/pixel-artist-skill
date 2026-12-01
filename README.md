@@ -26,10 +26,10 @@ Modelo pequeno de visão computacional (CNN, ~290 mil parâmetros) treinado no d
 - **crítico**: detecta em um recorte 32×32 se a arte está limpa ou tem um defeito típico (sombreamento flat, pillow shading, bandas largas, chuvisco, contorno preto chapado, reamostragem);
 - **categoria**: personagem, NPC/monstro, prop, tile, efeito, UI, retrato ou cenário.
 
-Ver [pixely/README.md](pixely/README.md) (treino na CPU ou na GPU) e [pixely/MODEL_CARD.md](pixely/MODEL_CARD.md).
+Ver [treino/README.md](treino/README.md) (treino na CPU ou na GPU) e [treino/MODEL_CARD.md](treino/MODEL_CARD.md).
 
 ## Licenças e políticas
 
 - Código, skill e documentação: [MIT](LICENSE).
-- Dataset `pixely/data/`: cada item mantém a licença da fonte (CC0 para Dungeon Crawl e Superpowers; OGA-BY / CC-BY / CC-BY-SA / GPL para os personagens LPC compostos). A licença MIT não se aplica a esses itens. Atribuições em [pixely/data/ATRIBUICOES.md](pixely/data/ATRIBUICOES.md).
+- Dataset `datasets/v1/`: cada item mantém a licença da fonte (CC0 para Dungeon Crawl e Superpowers; OGA-BY / CC-BY / CC-BY-SA / GPL para os personagens LPC compostos). A licença MIT não se aplica a esses itens. Atribuições em [datasets/v1/ATRIBUICOES.md](datasets/v1/ATRIBUICOES.md).
 - [Como contribuir](CONTRIBUTING.md) · [Código de conduta](CODE_OF_CONDUCT.md) · [Segurança](SECURITY.md)

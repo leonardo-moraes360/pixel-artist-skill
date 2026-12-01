@@ -2,7 +2,7 @@
 
 **Status:** aprovada e aplicada em 2026-11-29 (plugin 0.6.0): 42 na §6 Cena, 43 no §8, 44 em `tools/roteiro.py` e na §6
 Padrões a questionar, 45 em `tools/planos.py` (com a mudança descrita no item).
-**Origem:** lote do cavaleiro com a skill 0.5.0 (`experiments/cavaleiro_v05/`). O dono aprovou g01, g03, g05, g06,
+**Origem:** lote do cavaleiro com a skill 0.5.0 (`experiments/cavaleiro/v05/`). O dono aprovou g01, g03, g05, g06,
 disse que "melhorou bastante" e apontou que, na maioria, o castelo não se integra ao morro onde está.
 
 ## Evidência

@@ -1,8 +1,8 @@
 # Proposta (aprovada e aplicada): edições do SkillOpt com o Inkling, revisadas
 
 **Status:** aprovada e aplicada ao `SKILL.md` (plugin 0.3.0) em 2026-11-29; o item 30 entrou junto com o item 21 (seção Cena).
-**Origem:** rodada r4 do SkillOpt com o benchmark `pixelart` (`experiments/skillopt/`), Inkling-2-Mini local como alvo e
-otimizador. Skill otimizada completa: `experiments/skillopt/skill_otimizada_r4.md`.
+**Origem:** rodada r4 do SkillOpt com o benchmark `pixelart` (`experiments/agentes/skillopt/`), Inkling-2-Mini local como alvo e
+otimizador. Skill otimizada completa: `experiments/agentes/skillopt/skill_otimizada_r4.md`.
 **Evidência:** no teste (8 tarefas × 3 repetições), a skill otimizada teve 0,690 ± 0,092 contra 0,549 ± 0,054 da original;
 menos scripts quebrados (4 × 7 em 24) e nota maior quando o script roda (0,828 × 0,775). Evidência moderada: a mesma skill
 varia até 0,17 entre repetições. Piorou em duas tarefas (cavaleiro de frente 0,56 → 0,29; caverna 0,74 → 0,47).

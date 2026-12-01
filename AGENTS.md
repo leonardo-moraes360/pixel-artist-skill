@@ -46,9 +46,9 @@ Envie `dist/pixel-artist.zip` em Configurações → Capacidades → Skills.
 | `.claude-plugin/marketplace.json` | catálogo do marketplace (1 plugin) |
 | `plugins/pixel-artist/` | plugin: `plugin.json` + `skills/pixel-artist/SKILL.md` + `tools/` (scripts opcionais) |
 | `pixely/` | datasets v1 a v5 (3.045 → 265.421 itens com licença aberta por item), treino e pesos do modelo local pixely (v0.1 a v0.4) |
-| `experiments/gosto/` | voto cego do dono × classificador (web local + MCP mínimo) |
-| `experiments/inkling_dev/` | delegação de código ao LLM local (inkling) com teste automático |
-| `experiments/raposa/` | rodadas de replicação de referência que alimentaram a skill (scripts, saídas, log) |
+| `experiments/avaliacao/gosto/` | voto cego do dono × classificador (web local + MCP mínimo) |
+| `experiments/agentes/inkling_dev/` | delegação de código ao LLM local (inkling) com teste automático |
+| `experiments/replicacao/raposa/` | rodadas de replicação de referência que alimentaram a skill (scripts, saídas, log) |
 | `docs/propostas/` | propostas de edição da skill ainda **não aprovadas** pelo dono |
 
 ## Regras para quem for editar a skill
