@@ -4408,6 +4408,422 @@
   "categoria": "personagem"
  },
  {
+  "grupo": "qt_universal_male",
+  "variante": "base",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "base",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "base",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "base",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "peasant",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "peasant",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "peasant",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "peasant",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "ranger",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "ranger",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "ranger",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "ranger",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "base",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "base",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "base",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "base",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "peasant",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "peasant",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "peasant",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "peasant",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "ranger",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "ranger",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "ranger",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "ranger",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
   "grupo": "qt_zombies_lis",
   "variante": "",
   "anim": "Walk",

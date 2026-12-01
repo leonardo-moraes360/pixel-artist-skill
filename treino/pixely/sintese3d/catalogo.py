@@ -125,6 +125,19 @@ def entradas(com_golem):
             if f.endswith('.gltf'):
                 add(f'{pre}_{f[:-5].lower()}', f'quaternius/{pasta}/Individual Characters/glTF/{f}', 'CC0-1.0',
                     f'Quaternius (quaternius.com, pack {pasta})', 'https://quaternius.com', 'auto', modo='estilizado')
+    # Universal Base Characters (CC0) + animações da Universal Animation Library (CC0) + roupas do Modular Character
+    # Outfits - Fantasy (CC0), todos no mesmo esqueleto: um grupo por corpo, visuais base/camponês/ranger
+    UB = 'quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE'
+    UAL = 'quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb'
+    OUT = 'quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits'
+    if os.path.isdir(os.path.join(RAIZ, UB)) and os.path.exists(os.path.join(RAIZ, UAL)):
+        for sexo in ('Male', 'Female'):
+            vis = {'base': []}
+            for roupa in ('Peasant', 'Ranger'):
+                if os.path.exists(os.path.join(RAIZ, OUT, f'{sexo}_{roupa}.gltf')): vis[roupa.lower()] = ['--extra-modelo', f'{OUT}/{sexo}_{roupa}.gltf']
+            add(f'qt_universal_{sexo.lower()}', f'{UB}/Superhero_{sexo}_FullBody.gltf', 'CC0-1.0',
+                'Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)',
+                'https://quaternius.com', [(n, UAL) for n in ('Walk_Loop', 'Jog_Fwd_Loop', 'Idle_Loop', 'Sword_Attack')], variantes=vis, modo='realista')
     dz = os.path.join(RAIZ, 'quaternius', 'Zombies', 'Characters', 'glTF')
     if os.path.isdir(dz):
         for f in sorted(os.listdir(dz)):

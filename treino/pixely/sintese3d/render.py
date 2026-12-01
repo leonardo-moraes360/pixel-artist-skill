@@ -224,6 +224,7 @@ def main():
     ap.add_argument('--amostras', type=int, default=16); ap.add_argument('--margem', type=int, default=2)
     ap.add_argument('--ocultar', help='regex de objetos a esconder (armas e escudos extras do pack, por exemplo)')
     ap.add_argument('--anim-arquivo', help='arquivo só com animações (mesmo esqueleto), quando o pack separa modelo e animação')
+    ap.add_argument('--extra-modelo', action='append', help='outro arquivo importado na mesma cena (roupa no mesmo esqueleto); repetível')
     ap.add_argument('--anim-extra', help='segunda ação tocada junto (pack que separa tronco e pernas)')
     ap.add_argument('--pele', help='imagem de textura a aplicar em todas as malhas (skins trocáveis)')
     ap.add_argument('--mostrar', help='regex de malhas escondidas a mostrar (roupas de packs modulares)')
@@ -233,6 +234,8 @@ def main():
     a = ap.parse_args(argv); os.makedirs(a.saida, exist_ok=True)
 
     limpar(); importar(a.modelo); sc = bpy.context.scene
+    for extra in a.extra_modelo or []:                     # roupa ou acessório rigado no mesmo esqueleto (outro arquivo)
+        importar(extra)
     mostrar = re.compile(a.mostrar) if a.mostrar else None
     for o in list(bpy.data.objects):                       # malhas escondidas no arquivo (KayKit traz uma Icosphere auxiliar)
         if o.type != 'MESH': continue

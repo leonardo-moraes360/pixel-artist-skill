@@ -26,7 +26,7 @@ def rodar(t, h, a):
     try:
         r = subprocess.run([py, os.path.join(AQUI, 'render.py'), os.path.join(a.raiz, t['modelo']), os.path.join(tmp, 'exr'),
                             '--altura', str(h), '--quadros', str(t['quadros']), '--anim', t['anim'],
-                            *[os.path.join(a.raiz, o) if i and t['opts'][i - 1] in ('--anim-arquivo', '--pele') else o for i, o in enumerate(t['opts'])]],
+                            *[os.path.join(a.raiz, o) if i and t['opts'][i - 1] in ('--anim-arquivo', '--pele', '--extra-modelo') else o for i, o in enumerate(t['opts'])]],
                            capture_output=True, text=True, env=env, timeout=1800)
         if not os.path.exists(os.path.join(tmp, 'exr', 'render.json')):
             erro = [l for l in (r.stdout + r.stderr).splitlines() if re.search(r'Error|não existe|Traceback|SystemExit', l)][-2:]
