@@ -1,7 +1,7 @@
 # Binário `pixely` (MCP do pixel-artist). Guia completo: docs/desenvolvimento/compilar.md
 #
 #   make modelos   baixa o pacote ONNX da Release (sha256 conferido) e prepara internal/models/dados
-#   make ort       baixa o ONNX Runtime da plataforma (sha256 conferido) para embutir no binário
+#   make ort       baixa o ONNX Runtime da plataforma (wheel oficial do PyPI, sha256 conferido) para embutir
 #   make build     compila bin/pixely (cgo)
 #   make test      testes Go (paridade com os goldens quando há modelos)
 
@@ -10,27 +10,28 @@ GOOS        ?= $(shell go env GOOS)
 GOARCH      ?= $(shell go env GOARCH)
 BIN         ?= bin/pixely
 
-# ONNX Runtime (a API pedida pelo onnxruntime_go v1.38 é a 31: ORT >= 1.31)
+# ONNX Runtime (o onnxruntime_go v1.38 pede a API 31: ORT >= 1.31). Fonte: wheels oficiais do PyPI, com sha256 fixado
+# em internal/engine/ort/MANIFESTO; a biblioteca C sai de onnxruntime/capi/ dentro do wheel.
 ORT_VERSAO  ?= 1.32.0
-ORT_PACOTE_linux_amd64   = onnxruntime-linux-x64-$(ORT_VERSAO).tgz
-ORT_PACOTE_linux_arm64   = onnxruntime-linux-aarch64-$(ORT_VERSAO).tgz
-ORT_PACOTE_darwin_arm64  = onnxruntime-osx-arm64-$(ORT_VERSAO).tgz
-ORT_PACOTE_darwin_amd64  = onnxruntime-osx-x86_64-$(ORT_VERSAO).tgz
-ORT_PACOTE  = $(ORT_PACOTE_$(GOOS)_$(GOARCH))
-ORT_URL     = https://github.com/microsoft/onnxruntime/releases/download/v$(ORT_VERSAO)/$(ORT_PACOTE)
+ORT_WHEEL_linux_amd64   = manylinux_2_28_x86_64
+ORT_WHEEL_linux_arm64   = manylinux_2_28_aarch64
+ORT_WHEEL_darwin_arm64  = macosx_14_0_arm64
+ORT_WHEEL_windows_amd64 = win_amd64
+ORT_WHEEL   = $(ORT_WHEEL_$(GOOS)_$(GOARCH))
+ORT_MANIF   = internal/engine/ort/MANIFESTO
 
-# Modelos: pacote exportado por `python -m pixely.exportar`, publicado na Release pixely-v0.5
+# Modelos: pacote exportado por `python -m pixely.exportar`, publicado na Release pixely-v0.5 (sha256 em
+# internal/models/MANIFESTO). PACOTE=<pasta> usa um pacote local em vez da Release (desenvolvimento).
 MODELOS_TAG ?= pixely-v0.5
 MODELOS_ARQ ?= pixely-v0.5-onnx.tar
 MODELOS_URL  = https://github.com/leonardo-moraes360/pixel-artist-skill/releases/download/$(MODELOS_TAG)/$(MODELOS_ARQ)
-# PACOTE=<pasta> usa um pacote local em vez da Release (desenvolvimento)
 PACOTE      ?=
 
 DADOS = internal/models/dados
 SKILL = plugins/pixel-artist/skills/pixel-artist/SKILL.md
 TMP   = .cache/build
 
-.PHONY: build test modelos ort limpar verificar-sha
+.PHONY: build test modelos ort limpar
 
 build:
 	@mkdir -p $(dir $(BIN))
@@ -40,11 +41,12 @@ test:
 	go test -race ./...
 
 modelos:
-	@mkdir -p $(TMP) $(DADOS)
+	@mkdir -p $(TMP)/pacote $(DADOS)
 ifeq ($(PACOTE),)
 	curl -fsSL -o $(TMP)/$(MODELOS_ARQ) $(MODELOS_URL)
-	cd $(TMP) && grep " $(MODELOS_ARQ)$$" ../../internal/models/MANIFESTO | sha256sum -c -
-	rm -rf $(TMP)/pacote && mkdir -p $(TMP)/pacote && tar -xf $(TMP)/$(MODELOS_ARQ) -C $(TMP)/pacote
+	@sha=$$(grep -v '^#' internal/models/MANIFESTO | grep " $(MODELOS_ARQ)$$" | cut -d' ' -f1); \
+	  echo "$$sha  $(TMP)/$(MODELOS_ARQ)" | sha256sum -c -
+	tar -xf $(TMP)/$(MODELOS_ARQ) -C $(TMP)/pacote
 	$(MAKE) modelos PACOTE=$(TMP)/pacote
 else
 	for m in critico categoria gerador; do zstd -q -19 -f $(PACOTE)/$$m.onnx -o $(DADOS)/$$m.onnx.zst; done
@@ -56,14 +58,14 @@ else
 endif
 
 ort:
-	@test -n "$(ORT_PACOTE)" || (echo "sem pacote ORT para $(GOOS)/$(GOARCH); ver docs/desenvolvimento/compilar.md" && exit 1)
+	@test -n "$(ORT_WHEEL)" || (echo "sem ONNX Runtime para $(GOOS)/$(GOARCH); ver docs/desenvolvimento/compilar.md" && exit 1)
 	@mkdir -p $(TMP)
-	curl -fsSL -o $(TMP)/$(ORT_PACOTE) $(ORT_URL)
-	cd $(TMP) && grep " $(ORT_PACOTE)$$" ../../internal/engine/ort/MANIFESTO | sha256sum -c -
-	tar -xzf $(TMP)/$(ORT_PACOTE) -C $(TMP)
-	@lib=$$(ls $(TMP)/$(basename $(ORT_PACOTE))/lib/libonnxruntime.so.$(ORT_VERSAO) $(TMP)/$(basename $(ORT_PACOTE))/lib/libonnxruntime.$(ORT_VERSAO).dylib 2>/dev/null | head -1); \
-	  ext=$$(case "$$lib" in *.dylib) echo dylib;; *) echo so;; esac); \
-	  zstd -q -19 -f "$$lib" -o internal/engine/ort/lib/libonnxruntime.$$ext.zst && echo "ORT $(ORT_VERSAO) embutido: $$lib"
+	@linha=$$(grep -v '^#' $(ORT_MANIF) | grep "onnxruntime-$(ORT_VERSAO)-.*-$(ORT_WHEEL).whl"); \
+	  sha=$$(echo "$$linha" | cut -d' ' -f1); arq=$$(echo "$$linha" | cut -d' ' -f2); url=$$(echo "$$linha" | cut -d' ' -f3); \
+	  curl -fsSL -o $(TMP)/$$arq $$url && echo "$$sha  $(TMP)/$$arq" | sha256sum -c - && \
+	  lib=$$(unzip -Z1 $(TMP)/$$arq | grep -E '^onnxruntime/capi/(libonnxruntime\.so\.[0-9.]+|libonnxruntime\.[0-9.]+\.dylib|onnxruntime\.dll)$$' | head -1); \
+	  case "$$lib" in *.dylib) nome=libonnxruntime.dylib;; *.dll) nome=onnxruntime.dll;; *) nome=libonnxruntime.so;; esac; \
+	  unzip -p $(TMP)/$$arq "$$lib" | zstd -q -19 -f -o internal/engine/ort/lib/$$nome.zst && echo "ORT $(ORT_VERSAO) embutido: $$lib"
 
 limpar:
 	rm -rf bin $(TMP)

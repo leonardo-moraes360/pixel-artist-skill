@@ -13,6 +13,9 @@ import (
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/models"
 )
 
+// loteJanelas limita quantas janelas vão ao crítico por chamada.
+const loteJanelas = 8
+
 // Pixely roda o crítico (probabilidade por defeito + mapa) e a categoria.
 type Pixely struct {
 	critico   *ort.Sessao
@@ -116,16 +119,25 @@ func (p *Pixely) Avaliar(a *imagem.RGBA, realismo string) (*Avaliacao, error) {
 			ci = int64(i)
 		}
 	}
-	c := make([]int64, B)
-	for i := range c {
-		c[i] = ci
+	// lotes de até loteJanelas: cada janela é independente (BatchNorm em modo de avaliação), então o resultado é o
+	// mesmo de um lote único, com pico de memória limitado em imagens grandes
+	por := 4 * S * S
+	var logits, mapa []float32
+	for i := 0; i < B; i += loteJanelas {
+		n := min(loteJanelas, B-i)
+		c := make([]int64, n)
+		for k := range c {
+			c[k] = ci
+		}
+		out, err := p.critico.Rodar(ort.Entrada{F32: x[i*por : (i+n)*por], Forma: []int64{int64(n), 4, int64(S), int64(S)}},
+			ort.Entrada{I64: c, Forma: []int64{int64(n)}})
+		if err != nil {
+			return nil, err
+		}
+		logits = append(logits, out[0].Dados...)
+		mapa = append(mapa, out[1].Dados...)
 	}
-	out, err := p.critico.Rodar(ort.Entrada{F32: x, Forma: []int64{int64(B), 4, int64(S), int64(S)}},
-		ort.Entrada{I64: c, Forma: []int64{int64(B)}})
-	if err != nil {
-		return nil, err
-	}
-	return p.combinar(a, js, out[0].Dados, out[1].Dados), nil
+	return p.combinar(a, js, logits, mapa), nil
 }
 
 // sigmoid32 imita 1/(1+exp(-x)) do numpy em float32.
