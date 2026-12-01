@@ -4,20 +4,24 @@ Política de licenças: a do v4/v5 sem mudança. Regra anti-IA: commit/upload fi
 
 **Sintético:** fora do `metadata.csv` até o dono aprovar o pipeline.
 
-Build: `build_v6.py` → **164,892** itens (`summary.json`). Coleta: `~/Downloads/pixel-art-training/`.
+Build: `build_v6.py` → **164.892** itens (`summary.json`). Coleta: `~/Downloads/pixel-art-training/`.
 
-## Bloco A (critério `pares_v5.py`)
+## Bloco A (critério `pares_v5.py`, h≥48)
 
-Personagem = chave `(grupo, anim, folha)` com altura ≥ 48 e **pelo menos uma coluna**
-(`quadro`) coberta por 2+ das dirs `costas|esquerda|frente|direita`.
+Chave `(grupo, anim, folha)` com ≥1 coluna (`quadro`) em 2+ das dirs
+`costas|esquerda|frente|direita`, cada quadro com **altura ≥ 48**.
 
 | | |
 |---|---:|
-| personagens (grupos) | **1266** |
+| chaves h≥48 com 2+ dirs | **1.266** |
 | colunas 2+ dirs | **5.469** |
-| meta | 1.500 |
+| meta sem compose LPC | **681** |
+| meta alvo | 1.500 |
 
-Principais contribuições novas: `v6_eliza_compose` (~469) e `v6_lpc_compose` (~116), além do Stendhal/Mana já no v5.
+`v6_eliza_compose` / `v6_lpc_compose` ficam no dataset (treino do gerador) mas **não contam**
+para a meta (silhuetas tipicamente 43–47; sem upscale). Gap da meta ≈ 819.
+
+Principais contribuições novas: compose Eliza/LPC (treino) e Stendhal/Mana já no v5.
 
 ## Diagnóstico Wesnoth 1.16 (W04)
 
