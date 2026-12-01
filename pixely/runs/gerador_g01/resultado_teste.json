@@ -1,0 +1,68 @@
+{
+ "params": 10008336,
+ "cfg": {
+  "dados": "runs_gerador/dados/lpc_pares.npz",
+  "saida": "runs_gerador/g01",
+  "passos": 40000,
+  "lote": 128,
+  "lr": 0.0003,
+  "d": 256,
+  "camadas": 8,
+  "patch": 2,
+  "reforco": 0.25,
+  "carga": 0.5,
+  "n_aval": 480,
+  "teste": true,
+  "so_avaliar": true
+ },
+ "teste": {
+  "gerador/direcao": {
+   "iou_alfa": 0.9831,
+   "acerto_uniao": 0.8882,
+   "acerto_cor_inter": 0.8939,
+   "n": 355
+  },
+  "gerador/proximo_quadro": {
+   "iou_alfa": 0.9763,
+   "acerto_uniao": 0.8724,
+   "acerto_cor_inter": 0.8822,
+   "n": 125
+  },
+  "gerador/todas": {
+   "iou_alfa": 0.9814,
+   "acerto_uniao": 0.8841,
+   "acerto_cor_inter": 0.8909,
+   "n": 480
+  },
+  "copia/direcao": {
+   "iou_alfa": 0.7071,
+   "acerto_uniao": 0.2231,
+   "acerto_cor_inter": 0.3046,
+   "n": 355
+  },
+  "copia/proximo_quadro": {
+   "iou_alfa": 0.862,
+   "acerto_uniao": 0.6258,
+   "acerto_cor_inter": 0.7137,
+   "n": 125
+  },
+  "copia/todas": {
+   "iou_alfa": 0.7474,
+   "acerto_uniao": 0.3279,
+   "acerto_cor_inter": 0.4111,
+   "n": 480
+  },
+  "espelho/direcao": {
+   "iou_alfa": 0.9988,
+   "acerto_uniao": 0.9641,
+   "acerto_cor_inter": 0.9653,
+   "n": 60
+  },
+  "espelho/todas": {
+   "iou_alfa": 0.9988,
+   "acerto_uniao": 0.9641,
+   "acerto_cor_inter": 0.9653,
+   "n": 60
+  }
+ }
+}
