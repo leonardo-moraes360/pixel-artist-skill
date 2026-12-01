@@ -1,0 +1,75 @@
+{
+ "threads": 4,
+ "n": 32,
+ "tamanho_mb": {
+  "fp32": 38.4,
+  "fp16": 19.3,
+  "int8_parcial": 10.9,
+  "int8_tudo": 10.8,
+  "controle_so_pesos_int8": 38.4
+ },
+ "conjuntos": {
+  "lpc_pares": {
+   "fp32": {
+    "iou_alfa": 0.9884,
+    "acerto_uniao": 0.8733,
+    "igual_ao_fp32": 1.0
+   },
+   "fp16": {
+    "iou_alfa": 0.9884,
+    "acerto_uniao": 0.8735,
+    "igual_ao_fp32": 0.9997
+   },
+   "int8_parcial": {
+    "iou_alfa": 0.9884,
+    "acerto_uniao": 0.8692,
+    "igual_ao_fp32": 0.9841
+   },
+   "int8_tudo": {
+    "iou_alfa": 0.9884,
+    "acerto_uniao": 0.8682,
+    "igual_ao_fp32": 0.9813
+   },
+   "controle_so_pesos_int8": {
+    "iou_alfa": 0.9884,
+    "acerto_uniao": 0.8723,
+    "igual_ao_fp32": 0.9922
+   }
+  },
+  "v5_pares": {
+   "fp32": {
+    "iou_alfa": 0.8368,
+    "acerto_uniao": 0.3109,
+    "igual_ao_fp32": 1.0
+   },
+   "fp16": {
+    "iou_alfa": 0.8369,
+    "acerto_uniao": 0.311,
+    "igual_ao_fp32": 0.996
+   },
+   "int8_parcial": {
+    "iou_alfa": 0.8365,
+    "acerto_uniao": 0.3091,
+    "igual_ao_fp32": 0.8922
+   },
+   "int8_tudo": {
+    "iou_alfa": 0.8368,
+    "acerto_uniao": 0.3079,
+    "igual_ao_fp32": 0.8811
+   },
+   "controle_so_pesos_int8": {
+    "iou_alfa": 0.8377,
+    "acerto_uniao": 0.3118,
+    "igual_ao_fp32": 0.9348
+   }
+  }
+ },
+ "segundos_por_sprite": {
+  "fp32": 1.66,
+  "fp16": 1.45,
+  "int8_parcial": 0.87,
+  "int8_tudo": 0.89,
+  "controle_so_pesos_int8": 1.41,
+  "pytorch_fp32": 2.3
+ }
+}
