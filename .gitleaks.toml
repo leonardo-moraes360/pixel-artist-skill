@@ -6,6 +6,7 @@ useDefault = true
 description = "hashes de commit/sha256 de fontes e manifestos, metadados de datasets, resultados gerados"
 paths = [
   '''^datasets/''',
+  '''^pixely/data[^/]*/''',          # layout antigo dos datasets (histórico)
   '''^treino/runs/''',
   '''^docs/resultados/''',
   '''^internal/testdata/''',
