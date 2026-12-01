@@ -5,17 +5,18 @@ dono salvou. Para cada item, uma pasta com a página do item (`pagina.html`, sal
 baixados:
 
     sintese3d_local/oga/<nome-do-item>/
-        pagina.html
+        pagina.html  (ou o .html que o navegador salvou, se for o único da pasta)
         <zip ou arquivos do modelo>
 
 Da página saem título, URL canônica, autores, data de envio, licenças, texto de atribuição, tags e descrição. Zips
 são abertos numa subpasta `_extraido/`, sem sobrescrever e recusando caminhos que saiam da pasta.
 
 Cada item recebe um status:
-- `aceito`: licença da política, modelo 3D num formato que o `render.py` lê, e nenhum sinal de exclusão.
+- `aceito`: licença da política, modelo 3D num formato que o `render.py` lê (.glb, .gltf, .fbx, .blend), e nenhum
+  sinal de exclusão.
 - `recusado`: sem `pagina.html`, licença fora da política (NC, ND ou desconhecida), animação do Mixamo, termo contra
   IA/treino, arte gerada por IA, ou sem modelo 3D.
-- `revisar`: campo que não deu para ler, formato ainda não suportado (`.blend`, `.dae`, `.obj`), ou sinal fraco
+- `revisar`: campo que não deu para ler, formato ainda não suportado (`.dae`, `.obj`), download incompleto, ou sinal fraco
   (fan art, "ripped", nome de franquia). O dono confere à mão.
 
 Com várias licenças na página (por exemplo "CC-BY 3.0, CC-BY-SA 3.0, GPL 3.0"), vale a menos restritiva da lista:
@@ -29,8 +30,8 @@ Uso: python treino/pixely/sintese3d/oga_manifesto.py sintese3d_local/oga
 import os, re, csv, sys, json, html, zipfile, argparse
 from html.parser import HTMLParser
 
-FORMATOS_OK = {'.glb', '.gltf', '.fbx'}
-FORMATOS_REVISAR = {'.blend', '.dae', '.obj', '.3ds', '.x', '.b3d', '.iqm', '.md5mesh', '.ms3d'}
+FORMATOS_OK = {'.glb', '.gltf', '.fbx', '.blend'}
+FORMATOS_REVISAR = {'.dae', '.obj', '.3ds', '.x', '.b3d', '.iqm', '.md5mesh', '.ms3d'}
 
 # nome da licença na página -> (SPDX, ordem de preferência; menor = menos restritiva)
 LICENCAS = [
@@ -114,20 +115,32 @@ def escolher_licenca(txt):
     proibida = bool(re.search(PROIBIDAS, re.sub(r'https?://\S+', '', txt), re.I))
     return [s for _, s in achadas], proibida
 
+def achar_pagina(pasta):
+    """`pagina.html` ou o único .html que o navegador salvou ("<título> _ OpenGameArt.org.html")."""
+    if os.path.exists(os.path.join(pasta, 'pagina.html')): return os.path.join(pasta, 'pagina.html')
+    hs = [a for a in os.listdir(pasta) if a.lower().endswith(('.html', '.htm'))]
+    return os.path.join(pasta, hs[0]) if len(hs) == 1 else None
+
+def _seguro(dest, nomes):
+    for n in nomes:
+        alvo = os.path.realpath(os.path.join(dest, n))
+        if not alvo.startswith(os.path.realpath(dest) + os.sep): raise ValueError(f'caminho fora da pasta: {n}')
+
 def extrair_zips(pasta):
-    """Abre os zips em `_extraido/<zip>/`, sem sobrescrever e recusando caminhos fora da pasta (zip slip)."""
+    """Abre .zip e .7z em `_extraido/<pacote>/`, sem sobrescrever e recusando caminhos fora da pasta (zip slip)."""
     erros = []
     for nome in sorted(os.listdir(pasta)):
-        if not nome.lower().endswith('.zip'): continue
+        ext = os.path.splitext(nome)[1].lower()
+        if ext not in ('.zip', '.7z'): continue
         dest = os.path.join(pasta, '_extraido', os.path.splitext(nome)[0])
         if os.path.isdir(dest): continue
         try:
-            with zipfile.ZipFile(os.path.join(pasta, nome)) as z:
-                for info in z.infolist():
-                    alvo = os.path.realpath(os.path.join(dest, info.filename))
-                    if not alvo.startswith(os.path.realpath(dest) + os.sep): raise ValueError(f'caminho fora da pasta: {info.filename}')
-                z.extractall(dest)
-        except (zipfile.BadZipFile, ValueError) as e: erros.append(f'{nome}: {e}')
+            if ext == '.zip':
+                with zipfile.ZipFile(os.path.join(pasta, nome)) as z: _seguro(dest, z.namelist()); z.extractall(dest)
+            else:
+                import py7zr
+                with py7zr.SevenZipFile(os.path.join(pasta, nome)) as z: _seguro(dest, z.getnames()); z.extractall(dest)
+        except Exception as e: erros.append(f'{nome}: {e}')
     return erros
 
 def modelos(pasta):
@@ -140,9 +153,9 @@ def modelos(pasta):
 
 def avaliar(pasta):
     item = {'pasta': os.path.basename(pasta.rstrip('/'))}; motivos, revisar = [], []
-    pag = os.path.join(pasta, 'pagina.html')
-    if not os.path.exists(pag):
-        return item | {'status': 'recusado', 'motivo': 'sem pagina.html (licença e autoria não verificáveis)'}
+    pag = achar_pagina(pasta)
+    if not pag:
+        return item | {'status': 'recusado', 'motivo': 'sem a página .html do item (licença e autoria não verificáveis)'}
     item |= ler_pagina(pag)
     lics, proibida = escolher_licenca(item['licencas_pagina'])
     item['licenca'] = lics[0] if lics else ''
@@ -156,7 +169,9 @@ def avaliar(pasta):
     for k, rot in (('url', 'URL'), ('autores', 'autoria'), ('data', 'data')):
         if not item.get(k): revisar.append(f'{rot} não lida')
     erros = extrair_zips(pasta)
-    if erros: revisar.append('zip: ' + '; '.join(erros))
+    if erros: revisar.append('pacote: ' + '; '.join(erros))
+    parciais = [a for a in os.listdir(pasta) if a.endswith(('.crdownload', '.part', '.download'))]
+    if parciais: revisar.append('download incompleto: ' + ', '.join(parciais))
     ms = modelos(pasta); item['modelos'] = ';'.join(ms)
     ok = [m for m in ms if os.path.splitext(m)[1].lower() in FORMATOS_OK]
     item['modelo'] = ok[0] if ok else ''

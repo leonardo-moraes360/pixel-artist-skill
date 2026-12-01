@@ -3,7 +3,8 @@
 Para cada (direção, quadro): recorta pela silhueta (como o build do v6), grava `images/<id>.png` e uma linha de
 `metadata.csv` com `sintetico=1`, `origem_sintetica=render3d`, `extra=anim=;dir=;quadro=;folha=` e a autoria/licença do
 modelo 3D de origem. O aceite roda `pixely revisar` em cada sprite: o item sai com `aceito=0` se o revisor levantar
-`grade`, `reamostrado`, `alfa_parcial` ou `rgb_float` (p >= 0,35), ou se a escala não for nativa (`escala_desfeita` != 1).
+`grade`, `reamostrado`, `alfa_parcial` ou `rgb_float` (p >= 0,35), ou se a escala não for nativa (`escala_desfeita` != 1). A folha inteira sai se a paleta tiver menos de `--min-cores`
+cores (modelo sem textura).
 Item recusado não entra no `metadata.csv`; vai para `recusados.csv` com o motivo.
 
 Uso: python treino/pixely/sintese3d/montar.py <pasta pixelizada> <saida> --personagem nome --licenca CC0-1.0
@@ -32,8 +33,12 @@ def main():
     ap.add_argument('--url', required=True); ap.add_argument('--split', default='treino'); ap.add_argument('--vista', default='tres_quartos')
     ap.add_argument('--categoria', default='personagem'); ap.add_argument('--modo', default='estilizado')
     ap.add_argument('--pixely', default='bin/pixely')
+    ap.add_argument('--min-cores', type=int, default=12, help='folha com menos cores que isso é modelo sem textura')
     a = ap.parse_args(); img_dir = os.path.join(a.saida, 'images'); os.makedirs(img_dir, exist_ok=True)
     info = json.load(open(os.path.join(a.pix, 'pixelizar.json')))
+    if info['cores_usadas'] < a.min_cores:                 # modelo sem textura (arquivo veio sem as imagens): sai cinza chapado
+        print(json.dumps({'personagem': a.personagem, 'aceitos': 0, 'recusados': 'todos',
+                          'motivo': f"sem textura: paleta de {info['cores_usadas']} cores (< {a.min_cores})"}, ensure_ascii=False)); return
     linhas, recusas, limpos = [], [], []
     for nome in sorted(os.listdir(a.pix)):
         if not nome.endswith('.png') or nome.startswith('folha'): continue

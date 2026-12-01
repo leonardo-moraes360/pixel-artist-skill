@@ -9,10 +9,10 @@ Câmera ortográfica com elevação fixa (3/4 de cima ou de frente), luz de trê
 presa à câmera. A escala ortográfica é única para todos os quadros e direções do personagem, para a altura em células
 não variar e os pés ficarem na mesma linha.
 
-Uso (venv com bpy, Python 3.11): python treino/pixely/sintese3d/render.py <modelo.glb|.gltf|.fbx> <saida> --altura 112 [--quadros 8] [--anim Walk]
+Uso (venv com bpy, Python 3.11): python treino/pixely/sintese3d/render.py <modelo.glb|.gltf|.fbx|.blend> <saida> --altura 112 [--quadros 8] [--anim Walk]
        [--elevacao 30] [--super 6] [--amostras 16] [--ocultar 'regex']
 """
-import os, re, sys, json, math, argparse
+import os, re, sys, json, math, difflib, argparse
 import bpy
 from mathutils import Vector, Matrix
 
@@ -25,9 +25,77 @@ def limpar():
 
 def importar(caminho):
     ext = os.path.splitext(caminho)[1].lower()
+    if ext == '.blend':
+        # o .blend vira a cena: tira câmeras, luzes e o que não é personagem; o mundo e o render são refeitos depois
+        bpy.ops.wm.open_mainfile(filepath=caminho)
+        for o in list(bpy.data.objects):
+            if o.type not in ('MESH', 'ARMATURE', 'EMPTY'): bpy.data.objects.remove(o)
+        for o in list(bpy.context.scene.objects):
+            if o.type == 'MESH' and o.parent is None and not o.modifiers and o.name.lower().startswith(('plane', 'floor', 'ground', 'chao')):
+                bpy.data.objects.remove(o)
+        return
     if ext in ('.glb', '.gltf'): bpy.ops.import_scene.gltf(filepath=caminho)
     elif ext == '.fbx': bpy.ops.import_scene.fbx(filepath=caminho)
     else: raise SystemExit(f'formato não suportado: {ext}')
+
+IMG_EXT = ('.png', '.jpg', '.jpeg', '.tga', '.bmp', '.tif', '.tiff')
+NAO_COR = re.compile(r'normal|nrm|bump|height|disp|spec|rough|metal|gloss|emiss|ao\b|occlusion|mask', re.I)
+
+def _chave(nome):
+    n = os.path.splitext(os.path.basename(nome))[0].lower()
+    return re.sub(r'^(mat|tex|texture|material|m|t)[_\-. ]+|[_\-. ]*(diffuse|diff|color|col|albedo|base|basecolor|d)$', '', n)
+
+def consertar_materiais(pasta):
+    """Materiais sem nó de imagem (texturas do Blender Internal, perdidas na conversão de arquivos 2.6x): procura a
+    imagem de cor pelo nome do material (ex.: mat_corpo_1 <-> tex_corpo_1.png) entre as imagens do arquivo e os
+    arquivos da pasta do modelo, e liga Imagem -> Base Color do Principled. Devolve o que ligou e o que ficou sem."""
+    cands = {}
+    for i in bpy.data.images:
+        if i.source == 'FILE' and os.path.exists(bpy.path.abspath(i.filepath)) and not NAO_COR.search(i.name): cands[_chave(i.name)] = bpy.path.abspath(i.filepath)
+    for raiz_, _, arqs in os.walk(pasta):
+        if raiz_.count(os.sep) - pasta.count(os.sep) > 3: continue
+        for a in arqs:
+            if a.lower().endswith(IMG_EXT) and not NAO_COR.search(a): cands.setdefault(_chave(a), os.path.join(raiz_, a))
+    ligados, sem = {}, []
+    usados = {m for o in malhas() for m in o.data.materials if m}
+    for m in usados:
+        if not m.node_tree: m.use_nodes = True
+        nt = m.node_tree
+        if any(n.type == 'TEX_IMAGE' and n.image and (n.image.packed_file or n.image.has_data or os.path.exists(bpy.path.abspath(n.image.filepath)))
+               for n in nt.nodes):
+            continue
+        ach = difflib.get_close_matches(_chave(m.name), list(cands), n=1, cutoff=0.6)
+        if not ach: sem.append(m.name); continue
+        img = bpy.data.images.load(cands[ach[0]], check_existing=True)
+        bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None) or nt.nodes.new('ShaderNodeBsdfPrincipled')
+        saidas = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'] or [nt.nodes.new('ShaderNodeOutputMaterial')]
+        tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = img
+        nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+        for out in saidas: nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])   # arquivos antigos têm uma saída por motor
+        ligados[m.name] = os.path.basename(cands[ach[0]])
+    return ligados, sem
+
+def deslocamentos(frames, piv):
+    """Deslocamento horizontal (no mundo, com o pivô sem giro) do centro da malha em cada quadro, relativo à média.
+    O render subtrai esse valor: animação que anda pelo cenário (run, walk com raiz no quadril) fica no lugar.
+    Usa o centro dos vértices, não um osso: cada rig põe o deslocamento num osso diferente (raiz, quadril, COG)."""
+    piv.rotation_euler = (0, 0, 0); piv.location = (0, 0, 0); dg = bpy.context.evaluated_depsgraph_get(); cs = {}; zs = []
+    for f in frames:
+        bpy.context.scene.frame_set(f); bpy.context.view_layer.update(); soma = Vector((0, 0, 0)); n = 0
+        for o in malhas():
+            ev = o.evaluated_get(dg); me = ev.to_mesh()
+            for v in me.vertices: p = ev.matrix_world @ v.co; soma += p; n += 1; zs.append(p.z)
+            ev.to_mesh_clear()
+        cs[f] = soma / max(n, 1)
+    media = sum(cs.values(), Vector((0, 0, 0))) / len(cs)
+    out = {f: Vector((c.x - media.x, c.y - media.y, 0)) for f, c in cs.items()}
+    # só cancela deslocamento de verdade (> 5% da altura): o balanço de uma caminhada no lugar fica como está
+    if max(v.length for v in out.values()) < 0.05 * (max(zs) - min(zs)): return {f: Vector((0, 0, 0)) for f in frames}
+    return out
+
+def posicionar(piv, yaw, f, desl):
+    piv.rotation_euler = (0, 0, math.radians(yaw)); bpy.context.scene.frame_set(f)
+    piv.location = -(Matrix.Rotation(math.radians(yaw), 3, 'Z') @ desl[f])
 
 def malhas(): return [o for o in bpy.data.objects if o.type == 'MESH' and o.visible_get()]
 
@@ -42,23 +110,25 @@ def raiz():
 def acoes(nome=None):
     arms = [o for o in bpy.data.objects if o.type == 'ARMATURE']
     acts = list(bpy.data.actions)
-    if nome: acts = [a for a in acts if a.name == nome] or [a for a in acts if nome.lower() in a.name.lower()] or acts
+    if nome:
+        achadas = [a for a in acts if a.name == nome] or [a for a in acts if nome.lower() in a.name.lower()]
+        if not achadas: raise SystemExit(f"animação '{nome}' não existe; disponíveis: {', '.join(sorted(a.name for a in acts))}")
+        acts = achadas
     return arms, acts
 
-def caixa(frames, piv):
+def caixa(frames, piv, desl):
     """Caixa (no espaço da câmera, eixos x e y da tela) que cobre o personagem em todos os quadros e direções."""
     dg = bpy.context.evaluated_depsgraph_get(); cam = bpy.context.scene.camera
     inv = cam.matrix_world.inverted(); xs, ys = [], []
     for yaw in DIRS.values():
-        piv.rotation_euler = (0, 0, math.radians(yaw))
         for f in frames:
-            bpy.context.scene.frame_set(f)
+            posicionar(piv, yaw, f, desl); bpy.context.view_layer.update()
             for o in malhas():
                 ev = o.evaluated_get(dg); me = ev.to_mesh()
                 for v in me.vertices:
                     p = inv @ (ev.matrix_world @ v.co); xs.append(p.x); ys.append(p.y)
                 ev.to_mesh_clear()
-    piv.rotation_euler = (0, 0, 0)
+    piv.rotation_euler = (0, 0, 0); piv.location = (0, 0, 0)
     return min(xs), max(xs), min(ys), max(ys)
 
 def luz(nome, energia, rot, cam):
@@ -75,11 +145,22 @@ def main():
     ap.add_argument('--super', type=int, default=6, help='superamostragem: o render sai com altura*super pixels')
     ap.add_argument('--amostras', type=int, default=16); ap.add_argument('--margem', type=int, default=2)
     ap.add_argument('--ocultar', help='regex de objetos a esconder (armas e escudos extras do pack, por exemplo)')
+    ap.add_argument('--mostrar', help='regex de malhas escondidas a mostrar (roupas de packs modulares)')
+    ap.add_argument('--com-deslocamento', action='store_true', help='não cancela o deslocamento do osso raiz')
     a = ap.parse_args(argv); os.makedirs(a.saida, exist_ok=True)
 
     limpar(); importar(a.modelo); sc = bpy.context.scene
+    mostrar = re.compile(a.mostrar) if a.mostrar else None
     for o in list(bpy.data.objects):                       # malhas escondidas no arquivo (KayKit traz uma Icosphere auxiliar)
-        if o.type == 'MESH' and not o.visible_get(): bpy.data.objects.remove(o)
+        if o.type != 'MESH': continue
+        if mostrar and mostrar.search(o.name):             # peças de roupa de packs modulares: escolhidas por regex
+            o.hide_set(False); o.hide_viewport = False; o.hide_render = False
+            for c in o.users_collection: c.hide_viewport = False; c.hide_render = False
+            arm = next((x for x in bpy.data.objects if x.type == 'ARMATURE' and o.vertex_groups
+                        and {g.name for g in o.vertex_groups} & {b.name for b in x.data.bones}), None)
+            if arm and not any(m.type == 'ARMATURE' for m in o.modifiers):   # peça avulsa com pesos mas sem modificador
+                mod = o.modifiers.new('esqueleto', 'ARMATURE'); mod.object = arm
+        elif not o.visible_get(): bpy.data.objects.remove(o)
     if a.ocultar:
         rx = re.compile(a.ocultar)
         for o in list(bpy.data.objects):
@@ -89,7 +170,9 @@ def main():
     act = acts[0] if acts else None
     if act:
         for arm in arms:
-            arm.animation_data_create(); arm.animation_data.action = act
+            ad = arm.animation_data_create()
+            ad.use_nla = False                                  # trilhas NLA do arquivo (ex.: "Pose" em solo) anulariam a ação
+            ad.action = act
             if hasattr(arm.animation_data, 'action_slot') and act.slots: arm.animation_data.action_slot = act.slots[0]
         f0, f1 = round(act.frame_range[0]), round(act.frame_range[1])
         frames = [round(f0 + (f1 - f0) * i / a.quadros) for i in range(a.quadros)]   # ciclo: o último quadro não repete o 1º
@@ -101,7 +184,9 @@ def main():
     cam.location = (0, -dist * math.cos(el), dist * math.sin(el)); cam.rotation_euler = (math.pi / 2 - el, 0, 0)
     bpy.context.view_layer.update()
 
-    x0, x1, y0, y1 = caixa(frames, piv)
+    mats = consertar_materiais(os.path.dirname(os.path.abspath(a.modelo)))
+    desl = deslocamentos(frames, piv) if not a.com_deslocamento else {f: Vector((0, 0, 0)) for f in frames}
+    x0, x1, y0, y1 = caixa(frames, piv, desl)
     alt_mundo = y1 - y0                                       # altura do personagem na tela, em unidades do mundo
     px = alt_mundo / a.altura                                 # tamanho de uma célula
     W = int(math.ceil((x1 - x0) / px)) + 2 * a.margem; H = a.altura + 2 * a.margem
@@ -111,6 +196,7 @@ def main():
     cam_d.ortho_scale = max(W, H) * px
     sc.render.resolution_x, sc.render.resolution_y = W * a.super, H * a.super
     sc.render.pixel_aspect_x = sc.render.pixel_aspect_y = 1
+    sc.render.resolution_percentage = 100; sc.render.use_border = False   # .blend antigos trazem 50% ou borda ligada
 
     # três pontos, presos à câmera (a luz não gira com o personagem: o lado iluminado é sempre o mesmo na tela)
     luz('chave', 3.0, (-35, -35, 0), cam); luz('preench', 0.8, (-10, 40, 0), cam); luz('recorte', 2.0, (160, 0, 0), cam)
@@ -130,14 +216,14 @@ def main():
     sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ.get('PIXELY_THREADS', '16'))
 
     meta = {'modelo': os.path.abspath(a.modelo), 'anim': act.name if act else '', 'frames': frames, 'altura': a.altura,
-            'W': W, 'H': H, 'super': a.super, 'elevacao': a.elevacao, 'arquivos': []}
+            'W': W, 'H': H, 'super': a.super, 'elevacao': a.elevacao, 'texturas_ligadas': mats[0], 'materiais_sem_textura': mats[1],
+            'deslocamento_cancelado': not a.com_deslocamento, 'arquivos': []}
     for nome, yaw in DIRS.items():
-        piv.rotation_euler = (0, 0, math.radians(yaw))
         for q, f in enumerate(frames):
-            sc.frame_set(f); arq = os.path.join(a.saida, f'{nome}_{q:02d}.exr'); sc.render.filepath = arq
+            posicionar(piv, yaw, f, desl); arq = os.path.join(a.saida, f'{nome}_{q:02d}.exr'); sc.render.filepath = arq
             bpy.ops.render.render(write_still=True); meta['arquivos'].append({'dir': nome, 'quadro': q, 'frame': f, 'exr': arq})
     json.dump(meta, open(os.path.join(a.saida, 'render.json'), 'w'), indent=1, ensure_ascii=False)
-    print(json.dumps({k: meta[k] for k in ('anim', 'W', 'H', 'frames')}))
+    print(json.dumps({k: meta[k] for k in ('anim', 'W', 'H', 'frames', 'texturas_ligadas', 'materiais_sem_textura')}, ensure_ascii=False))
 
 if __name__ == '__main__':
     main()
