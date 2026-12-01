@@ -1,23 +1,30 @@
 {
-  "itens": 126560,
-  "grupos": 11822,
+  "itens": 127455,
+  "grupos": 11185,
   "splits": {
-    "treino": 114998,
-    "teste": 6168,
-    "validacao": 5394
+    "treino": 115792,
+    "validacao": 5575,
+    "teste": 6088
   },
   "detalhe": {
-    "medio": 72113,
-    "alto": 54138,
-    "baixo": 309
+    "medio": 72753,
+    "alto": 54702
   },
-  "sintetico": 1668,
-  "fracao_sintetica": 0.0132,
-  "bloco_A_frames_alto": 5721,
-  "bloco_A_personagens": 720,
-  "bloco_B": 93036,
-  "bloco_C": 3618,
-  "bloco_D": 5819,
+  "sintetico": 0,
+  "fracao_sintetica": 0.0,
+  "bloco_A_frames_h48": 8567,
+  "bloco_A_chaves": 1962,
+  "bloco_A_personagens_2plus_dirs": 689,
+  "bloco_B": 100066,
+  "bloco_C": 3514,
+  "bloco_D": 23766,
+  "vista": {
+    "(vazia)": 117688,
+    "costas": 2081,
+    "lado": 4283,
+    "frente": 2712,
+    "tres_quartos": 691
+  },
   "por_fonte_top": [
     [
       "wesnoth_addons",
@@ -41,7 +48,7 @@
     ],
     [
       "contentdb",
-      6052
+      6046
     ],
     [
       "cdda_v3",
@@ -52,12 +59,12 @@
       1844
     ],
     [
-      "v6_w08",
-      1668
-    ],
-    [
       "mana_evol",
       1318
+    ],
+    [
+      "v6_raw_extra",
+      1076
     ],
     [
       "mana_tmw2",
@@ -72,8 +79,12 @@
       733
     ],
     [
+      "v6_liberated_pixel_cup",
+      616
+    ],
+    [
       "v6_mana_evol",
-      584
+      557
     ],
     [
       "crawl",
@@ -84,20 +95,28 @@
       535
     ],
     [
-      "v6_mana_tmw2",
-      312
+      "v6_mana-tmw2",
+      361
     ],
     [
       "cdda_extra",
       294
     ],
     [
-      "v6_mana_tmwa",
-      291
+      "v6_mana_tmw2",
+      273
     ],
     [
       "cdda",
       270
+    ],
+    [
+      "v6_mana-evol",
+      260
+    ],
+    [
+      "v6_mana_tmwa",
+      215
     ],
     [
       "tuxemon_v3",
@@ -108,50 +127,41 @@
       163
     ],
     [
-      "v6_oceans-heart-free-assets",
-      136
+      "v6_mana-tmw-art",
+      141
     ],
     [
       "commons",
       135
     ],
     [
-      "v6_tuxemon",
-      121
+      "v6_wesnoth_core",
+      128
     ],
     [
       "pixel_dungeon",
       116
     ],
     [
-      "v6_stendhal",
-      110
-    ],
-    [
-      "v6_solarus-free-resource-pack",
-      105
-    ],
-    [
-      "mana_sourceoftales",
-      99
-    ],
-    [
-      "v6_trillium-gitlab",
-      86
+      "v6_oceans-heart-free-assets",
+      115
     ]
   ],
   "stats_build": {
-    "ok": 126560,
-    "from_v5": 122984,
-    "detalhe_medio": 72113,
-    "detalhe_alto": 54138,
-    "sintetico": 1668,
-    "dup_dhash": 1294,
-    "dup_exata": 9003,
-    "detalhe_baixo": 309,
-    "rej_vazio": 132,
-    "rej_grande": 135,
-    "rej_pixel": 1447,
-    "skip_baixo": 5425
+    "ok": 127455,
+    "from_v5": 122978,
+    "detalhe_medio": 72756,
+    "detalhe_alto": 54705,
+    "dup_exata": 9631,
+    "rej_pixel": 2503,
+    "rej_baixo": 3110810,
+    "rej_minimo": 1748,
+    "dup_dhash": 1957,
+    "rej_folha": 945,
+    "rej_vazio": 151,
+    "rej_wes_nodir": 1842,
+    "rej_lic": 6078,
+    "rej_eliza_noslice": 1263,
+    "rej_grande": 1317
   }
 }

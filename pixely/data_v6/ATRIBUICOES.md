@@ -13,7 +13,7 @@ seguem a GPL (Wesnoth: GPL v2 ou posterior, ou CC BY-SA 4.0 quando o arquivo/rep
 | cdda_extra | 294 | CC-BY-SA-3.0 | https://github.com/I-am-Erk/CDDA-Tilesets |
 | cdda_v3 | 2276 | CC-BY-SA-3.0; CC-BY-SA-4.0 | https://github.com/I-am-Erk/CDDA-Tilesets |
 | commons | 135 | CC-BY-3.0; CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; GPL-2.0 | 23 repositórios |
-| contentdb | 6052 | AGPL-2.0-only; AGPL-3.0-only; AGPL-3.0-or-later; Apache-2.0; CC-BY-3.0; CC-BY-4.0; CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; EUPL-1.2; GPL-2.0-only; GPL-2.0-or-later; GPL-3.0-only; GPL-3.0-or-later; LGPL-2 | 483 repositórios |
+| contentdb | 6046 | AGPL-2.0-only; AGPL-3.0-only; AGPL-3.0-or-later; Apache-2.0; CC-BY-3.0; CC-BY-4.0; CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; EUPL-1.2; GPL-2.0-only; GPL-2.0-or-later; GPL-3.0-only; GPL-3.0-or-later; LGPL-2 | 481 repositórios |
 | crawl | 553 | CC0-1.0 | https://github.com/crawl/tiles |
 | crawl_main | 733 | CC0-1.0 | https://github.com/crawl/crawl |
 | crossfire | 19 | CC-BY-3.0 | https://github.com/crossfire-projects/crossfire-arch |
@@ -34,22 +34,32 @@ seguem a GPL (Wesnoth: GPL v2 ou posterior, ou CC BY-SA 4.0 quando o arquivo/rep
 | superpowers | 163 | CC0-1.0 | https://github.com/sparklinlabs/superpowers-asset-packs |
 | tuxemon | 33 | CC BY 4.0; CC BY-SA 4.0 | https://github.com/Tuxemon/Tuxemon |
 | tuxemon_v3 | 177 | CC-BY-SA-4.0; CC0-1.0 | https://github.com/Tuxemon/Tuxemon |
-| v6_Fairyolica-World | 83 | CC-BY-SA-3.0 | https://github.com/Zefk/Fairyolica-World |
-| v6_browserquest | 14 | CC-BY-SA-3.0 | https://github.com/mozilla/BrowserQuest |
-| v6_commons | 20 | CC0-1.0; GPL-2.0 | 20 repositórios |
-| v6_diarandor-art | 29 | CC-BY-SA-4.0 | https://github.com/solarus-games/diarandor-art |
-| v6_mana_evol | 584 | CC-BY-SA-3.0; CC-BY-SA-4.0; GPL-2.0; GPL-3.0 | https://gitlab.com/evol/clientdata |
+| v6_Fairyolica-World | 70 | CC-BY-SA-3.0 | https://github.com/Zefk/Fairyolica-World |
+| v6_browserquest | 4 | CC-BY-SA-3.0 | https://github.com/mozilla/BrowserQuest |
+| v6_commons | 13 | GPL-2.0 | 13 repositórios |
+| v6_diarandor-art | 57 | CC-BY-SA-4.0 | https://github.com/solarus-games/diarandor-art |
+| v6_eliza_lpc | 23 | OGA-BY-3.0 | https://github.com/ElizaWy/LPC |
+| v6_liberated_pixel_cup | 616 | CC-BY-SA-3.0; GPL-3.0 | https://github.com/OpenGameArt/LiberatedPixelCup |
+| v6_mana-evol | 260 | CC-BY-SA-3.0; CC-BY-SA-4.0; GPL-2.0 | https://gitlab.com/evol/clientdata |
+| v6_mana-fwo | 27 | CC-BY-SA-3.0; GPL-2.0; GPL-3.0 | https://gitlab.com/fantasy-world-online/clientdata |
+| v6_mana-sourceoftales | 71 | CC-BY-SA-3.0 | https://gitlab.com/tales/sourceoftales |
+| v6_mana-tmw-art | 141 | GPL-2.0 | https://gitlab.com/themanaworld/legacy/tmw-art |
+| v6_mana-tmw-evolved | 99 | GPL-3.0 | https://gitlab.com/themanaworld/evolved/clientdata |
+| v6_mana-tmw2 | 361 | CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; GPL-2.0; GPL-3.0 | https://gitlab.com/TMW2/clientdata |
+| v6_mana-tmw2-art | 104 | CC-BY-SA-3.0; GPL-2.0; GPL-3.0 | https://gitlab.com/TMW2/Art |
+| v6_mana-tmwa-legacy | 40 | GPL-2.0 | https://gitlab.com/themanaworld/legacy/tmwa-client-data |
+| v6_mana_evol | 557 | CC-BY-SA-3.0; CC-BY-SA-4.0; GPL-2.0; GPL-3.0 | https://gitlab.com/evol/clientdata |
 | v6_mana_sourceoftales | 4 | CC-BY-SA-3.0; GPL-3.0 | https://gitlab.com/tales/sourceoftales |
-| v6_mana_tmw2 | 312 | CC-BY-SA-3.0; GPL-2.0; MIT | https://gitlab.com/TMW2/clientdata |
-| v6_mana_tmwa | 291 | CC-BY-SA-3.0; GPL-2.0; MIT | https://github.com/themanaworld/tmwa-client-data |
-| v6_oceans-heart-free-assets | 136 | CC-BY-SA-4.0 | https://github.com/solarus-games/oceans-heart-free-assets |
-| v6_solarus-free-resource-pack | 105 | CC-BY-SA-4.0 | https://gitlab.com/solarus-games/resource-packs/solarus-free-resource-pack |
-| v6_solarus-nrfh | 12 | CC-BY-SA-3.0 | https://github.com/Renkineko/solarus-nrfh |
-| v6_solarus-sample-quest | 1 | CC-BY-SA-4.0 | https://gitlab.com/solarus-games/solarus-sample-quest |
-| v6_stendhal | 110 | CC-BY-3.0; CC-BY-4.0; CC-BY-SA-3.0; CC0-1.0; OGA-BY-3.0 | https://github.com/arianne/stendhal |
-| v6_trillium-gitlab | 86 | CC-BY-SA-4.0 | https://gitlab.com/maxmraz/trillium |
-| v6_tuxemon | 121 | GPL-3.0 | https://github.com/Tuxemon/Tuxemon |
-| v6_w08 | 1668 | CC0-1.0 | 7 repositórios |
+| v6_mana_tmw2 | 273 | CC-BY-SA-3.0; GPL-2.0; MIT | https://gitlab.com/TMW2/clientdata |
+| v6_mana_tmwa | 215 | CC-BY-SA-3.0; GPL-2.0; MIT | https://github.com/themanaworld/tmwa-client-data |
+| v6_oceans-heart-free-assets | 115 | CC-BY-SA-4.0 | https://github.com/solarus-games/oceans-heart-free-assets |
+| v6_raw_extra | 1076 | GPL-2.0-or-later | https://github.com/Elvish_Pillager/wesnoth-Marinaccio_Dragons, https://github.com/wesnoth/wesnoth |
+| v6_solarus-nrfh | 10 | CC-BY-SA-3.0 | https://github.com/Renkineko/solarus-nrfh |
+| v6_solarus-quest-editor | 35 | CC-BY-SA-3.0 | https://gitlab.com/solarus-games/solarus-quest-editor |
+| v6_stendhal | 48 | CC-BY-3.0; CC-BY-4.0; CC-BY-SA-3.0; OGA-BY-3.0 | https://github.com/arianne/stendhal |
+| v6_tuxemon | 106 | GPL-3.0 | https://github.com/Tuxemon/Tuxemon |
+| v6_universal_lpc | 24 | CC-BY-SA-3.0; CC0-1.0; GPL-3.0 | https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator |
+| v6_wesnoth_core | 128 | CC-BY-SA-4.0; GPL-2.0-or-later | https://github.com/wesnoth/wesnoth |
 | wesnoth | 6284 | CC-BY-SA-4.0; GPL-2.0-or-later | https://github.com/wesnoth/wesnoth |
 | wesnoth_addons | 66993 | CC-BY-SA-4.0; GPL-2.0-or-later; GPL-3.0 | 511 repositórios |
 | wesnoth_v3 | 58 | CC-BY-SA-4.0; GPL-2.0-or-later | https://github.com/wesnoth/wesnoth |
@@ -3259,6 +3269,46 @@ Tuxemon @ 4e63c45b: recortes de mapas Tiled renderizados e tiles, só de tileset
 
 
 
+## v6_eliza_lpc
+
+
+
+## v6_liberated_pixel_cup
+
+
+
+## v6_mana-evol
+
+
+
+## v6_mana-fwo
+
+
+
+## v6_mana-sourceoftales
+
+
+
+## v6_mana-tmw-art
+
+
+
+## v6_mana-tmw-evolved
+
+
+
+## v6_mana-tmw2
+
+
+
+## v6_mana-tmw2-art
+
+
+
+## v6_mana-tmwa-legacy
+
+
+
 ## v6_mana_evol
 
 
@@ -3279,7 +3329,7 @@ Tuxemon @ 4e63c45b: recortes de mapas Tiled renderizados e tiles, só de tileset
 
 
 
-## v6_solarus-free-resource-pack
+## v6_raw_extra
 
 
 
@@ -3287,7 +3337,7 @@ Tuxemon @ 4e63c45b: recortes de mapas Tiled renderizados e tiles, só de tileset
 
 
 
-## v6_solarus-sample-quest
+## v6_solarus-quest-editor
 
 
 
@@ -3295,15 +3345,15 @@ Tuxemon @ 4e63c45b: recortes de mapas Tiled renderizados e tiles, só de tileset
 
 
 
-## v6_trillium-gitlab
-
-
-
 ## v6_tuxemon
 
 
 
-## v6_w08
+## v6_universal_lpc
+
+
+
+## v6_wesnoth_core
 
 
 
