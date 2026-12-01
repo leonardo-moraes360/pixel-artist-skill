@@ -111,8 +111,10 @@ def entradas(com_golem):
                     'oga_mutant': 'laleksic (modelo), Nmn (design, CC0)',
                     'oga_golem': 'Dm3d (revisão), umask007 (rig e UV), hendori-sama (modelo original, BlendSwap 9415, CC-BY)'}
     man = {i['pasta']: i for i in json.load(open(os.path.join(RAIZ, 'oga', 'manifesto.json')))}
+    # Rock Golem: a pasta atual tem só o .blend e a página do BlendSwap; licença e URL vêm da página do OGA lida antes
+    fixos = {'Rock Golem': {'licenca': 'CC-BY-3.0', 'url': 'https://opengameart.org/content/rock-golem'}}
     for id_, modelo, pasta, anims, opts, modo in oga:
-        i = man[pasta]
+        i = man[pasta] if man.get(pasta, {}).get('status') == 'aceito' else fixos[pasta]
         add(id_, modelo, i['licenca'], autoria_fixa.get(id_, (i.get('autoria') or '').replace(';', ',')), i['url'], anims, opts, modo=modo)
     # 3D Horror Game Monster: cada animação vem num FBX com o modelo
     i = man['3D Horror Game Monster']; H = 'oga/3D Horror Game Monster/_extraido/Poses/Poses'

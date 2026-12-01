@@ -3264,6 +3264,58 @@
   "categoria": "npc_monstro"
  },
  {
+  "grupo": "oga_golem",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Rock Golem/RockGolem.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Dm3d (revisão), umask007 (rig e UV), hendori-sama (modelo original, BlendSwap 9415, CC-BY)",
+  "url": "https://opengameart.org/content/rock-golem",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "oga_golem",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/Rock Golem/RockGolem.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Dm3d (revisão), umask007 (rig e UV), hendori-sama (modelo original, BlendSwap 9415, CC-BY)",
+  "url": "https://opengameart.org/content/rock-golem",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "oga_golem",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/Rock Golem/RockGolem.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Dm3d (revisão), umask007 (rig e UV), hendori-sama (modelo original, BlendSwap 9415, CC-BY)",
+  "url": "https://opengameart.org/content/rock-golem",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "oga_golem",
+  "variante": "",
+  "anim": "Attack1",
+  "modelo": "oga/Rock Golem/RockGolem.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Dm3d (revisão), umask007 (rig e UV), hendori-sama (modelo original, BlendSwap 9415, CC-BY)",
+  "url": "https://opengameart.org/content/rock-golem",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
   "grupo": "oga_horror",
   "variante": "",
   "anim": "Armature|Walk|BaseLayer",
