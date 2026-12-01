@@ -3,7 +3,7 @@
 Modelo pequeno de visão computacional para pixel art, treinado localmente (CPU ou GPU), que apoia a skill `pixel-artist`.
 
 - **Crítico de defeitos** (autossupervisionado): classifica o sprite em `limpo`, `flat`, `pillow`, `bandas`, `chuvisco`,
-  `contorno_preto` ou `reamostrado`. Os exemplos com defeito são gerados corrompendo sprites reais (`pixely/corrupt.py`).
+  `contorno_preto` ou `reamostrado`. Os exemplos com defeito são gerados corrompendo sprites reais (`pixely/critico/corrupt.py`).
   Na v0.2 o crítico vê o sprite inteiro em escala nativa (canvas 64×64); na v0.1, um recorte 32×32. Na v0.3 ele também
   treina com recortes **opacos** em escala nativa (tiles, cenas, fundos) e serve de guarda de higiene em imagem opaca;
   `reamostrado` cobre bilinear, desfoque, JPEG e redução bicúbica. Na **v0.4** o crítico é **multirrótulo** (vários
@@ -17,43 +17,52 @@ Modelo pequeno de visão computacional para pixel art, treinado localmente (CPU 
 Resolução (baixa ≤32, média ≤64, alta >64 px) é regra determinística pela altura, não tarefa de aprendizado.
 Resultados e limitações: [MODEL_CARD.md](MODEL_CARD.md).
 
+## Baixar datasets e pesos
+
+As imagens e os checkpoints ficam nas Releases (sha256 em `datasets/MANIFESTO.json`):
+
+```bash
+python -m pixely.dataset.baixar v5            # extrai em ../datasets/v5/ (images/ + metadados)
+python -m pixely.dataset.baixar --pesos       # checkpoints v0.1 a v0.5 em runs/
+```
+
 ## Datasets
 
 | pasta | sprites | conteúdo |
 | --- | --- | --- |
 | `data/` | 3.045 | v1: Crawl, Superpowers, LPC (8 categorias). Base do v0.1. |
-| `data_v2/` | 15.838 | v2: v1 + Battle for Wesnoth (core, campanhas e 22 add-ons), Cataclysm DDA, Crawl atual, Tuxemon, LPC antropomórficos. Ver [data_v2/DATASHEET.md](data_v2/DATASHEET.md) e [data_v2/ATRIBUICOES.md](data_v2/ATRIBUICOES.md). |
-| `data_v4/` | 248.542 | v4: pool do v3 sem limites de mistura + 475 add-ons do servidor oficial do Wesnoth (+58.209) + ContentDB do Luanti (+49.118, licenças livres por pacote). A regra animal + antropomórfico ≥ 25% vai para o sampler do treino. O git guarda `metadata.csv.gz`. Ver [data_v4/DATASHEET.md](data_v4/DATASHEET.md), [data_v4/FONTES_V4.md](data_v4/FONTES_V4.md) e [data_v4/ATRIBUICOES.md](data_v4/ATRIBUICOES.md). |
-| `data_v5/` | 265.421 | v5: pool do v4 + personagens de várias raças com animação (Stendhal, The Mana World, Evol, Moubootaur Legends, Source of Tales, BrowserQuest, Remixed Dungeon, Crossfire, Children of Solarus, Wikimedia Commons: +13.456 quadros com `anim`/`dir`/`quadro` em `extra`) e +3.212 cenas de mapas renderizados, com licença por arquivo e commits anteriores a 2023. Grupos do v4 mantêm o split. Ver [data_v5/DATASHEET.md](data_v5/DATASHEET.md), [data_v5/FONTES_V5.md](data_v5/FONTES_V5.md) e [data_v5/ATRIBUICOES.md](data_v5/ATRIBUICOES.md). |
-| `data_v3/` | 89.813 | v3: v2 inteiro (mesmo split) + o que os CAPS do v2 cortavam + CDDA (terreno, móveis, itens), Crawl (dngn/item/gui), Tuxemon (tiles e recortes de mapas renderizados), Pixel Dungeon/Shattered, Mindustry, OpenGFX, Freeciv, LPC (mais animações), 21 add-ons do Wesnoth e 80 pacotes do OpenGameArt. 21.406 opacos. Ver [data_v3/DATASHEET.md](data_v3/DATASHEET.md), [data_v3/FONTES_V3.md](data_v3/FONTES_V3.md) e [data_v3/ATRIBUICOES.md](data_v3/ATRIBUICOES.md). |
+| `datasets/v2/` | 15.838 | v2: v1 + Battle for Wesnoth (core, campanhas e 22 add-ons), Cataclysm DDA, Crawl atual, Tuxemon, LPC antropomórficos. Ver [v2/DATASHEET.md](../datasets/v2/DATASHEET.md) e [v2/ATRIBUICOES.md](../datasets/v2/ATRIBUICOES.md). |
+| `datasets/v4/` | 248.542 | v4: pool do v3 sem limites de mistura + 475 add-ons do servidor oficial do Wesnoth (+58.209) + ContentDB do Luanti (+49.118, licenças livres por pacote). A regra animal + antropomórfico ≥ 25% vai para o sampler do treino. O git guarda `metadata.csv.gz`. Ver [v4/DATASHEET.md](../datasets/v4/DATASHEET.md), [v4/FONTES_V4.md](../datasets/v4/FONTES_V4.md) e [v4/ATRIBUICOES.md](../datasets/v4/ATRIBUICOES.md). |
+| `datasets/v5/` | 265.421 | v5: pool do v4 + personagens de várias raças com animação (Stendhal, The Mana World, Evol, Moubootaur Legends, Source of Tales, BrowserQuest, Remixed Dungeon, Crossfire, Children of Solarus, Wikimedia Commons: +13.456 quadros com `anim`/`dir`/`quadro` em `extra`) e +3.212 cenas de mapas renderizados, com licença por arquivo e commits anteriores a 2023. Grupos do v4 mantêm o split. Ver [v5/DATASHEET.md](../datasets/v5/DATASHEET.md), [v5/FONTES_V5.md](../datasets/v5/FONTES_V5.md) e [v5/ATRIBUICOES.md](../datasets/v5/ATRIBUICOES.md). |
+| `datasets/v3/` | 89.813 | v3: v2 inteiro (mesmo split) + o que os CAPS do v2 cortavam + CDDA (terreno, móveis, itens), Crawl (dngn/item/gui), Tuxemon (tiles e recortes de mapas renderizados), Pixel Dungeon/Shattered, Mindustry, OpenGFX, Freeciv, LPC (mais animações), 21 add-ons do Wesnoth e 80 pacotes do OpenGameArt. 21.406 opacos. Ver [v3/DATASHEET.md](../datasets/v3/DATASHEET.md), [v3/FONTES_V3.md](../datasets/v3/FONTES_V3.md) e [v3/ATRIBUICOES.md](../datasets/v3/ATRIBUICOES.md). |
 
 Split **por grupo** (folha, unidade ou personagem; quadros do mesmo personagem nunca ficam em splits diferentes) ~70/15/15.
 No v2, os grupos do v1 mantêm o split do v1. Para reconstruir a partir das fontes (commits fixados):
 
 ```bash
-./fetch_sources.sh raw                 # Crawl, Superpowers, LPC, Wesnoth, CDDA UltiCa, Tuxemon (sparse)
-./fetch_sources_extra.sh raw_extra     # add-ons do Wesnoth, Crawl principal, outros tilesets do CDDA
-python3 -I build_dataset.py raw data_v2 --v1-splits data/metadata.csv --extra raw_extra
-python3 -I contato.py data_v2          # folhas de contato por categoria (revisão visual dos rótulos)
-python3 -I atribuicoes.py data_v2      # regenera ATRIBUICOES.md a partir do metadata.csv
-# v3 (pool de 141 mil itens -> seleção com animal + antropomórfico >= 25%; detalhes em data_v3/DATASHEET.md)
-./fetch_sources_v3.sh raw_v3 && python3 -I oga_fetch.py oga_lista_v3.txt raw_v3/oga
-python3 -I build_v3.py coleta raw raw_extra raw_v3 raw_v3/pool --v2 data_v2
-python3 -I build_v3.py seleciona raw_v3/pool data_v3 --v2 data_v2
-python3 -I atribuicoes.py data_v3 && python3 -I contato.py data_v3 --n 192
+scripts/fetch_sources.sh raw                 # Crawl, Superpowers, LPC, Wesnoth, CDDA UltiCa, Tuxemon (sparse)
+scripts/fetch_sources_extra.sh raw_extra     # add-ons do Wesnoth, Crawl principal, outros tilesets do CDDA
+python -m pixely.dataset.build_dataset raw ../datasets/v2 --v1-splits ../datasets/v1/metadata.csv --extra raw_extra
+python -m pixely.dataset.contato ../datasets/v2          # folhas de contato por categoria (revisão visual dos rótulos)
+python -m pixely.dataset.atribuicoes ../datasets/v2      # regenera ATRIBUICOES.md a partir do metadata.csv
+# v3 (pool de 141 mil itens -> seleção com animal + antropomórfico >= 25%; detalhes em ../datasets/v3/DATASHEET.md)
+scripts/fetch_sources_v3.sh raw_v3 && python -m pixely.dataset.oga_fetch pixely/dataset/oga_lista_v3.txt raw_v3/oga
+python -m pixely.dataset.build_v3 coleta raw raw_extra raw_v3 raw_v3/pool --v2 ../datasets/v2
+python -m pixely.dataset.build_v3 seleciona raw_v3/pool ../datasets/v3 --v2 ../datasets/v2
+python -m pixely.dataset.atribuicoes ../datasets/v3 && python -m pixely.dataset.contato ../datasets/v3 --n 192
 # v4 (crawlers com licença por pacote; o pool parte de uma cópia de raw_v3/pool; seleção sem limites de mistura)
-python3 -I contentdb_fetch.py lista raw_v4/contentdb && python3 -I contentdb_fetch.py baixa raw_v4/contentdb
-python3 -I wesnoth_addons_fetch.py raw_v4/wes_addons
+python -m pixely.dataset.contentdb_fetch lista raw_v4/contentdb && python -m pixely.dataset.contentdb_fetch baixa raw_v4/contentdb
+python -m pixely.dataset.wesnoth_addons_fetch raw_v4/wes_addons
 cp -a raw_v3/pool raw_v4/pool
-python3 -I build_v3.py coleta raw raw_extra raw_v3 raw_v4/pool --v2 data_v2 --raw-v4 raw_v4 --anexar --so wesnoth_addons_v4
-python3 -I build_v3.py coleta raw raw_extra raw_v3 raw_v4/pool --v2 data_v2 --raw-v4 raw_v4 --anexar --so contentdb
-python3 -I build_v3.py seleciona raw_v4/pool data_v4 --v2 data_v2 --tudo && python3 -I atribuicoes.py data_v4
+python -m pixely.dataset.build_v3 coleta raw raw_extra raw_v3 raw_v4/pool --v2 ../datasets/v2 --raw-v4 raw_v4 --anexar --so wesnoth_addons_v4
+python -m pixely.dataset.build_v3 coleta raw raw_extra raw_v3 raw_v4/pool --v2 ../datasets/v2 --raw-v4 raw_v4 --anexar --so contentdb
+python -m pixely.dataset.build_v3 seleciona raw_v4/pool ../datasets/v4 --v2 ../datasets/v2 --tudo && python -m pixely.dataset.atribuicoes ../datasets/v4
 # v5 (repositórios em commit fixo anterior a 2023; licença por arquivo; o pool parte de uma cópia de raw_v4/pool)
-./fetch_sources_v5.sh raw_v5
+scripts/fetch_sources_v5.sh raw_v5
 mkdir -p raw_v5/pool && cp -al raw_v4/pool/images raw_v5/pool/images && cp raw_v4/pool/pool.csv raw_v4/pool/coleta_stats.json raw_v5/pool/
-python3 -I build_v3.py coleta raw raw_extra raw_v3 raw_v5/pool --v2 data_v2 --raw-v5 raw_v5 --anexar \
+python -m pixely.dataset.build_v3 coleta raw raw_extra raw_v3 raw_v5/pool --v2 ../datasets/v2 --raw-v5 raw_v5 --anexar \
   --so stendhal,stendhal_mapas,mana,mana_mapas,browserquest,browserquest_mapa,remixed,remixed_mapas,crossfire,solarus,solarus_mapas
-python3 -I build_v3.py seleciona raw_v5/pool data_v5 --v2 data_v2 --tudo --split-de data_v4 && python3 -I atribuicoes.py data_v5
+python -m pixely.dataset.build_v3 seleciona raw_v5/pool ../datasets/v5 --v2 ../datasets/v2 --tudo --split-de ../datasets/v4 && python -m pixely.dataset.atribuicoes ../datasets/v5
 ```
 
 No v3 o split segue por grupo; os grupos do v2 mantêm o split do v2, e o v2 inteiro está contido no v3 (coluna `id_v2`).
@@ -64,7 +73,7 @@ Colunas novas do `metadata.csv`: `tipo` (sprite/tile/cena), `opaco`, `pixel_estr
 ```bash
 python3 -m venv .venv && source .venv/bin/activate      # Python 3.12 testado
 pip install torch --index-url https://download.pytorch.org/whl/cu128   # GPU Blackwell (sm_120) precisa de CUDA >= 12.8
-pip install -r requirements.txt
+pip install -e ".[treino,dev]"                # de treino/: pacote pixely + torch, onnx, ruff, pytest
 ```
 
 ## Treinar
@@ -72,27 +81,27 @@ pip install -r requirements.txt
 ```bash
 export PIXELY_WORKERS=28     # gera os lotes (corrupções na CPU) em paralelo
 # configuração do v0.2
-python3 -I pixely/train.py --out runs/v02 --data data_v2 --width 64 --depth 4 --critic-input whole --critic-canvas 64 \
+python -m pixely.critico.train --out runs/v02 --data ../datasets/v2 --width 64 --depth 4 --critic-input whole --critic-canvas 64 \
   --epochs 60 --per-epoch 16384 --batch 128 --patience 10
-python3 -I pixely/report.py runs_v2/final        # curvas, capacidade, curva de aprendizado, confusão, diagnóstico
-python3 -I pixely/eval_test.py runs/v02          # teste: uma vez, depois de escolher pela validação
+python -m pixely.critico.report runs/v02        # curvas, capacidade, curva de aprendizado, confusão, diagnóstico
+python -m pixely.critico.eval_test runs/v02          # teste: uma vez, depois de escolher pela validação
 # configuração do v0.3 (crítico compatível com opaco; dataset v3)
-python3 -I pixely/train.py --out runs/v03 --data data_v3 --width 64 --depth 4 --critic-input whole --critic-canvas 64 \
+python -m pixely.critico.train --out runs/v03 --data ../datasets/v3 --width 64 --depth 4 --critic-input whole --critic-canvas 64 \
   --epochs 90 --per-epoch 32768 --batch 128 --patience 12 --opaque-frac 0.4 --val-reps 2
-python3 -I pixely/eval_test.py runs/v03
+python -m pixely.critico.eval_test runs/v03
 # configuração do v0.4 (multirrótulo condicionado ao realismo, regras da skill, sampler com A+A >= 25%; dataset v4)
-python3 -I pixely/train.py --out runs/v04 --data data_v4 --width 96 --depth 4 --critic-input whole --critic-canvas 64 \
+python -m pixely.critico.train --out runs/v04 --data ../datasets/v4 --width 96 --depth 4 --critic-input whole --critic-canvas 64 \
   --opaque-frac 0.4 --epochs 90 --patience 12 --per-epoch 65536 --batch 128 --val-reps 2 \
   --defeitos v4 --multi --aa-min 0.25 --fonte-pow 0.5
-python3 -I pixely/eval_test.py runs/v04
+python -m pixely.critico.eval_test runs/v04
 # configuração do v0.5 (= v0.4 + mapa de defeito por pixel; grade recalibrada) e o embedding de estilo
-python3 -I pixely/train.py --out runs/v05 --data data_v4 --width 96 --depth 4 --critic-input whole --critic-canvas 64 \
+python -m pixely.critico.train --out runs/v05 --data ../datasets/v4 --width 96 --depth 4 --critic-input whole --critic-canvas 64 \
   --opaque-frac 0.4 --epochs 90 --patience 12 --per-epoch 65536 --batch 128 --val-reps 2 \
   --defeitos v4 --multi --mapa --aa-min 0.25 --fonte-pow 0.5
-python3 -I pixely/ssl.py --data data_v4 --out runs/ssl_v05 --width 64 --depth 4 --epochs 30 --per-epoch 65536 --batch 256
+python -m pixely.critico.ssl --data ../datasets/v4 --out runs/v05 --width 64 --depth 4 --epochs 30 --per-epoch 65536 --batch 256
 (cd .. && pixely/.venv/bin/python -I pixely/avaliar_sinteticos.py --run treino/runs/v04 --n 1000 --saida treino/runs/v04/sinteticos.json)  # gerado por IA x feito à mão
-python3 -I pixely/eval_test.py runs/v02 --data data_v3 --saida runs/v03/v02_no_teste_v3.json   # v0.2 no teste do v3
-python3 -I pixely/avaliar_higiene.py --runs runs/v02 runs/v03 --data data_v3 --saida runs/v03/higiene.json  # cenas e raposa
+python -m pixely.critico.eval_test runs/v02 --data ../datasets/v3 --saida runs/v03/v02_no_teste_v3.json   # v0.2 no teste do v3
+python ../experiments/avaliacao/pixely_estudos/avaliar_higiene.py --runs runs/v02 runs/v03 --data ../datasets/v3 --saida runs/v03/higiene.json  # cenas e raposa
 ```
 
 Opções principais de `train.py`: `--data`, `--width`, `--depth 3|4`, `--critic-input patch|whole`, `--critic-canvas`,
@@ -110,20 +119,17 @@ o run só para quando as duas esgotam a paciência.
 Na GPU o treino usa bf16. Um run do v0.2 leva ~3–5 min numa RTX 5090 (o v0.1 levava ~18 min na CPU com 8× menos amostras);
 o do v0.3, ~27 min (dataset 6× maior, 90 épocas × 32.768 amostras, ~1 GB de VRAM com lote 128).
 
-## Usar (inferência)
+## Usar os modelos
+
+A inferência (crítico, revisor e gerador) roda no binário `pixely`, em Go, com os modelos embutidos: veja o
+[README do repositório](../README.md#instalar). Para levar um modelo treinado aqui para o binário:
 
 ```bash
-python3 -I pixely/predict.py sprite.png --realismo realista         # v0.5 (runs/v05; cai para v04/v03/v02 se não houver)
-python3 -I pixely/predict.py sprite.png --run runs/v03              # v0.3
-python3 -I pixely/predict.py cena.png --run runs/v03                # imagem opaca grande: janelas 64x64 em escala nativa
-python3 -I pixely/predict.py sprite.png --run runs/v02
-python3 -I pixely/predict.py sprite.png --weights runs/w32/best.pt  # v0.1
+python -m pixely.exportar --run runs/v05 --gerador runs_gerador/g02 --saida runs_gerador/pacote
 ```
 
-Saída: probabilidade média de cada defeito (`defeitos`; `defeitos_max` = máximo entre janelas), defeito mais provável,
-top-3 de categoria e distribuição de modo. Em cena opaca, use o v0.3 como detector de regressão (comparar com versão
-limpa ou com o lote): P(limpo) absoluto em cena limpa ainda é baixo (~0,17) e o falso positivo típico é `chuvisco`.
-`hiper_realista` não é confiável (ver `MODEL_CARD.md`).
+O pacote (crítico fp16, categoria fp16, gerador int8, `meta.json`, licenças e atribuições) é publicado numa Release e
+fixado em `internal/models/MANIFESTO`: [docs/desenvolvimento/release.md](../docs/desenvolvimento/release.md).
 
 ## Saídas de um treino
 
@@ -134,25 +140,8 @@ escolheram a configuração. `runs/v03/`: `RELATORIO.md` (v0.2 × v0.3), `higien
 `pixely_votos_v03.json` e `varredura/varredura_v03.json`. `runs/v04/`: pesos, `result.json` (validação e teste),
 `history.json`, `train.log`, `sinteticos.json` e os mesmos dados da largura 64 (`w64_result.json`, `w64_sinteticos.json`).
 
-## Revisor em 3 camadas (`pixely/revisor.py`, v0.5)
+## Revisor em 3 camadas
 
-```bash
-python3 -I pixely/revisor.py sprite.png --realismo realista [--corrigido corrigido.png] [--painel painel.png]
-```
-
-1. **Decodificar:** normaliza a imagem (escala nativa, alfa, recorte), roda o crítico v0.5 condicionado ao realismo e o
-   **mapa de defeito por pixel**, e abre uma hipótese para cada defeito com P ≥ 0,35, na região que o mapa aponta.
-2. **Tentar invalidar** (loop com parada): para cada hipótese testável, aplica uma **correção contrafactual só na região**
-   (`chuvisco`: tira pixels isolados; `alfa_parcial`: binariza o alfa; `contorno_preto`: troca pelo tom escuro do material;
-   `preto_puro`: tom escuro do material; `reamostrado`, `grade` e `rgb_float`: encaixa na paleta dominante) e pontua de
-   novo. Se P cai ≥ 0,15, a hipótese é **confirmada**; se cai < 0,05, é **invalidada**; no meio, volta com a imagem inteira.
-   Correções que mudariam mais de 35% da imagem não contam como teste. As correções confirmadas são aplicadas e a imagem
-   corrigida é reavaliada.
-3. **Conferir e codificar:** o defeito tem de se manter com a imagem espelhada e com o matiz girado (senão fica `instavel`
-   e volta à camada 2); `contorno_preto` em chibi é descartado (§6); `flat` com `rgb_float` é sinalizado como conflito.
-   Sai um JSON com defeito, estado (`confirmada`, `apenas_modelo`, `instavel`, `inconclusiva`, `invalidada`),
-   probabilidade antes e depois, caixa da região, evidência e a regra da skill a aplicar.
-
-0,1–0,2 s por imagem em CPU com 2 threads. Num sprite com chuvisco, contorno preto e halo injetados, confirmou os três
-(P 0,99 → 0,02, 0,76 → 0,02 e 1,00 → 0,19). Em arte rica (cena da cabana, urso hiper-realista), **invalidou** a suspeita
-de `rgb_float` que o modelo sozinho teria acusado.
+O revisor (hipóteses pelo mapa de defeito, correção contrafactual na região, invariância a espelho e matiz) agora faz
+parte do binário: `pixely revisar sprite.png --realismo realista [--corrigido c.png] [--painel p.png]` ou a
+ferramenta MCP `revisar_sprite`. Especificação: [docs/desenvolvimento/binario.md](../docs/desenvolvimento/binario.md).

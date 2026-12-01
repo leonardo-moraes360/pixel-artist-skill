@@ -1,7 +1,7 @@
 # Handoff da sessão: skill pixel-artist, pixely e testes (0.2.0 → 0.12.0)
 
 **Data:** 2026-11-30
-**Projeto:** `/home/leonardo/workspace/pessoal/pixel-artist-skill`
+**Projeto:** raiz deste repositório
 (repositório `leonardo-moraes360/pixel-artist-skill`)
 **Duração:** sessão longa, de 29 a 30/11
 

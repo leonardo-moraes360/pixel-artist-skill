@@ -1,7 +1,6 @@
 # Proposta: como a skill passa a chamar o pixely (revisor e gerador)
 
-Status: **proposta, aguarda aprovação do dono** (seção 9 do `SKILL.md`). Base: medições em `docs/resultados/integracao.md`
-e `docs/resultados/quantizacao.md` (2026-12-01).
+Status: **aprovada pelo dono em 2026-12-01 e aplicada** (skill 0.14.0: revisor pelo MCP `pixely`; binário v0.1.0). As fases 2 e 3 foram feitas juntas no binário Go.
 
 ## Situação hoje
 A skill manda rodar `python3 -I pixely/revisor.py sprite.png --realismo <nível>` a cada asset (§ verificação e § pixely

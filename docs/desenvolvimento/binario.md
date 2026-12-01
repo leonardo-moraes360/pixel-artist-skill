@@ -121,4 +121,4 @@ O `meta.json` traz:
 | revisor | (defeito, estado) iguais em ≥ 95% dos casos (45 sprites × 3 realismos), com relatório das diferenças |
 | gerador | com o ruído injetado, ≥ 99% dos pixels iguais ao PNG esperado |
 
-Os goldens vêm de `pixely/scripts/gerar_goldens.py`, rodado uma vez antes de a inferência Python sair do repositório.
+Os goldens vieram de `pixely/scripts/gerar_goldens.py` (commit `b19f2ef4`), rodado uma vez antes de a inferência Python sair do repositório; regenerá-los exige esse commit.

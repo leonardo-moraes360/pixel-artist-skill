@@ -1,5 +1,7 @@
 # Quantização do crítico e do gerador do pixely (2026-12-01)
 
+> **Registro histórico.** Os scripts citados aqui (inferência, serviço e medições em Python) foram substituídos pelo binário `pixely` (`cmd/`, `internal/`) e saíram do repositório; o código está no histórico do git (commit `14be4ac8`). Treino e export continuam em `treino/` (`python -m pixely.gerador.treinar`, `python -m pixely.exportar`).
+
 Objetivo: reduzir o tamanho e o tempo dos modelos na CPU, que é onde a skill os usa, sem mudar o que eles decidem.
 Tudo roda no ONNX Runtime 1.32, que também é o runtime previsto para um binário único
 (`docs/propostas/2026-12-01-binario-go-mcp.md`).

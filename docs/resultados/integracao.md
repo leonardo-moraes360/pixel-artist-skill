@@ -1,5 +1,7 @@
 # Integração: serviço persistente, cache e passos do gerador (2026-12-01)
 
+> **Registro histórico.** Os scripts citados aqui (inferência, serviço e medições em Python) foram substituídos pelo binário `pixely` (`cmd/`, `internal/`) e saíram do repositório; o código está no histórico do git (commit `14be4ac8`). Treino e export continuam em `treino/` (`python -m pixely.gerador.treinar`, `python -m pixely.exportar`).
+
 Hoje a skill chama `revisor.py` e `amostrar.py` como processos novos a cada vez. Esta pasta mede o que se ganha
 mantendo os modelos carregados num processo que fica aberto, com cache de resultados, e usando menos passos no
 gerador. Os modelos são os formatos escolhidos em `quantizacao/README.md`: crítico fp16 e gerador int8 parcial, no

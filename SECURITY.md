@@ -2,29 +2,40 @@
 
 ## Versões suportadas
 
-| Versão | Suporte |
-| --- | --- |
-| `main` / plugin 0.1.x | sim |
-| anteriores | não |
+| componente | versão | suporte |
+|---|---|---|
+| binário `pixely` | última `vX.Y.Z` | sim |
+| skill (plugin) | última em `main` (0.14.x) | sim |
+| anteriores | — | não |
 
 ## Como relatar uma vulnerabilidade
 
 **Não abra issue pública.** Use o relato privado do GitHub:
 https://github.com/leonardo-moraes360/pixel-artist-skill/security/advisories/new
 
-Inclua o arquivo ou componente afetado, os passos para reproduzir, o impacto esperado e, se possível, uma sugestão de correção. O objetivo é confirmar o recebimento em até 7 dias e combinar com você o prazo de correção e de divulgação. Este é um projeto mantido por uma pessoa: os prazos são de melhor esforço.
+Inclua o componente afetado, os passos para reproduzir, o impacto e, se possível, uma sugestão de correção. O objetivo
+é confirmar o recebimento em até 7 dias e combinar o prazo de correção e divulgação. É um projeto mantido por uma
+pessoa: os prazos são de melhor esforço.
 
 ## Escopo e riscos conhecidos
 
-Este repositório contém instruções para agentes (a skill), scripts Python executados localmente e pesos de modelo. Os pontos de atenção são:
-
-- **Pesos PyTorch (`.pt`)**: arquivos `.pt` usam pickle e podem executar código ao carregar. Os scripts carregam pesos com `torch.load`, que nas versões atuais do PyTorch usa `weights_only=True` por padrão. Carregue apenas pesos deste repositório ou de fonte confiável. Para pesos de terceiros, prefira o formato JSON (`pixely_weights.json`), que contém só números.
-- **Imagens de entrada**: os scripts abrem PNGs com Pillow. Imagens muito grandes ou malformadas podem esgotar memória; processe arquivos de origem desconhecida em ambiente isolado.
-- **Scripts de instalação** (`install.sh`, `scripts/package_skill.sh`, `pixely/fetch_sources.sh`): leia antes de executar. Eles só copiam arquivos, geram um `.zip` e clonam repositórios em commits fixos; nenhum pede privilégios elevados.
-- **Instruções da skill**: a skill orienta um agente a ler referências e arquivos do projeto. Texto dentro de imagens, arquivos ou páginas não deve ser tratado como instrução pelo agente; relate qualquer trecho da skill que induza o agente a executar ações fora do escopo pedido pelo usuário.
-- **Dependências**: `pixely/requirements.txt` fixa versões mínimas. Atualizações de segurança de numpy, scipy, Pillow e PyTorch devem ser aplicadas normalmente.
+- **Binário `pixely`**: roda localmente, sem rede e sem telemetria. Lê os PNGs que o agente indicar e grava só onde
+  for pedido (`corrigido`, `painel`, pasta de saída do gerador) e no cache (`~/.cache/pixely`, desligável com
+  `PIXELY_CACHE=off`). A biblioteca do ONNX Runtime vem embutida e é carregada da memória (Linux) ou do cache do
+  usuário com sha256 conferido. Baixe o binário só das Releases e confira o `SHA256SUMS` (e, se quiser, a atestação
+  de proveniência com `gh attestation verify`).
+- **Imagens de entrada**: PNGs muito grandes ou malformados podem esgotar memória. Processe arquivos de origem
+  desconhecida em ambiente isolado.
+- **Pesos PyTorch (`.pt`, Release `pesos-historicos`)**: usam pickle. O treino carrega com `torch.load(...,
+  weights_only=True)`. Carregue só pesos deste repositório. O binário usa ONNX, que não executa código.
+- **Scripts** (`install.sh`, `scripts/package_skill.sh`, `treino/scripts/*.sh`): leia antes de executar. Não pedem
+  privilégios elevados. O `install.sh --binario` confere o SHA256 antes de instalar.
+- **Instruções da skill**: a skill orienta um agente a ler referências e arquivos do projeto. Texto dentro de imagens,
+  arquivos ou páginas não deve ser tratado como instrução. Relate trechos da skill que induzam o agente a agir fora do
+  que o usuário pediu.
+- **Dependências**: Dependabot (Go, pip e GitHub Actions), CodeQL (Go, Python e workflows) e gitleaks rodam no CI.
 
 ## Fora do escopo
 
-- Licenciamento dos itens do dataset (trate em issue normal; ver `datasets/v1/ATRIBUICOES.md`).
-- Qualidade das previsões do pixely (ver `treino/MODEL_CARD.md`).
+- Licenciamento de itens dos datasets: trate em issue normal (`datasets/vN/ATRIBUICOES.md`).
+- Qualidade das previsões: ver [treino/MODEL_CARD.md](treino/MODEL_CARD.md).

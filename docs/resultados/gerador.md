@@ -1,5 +1,7 @@
 # Gerador condicionado do pixely (fase 1: trocar direção e próximo quadro)
 
+> **Registro histórico.** Os scripts citados aqui (inferência, serviço e medições em Python) foram substituídos pelo binário `pixely` (`cmd/`, `internal/`) e saíram do repositório; o código está no histórico do git (commit `14be4ac8`). Treino e export continuam em `treino/` (`python -m pixely.gerador.treinar`, `python -m pixely.exportar`).
+
 Objetivo: a partir do quadro principal desenhado pela skill, gerar as outras direções (frente, costas, esquerda e
 direita) e os quadros seguintes de uma animação, para montar sprite sheets. É um auxiliar do LLM: pequeno (10M de
 parâmetros) e roda em CPU na inferência.
