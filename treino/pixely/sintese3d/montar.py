@@ -33,6 +33,8 @@ def main():
     ap.add_argument('--url', required=True); ap.add_argument('--split', default='treino'); ap.add_argument('--vista', default='tres_quartos')
     ap.add_argument('--categoria', default='personagem'); ap.add_argument('--modo', default='estilizado')
     ap.add_argument('--pixely', default='bin/pixely')
+    ap.add_argument('--grupo', help='grupo (personagem/corpo) do split; padrão: render3d/<personagem>')
+    ap.add_argument('--fonte', default='v6_render3d')
     ap.add_argument('--min-cores', type=int, default=12, help='folha com menos cores que isso é modelo sem textura')
     a = ap.parse_args(); img_dir = os.path.join(a.saida, 'images'); os.makedirs(img_dir, exist_ok=True)
     info = json.load(open(os.path.join(a.pix, 'pixelizar.json')))
@@ -51,8 +53,8 @@ def main():
         r, ruins = revisar(a.pixely, caminho); limpos.append(r['limpo_antes'])
         if ruins or r.get('escala_desfeita', 1) != 1:
             recusas.append({'id': iid, 'dir': d, 'quadro': q, 'motivo': ';'.join(ruins) or f"escala {r.get('escala_desfeita')}"}); os.remove(caminho); continue
-        linhas.append({'id': iid, 'fonte': 'v6_render3d', 'categoria': a.categoria, 'resolucao': resolucao(h), 'h': h, 'w': w,
-                       'n_cores': nc, 'escala_original': 1, 'grupo': f'render3d/{a.personagem}', 'licenca': a.licenca,
+        linhas.append({'id': iid, 'fonte': a.fonte, 'categoria': a.categoria, 'resolucao': resolucao(h), 'h': h, 'w': w,
+                       'n_cores': nc, 'escala_original': 1, 'grupo': a.grupo or f'render3d/{a.personagem}', 'licenca': a.licenca,
                        'autoria': a.autoria, 'url': a.url,
                        'extra': f'anim={info["anim"]};dir={d};quadro={q};folha=render3d/{a.personagem}/{info["anim"]}',
                        'modo': a.modo, 'split': a.split, 'tipo': 'sprite', 'opaco': 0, 'pixel_estrito': 1, 'versao': 'v6s',
