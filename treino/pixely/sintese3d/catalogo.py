@@ -116,6 +116,23 @@ def entradas(com_golem):
     for id_, modelo, pasta, anims, opts, modo in oga:
         i = man[pasta] if man.get(pasta, {}).get('status') == 'aceito' else fixos[pasta]
         add(id_, modelo, i['licenca'], autoria_fixa.get(id_, (i.get('autoria') or '').replace(';', ',')), i['url'], anims, opts, modo=modo)
+    # Quaternius (download manual do dono, só packs com License.txt CC0; packs "Standard"/QAL ficam fora)
+    QB = {'Base Characters': 'qt_base1', 'Base Characters 2': 'qt_base2'}
+    for pasta, pre in QB.items():
+        d = os.path.join(RAIZ, 'quaternius', pasta, 'Individual Characters', 'glTF')
+        if not os.path.isdir(d): continue
+        for f in sorted(os.listdir(d)):
+            if f.endswith('.gltf'):
+                add(f'{pre}_{f[:-5].lower()}', f'quaternius/{pasta}/Individual Characters/glTF/{f}', 'CC0-1.0',
+                    f'Quaternius (quaternius.com, pack {pasta})', 'https://quaternius.com', 'auto', modo='estilizado')
+    dz = os.path.join(RAIZ, 'quaternius', 'Zombies', 'Characters', 'glTF')
+    if os.path.isdir(dz):
+        for f in sorted(os.listdir(dz)):
+            if not f.endswith('.gltf') or 'SingleWeapon' in f or re.search(r'Pug|Shepherd', f): continue   # cães ficam fora (quadrúpedes)
+            nome = f[:-5].replace('Characters_', '').lower()
+            id_ = f'qt_zombies_{nome}'
+            if nome.startswith('zombie'): MONSTROS.add(id_)
+            add(id_, f'quaternius/Zombies/Characters/glTF/{f}', 'CC0-1.0', 'Quaternius (quaternius.com, pack Zombies)', 'https://quaternius.com', 'auto', modo='estilizado')
     # 3D Horror Game Monster: cada animação vem num FBX com o modelo
     i = man['3D Horror Game Monster']; H = 'oga/3D Horror Game Monster/_extraido/Poses/Poses'
     for nome in ('Walk', 'Run', 'Idle'):
