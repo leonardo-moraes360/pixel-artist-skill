@@ -73,6 +73,7 @@ func validarRealismo(r string) (string, error) {
 	if r == "" {
 		return "desconhecido", nil
 	}
+	r = strings.ReplaceAll(r, "-", "_") // a skill escreve hiper-realista; o modelo usa hiper_realista
 	for _, v := range Realismos {
 		if v == r {
 			return r, nil
