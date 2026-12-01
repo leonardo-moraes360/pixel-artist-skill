@@ -36,3 +36,9 @@ graphify-out/
 .obsidian/*
 !.obsidian/app.json
 !.obsidian/core-plugins.json
+.cache/
+bin/
+internal/models/dados/*
+!internal/models/dados/LEIAME.md
+internal/engine/ort/lib/*
+!internal/engine/ort/lib/LEIAME.md
