@@ -1,0 +1,39 @@
+{
+ "categoria": "npc_monstro",
+ "defeitos": [
+  {
+   "defeito": "grade",
+   "estado": "apenas_modelo",
+   "evidencia": [
+    "queda parcial de P(grade): 0.81 -> 0.69",
+    "queda parcial de P(grade): 0.81 -> 0.65",
+    "queda parcial de P(grade): 0.81 -> 0.65",
+    "queda parcial de P(grade): 0.81 -> 0.65"
+   ],
+   "prob": 0.812,
+   "prob_apos_correcao": 0.6531,
+   "regiao": {
+    "caixa_xyxy": [
+     1,
+     0,
+     119,
+     217
+    ],
+    "do_mapa": true,
+    "pixels": 6936
+   },
+   "regra": "Grade de pixel íntegra: sem linhas ou colunas duplicadas e sem cores misturadas na fronteira dos blocos."
+  }
+ ],
+ "escala_desfeita": 1,
+ "limpo_antes": 0.076,
+ "limpo_depois": 0.076,
+ "modo": "chibi",
+ "realismo": "realista",
+ "retornos": 0,
+ "tamanho": [
+  153,
+  217
+ ],
+ "voltas": 4
+}

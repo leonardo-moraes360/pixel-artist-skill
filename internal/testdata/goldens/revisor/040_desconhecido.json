@@ -1,0 +1,37 @@
+{
+ "categoria": "ui",
+ "defeitos": [
+  {
+   "defeito": "flat",
+   "estado": "apenas_modelo",
+   "evidencia": [
+    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
+    "estável a espelho (0.65) e matiz (0.65)"
+   ],
+   "prob": 0.672,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     23,
+     9,
+     24,
+     10
+    ],
+    "do_mapa": true,
+    "pixels": 1
+   },
+   "regra": "Sombra em volume: cada peça com 2-3 tons, massa de sombra oposta à luz (preenchimento chapado é defeito)."
+  }
+ ],
+ "escala_desfeita": 1,
+ "limpo_antes": 0.142,
+ "limpo_depois": 0.142,
+ "modo": "realista",
+ "realismo": "desconhecido",
+ "retornos": 0,
+ "tamanho": [
+  51,
+  39
+ ],
+ "voltas": 2
+}

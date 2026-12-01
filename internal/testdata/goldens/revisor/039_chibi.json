@@ -1,0 +1,37 @@
+{
+ "categoria": "personagem",
+ "defeitos": [
+  {
+   "defeito": "doubles",
+   "estado": "apenas_modelo",
+   "evidencia": [
+    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
+    "estável a espelho (0.88) e matiz (0.87)"
+   ],
+   "prob": 0.844,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     6,
+     37,
+     47,
+     105
+    ],
+    "do_mapa": true,
+    "pixels": 27
+   },
+   "regra": "Linhas de 1 px sem doubles (pixels redundantes em L); espessura constante."
+  }
+ ],
+ "escala_desfeita": 1,
+ "limpo_antes": 0.111,
+ "limpo_depois": 0.111,
+ "modo": "chibi",
+ "realismo": "chibi",
+ "retornos": 0,
+ "tamanho": [
+  50,
+  127
+ ],
+ "voltas": 2
+}
