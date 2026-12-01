@@ -1,5 +1,5 @@
 {
- "total": 265421,
+ "total": 265368,
  "v2": 15838,
  "novos": 249583,
  "pool": 265421,
@@ -8,7 +8,7 @@
  "fonte": {
   "wesnoth_addons": 72923,
   "oga": 57573,
-  "contentdb": 49118,
+  "contentdb": 49065,
   "cdda_v3": 15038,
   "lpc_v3": 14818,
   "stendhal": 8851,
@@ -584,5 +584,6 @@
  "animal_mais_antropomorfico": [
   39279,
   0.148
- ]
+ ],
+ "removidos_licenca": 53
 }

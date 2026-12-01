@@ -13,7 +13,7 @@ seguem a GPL (Wesnoth: GPL v2 ou posterior, ou CC BY-SA 4.0 quando o arquivo/rep
 | cdda_extra | 1076 | CC-BY-SA-3.0 | https://github.com/I-am-Erk/CDDA-Tilesets |
 | cdda_v3 | 15038 | CC-BY-SA-3.0; CC-BY-SA-4.0 | https://github.com/I-am-Erk/CDDA-Tilesets |
 | commons | 380 | CC-BY-3.0; CC-BY-SA-2.5; CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; GPL-2.0 | 222 repositórios |
-| contentdb | 49118 | 0BSD; AGPL-2.0-only; AGPL-3.0-only; AGPL-3.0-or-later; Apache-2.0; BSD-3-Clause; CC-BY-3.0; CC-BY-4.0; CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; EUPL-1.2; GPL-2.0-only; GPL-2.0-or-later; GPL-3.0-only; GPL- | 1585 repositórios |
+| contentdb | 49065 | 0BSD; AGPL-2.0-only; AGPL-3.0-only; AGPL-3.0-or-later; Apache-2.0; BSD-3-Clause; CC-BY-3.0; CC-BY-4.0; CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; EUPL-1.2; GPL-2.0-only; GPL-2.0-or-later; GPL-3.0-only; GPL- | 1580 repositórios |
 | crawl | 2474 | CC0-1.0 | https://github.com/crawl/tiles |
 | crawl_main | 2924 | CC0-1.0 | https://github.com/crawl/crawl |
 | crossfire | 186 | CC-BY-2.0; CC-BY-3.0; CC-BY-SA-4.0; CC0-1.0 | https://github.com/crossfire-projects/crossfire-arch |

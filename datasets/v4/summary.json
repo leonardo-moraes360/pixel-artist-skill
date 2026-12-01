@@ -1,5 +1,5 @@
 {
- "total": 248542,
+ "total": 248489,
  "v2": 15838,
  "novos": 232704,
  "pool": 248542,
@@ -8,7 +8,7 @@
  "fonte": {
   "wesnoth_addons": 72923,
   "oga": 57573,
-  "contentdb": 49118,
+  "contentdb": 49065,
   "cdda_v3": 15038,
   "lpc_v3": 14818,
   "opengfx": 8528,
@@ -466,5 +466,6 @@
  "animal_mais_antropomorfico": [
   37709,
   0.1517
- ]
+ ],
+ "removidos_licenca": 53
 }
