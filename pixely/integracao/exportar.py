@@ -27,9 +27,34 @@ def fp16(base, destino):
 
 def hash_arquivo(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]
 
+REPO = 'https://github.com/leonardo-moraes360/pixel-artist-skill/blob/main'
+LICENCAS = """# Licenças dos modelos do pixely
+
+- **Código** (pixely e o binário `pixely`): MIT, ver `LICENSE` do repositório.
+- **Crítico e categoria** (pixely v0.5): treinados no dataset `{dc}`. **Gerador** (g02): treinado em personagens do
+  Universal LPC e no dataset `{dg}`.
+- Os dados de treino incluem obras CC BY-SA 3.0/4.0 e GPL 2.0+/3.0 (Battle for Wesnoth e add-ons, Cataclysm DDA,
+  Universal LPC, Tuxemon, Pixel Dungeon, Mindustry, OpenGFX, Freeciv, ContentDB do Luanti, Stendhal, The Mana World,
+  BrowserQuest, Solarus, entre outros), além de CC0, CC BY/OGA-BY, MIT, Unlicense, 0BSD, WTFPL, Apache, BSD, Zlib, ISC,
+  LGPL, AGPL, EUPL e MPL. Nenhum dado NC ou ND.
+- O pacote **não contém** imagens dos datasets. Ao redistribuir os pesos, mantenha este arquivo e as atribuições
+  (`ATRIBUICOES.md`, também em {repo}/pixely/{dc}/ATRIBUICOES.md e {repo}/pixely/{dg}/ATRIBUICOES.md).
+"""
+
+def documentos(saida, dc, dg):
+    """LICENCAS.md, MODEL_CARD.md e ATRIBUICOES.md (dos dois datasets) ao lado dos modelos, para o binário embutir."""
+    open(os.path.join(saida, 'LICENCAS.md'), 'w').write(LICENCAS.format(dc=dc, dg=dg, repo=REPO))
+    mc = os.path.join(RAIZ, 'MODEL_CARD.md')
+    if os.path.exists(mc): open(os.path.join(saida, 'MODEL_CARD.md'), 'w').write(open(mc).read())
+    with open(os.path.join(saida, 'ATRIBUICOES.md'), 'w') as f:
+        for d in (dc, dg):
+            p = os.path.join(RAIZ, d, 'ATRIBUICOES.md')
+            if os.path.exists(p): f.write(f'<!-- {d} -->\n' + open(p).read() + '\n\n')
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--run', default=os.path.join(RAIZ, 'runs', 'v05'))
     ap.add_argument('--gerador', default=os.path.join(RAIZ, 'runs_gerador', 'g02')); ap.add_argument('--saida', default=os.path.join(RAIZ, 'runs_gerador', 'pacote'))
+    ap.add_argument('--dados-critico', default='data_v4'); ap.add_argument('--dados-gerador', default='data_v5')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True); tmp = tempfile.mkdtemp()
     from pixely.predict import load_run
     mc, nc, mk, nk = load_run(a.run); nc, nk = nc.cpu().eval(), nk.cpu().eval(); S = mc['critic_canvas']; B = 2
@@ -55,6 +80,7 @@ def main():
             'formatos': {'critico': 'fp16', 'categoria': 'fp16', 'gerador': 'int8 dinâmico parcial'},
             'versao': {n: hash_arquivo(os.path.join(a.saida, f'{n}.onnx')) for n in ('critico', 'categoria', 'gerador')}}
     json.dump(meta, open(os.path.join(a.saida, 'meta.json'), 'w'), indent=1, ensure_ascii=False)
+    documentos(a.saida, a.dados_critico, a.dados_gerador)
     print(json.dumps({'saida': a.saida, 'mb': {n: round(os.path.getsize(os.path.join(a.saida, f'{n}.onnx')) / 2 ** 20, 1) for n in ('critico', 'categoria', 'gerador')},
                       'versao': meta['versao']}, ensure_ascii=False))
 
