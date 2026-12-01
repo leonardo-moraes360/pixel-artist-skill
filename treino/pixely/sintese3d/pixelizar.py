@@ -1,0 +1,110 @@
+"""Síntese 3D (proposta): EXR multicamada de `render.py` -> sprites em escala nativa no estilo-alvo.
+
+Por personagem (todas as direções e quadros juntos, para a paleta ser a mesma na folha inteira):
+1. Redução por blocos `super x super`: cobertura do alfa >= 0,5 vira célula opaca (alfa binário, sem meio-tom).
+2. Sombra em níveis: a luz difusa (`DiffDir + DiffInd`, sem a cor do material) é normalizada e quantizada em
+   `--niveis` faixas (3 ou 4). Cada faixa aplica à cor do material (`DiffCol`) uma rampa com deslocamento de matiz:
+   sombra mais fria e saturada, luz mais quente. Isso dá rampas de 4 a 6 tons por material.
+3. Brilho pontual: onde o brilho especular (`GlossDir x GlossCol`) passa do limiar, a célula sobe um nível acima da luz.
+4. Contorno seletivo: a borda de dentro da silhueta recebe o tom mais escuro da própria rampa (escuro por fora, colorido
+   por dentro). Divisas internas entre materiais ficam sem linha.
+5. Paleta: k-médias (semente fixa) em todas as células opacas da folha, com no máximo `--cores` cores (24 por padrão:
+   com 32 a 40, o revisor marcou `rgb_float` em até 40% dos quadros; com 24, em nenhum); cada célula é encaixada na cor
+   mais próxima. Sem cor intermediária e sem RGB fracionário.
+
+Saída: `<saida>/<dir>_<qq>.png` (canvas W x H igual para a folha toda, pés na mesma linha), `folha.png` (direções nas
+linhas, quadros nas colunas) e `pixelizar.json` (paleta, contagem de cores, níveis).
+
+Uso: python treino/pixely/sintese3d/pixelizar.py <pasta do render> <saida> [--cores 24] [--niveis 4]
+"""
+import os, sys, json, argparse, colorsys
+import numpy as np
+import OpenEXR
+from PIL import Image
+
+DIRS = ['costas', 'esquerda', 'frente', 'direita']          # mesma ordem do gerador
+
+def ler(exr):
+    f = OpenEXR.File(exr); out = {}
+    for p in f.parts:
+        for nome, ch in p.channels.items(): out[nome.split('.', 1)[-1]] = np.asarray(ch.pixels, np.float32)
+    return out
+
+def blocos(x, s):
+    H, W = x.shape[0] // s, x.shape[1] // s
+    return x[:H * s, :W * s].reshape(H, s, W, s, *x.shape[2:]).mean((1, 3))
+
+def srgb(x):
+    x = np.clip(x, 0, 1); return np.where(x <= 0.0031308, 12.92 * x, 1.055 * np.power(x, 1 / 2.4) - 0.055)
+
+def lum(x): return x[..., 0] * 0.2126 + x[..., 1] * 0.7152 + x[..., 2] * 0.0722
+
+def rampa(base, k, niveis):
+    """Cor da faixa k (0 = mais escura) para a cor-base em sRGB [0, 1]: valor sobe com k, matiz vai para o frio na sombra."""
+    h, s, v = colorsys.rgb_to_hsv(*base)
+    t = k / max(1, niveis - 1)                             # 0 sombra ... 1 luz
+    frio, quente = 0.66, 0.11                              # azul-violeta e amarelo-laranja
+    alvo = frio if t < 0.5 else quente; forca = abs(t - 0.5) * 0.12
+    dh = ((alvo - h + 0.5) % 1 - 0.5) * forca
+    v2 = v * (0.42 + 0.58 * t) if k < niveis else min(1, v * 1.15 + 0.12)
+    s2 = np.clip(s * (1.15 - 0.3 * t), 0, 1) if k < niveis else s * 0.55
+    return colorsys.hsv_to_rgb((h + dh) % 1, s2, np.clip(v2, 0, 1))
+
+def kmedias(x, k, semente=0, iters=25):
+    rng = np.random.default_rng(semente); u = np.unique(x, axis=0)
+    if len(u) <= k: return u
+    c = u[rng.choice(len(u), k, replace=False)].astype(np.float64)
+    for _ in range(iters):
+        idx = np.argmin(((x[:, None] - c[None]) ** 2).sum(-1), 1)
+        for j in range(k):
+            m = idx == j
+            if m.any(): c[j] = x[m].mean(0)
+    return c
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('render'); ap.add_argument('saida')
+    ap.add_argument('--cores', type=int, default=24); ap.add_argument('--niveis', type=int, default=4)
+    ap.add_argument('--brilho', type=float, default=0.35, help='limiar do especular (luminância) para o brilho pontual')
+    a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
+    meta = json.load(open(os.path.join(a.render, 'render.json'))); s = meta['super']
+    celulas = []
+    for item in meta['arquivos']:
+        e = ler(item['exr'])
+        al = blocos(e['Combined'][..., 3], s); m = al >= 0.5
+        cov = np.maximum(blocos(e['Combined'][..., 3:4], s), 1e-6)
+        alb = blocos(e['Diffuse Color'] * e['Combined'][..., 3:4], s) / cov           # média só da parte coberta
+        luz = blocos(lum(e['Diffuse Direct'] + e['Diffuse Indirect']) * e['Combined'][..., 3], s) / cov[..., 0]
+        esp = blocos(lum(e['Glossy Direct'] * e['Glossy Color']) * e['Combined'][..., 3], s) / cov[..., 0]
+        celulas.append((item, m, srgb(alb), luz, esp))
+    ref = np.percentile(np.concatenate([c[3][c[1]] for c in celulas]), 95)          # luz "cheia" da folha inteira
+    cortes = np.linspace(0, 1, a.niveis + 1)[1:-1] ** 0.85                           # faixas um pouco puxadas para a sombra
+    imgs = []
+    for item, m, alb, luz, esp in celulas:
+        k = np.digitize(np.clip(luz / ref, 0, 1), cortes)                            # 0 .. niveis-1
+        k = np.where(esp > a.brilho, a.niveis, k)                                    # brilho pontual = um nível acima
+        borda = m & ~(np.pad(m, 1)[:-2, 1:-1] & np.pad(m, 1)[2:, 1:-1] & np.pad(m, 1)[1:-1, :-2] & np.pad(m, 1)[1:-1, 2:])
+        k = np.where(borda, -1, k)                                                   # contorno: abaixo da sombra mais escura
+        rgb = np.zeros(m.shape + (3,), np.float64)
+        for y, x in zip(*np.nonzero(m)):
+            kk = int(k[y, x]); base = tuple(alb[y, x])
+            rgb[y, x] = rampa(base, 0, a.niveis) if kk < 0 else rampa(base, kk, a.niveis)
+            if kk < 0: rgb[y, x] = np.array(rgb[y, x]) * 0.55                        # contorno: o tom mais escuro da rampa
+        imgs.append((item, m, rgb))
+    tudo = np.concatenate([r[mm] for _, mm, r in imgs]) * 255
+    pal = np.clip(np.round(kmedias(tudo, a.cores)), 0, 255)
+    pal = np.unique(pal, axis=0)
+    usadas = set(); por_dir = {}
+    for item, m, rgb in imgs:
+        out = np.zeros(m.shape + (4,), np.uint8)
+        v = rgb[m] * 255; idx = np.argmin(((v[:, None] - pal[None]) ** 2).sum(-1), 1); usadas |= set(idx.tolist())
+        out[m, :3] = pal[idx].astype(np.uint8); out[m, 3] = 255
+        nome = f"{item['dir']}_{item['quadro']:02d}.png"; Image.fromarray(out).save(os.path.join(a.saida, nome))
+        por_dir.setdefault(item['dir'], []).append(out)
+    linhas = [np.concatenate(por_dir[d], 1) for d in DIRS if d in por_dir]
+    Image.fromarray(np.concatenate(linhas, 0)).save(os.path.join(a.saida, 'folha.png'))
+    info = {'cores_paleta': len(pal), 'cores_usadas': len(usadas), 'niveis': a.niveis, 'W': meta['W'], 'H': meta['H'],
+            'altura_alvo': meta['altura'], 'quadros': len(meta['frames']), 'anim': meta['anim'], 'modelo': meta['modelo']}
+    json.dump(info, open(os.path.join(a.saida, 'pixelizar.json'), 'w'), indent=1, ensure_ascii=False); print(json.dumps(info))
+
+if __name__ == '__main__':
+    main()

@@ -25,7 +25,8 @@
     "geracoes/",
     "dist/",
     "graphify-out/cache/",
-    "pixely/data_v6/worktrees/"
+    "pixely/data_v6/worktrees/",
+    "sintese3d_local/"
   ],
   "newFileLocation": "folder",
   "newFileFolderPath": "docs/notas",
