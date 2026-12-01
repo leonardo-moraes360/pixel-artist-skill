@@ -37,29 +37,30 @@ seguem a GPL (Wesnoth: GPL v2 ou posterior, ou CC BY-SA 4.0 quando o arquivo/rep
 | v6_Fairyolica-World | 70 | CC-BY-SA-3.0 | https://github.com/Zefk/Fairyolica-World |
 | v6_browserquest | 4 | CC-BY-SA-3.0 | https://github.com/mozilla/BrowserQuest |
 | v6_commons | 13 | GPL-2.0 | 13 repositórios |
-| v6_diarandor-art | 57 | CC-BY-SA-4.0 | https://github.com/solarus-games/diarandor-art |
-| v6_eliza_lpc | 23 | OGA-BY-3.0 | https://github.com/ElizaWy/LPC |
+| v6_diarandor-art | 53 | CC-BY-SA-4.0 | https://github.com/solarus-games/diarandor-art |
+| v6_eliza_compose | 31841 | OGA-BY-3.0 | https://github.com/ElizaWy/LPC/tree/386731c5 |
 | v6_liberated_pixel_cup | 616 | CC-BY-SA-3.0; GPL-3.0 | https://github.com/OpenGameArt/LiberatedPixelCup |
-| v6_mana-evol | 260 | CC-BY-SA-3.0; CC-BY-SA-4.0; GPL-2.0 | https://gitlab.com/evol/clientdata |
-| v6_mana-fwo | 27 | CC-BY-SA-3.0; GPL-2.0; GPL-3.0 | https://gitlab.com/fantasy-world-online/clientdata |
-| v6_mana-sourceoftales | 71 | CC-BY-SA-3.0 | https://gitlab.com/tales/sourceoftales |
-| v6_mana-tmw-art | 141 | GPL-2.0 | https://gitlab.com/themanaworld/legacy/tmw-art |
-| v6_mana-tmw-evolved | 99 | GPL-3.0 | https://gitlab.com/themanaworld/evolved/clientdata |
-| v6_mana-tmw2 | 361 | CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; GPL-2.0; GPL-3.0 | https://gitlab.com/TMW2/clientdata |
-| v6_mana-tmw2-art | 104 | CC-BY-SA-3.0; GPL-2.0; GPL-3.0 | https://gitlab.com/TMW2/Art |
-| v6_mana-tmwa-legacy | 40 | GPL-2.0 | https://gitlab.com/themanaworld/legacy/tmwa-client-data |
+| v6_lpc_compose | 5673 | CC-BY 3.0; CC-BY 3.0+; CC-BY-SA 3.0; GPL 2.0; GPL 3.0; OGA-BY 3.0; OGA-BY 3.0+ | https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator |
+| v6_mana-evol | 124 | CC-BY-SA-3.0; CC-BY-SA-4.0; GPL-2.0 | https://gitlab.com/evol/clientdata |
+| v6_mana-fwo | 15 | CC-BY-SA-3.0; GPL-2.0; GPL-3.0 | https://gitlab.com/fantasy-world-online/clientdata |
+| v6_mana-sourceoftales | 50 | CC-BY-SA-3.0 | https://gitlab.com/tales/sourceoftales |
+| v6_mana-tmw-art | 130 | GPL-2.0 | https://gitlab.com/themanaworld/legacy/tmw-art |
+| v6_mana-tmw-evolved | 38 | GPL-3.0 | https://gitlab.com/themanaworld/evolved/clientdata |
+| v6_mana-tmw2 | 123 | CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; GPL-2.0; GPL-3.0 | https://gitlab.com/TMW2/clientdata |
+| v6_mana-tmw2-art | 98 | CC-BY-SA-3.0; GPL-2.0; GPL-3.0 | https://gitlab.com/TMW2/Art |
+| v6_mana-tmwa-legacy | 20 | GPL-2.0 | https://gitlab.com/themanaworld/legacy/tmwa-client-data |
 | v6_mana_evol | 557 | CC-BY-SA-3.0; CC-BY-SA-4.0; GPL-2.0; GPL-3.0 | https://gitlab.com/evol/clientdata |
 | v6_mana_sourceoftales | 4 | CC-BY-SA-3.0; GPL-3.0 | https://gitlab.com/tales/sourceoftales |
-| v6_mana_tmw2 | 273 | CC-BY-SA-3.0; GPL-2.0; MIT | https://gitlab.com/TMW2/clientdata |
+| v6_mana_tmw2 | 269 | CC-BY-SA-3.0; GPL-2.0; MIT | https://gitlab.com/TMW2/clientdata |
 | v6_mana_tmwa | 215 | CC-BY-SA-3.0; GPL-2.0; MIT | https://github.com/themanaworld/tmwa-client-data |
-| v6_oceans-heart-free-assets | 115 | CC-BY-SA-4.0 | https://github.com/solarus-games/oceans-heart-free-assets |
-| v6_raw_extra | 1076 | GPL-2.0-or-later | https://github.com/Elvish_Pillager/wesnoth-Marinaccio_Dragons, https://github.com/wesnoth/wesnoth |
-| v6_solarus-nrfh | 10 | CC-BY-SA-3.0 | https://github.com/Renkineko/solarus-nrfh |
-| v6_solarus-quest-editor | 35 | CC-BY-SA-3.0 | https://gitlab.com/solarus-games/solarus-quest-editor |
+| v6_oceans-heart-free-assets | 111 | CC-BY-SA-4.0 | https://github.com/solarus-games/oceans-heart-free-assets |
+| v6_raw_extra | 1132 | GPL-2.0-or-later | https://github.com/Elvish_Pillager/wesnoth-Marinaccio_Dragons, https://github.com/wesnoth/wesnoth |
+| v6_solarus-nrfh | 7 | CC-BY-SA-3.0 | https://github.com/Renkineko/solarus-nrfh |
+| v6_solarus-quest-editor | 30 | CC-BY-SA-3.0 | https://gitlab.com/solarus-games/solarus-quest-editor |
 | v6_stendhal | 48 | CC-BY-3.0; CC-BY-4.0; CC-BY-SA-3.0; OGA-BY-3.0 | https://github.com/arianne/stendhal |
 | v6_tuxemon | 106 | GPL-3.0 | https://github.com/Tuxemon/Tuxemon |
 | v6_universal_lpc | 24 | CC-BY-SA-3.0; CC0-1.0; GPL-3.0 | https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator |
-| v6_wesnoth_core | 128 | CC-BY-SA-4.0; GPL-2.0-or-later | https://github.com/wesnoth/wesnoth |
+| v6_wesnoth_core | 682 | CC-BY-SA-4.0; GPL-2.0-or-later | https://github.com/wesnoth/wesnoth |
 | wesnoth | 6284 | CC-BY-SA-4.0; GPL-2.0-or-later | https://github.com/wesnoth/wesnoth |
 | wesnoth_addons | 66993 | CC-BY-SA-4.0; GPL-2.0-or-later; GPL-3.0 | 511 repositórios |
 | wesnoth_v3 | 58 | CC-BY-SA-4.0; GPL-2.0-or-later | https://github.com/wesnoth/wesnoth |
@@ -3269,11 +3270,15 @@ Tuxemon @ 4e63c45b: recortes de mapas Tiled renderizados e tiles, só de tileset
 
 
 
-## v6_eliza_lpc
+## v6_eliza_compose
 
 
 
 ## v6_liberated_pixel_cup
+
+
+
+## v6_lpc_compose
 
 
 

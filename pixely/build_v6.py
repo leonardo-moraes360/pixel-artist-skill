@@ -69,6 +69,21 @@ def vista_de_dir(d):
     return VISTA_DE_DIR.get(norm_dir(d) or d, '')
 
 
+def normaliza_licenca_parte(p):
+    p = (p or '').strip()
+    if not p:
+        return ''
+    p = p.replace('CC BY-SA', 'CC-BY-SA').replace('CC BY', 'CC-BY')
+    p = p.replace('CC-BY-SA ', 'CC-BY-SA-').replace('CC-BY ', 'CC-BY-')
+    p = p.replace('OGA-BY ', 'OGA-BY-').replace('GPL ', 'GPL-').replace('LGPL ', 'LGPL-')
+    p = p.replace('AGPL ', 'AGPL-')
+    if p == 'CC0':
+        p = 'CC0-1.0'
+    p = p.replace('+', '')
+    p = p.replace(' ', '')
+    return p
+
+
 def licenca_ok(lic):
     if not lic:
         return False
@@ -80,15 +95,13 @@ def licenca_ok(lic):
         p = p.strip()
         if not p:
             continue
-        if p == 'Other (Free/Open)' or 'Other' in p and 'Free' in p:
+        if p == 'Other (Free/Open)' or ('Other' in p and 'Free' in p):
             return False
-        if not LIC_OK.match(p.replace(' ', '')):
-            if not LIC_OK.match(p):
-                pl = p.replace('CC-BY-SA 3.0', 'CC-BY-SA-3.0').replace('CC-BY-SA 4.0', 'CC-BY-SA-4.0')
-                pl = pl.replace('CC BY-SA 3.0', 'CC-BY-SA-3.0').replace('CC BY-SA 4.0', 'CC-BY-SA-4.0')
-                pl = pl.replace('CC0', 'CC0-1.0') if pl == 'CC0' else pl
-                if not LIC_OK.match(pl) and not LIC_OK.match(pl.replace(' ', '')):
-                    return False
+        if 'GPL-compatible' in p or 'add-ons.wesnoth.org' in p:
+            return False
+        pl = normaliza_licenca_parte(p)
+        if not LIC_OK.match(pl) and not LIC_OK.match(p):
+            return False
     return True
 
 
@@ -113,11 +126,16 @@ def prepare(a):
     return c, k, None
 
 
+DIRS_MAIN = ['costas', 'esquerda', 'frente', 'direita']
+
+
 def parece_folha(c):
     H, W = c.shape[:2]
-    if W >= 4 * H and H >= 32:
+    if min(H, W) >= 32 and (W >= 3 * H or H >= 3 * W):
         return True
-    if H >= 4 * W and W >= 32:
+    if H >= 128 and W >= 2 * H:
+        return True
+    if W >= 128 and H >= 2 * W:
         return True
     return False
 
@@ -129,22 +147,62 @@ def parece_texto(c):
     return False
 
 
+def parece_mapa_preto(c):
+    m = c[..., 3] > 0
+    if not m.any():
+        return True
+    if m.mean() < 0.95:
+        return False
+    op = c[..., :3][m]
+    return float((op.max(axis=1) < 20).mean()) > 0.6
+
+
 def parse_wesnoth(path):
     name = Path(path).stem.lower()
-    m = re.search(r'^(?P<base>.+?)-(?P<dir>n|s|e|w|ne|nw|se|sw)(?:-(?P<fr>\d+))?$', name)
-    if not m:
-        m = re.search(r'^(?P<base>.+?)-(?P<dir>n|s|e|w|ne|nw|se|sw)-(?P<fr>\d+)$', name)
-    if not m:
+    parts = name.split('-')
+    dirset = {'n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'}
+    animset = {
+        'attack', 'defend', 'idle', 'die', 'melee', 'ranged', 'recruit', 'level',
+        'stand', 'slash', 'bow', 'cast', 'magic', 'flying',
+    }
+    idxs = [i for i, p in enumerate(parts) if p in dirset]
+    if not idxs:
         return None
-    base = m.group('base')
-    d = norm_dir(m.group('dir'))
-    fr = m.group('fr') or '0'
+    i = idxs[0]
+    d = norm_dir(parts[i])
+    if not d:
+        return None
+    fr = '0'
+    last = parts[-1]
+    if re.fullmatch(r'\d+', last):
+        fr = last
+    else:
+        m2 = re.match(r'(.*?)(\d+)$', last)
+        if m2 and m2.group(1) and m2.group(1) not in dirset:
+            fr = m2.group(2)
+    leaf_parts = []
     anim = 'andar'
-    for a in ('attack', 'defend', 'idle', 'die', 'melee', 'ranged', 'recruit', 'level'):
-        if a in base:
-            anim = a
+    for p in parts:
+        if p in dirset:
             break
-    unit = path.split('/units/')[-1].rsplit('/', 1)[0] if '/units/' in path else base
+        if p in animset and leaf_parts:
+            anim = p
+            break
+        leaf_parts.append(p)
+    if anim == 'andar':
+        for a in animset:
+            if a in name:
+                anim = a
+                break
+    unit_leaf = '-'.join(leaf_parts) or parts[0]
+    if '/units/' in path:
+        rel_parts = Path(path.split('/units/')[-1]).parts
+        if len(rel_parts) >= 3:
+            unit = '/'.join(rel_parts[:-1])
+        else:
+            unit = f'{rel_parts[0]}/{unit_leaf}'
+    else:
+        unit = unit_leaf
     return unit, anim, d, fr
 
 
@@ -204,6 +262,9 @@ class Builder:
             return False
         if meta.get('reject_folha') and parece_folha(c):
             self.stats['rej_folha'] += 1
+            return False
+        if not meta.get('from_v5') and parece_mapa_preto(c):
+            self.stats['rej_mapa_preto'] += 1
             return False
         semi = semi_frac(c)
         tipo = meta.get('tipo') or 'sprite'
@@ -438,81 +499,249 @@ def ingest_w05(b):
 def ingest_w04(b):
     man = TRAIN / 'w04' / 'manifest.jsonl'
     n = 0
+    funnel = collections.Counter()
     with man.open() as f:
         for line in f:
             o = json.loads(line)
+            funnel['manifest'] += 1
             if o.get('bloco_candidato') != 'A':
+                funnel['skip_nao_A'] += 1
                 continue
+            funnel['bloco_A'] += 1
             if not licenca_ok(o.get('licenca')):
                 b.stats['rej_lic'] += 1
+                funnel['rej_lic'] += 1
                 continue
             parsed = parse_wesnoth(o['path'])
             if not parsed:
                 b.stats['rej_wes_nodir'] += 1
+                funnel['rej_wes_nodir'] += 1
                 continue
             unit, anim, d, fr = parsed
-            if not d:
+            if not d or d not in (
+                'frente', 'costas', 'esquerda', 'direita',
+                'frente_esquerda', 'frente_direita', 'costas_esquerda', 'costas_direita',
+            ):
+                funnel['rej_dir'] += 1
                 continue
+            funnel['parse_ok'] += 1
             full = TRAIN / 'w04' / o['path']
             if not full.exists():
+                funnel['sem_arquivo'] += 1
                 continue
-            folha = Path(o['path']).name
+            folha = unit.replace('/', '_')
             extra = f'anim={anim};dir={d};quadro={fr};folha={folha}'
-            g = f"wesnoth/{unit}"
+            g = f'wesnoth/{unit}'
             fonte = o.get('fonte') or 'wesnoth_core'
             meta = meta_base(o, fonte, o['path'], g, extra)
+            before = b.stats['ok']
             if b.add_path(full, meta):
                 n += 1
+                funnel['ok'] += 1
+            else:
+                funnel['rej_add'] += 1
             if n and n % 2000 == 0:
                 print(f'  w04 {n}…', flush=True)
-    print(f'w04 {n}', flush=True)
+    print(f'w04 {n} funnel={dict(funnel)}', flush=True)
 
 
-def ingest_w02_eliza(b):
-    man = TRAIN / 'w02' / 'manifest.jsonl'
+def _eliza_list(pattern):
+    return sorted(p for p in (TRAIN / 'w02' / 'eliza_lpc').glob(pattern) if p.is_file())
+
+
+def _eliza_pick_layer(paths, rng):
+    if not paths:
+        return None
+    return rng.choice(paths)
+
+
+def _compose_sheet(paths):
+    sheet = None
+    for p in paths:
+        im = Image.open(p).convert('RGBA')
+        if sheet is None:
+            sheet = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        if im.size != sheet.size:
+            return None
+        sheet.alpha_composite(im)
+    return None if sheet is None else np.array(sheet)
+
+
+def ingest_w02_eliza_compose(b, n_chars=900):
+    root = TRAIN / 'w02' / 'eliza_lpc' / 'Characters'
+    if not root.exists():
+        print('w02 eliza compose skip: sem Characters', flush=True)
+        return
+    rng = random.Random(SEED + 17)
+    bodies = {
+        'feminine': _eliza_list('Characters/Body/Body 01 - Feminine, Thin/*/Walk.png'),
+        'masculine': _eliza_list('Characters/Body/Body 02 - Masculine, Thin/*/Walk.png'),
+    }
+    bodies['feminine'] = [p for p in bodies['feminine'] if '_Alternate' not in str(p) and '_ Behind' not in str(p)]
+    bodies['masculine'] = [p for p in bodies['masculine'] if '_Alternate' not in str(p) and '_ Behind' not in str(p)]
+    heads = {
+        'feminine': [p for p in _eliza_list('Characters/Head/Head 01 - Feminine/*/Walk.png') if 'Overlay' not in str(p)],
+        'masculine': [p for p in _eliza_list('Characters/Head/Head 02 - Masculine/*/Walk.png') if 'Overlay' not in str(p)],
+        'elderly': [p for p in _eliza_list('Characters/Head/Head 03 - Elderly/*/Walk.png') if 'Overlay' not in str(p)],
+    }
+    hairs = [
+        p for p in (root / 'Hair').rglob('Walk.png')
+        if p.is_file() and 'Eyebrows' not in p.parts and 'Facial Hair' not in p.parts
+    ]
     n = 0
-    with man.open() as f:
-        for line in f:
-            o = json.loads(line)
-            if o.get('motivo_exclusao'):
+    chars = 0
+    tent = 0
+    url = 'https://github.com/ElizaWy/LPC/tree/386731c5'
+    while chars < n_chars and tent < n_chars * 8:
+        tent += 1
+        sexo = rng.choice(['feminine', 'masculine'])
+        body = _eliza_pick_layer(bodies[sexo], rng)
+        if body is None:
+            continue
+        skin = body.parent.name
+        head_pool = heads[sexo] + (heads['elderly'] if rng.random() < 0.15 else [])
+        head_pool = [p for p in head_pool if p.parent.name == skin] or head_pool
+        head = _eliza_pick_layer(head_pool, rng)
+        cloth_root = root / 'Clothing' / ('Feminine, Thin' if sexo == 'feminine' else 'Masculine, Thin')
+        torso = list(cloth_root.glob('Torso/**/Walk.png')) + list(cloth_root.glob('Torso 2/**/Walk.png'))
+        legs = list(cloth_root.glob('Legs/**/Walk.png'))
+        feet = list(cloth_root.glob('Feet/**/Walk.png'))
+        torso = [p for p in torso if p.parent.name not in ('Walk.png',) and '_ Behind' not in str(p)]
+        layers = [body]
+        if head:
+            layers.append(head)
+        for pool in (torso, legs, feet):
+            if pool and rng.random() < 0.9:
+                layers.append(rng.choice(pool))
+        if hairs and rng.random() < 0.85:
+            layers.append(rng.choice(hairs))
+        anims = ['Walk']
+        if rng.random() < 0.5:
+            anims.append('Run')
+        ok_char = False
+        pid = f'{chars:04d}_{sexo}_{skin}_{rng.randrange(1<<20):05x}'
+        autoria = 'Eliza Wyatt (DeathsDarling); LPC Revised contributors (Credits.txt)'
+        for anim_name in anims:
+            paths = []
+            for layer in layers:
+                cand = layer.parent / f'{anim_name}.png'
+                if not cand.exists():
+                    paths = []
+                    break
+                paths.append(cand)
+            if not paths:
                 continue
-            if o.get('fonte') != 'eliza_lpc':
+            sheet = _compose_sheet(paths)
+            if sheet is None or sheet.shape[0] < 4 * 64 or sheet.shape[1] < 2 * 64:
                 continue
-            if o.get('bloco_candidato') != 'A':
+            if sheet.shape[0] % 64 or sheet.shape[1] % 64:
                 continue
-            if not licenca_ok(o.get('licenca')):
+            rows_n, cols_n = sheet.shape[0] // 64, sheet.shape[1] // 64
+            if rows_n < 4:
                 continue
-            full = TRAIN / 'w02' / o['path']
-            if not full.exists():
-                continue
-            try:
-                a = load_rgba(full)
-            except Exception:
-                continue
-            k = B.native_scale(a)
-            if k > 1:
-                a = a[::k, ::k]
-            tiles = slice_lpc_sheet(a)
-            if not tiles:
-                b.stats['rej_eliza_noslice'] += 1
-                continue
-            stem = Path(o['path']).stem
-            body = '/'.join(Path(o['path']).parts[1:4]) if len(Path(o['path']).parts) > 4 else stem
-            g = f'eliza_lpc/{body}/{stem}'
-            folha = Path(o['path']).name
-            anim = re.sub(r'[^a-z0-9]+', '_', stem.lower()).strip('_') or 'andar'
-            for d, fr, tile in tiles:
+            g = f'eliza_compose/{pid}'
+            folha = f'{pid}_{anim_name.replace(" ", "_")}.png'
+            anim = re.sub(r'[^a-z0-9]+', '_', anim_name.lower()).strip('_')
+            for ri in range(4):
+                d = LPC_ROW_DIR[ri]
+                for qi in range(cols_n):
+                    tile = sheet[ri * 64:(ri + 1) * 64, qi * 64:(qi + 1) * 64]
+                    if (tile[..., 3] > 0).sum() < 40:
+                        continue
+                    c = B.crop(tile)
+                    if c is None:
+                        continue
+                    extra = f'anim={anim};dir={d};quadro={qi};folha={folha}'
+                    meta = {
+                        'fonte': 'v6_eliza_compose',
+                        'categoria': 'personagem',
+                        'grupo': g,
+                        'licenca': 'OGA-BY-3.0',
+                        'autoria': autoria,
+                        'url': url,
+                        'extra': extra,
+                        'modo': 'chibi',
+                        'tipo': 'sprite',
+                        'reject_folha': False,
+                        'vista': vista_de_dir(d),
+                        'permissao': 'licenca',
+                    }
+                    if b._add_array(c, meta, 1):
+                        n += 1
+                        ok_char = True
+        if ok_char:
+            chars += 1
+            if chars % 100 == 0:
+                print(f'  eliza compose chars {chars} frames {n}…', flush=True)
+    print(f'w02 eliza compose chars {chars} frames {n}', flush=True)
+
+
+def ingest_w02_universal_compose(b, n_chars=600):
+    raw = ROOT / 'raw_v3' / 'lpc'
+    base = raw / 'spritesheets'
+    credits_path = raw / 'CREDITS.csv'
+    if not (base / 'body' / 'bodies' / 'male' / 'slash.png').exists():
+        alt = TRAIN / 'w02' / 'universal_lpc'
+        if (alt / 'spritesheets' / 'body' / 'bodies' / 'male' / 'slash.png').exists():
+            base = alt / 'spritesheets'
+            credits_path = alt / 'CREDITS.csv'
+    if not base.exists() or not credits_path.exists():
+        print('w02 universal compose skip', flush=True)
+        return
+    credits = {}
+    with open(credits_path, newline='') as fh:
+        for row in csv.DictReader(fh):
+            fn = (row.get('filename') or '').strip()
+            if fn:
+                credits[fn] = ((row.get('authors') or '').strip(), (row.get('licenses') or '').strip())
+    from gerador import pares_lpc as PL
+    rng = random.Random(SEED + 99)
+    n = 0
+    chars = 0
+    tent = 0
+    while chars < n_chars and tent < n_chars * 5:
+        tent += 1
+        animal = rng.random() < 0.45
+        r = PL.personagem(str(base), rng, animal, credits)
+        if r is None:
+            continue
+        fol, nf, anim, cred = r
+        pid = f'{chars:04d}_{anim}_{"animal" if animal else "human"}_{rng.randrange(1<<20):05x}'
+        g = f'lpc_compose/{pid}'
+        folha = f'{pid}.png'
+        lic = ';'.join(cred['licencas']) or 'OGA-BY-3.0'
+        if not licenca_ok(lic):
+            continue
+        aut = ', '.join(cred['autoria']) or 'Universal LPC contributors'
+        for di, d in enumerate(DIRS_MAIN):
+            for qi in range(nf):
+                tile = fol[di, qi]
+                if (tile[..., 3] > 0).sum() < 40:
+                    continue
                 c = B.crop(tile)
                 if c is None:
                     continue
-                extra = f'anim={anim};dir={d};quadro={fr};folha={folha}'
-                meta = meta_base(o, 'eliza_lpc', o['path'], g, extra)
-                meta['reject_folha'] = False
-                if b._add_array(c, meta, k):
+                extra = f'anim={anim};dir={d};quadro={qi};folha={folha}'
+                meta = {
+                    'fonte': 'v6_lpc_compose',
+                    'categoria': 'personagem' if not animal else 'antropomorfico',
+                    'grupo': g,
+                    'licenca': lic,
+                    'autoria': aut,
+                    'url': 'https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator',
+                    'extra': extra,
+                    'modo': 'chibi',
+                    'tipo': 'sprite',
+                    'reject_folha': False,
+                    'vista': vista_de_dir(d),
+                    'permissao': 'licenca',
+                }
+                if b._add_array(c, meta, 1):
                     n += 1
-            if n and n % 5000 == 0:
-                print(f'  eliza {n}…', flush=True)
-    print(f'w02 eliza frames {n}', flush=True)
+        chars += 1
+        if chars % 100 == 0:
+            print(f'  lpc compose chars {chars} frames {n}…', flush=True)
+    print(f'w02 universal compose chars {chars} frames {n}', flush=True)
 
 
 def ingest_w02_universal(b):
@@ -679,22 +908,14 @@ def write_metadata(rows):
 
 
 def summary(rows, stats):
-    chars_a = set()
-    frames_a = 0
     blocos = collections.Counter()
     por_fonte = collections.Counter()
     vista_c = collections.Counter()
+    pers = collections.defaultdict(dict)
+    frames_a = 0
     for r in rows:
         por_fonte[r['fonte']] += 1
         vista_c[r['vista'] or '(vazia)'] += 1
-        extra = r.get('extra') or ''
-        if 'anim=' in extra and 'dir=' in extra:
-            parts = dict(x.split('=', 1) for x in extra.split(';') if '=' in x)
-            dirs = {parts.get('dir')}
-            key = (r['grupo'], parts.get('anim'), parts.get('folha'))
-            if int(r['h']) >= 48:
-                frames_a += 1
-                chars_a.add(key)
         if r['categoria'] in ('cenario',) or r['tipo'] == 'cena':
             if r['detalhe'] in ('alto', 'medio'):
                 blocos['C'] += 1
@@ -704,16 +925,32 @@ def summary(rows, stats):
         elif r['categoria'] in ('personagem', 'antropomorfico', 'npc_monstro', 'animal', 'retrato'):
             if r['detalhe'] in ('alto', 'medio'):
                 blocos['B'] += 1
-    by_g_dirs = collections.defaultdict(set)
-    for r in rows:
         extra = r.get('extra') or ''
         if 'dir=' not in extra or int(r['h']) < 48:
             continue
         parts = dict(x.split('=', 1) for x in extra.split(';') if '=' in x)
         d = parts.get('dir')
-        if d and d != 'unica':
-            by_g_dirs[(r['grupo'], parts.get('anim'), parts.get('folha'))].add(d)
-    chars_multi = sum(1 for k, ds in by_g_dirs.items() if len(ds) >= 2)
+        if d == 'unica':
+            d = 'frente'
+        if d not in DIRS_MAIN:
+            continue
+        try:
+            q = int(parts.get('quadro', 0))
+        except Exception:
+            q = 0
+        chave = (r['grupo'], parts.get('anim', ''), parts.get('folha', ''))
+        pers[chave][(DIRS_MAIN.index(d), q)] = r['id']
+        frames_a += 1
+    grupos_a = 0
+    colunas_a = 0
+    for chave, cel in pers.items():
+        by_q = collections.defaultdict(set)
+        for (di, q) in cel:
+            by_q[q].add(di)
+        cols = sum(1 for ds in by_q.values() if len(ds) >= 2)
+        if cols:
+            grupos_a += 1
+            colunas_a += cols
     out = {
         'itens': len(rows),
         'grupos': len({r['grupo'] for r in rows}),
@@ -722,8 +959,9 @@ def summary(rows, stats):
         'sintetico': 0,
         'fracao_sintetica': 0.0,
         'bloco_A_frames_h48': frames_a,
-        'bloco_A_chaves': len(chars_a),
-        'bloco_A_personagens_2plus_dirs': chars_multi,
+        'bloco_A_chaves': len(pers),
+        'bloco_A_personagens_2plus_dirs': grupos_a,
+        'bloco_A_colunas_2plus_dirs': colunas_a,
         'bloco_B': blocos['B'],
         'bloco_C': blocos['C'],
         'bloco_D': blocos['D'],
@@ -783,9 +1021,11 @@ def main():
     ingest_w05(b)
     print('== w04 wesnoth multi-dir ==')
     ingest_w04(b)
-    print('== w02 eliza sheets ==')
-    ingest_w02_eliza(b)
-    print('== w02 universal/lpc sheets ==')
+    print('== w02 eliza compose ==')
+    ingest_w02_eliza_compose(b, n_chars=900)
+    print('== w02 universal compose ==')
+    ingest_w02_universal_compose(b, n_chars=600)
+    print('== w02 universal/lpc sheets (só fatiáveis) ==')
     ingest_w02_universal(b)
     print('== w06 mana ==')
     ingest_w06_mana(b)
@@ -798,7 +1038,11 @@ def main():
     print('splits', dict(sc))
     write_metadata(b.rows)
     sm = summary(b.rows, b.stats)
-    print('summary A=', sm['bloco_A_personagens_2plus_dirs'], 'B=', sm['bloco_B'], 'C=', sm['bloco_C'], 'D=', sm['bloco_D'])
+    print(
+        'summary A=', sm['bloco_A_personagens_2plus_dirs'],
+        'colunas=', sm['bloco_A_colunas_2plus_dirs'],
+        'B=', sm['bloco_B'], 'C=', sm['bloco_C'], 'D=', sm['bloco_D'],
+    )
     painel_amostras(b.rows, 200)
     print('DONE')
 

@@ -1,34 +1,39 @@
 {
-  "itens": 127455,
-  "grupos": 11185,
+  "itens": 165031,
+  "grupos": 12076,
   "splits": {
-    "treino": 115792,
-    "validacao": 5575,
-    "teste": 6088
+    "treino": 149568,
+    "validacao": 7617,
+    "teste": 7846
   },
   "detalhe": {
-    "medio": 72753,
-    "alto": 54702
+    "medio": 101491,
+    "alto": 63540
   },
   "sintetico": 0,
   "fracao_sintetica": 0.0,
-  "bloco_A_frames_h48": 8567,
-  "bloco_A_chaves": 1962,
-  "bloco_A_personagens_2plus_dirs": 689,
-  "bloco_B": 100066,
+  "bloco_A_frames_h48": 20005,
+  "bloco_A_chaves": 1849,
+  "bloco_A_personagens_2plus_dirs": 1266,
+  "bloco_A_colunas_2plus_dirs": 5469,
+  "bloco_B": 137647,
   "bloco_C": 3514,
-  "bloco_D": 23766,
+  "bloco_D": 5833,
   "vista": {
-    "(vazia)": 117688,
-    "costas": 2081,
-    "lado": 4283,
-    "frente": 2712,
-    "tres_quartos": 691
+    "(vazia)": 117154,
+    "costas": 10007,
+    "lado": 23780,
+    "frente": 12875,
+    "tres_quartos": 1215
   },
   "por_fonte_top": [
     [
       "wesnoth_addons",
       66993
+    ],
+    [
+      "v6_eliza_compose",
+      31841
     ],
     [
       "lpc_v3",
@@ -51,6 +56,10 @@
       6046
     ],
     [
+      "v6_lpc_compose",
+      5673
+    ],
+    [
       "cdda_v3",
       2276
     ],
@@ -64,7 +73,7 @@
     ],
     [
       "v6_raw_extra",
-      1076
+      1132
     ],
     [
       "mana_tmw2",
@@ -77,6 +86,10 @@
     [
       "crawl_main",
       733
+    ],
+    [
+      "v6_wesnoth_core",
+      682
     ],
     [
       "v6_liberated_pixel_cup",
@@ -95,24 +108,16 @@
       535
     ],
     [
-      "v6_mana-tmw2",
-      361
-    ],
-    [
       "cdda_extra",
       294
-    ],
-    [
-      "v6_mana_tmw2",
-      273
     ],
     [
       "cdda",
       270
     ],
     [
-      "v6_mana-evol",
-      260
+      "v6_mana_tmw2",
+      269
     ],
     [
       "v6_mana_tmwa",
@@ -127,41 +132,37 @@
       163
     ],
     [
-      "v6_mana-tmw-art",
-      141
-    ],
-    [
       "commons",
       135
     ],
     [
-      "v6_wesnoth_core",
-      128
+      "v6_mana-tmw-art",
+      130
     ],
     [
-      "pixel_dungeon",
-      116
+      "v6_mana-evol",
+      124
     ],
     [
-      "v6_oceans-heart-free-assets",
-      115
+      "v6_mana-tmw2",
+      123
     ]
   ],
   "stats_build": {
-    "ok": 127455,
+    "ok": 165031,
     "from_v5": 122978,
-    "detalhe_medio": 72756,
-    "detalhe_alto": 54705,
-    "dup_exata": 9631,
-    "rej_pixel": 2503,
-    "rej_baixo": 3110810,
-    "rej_minimo": 1748,
-    "dup_dhash": 1957,
-    "rej_folha": 945,
-    "rej_vazio": 151,
-    "rej_wes_nodir": 1842,
+    "detalhe_medio": 101491,
+    "detalhe_alto": 63540,
     "rej_lic": 6078,
-    "rej_eliza_noslice": 1263,
-    "rej_grande": 1317
+    "dup_exata": 9782,
+    "rej_pixel": 2318,
+    "rej_baixo": 2203282,
+    "rej_minimo": 1748,
+    "dup_dhash": 19870,
+    "rej_folha": 1335,
+    "rej_vazio": 151,
+    "rej_wes_nodir": 42,
+    "rej_grande": 1317,
+    "rej_mapa_preto": 652
   }
 }
