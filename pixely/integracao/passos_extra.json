@@ -1,0 +1,48 @@
+{
+ "lpc_pares.npz": {
+  "32": {
+   "acerto": 0.8692,
+   "cores_media": 18.5
+  },
+  "8": {
+   "acerto": 0.8811,
+   "cores_media": 18.5
+  },
+  "4": {
+   "acerto": 0.8822,
+   "cores_media": 18.7
+  },
+  "2": {
+   "acerto": 0.8773,
+   "cores_media": 18.7
+  },
+  "1": {
+   "acerto": 0.8386,
+   "cores_media": 18.7
+  },
+  "alvo_cores_media": 19.3
+ },
+ "v5_pares.npz": {
+  "32": {
+   "acerto": 0.3091,
+   "cores_media": 28.0
+  },
+  "8": {
+   "acerto": 0.311,
+   "cores_media": 27.8
+  },
+  "4": {
+   "acerto": 0.3038,
+   "cores_media": 26.8
+  },
+  "2": {
+   "acerto": 0.2752,
+   "cores_media": 25.7
+  },
+  "1": {
+   "acerto": 0.2154,
+   "cores_media": 23.0
+  },
+  "alvo_cores_media": 33.2
+ }
+}
