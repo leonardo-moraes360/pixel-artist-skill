@@ -125,7 +125,7 @@ jobs:
       - name: Instalar (sem torch)
         run: python -m pip install -e "treino[dev]"
       - name: ruff
-        run: ruff check treino plugins/pixel-artist/skills/pixel-artist/tools
+        run: ruff check --config treino/pyproject.toml treino plugins/pixel-artist/skills/pixel-artist/tools
       - name: Compilar
         run: python -m compileall -q treino/pixely plugins/pixel-artist/skills/pixel-artist/tools
       - name: pytest
