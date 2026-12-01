@@ -30,7 +30,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CATS_ORDEM = ['personagem', 'npc_monstro', 'prop', 'tile', 'efeito', 'ui', 'retrato', 'cenario', 'animal', 'antropomorfico']
 CATS = CATS_ORDEM[:8]          # padrão do v0.1 (sobrescrito por set_labels)
 MODOS = ['chibi', 'realista', 'hiper_realista']
-PATCH, CANVAS = 32, 64
+from pixely.imagem import PATCH, CANVAS, hue_rotate, patch_of, place_native, fit_canvas, to_array   # sem torch (inferência via ONNX)
+
+def to_tensor(a): return torch.from_numpy(to_array(a))
 MIN_CHANGE = {'chuvisco': 0.02, 'doubles': 0.01, 'degraus': 0.01}
 torch.set_num_threads(int(os.environ.get("PIXELY_THREADS", "2")))
 DEV = torch.device('cuda' if torch.cuda.is_available() and os.environ.get('PIXELY_CPU') != '1' else 'cpu')
@@ -109,60 +111,6 @@ def load_meta(data=None):
 def critic_rows(rows):
     """Itens que servem de exemplo para o crítico (pixel art estrita)."""
     return [r for r in rows if r.get('estrito', 1)]
-
-def hue_rotate(a, dh):
-    m = a[..., 3] > 0
-    if dh == 0 or not m.any(): return a
-    b = a.copy(); cols, inv = np.unique(a[m][:, :3], axis=0, return_inverse=True)
-    new = []
-    for r, g, bl in cols / 255.0:
-        h, l, s = colorsys.rgb_to_hls(r, g, bl); new.append(colorsys.hls_to_rgb((h + dh) % 1, l, s))
-    vals = b[m]; vals[:, :3] = (np.array(new) * 255).round().astype(np.uint8)[inv.ravel()]; b[m] = vals
-    return b
-
-def to_tensor(a):
-    x = a.astype(np.float32) / 255.0
-    x[..., :3] = (x[..., :3] - 0.5) / 0.5 * x[..., 3:4]     # transparente = 0
-    return torch.from_numpy(x.transpose(2, 0, 1).copy())
-
-def patch_of(a, rng, size=PATCH):
-    """Recorte size x size com >= 40% opaco (pad se o sprite for menor)."""
-    H, W = a.shape[:2]
-    if H < size or W < size:
-        c = np.zeros((max(H, size), max(W, size), 4), np.uint8)
-        y0, x0 = (c.shape[0] - H) // 2, (c.shape[1] - W) // 2; c[y0:y0 + H, x0:x0 + W] = a; a = c; H, W = a.shape[:2]
-    best = None
-    for _ in range(8):
-        y, x = rng.integers(0, H - size + 1), rng.integers(0, W - size + 1)
-        p = a[y:y + size, x:x + size]; cov = (p[..., 3] > 0).mean()
-        if best is None or cov > best[0]: best = (cov, p)
-        if cov >= 0.4: break
-    return best[1]
-
-def place_native(a, size, rng=None):
-    """Sprite inteiro em escala NATIVA num canvas size x size (posição aleatória se rng); maior que o canvas: recorte
-    size x size com mais cobertura (sem reduzir: reduzir apagaria os defeitos de pixel que o crítico procura)."""
-    H, W = a.shape[:2]
-    if H > size or W > size:
-        a = patch_of(a, rng if rng is not None else np.random.default_rng(0), size)[:size, :size]; H, W = a.shape[:2]
-    c = np.zeros((size, size, a.shape[2]), np.uint8)
-    if rng is not None: y0, x0 = int(rng.integers(0, size - H + 1)), int(rng.integers(0, size - W + 1))
-    else: y0, x0 = (size - H) // 2, (size - W) // 2
-    c[y0:y0 + H, x0:x0 + W] = a
-    return c
-
-def fit_canvas(a, size=CANVAS, rng=None):
-    """Encaixa o sprite em size x size por fator INTEIRO (nearest), sem reamostragem fracionária."""
-    H, W = a.shape[:2]; m = max(H, W)
-    if m > size:
-        k = math.ceil(m / size); a = a[::k, ::k]
-    else:
-        k = max(1, size // m); a = np.repeat(np.repeat(a, k, 0), k, 1)
-    H, W = a.shape[:2]; c = np.zeros((size, size, 4), np.uint8)
-    if rng is not None: y0, x0 = int(rng.integers(0, size - H + 1)), int(rng.integers(0, size - W + 1))
-    else: y0, x0 = (size - H) // 2, (size - W) // 2
-    c[y0:y0 + H, x0:x0 + W] = a[:size, :size]
-    return c
 
 def critic_view(b, rng, augment):
     if CFG['critic_input'] == 'whole': return place_native(b, CFG['critic_canvas'], rng if augment else None)
