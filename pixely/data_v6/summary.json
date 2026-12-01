@@ -1,0 +1,157 @@
+{
+  "itens": 126560,
+  "grupos": 11822,
+  "splits": {
+    "treino": 114998,
+    "teste": 6168,
+    "validacao": 5394
+  },
+  "detalhe": {
+    "medio": 72113,
+    "alto": 54138,
+    "baixo": 309
+  },
+  "sintetico": 1668,
+  "fracao_sintetica": 0.0132,
+  "bloco_A_frames_alto": 5721,
+  "bloco_A_personagens": 720,
+  "bloco_B": 93036,
+  "bloco_C": 3618,
+  "bloco_D": 5819,
+  "por_fonte_top": [
+    [
+      "wesnoth_addons",
+      66993
+    ],
+    [
+      "lpc_v3",
+      13019
+    ],
+    [
+      "oga",
+      12732
+    ],
+    [
+      "stendhal",
+      7106
+    ],
+    [
+      "wesnoth",
+      6284
+    ],
+    [
+      "contentdb",
+      6052
+    ],
+    [
+      "cdda_v3",
+      2276
+    ],
+    [
+      "opengfx",
+      1844
+    ],
+    [
+      "v6_w08",
+      1668
+    ],
+    [
+      "mana_evol",
+      1318
+    ],
+    [
+      "mana_tmw2",
+      1009
+    ],
+    [
+      "lpc",
+      988
+    ],
+    [
+      "crawl_main",
+      733
+    ],
+    [
+      "v6_mana_evol",
+      584
+    ],
+    [
+      "crawl",
+      553
+    ],
+    [
+      "mana_tmwa",
+      535
+    ],
+    [
+      "v6_mana_tmw2",
+      312
+    ],
+    [
+      "cdda_extra",
+      294
+    ],
+    [
+      "v6_mana_tmwa",
+      291
+    ],
+    [
+      "cdda",
+      270
+    ],
+    [
+      "tuxemon_v3",
+      177
+    ],
+    [
+      "superpowers",
+      163
+    ],
+    [
+      "v6_oceans-heart-free-assets",
+      136
+    ],
+    [
+      "commons",
+      135
+    ],
+    [
+      "v6_tuxemon",
+      121
+    ],
+    [
+      "pixel_dungeon",
+      116
+    ],
+    [
+      "v6_stendhal",
+      110
+    ],
+    [
+      "v6_solarus-free-resource-pack",
+      105
+    ],
+    [
+      "mana_sourceoftales",
+      99
+    ],
+    [
+      "v6_trillium-gitlab",
+      86
+    ]
+  ],
+  "stats_build": {
+    "ok": 126560,
+    "from_v5": 122984,
+    "detalhe_medio": 72113,
+    "detalhe_alto": 54138,
+    "sintetico": 1668,
+    "dup_dhash": 1294,
+    "dup_exata": 9003,
+    "detalhe_baixo": 309,
+    "rej_vazio": 132,
+    "rej_grande": 135,
+    "rej_pixel": 1447,
+    "skip_baixo": 5425
+  }
+}

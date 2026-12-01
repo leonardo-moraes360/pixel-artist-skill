@@ -31,4 +31,7 @@ pixely/raw_v5/
 pixely/data_v5/images/
 pixely/data_v5/contato/
 pixely/data_v5/metadata.csv
+pixely/data_v6/images/
+pixely/data_v6/contato/
+pixely/data_v6/metadata.csv
 pixely/runs_gerador/
