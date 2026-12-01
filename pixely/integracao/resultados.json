@@ -1,0 +1,60 @@
+{
+ "cli_frio_s": {
+  "revisor_mediana": 1.331,
+  "gerador_mediana": 4.92
+ },
+ "servico": {
+  "s_ate_pronto": 1.08,
+  "ms_inicio_interno": 993,
+  "rss_mb": 751,
+  "revisar_falta_ms_mediana": 25.95,
+  "revisar_acerto_ms_mediana": 0.115,
+  "revisar_acertos": 30,
+  "revisar_regravado_acertos": 10,
+  "gerar_falta_ms_mediana": 907.1,
+  "gerar_acerto_ms_mediana": 0.13,
+  "erros": [],
+  "revisar_acerto_disco_ms_mediana": 0.14,
+  "revisar_acertos_disco": 30
+ },
+ "equivalencia_revisor": {
+  "imagens": 10,
+  "iguais": 10
+ },
+ "passos": {
+  "lpc_pares": {
+   "32": {
+    "iou_alfa": 0.9884,
+    "acerto_uniao": 0.8692,
+    "s_por_sprite_em_lote": 1.666
+   },
+   "16": {
+    "iou_alfa": 0.9884,
+    "acerto_uniao": 0.8761,
+    "s_por_sprite_em_lote": 0.834
+   },
+   "8": {
+    "iou_alfa": 0.9884,
+    "acerto_uniao": 0.8811,
+    "s_por_sprite_em_lote": 0.437
+   }
+  },
+  "v5_pares": {
+   "32": {
+    "iou_alfa": 0.8365,
+    "acerto_uniao": 0.3091,
+    "s_por_sprite_em_lote": 1.749
+   },
+   "16": {
+    "iou_alfa": 0.8385,
+    "acerto_uniao": 0.3105,
+    "s_por_sprite_em_lote": 0.931
+   },
+   "8": {
+    "iou_alfa": 0.8421,
+    "acerto_uniao": 0.311,
+    "s_por_sprite_em_lote": 0.468
+   }
+  }
+ }
+}
