@@ -36,13 +36,28 @@ NOTAS = {
     'freeciv': 'Freeciv (freeciv/freeciv @ 92270a75), tilesets trident, isotrident, hex2t, isophex e misc: GPL-2.0-or-later (COPYING); artistas no campo [info] artists de cada .spec.',
     'lpc_v3': 'Universal LPC @ 86a3719e: novos personagens compostos nas animações slash/spellcast/thrust. Licenças por camada (CREDITS.csv); o composto herda todas.',
     'oga': 'OpenGameArt.org: pacotes com licença declarada na página (lista e sha256 dos arquivos em raw_v3/oga/manifest.json; resumo em FONTES_V3.md). Autor e texto de atribuição pedido pelo autor na coluna `autoria`.',
+    # ---- v4
+    'contentdb': 'ContentDB do Luanti (content.luanti.org): `media_license` declarada por pacote na API; versão = release e sha256 do zip. Autores do pacote na coluna `autoria`.',
+    # ---- v5 (licença por arquivo quando o projeto a publica; commits fixados antes de 2023-01-01)
+    'stendhal': 'Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/sources/graphics-*.txt; arquivos com "???" ficam de fora. Recortes de mapa (tipo `cena`) são obras compostas: valem TODAS as licenças listadas no item.',
+    'mana_tmwa': 'The Mana World (themanaworld/tmwa-client-data @ 85390d33): licença por arquivo em license.md; os arquivos de license-missing ficam de fora. Cenas: valem todas as licenças listadas.',
+    'mana_evol': 'Evol Online (gitlab.com/evol/clientdata @ 00c57198): licença por arquivo em LICENSE (arquivo não listado fica de fora). O LICENSE pede link para http://evolonline.org nos créditos.',
+    'mana_tmw2': 'Moubootaur Legends / TMW2 (gitlab.com/TMW2/clientdata @ 9e151abe): licença por arquivo em LICENSE; não listado = GPL-3 (regra do próprio LICENSE). O LICENSE pede link para https://tmw2.org nos créditos.',
+    'mana_sourceoftales': 'Source of Tales (gitlab.com/tales/sourceoftales @ 516b33a3): arte CC BY-SA 3.0 + GPL-3 (COPYING.txt); autoria por arquivo em AUTHORS.txt.',
+    'browserquest': 'BrowserQuest (mozilla/BrowserQuest @ af32d247): conteúdo CC BY-SA 3.0 (README). Arte de Little Workshop para a Mozilla.',
+    'remixed': 'Remixed Dungeon (NYRDS/remixed-dungeon @ df68a8ab): GPL-3.0 (LICENSE.txt do repositório); base de Pixel Dungeon (Watabou).',
+    'crossfire': 'Crossfire (crossfire-projects/crossfire-arch @ a2e1728f): o repositório não tem arquivo de licença; só entra arte com sidecar `<nome>.LICENSE` (licença e autoria por arquivo).',
+    'solarus': 'Children of Solarus (solarus-games/children-of-solarus @ 4d495304): dados CC BY-SA 4.0 (license.txt); créditos por arquivo no mesmo license.txt e no da Solarus Free Resource Pack.',
+    'commons': 'Wikimedia Commons: licença por arquivo (modelos de licença da página do arquivo); só arquivos com primeiro upload antes de 2023-01-01. Página do arquivo na coluna `url`.',
 }
+POR_ARQUIVO = ('stendhal', 'mana_tmwa', 'mana_evol', 'mana_tmw2', 'mana_sourceoftales', 'crossfire', 'solarus', 'commons')
 
 def main(data):
     rows = list(csv.DictReader(open(os.path.join(data, 'metadata.csv'))))
     por_fonte = collections.defaultdict(list)
     for r in rows: por_fonte[r['fonte']].append(r)
-    versao = 'v3' if 'v3' in os.path.basename(os.path.normpath(data)) else 'v2'
+    import re
+    m = re.search(r'v(\d+)', os.path.basename(os.path.normpath(data))); versao = 'v' + m.group(1) if m else 'v2'
     out = [CABECALHO.replace('{versao}', versao)]
     for f in sorted(por_fonte):
         lics = sorted({l for r in por_fonte[f] for l in r['licenca'].split(';')})
@@ -51,6 +66,15 @@ def main(data):
     out.append('\n')
     for f in sorted(por_fonte):
         out.append(f'## {f}\n\n{NOTAS.get(f, "")}\n\n')
+        if f in POR_ARQUIVO:   # v5: créditos por (licença, autoria), com o número de itens e um grupo/página de exemplo
+            g = collections.OrderedDict()
+            for r in sorted(por_fonte[f], key=lambda r: (r['autoria'], r['licenca'])):
+                k = (r['licenca'], r['autoria'])
+                n, ex = g.get(k, (0, r['url'] if f == 'commons' else r['grupo'])); g[k] = (n + 1, ex)
+            out.append('| autoria | licença | itens | exemplo |\n|---|---|---|---|\n')
+            for (lic, au), (n, ex) in g.items():
+                out.append(f"| {au.replace('|', '/')} | {lic} | {n} | {ex} |\n")
+            out.append('\n'); continue
         if f in ('lpc', 'tuxemon', 'wesnoth_addons', 'cdda_extra', 'oga', 'tuxemon_v3', 'lpc_v3', 'cdda_v3'):
             g = collections.OrderedDict()
             for r in sorted(por_fonte[f], key=lambda r: r['grupo']):
