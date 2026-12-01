@@ -48,21 +48,39 @@ de outro jeito também acerta, e um modelo novo gera chaves novas, então não h
   Com 1 passo aparecem artefatos.
 - Gerador no serviço com 8 passos (padrão do `servico.py`): ~0,23 s por sprite, contra 4,9 s hoje.
 
+## Sem PyTorch (pacote ONNX)
+`exportar.py` gera `runs_gerador/pacote/` com crítico fp16 (10 MB), categoria fp16 (10 MB), gerador int8 parcial
+(11 MB) e `meta.json` (metadados e hash de cada modelo). O revisor foi separado em núcleo numpy (`pixely/imagem.py`,
+`_Base` em `revisor.py`) e dois backends: `Pixely` (PyTorch, como antes) e `PixelyOnnx`. `gerador/inferencia.py` é o
+gerador em numpy + ONNX. `servico.py` agora roda só com o pacote, sem PyTorch.
+
+| | com PyTorch | sem PyTorch |
+|---|---|---|
+| CLI `revisor.py` por chamada | 0,92 s / 709 MB | **0,24 s / 195 MB** (`--onnx runs_gerador/pacote`) |
+| serviço: início / memória | 1,1 s / 751 MB | **0,21 s / 240 MB** |
+| serviço: revisar sem cache / com cache | 26 ms / 0,12 ms | 15 ms / 0,1 ms |
+| serviço: gerar (8 passos) | ~0,23 s | 0,22 s |
+
+Equivalência em 40 sprites de `geracoes/`: o revisor reorganizado com PyTorch dá **JSON idêntico** ao original
+(40/40). O ONNX dá os mesmos vereditos em 39/40; a diferença é um caso no limite do limiar (`contorno_preto` 0,36 com
+limiar 0,35). O núcleo usa sigmoid em float32, como o torch; em float64, uma probabilidade mudava na 3ª casa.
+
 ## Recomendação
 1. **Serviço persistente** para a skill: o revisor fica 51× mais rápido e o gerador 5×, ou ~20× com 8 passos. É a base
    do MCP da proposta do binário.
 2. **Cache por pixels em memória + disco**: custa pouco, e o LLM repete revisões de sprites que não mudaram.
 3. **Gerador com 8 passos** por padrão.
-4. Depois: tirar o PyTorch do caminho de inferência (categoria em ONNX e revisor em numpy). Isso reduz a memória de
-   751 MB e o tempo de início de 1,1 s.
+4. ~~Tirar o PyTorch do caminho de inferência~~: feito (seção acima).
 
-A forma de a skill chamar o serviço (stdio direto ou MCP) muda a seção de ferramentas do `SKILL.md`. Isso exige uma
-proposta e a aprovação do dono.
+Como a skill passa a chamar isso: `docs/propostas/2026-12-01-integracao-pixely-na-skill.md` (aguarda aprovação do
+dono).
 
 ## Como reproduzir (de `pixely/`)
 ```bash
 python3 -I quantizacao/gerador_q.py ...   # gera runs_gerador/g02/onnx/gerador_int8_parcial.onnx
 python3 -I quantizacao/critico_q.py ...   # gera runs_gerador/critico_v05_onnx/critico_fp16.onnx
 CUDA_VISIBLE_DEVICES= python3 -I integracao/medir.py --n 30 --n-cli 10
+python3 -I integracao/exportar.py            # com PyTorch, uma vez: gera runs_gerador/pacote
+python3 -I pixely/revisor.py sprite.png --onnx runs_gerador/pacote --realismo chibi
 echo '{"op": "revisar", "png": "sprite.png", "realismo": "chibi"}' | python3 -I integracao/servico.py --cache-dir ~/.cache/pixely
 ```

@@ -12,16 +12,15 @@ leve. Conflitos (ex.: `flat` e `rgb_float` na mesma imagem) e regras de realismo
 volta à camada 2 (limite de retornos). No fim, gera um relatório JSON com defeito, estado, região, evidência e a regra
 da skill a aplicar, e opcionalmente a imagem corrigida e um painel.
 
-Uso: python3 -I pixely/revisor.py sprite.png [--realismo realista] [--run runs/v05] [--corrigido saida.png] [--painel painel.png]
+Uso: python3 -I pixely/revisor.py sprite.png [--realismo realista] [--run runs/v05 | --onnx pacote] [--corrigido saida.png] [--painel painel.png]
+Com `--onnx` (pasta de `integracao/exportar.py`) roda sem PyTorch, no ONNX Runtime.
 """
 import os, sys, json, argparse, colorsys
 import numpy as np
-import torch
 from PIL import Image
 from scipy import ndimage as ndi
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from pixely.predict import load_run, native_scale
-from pixely.train import to_tensor, place_native, hue_rotate, DEV
+from pixely.imagem import to_array, place_native, hue_rotate, native_scale, fit_canvas, sigmoid, softmax
 from pixely import corrupt as C
 
 LIMIAR_HIPOTESE = 0.35      # probabilidade mínima para virar hipótese
@@ -47,13 +46,16 @@ REGRA = {   # §6 do SKILL.md (0.12): o que fazer com cada defeito
 }
 
 # ------------------------------------------------------------------ modelo
-class Pixely:
-    def __init__(self, run):
-        self.mc, self.nc, self.mk, self.nk = load_run(run)
-        self.defeitos = list(self.mc.get('defeitos'))[1:]
-        self.conds = self.mc.get('condicoes') or []
-        self.tem_mapa = bool(self.mc.get('mapa'))
-        self.S = self.mc['critic_canvas']
+class _Base:
+    """Interface que o revisor usa: `defeitos`, `mc`, `avaliar(a, realismo)`, `categoria(a)`. Os backends só
+    implementam `_critico(x, c)` -> (logits (B, K), mapa (B, K, S, S) ou None) e `_categoria(x)` -> (logits, logits de modo
+    ou None), tudo em numpy."""
+    def _meta(self, mc, mk):
+        self.mc, self.mk = mc, mk
+        self.defeitos = list(mc.get('defeitos'))[1:]
+        self.conds = mc.get('condicoes') or []
+        self.tem_mapa = bool(mc.get('mapa'))
+        self.S = mc['critic_canvas']
 
     def _janelas(self, a):
         """[(janela SxS, y_img, x_img, y_can, x_can, h, w)]: onde cada pedaço da imagem caiu no canvas."""
@@ -70,19 +72,14 @@ class Pixely:
                 if (p[..., 3] > 0).any(): out.append((place_native(p, S), y, x, (S - p.shape[0]) // 2, (S - p.shape[1]) // 2, p.shape[0], p.shape[1]))
         return out
 
-    @torch.no_grad()
     def avaliar(self, a, realismo='desconhecido'):
         """Probabilidade por defeito (média entre janelas), P(limpo) e mapa (H, W, K) na resolução da imagem."""
         H, W = a.shape[:2]; K = len(self.defeitos)
         js = self._janelas(a)
-        x = torch.stack([to_tensor(j[0]) for j in js]).to(DEV)
+        x = np.stack([to_array(j[0]) for j in js])
         ci = self.conds.index(realismo) if realismo in self.conds else 0
-        c = torch.full((len(js),), ci, dtype=torch.long, device=DEV)
-        if self.tem_mapa:
-            o, m = self.nc.critic_e_mapa(x, c); m = torch.sigmoid(m.float()).cpu().numpy()
-        else:
-            o = self.nc(x, 'critic', c); m = None
-        p = torch.sigmoid(o.float()).cpu().numpy()
+        o, m = self._critico(x, np.full(len(js), ci, np.int64))
+        p = sigmoid(o.astype(np.float32)); m = sigmoid(m.astype(np.float32)) if m is not None else None   # float32, como o torch
         soma = np.zeros((H, W, K)); n = np.zeros((H, W, 1))
         if m is not None:
             for (_, y, x0, yc, xc, h, w), mm in zip(js, m):
@@ -91,14 +88,52 @@ class Pixely:
         return {'p': dict(zip(self.defeitos, p.mean(0).round(4).tolist())), 'limpo': float(np.prod(1 - p, 1).mean()),
                 'mapa': mapa if m is not None else None}
 
-    @torch.no_grad()
     def categoria(self, a):
-        from pixely.train import fit_canvas
-        ok, om = self.nk(to_tensor(fit_canvas(a))[None].to(DEV), 'both')
-        pk = torch.softmax(ok.float(), 1)[0].cpu().numpy(); cats = self.mk['categorias']
+        ok, om = self._categoria(to_array(fit_canvas(a))[None])
+        pk = softmax(ok.astype(np.float64))[0]; cats = self.mk['categorias']
         out = {'categoria': cats[int(pk.argmax())]}
-        if om is not None and self.mk.get('modos'): out['modo'] = self.mk['modos'][int(torch.softmax(om.float(), 1)[0].argmax())]
+        if om is not None and self.mk.get('modos'): out['modo'] = self.mk['modos'][int(softmax(om.astype(np.float64))[0].argmax())]
         return out
+
+class Pixely(_Base):
+    """Backend PyTorch (checkpoints `best_critic.pt` e `best_cat.pt` do run)."""
+    def __init__(self, run):
+        import torch
+        from pixely.predict import load_run
+        from pixely.train import DEV
+        self.torch, self.dev = torch, DEV
+        mc, self.nc, mk, self.nk = load_run(run); self._meta(mc, mk)
+
+    def _critico(self, x, c):
+        t = self.torch
+        with t.no_grad():
+            xt = t.from_numpy(x).to(self.dev); ct = t.from_numpy(c).to(self.dev)
+            if self.tem_mapa:
+                o, m = self.nc.critic_e_mapa(xt, ct); return o.float().cpu().numpy(), m.float().cpu().numpy()
+            return self.nc(xt, 'critic', ct).float().cpu().numpy(), None
+
+    def _categoria(self, x):
+        t = self.torch
+        with t.no_grad():
+            ok, om = self.nk(t.from_numpy(x).to(self.dev), 'both')
+            return ok.float().cpu().numpy(), (om.float().cpu().numpy() if om is not None else None)
+
+class PixelyOnnx(_Base):
+    """Backend ONNX Runtime, sem PyTorch: pasta com `critico.onnx`, `categoria.onnx` e `meta.json` (gerada por
+    `integracao/exportar.py`)."""
+    def __init__(self, pasta, threads=4):
+        import onnxruntime as ort
+        meta = json.load(open(os.path.join(pasta, 'meta.json'))); self._meta(meta['critico'], meta['categoria'])
+        so = ort.SessionOptions(); so.intra_op_num_threads = threads; so.inter_op_num_threads = 1
+        self.sc = ort.InferenceSession(os.path.join(pasta, 'critico.onnx'), so, providers=['CPUExecutionProvider'])
+        self.sk = ort.InferenceSession(os.path.join(pasta, 'categoria.onnx'), so, providers=['CPUExecutionProvider'])
+        self.versao = meta.get('versao', {})
+
+    def _critico(self, x, c):
+        o, m = self.sc.run(None, {'x': x, 'c': c}); return o, m
+
+    def _categoria(self, x):
+        r = self.sk.run(None, {'x': x}); return r[0], (r[1] if len(r) > 1 else None)
 
 # ------------------------------------------------------------------ correções contrafactuais (só na região)
 def _vizinhos_iguais(a):
@@ -284,9 +319,10 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('png')
     ap.add_argument('--run', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'runs', 'v05'))
     ap.add_argument('--realismo', default='desconhecido', help='chibi | estilizado | realista | hiper_realista')
+    ap.add_argument('--onnx', help='pasta exportada por integracao/exportar.py: roda sem PyTorch (ONNX Runtime)')
     ap.add_argument('--corrigido', help='grava a imagem com as correções confirmadas'); ap.add_argument('--painel', help='grava original | mapa | corrigida')
     a = ap.parse_args()
-    px = Pixely(a.run)
+    px = PixelyOnnx(a.onnx) if a.onnx else Pixely(a.run)
     rel, img, corr, av0 = revisar(px, np.array(Image.open(a.png).convert('RGBA')), a.realismo)
     if a.corrigido: Image.fromarray(corr).save(a.corrigido)
     if a.painel: painel(img, corr, av0['mapa'], px.defeitos, a.painel)

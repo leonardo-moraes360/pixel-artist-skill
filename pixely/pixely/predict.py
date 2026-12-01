@@ -17,15 +17,7 @@ import torch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from pixely.train import to_tensor, fit_canvas, place_native, load_checkpoint, build_net, DEV, PATCH
 
-def native_scale(a):
-    """Maior fator inteiro k tal que a imagem é ampliação nearest exata por k (igual ao build_dataset)."""
-    H, W = a.shape[:2]
-    for k in (8, 6, 5, 4, 3, 2):
-        if H % k or W % k: continue
-        small = a[::k, ::k]
-        if np.array_equal(np.repeat(np.repeat(small, k, 0), k, 1), a): return k
-    return 1
-from pixely import corrupt as C
+from pixely.imagem import native_scale
 
 def load(path):
     meta, sd = load_checkpoint(path)
