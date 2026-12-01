@@ -215,6 +215,7 @@ def main():
     ap.add_argument('--anim-arquivo', help='arquivo só com animações (mesmo esqueleto), quando o pack separa modelo e animação')
     ap.add_argument('--pele', help='imagem de textura a aplicar em todas as malhas (skins trocáveis)')
     ap.add_argument('--mostrar', help='regex de malhas escondidas a mostrar (roupas de packs modulares)')
+    ap.add_argument('--com-cenario', action='store_true', help='mantém malhas que não seguem o esqueleto (padrão: remove)')
     ap.add_argument('--com-deslocamento', action='store_true', help='não cancela o deslocamento do osso raiz')
     a = ap.parse_args(argv); os.makedirs(a.saida, exist_ok=True)
 
@@ -230,6 +231,18 @@ def main():
             if arm and not any(m.type == 'ARMATURE' for m in o.modifiers):   # peça avulsa com pesos mas sem modificador
                 mod = o.modifiers.new('esqueleto', 'ARMATURE'); mod.object = arm
         elif not o.visible_get(): bpy.data.objects.remove(o)
+    if any(o.type == 'ARMATURE' for o in bpy.data.objects) and not a.com_cenario:
+        # arquivo com esqueleto: fica só o que é personagem (malha deformada pelo esqueleto ou presa a ele, como arma na
+        # mão); paredes, chão e outros adereços do cenário do autor saem
+        def do_esqueleto(o):
+            if any(m.type == 'ARMATURE' and m.object for m in o.modifiers): return True
+            p = o.parent
+            while p:
+                if p.type == 'ARMATURE': return True
+                p = p.parent
+            return False
+        for o in list(bpy.data.objects):
+            if o.type == 'MESH' and not do_esqueleto(o) and not (mostrar and mostrar.search(o.name)): bpy.data.objects.remove(o)
     if a.ocultar:
         rx = re.compile(a.ocultar)
         for o in list(bpy.data.objects):
