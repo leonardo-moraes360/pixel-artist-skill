@@ -120,6 +120,7 @@ def achar_pagina(pasta):
     """`pagina.html` ou o único .html que o navegador salvou ("<título> _ OpenGameArt.org.html")."""
     if os.path.exists(os.path.join(pasta, 'pagina.html')): return os.path.join(pasta, 'pagina.html')
     hs = [a for a in os.listdir(pasta) if a.lower().endswith(('.html', '.htm'))]
+    if len(hs) > 1: hs = [a for a in hs if 'opengameart' in a.lower()] or hs    # várias páginas salvas: vale a do OGA
     return os.path.join(pasta, hs[0]) if len(hs) == 1 else None
 
 def _seguro(dest, nomes):

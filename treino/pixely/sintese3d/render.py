@@ -36,11 +36,15 @@ def importar(caminho):
                 bpy.data.objects.remove(o)
         return
     if ext in ('.glb', '.gltf'): bpy.ops.import_scene.gltf(filepath=caminho)
-    elif ext == '.fbx': bpy.ops.import_scene.fbx(filepath=caminho)
+    elif ext == '.fbx':
+        try: bpy.ops.import_scene.fbx(filepath=caminho)
+        except RuntimeError as e:                          # FBX em texto (ASCII): o importador em Python recusa; o nativo (ufbx) lê
+            if 'ASCII' not in str(e) or not hasattr(bpy.ops.wm, 'fbx_import'): raise
+            bpy.ops.wm.fbx_import(filepath=caminho)
     else: raise SystemExit(f'formato não suportado: {ext}')
 
 IMG_EXT = ('.png', '.jpg', '.jpeg', '.tga', '.bmp', '.tif', '.tiff')
-NAO_COR = re.compile(r'normal|nrm|bump|height|disp|spec|rough|metal|gloss|emiss|glow|ao\b|occlusion|occ\b|mask|lut|brdf|cube|ibl', re.I)
+NAO_COR = re.compile(r'normal|nrm|bump|height|disp|spec|rough|metal|gloss|emiss|glow|(?<![a-z])ao(?![a-z])|occlusion|(?<![a-z])occ(?![a-z])|mask|lut|brdf|cube|ibl', re.I)
 COR = re.compile(r'diff|albedo|base_?color|basecolor|color|col\b|baked|tex', re.I)
 
 def _chave(nome):
@@ -116,6 +120,9 @@ def consertar_materiais(pasta):
         if not cam:                                        # várias imagens de cor sobrando: a ainda não usada de nome mais curto
             livres = [c for c in de_cor if nome(c) not in ligados.values()]
             livres = [c for c in livres if any(c is d or c == d for d in do_arquivo)] or livres
+            if not livres:                                 # nenhuma imagem "de cor" no nome: a maior ainda não usada (atlas do corpo)
+                tam = lambda c: (c.size[0] * c.size[1]) if isinstance(c, bpy.types.Image) else os.path.getsize(c)
+                livres = sorted((c for c in cands.values() if nome(c) not in {v.split(' (')[0] for v in ligados.values()}), key=tam, reverse=True)
             if livres: cam = livres[0]; palpite = True
         if cam: _ligar(m, cam); ligados[m.name] = nome(cam) + (' (palpite)' if palpite else ''); continue
         attr = next((o.data.color_attributes.active_color.name for o in objs if o.data.color_attributes and o.data.color_attributes.active_color), None)
@@ -149,7 +156,11 @@ def importar_animacoes(caminho):
     """Pack com animações em arquivos separados (Kenney Animated Characters): importa o arquivo, guarda as ações dele
     (com usuário falso, para não sumirem) e apaga os objetos que vieram junto."""
     antes = set(bpy.data.objects); acts_antes = set(bpy.data.actions); importar(caminho)
-    for a in set(bpy.data.actions) - acts_antes: a.use_fake_user = True
+    novas = sorted(set(bpy.data.actions) - acts_antes, key=lambda x: x.name); base = os.path.splitext(os.path.basename(caminho))[0]
+    for k, a in enumerate(novas):
+        a.use_fake_user = True
+        if re.fullmatch(r'(default take|take ?\d*|armature\|?.*|mixamo\.com)(\.\d+)?', a.name, re.I):   # nome genérico: vira o do arquivo
+            a.name = base if len(novas) == 1 else f'{base}_{k}'
     for o in set(bpy.data.objects) - antes: bpy.data.objects.remove(o)
 
 def aplicar_pele(img_caminho):
@@ -213,8 +224,10 @@ def main():
     ap.add_argument('--amostras', type=int, default=16); ap.add_argument('--margem', type=int, default=2)
     ap.add_argument('--ocultar', help='regex de objetos a esconder (armas e escudos extras do pack, por exemplo)')
     ap.add_argument('--anim-arquivo', help='arquivo só com animações (mesmo esqueleto), quando o pack separa modelo e animação')
+    ap.add_argument('--anim-extra', help='segunda ação tocada junto (pack que separa tronco e pernas)')
     ap.add_argument('--pele', help='imagem de textura a aplicar em todas as malhas (skins trocáveis)')
     ap.add_argument('--mostrar', help='regex de malhas escondidas a mostrar (roupas de packs modulares)')
+    ap.add_argument('--sem-material', help='regex de materiais cujas faces são apagadas (arma colada na malha do corpo)')
     ap.add_argument('--com-cenario', action='store_true', help='mantém malhas que não seguem o esqueleto (padrão: remove)')
     ap.add_argument('--com-deslocamento', action='store_true', help='não cancela o deslocamento do osso raiz')
     a = ap.parse_args(argv); os.makedirs(a.saida, exist_ok=True)
@@ -248,15 +261,44 @@ def main():
         for o in list(bpy.data.objects):
             if o.type == 'MESH' and rx.search(o.name): bpy.data.objects.remove(o)
     if a.anim_arquivo: importar_animacoes(a.anim_arquivo)
+    if a.sem_material:                                     # tira as faces de um material (ex.: arma que faz parte da malha)
+        import bmesh
+        rxm = re.compile(a.sem_material)
+        for o in malhas():
+            idx = {i for i, m in enumerate(o.data.materials) if m and rxm.search(m.name)}
+            if not idx: continue
+            bm = bmesh.new(); bm.from_mesh(o.data)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index in idx], context='FACES')
+            bm.to_mesh(o.data); bm.free()
     piv = raiz()
-    arms, acts = acoes(a.anim)
-    act = acts[0] if acts else None
-    if act:
-        for arm in arms:
+    trecho = None                                          # --anim com o nome de um trecho NLA: avalia pelo NLA, como o autor
+    if a.anim and not any(x.name == a.anim for x in bpy.data.actions):   # ação com o nome exato vale antes do trecho NLA
+        for arm in (x for x in bpy.data.objects if x.type == 'ARMATURE' and x.animation_data):
+            for t in arm.animation_data.nla_tracks:
+                for st in t.strips:
+                    if st.name.lower() == a.anim.lower(): trecho = (arm, st)
+    if trecho:
+        arm, st = trecho; arms, act = [arm], None
+        for t in arm.animation_data.nla_tracks: t.mute = False; t.is_solo = False
+        arm.animation_data.use_nla = True; arm.animation_data.action = None
+        f0, f1 = st.frame_start, st.frame_end              # meio de cada intervalo: as pontas do trecho costumam ser pose de descanso
+        frames = [round(f0 + (f1 - f0) * (i + 0.5) / a.quadros) for i in range(a.quadros)]
+    else:
+        arms, acts = acoes(a.anim)
+        act = acts[0] if acts else None
+    if trecho: pass
+    elif act:
+        for arm in [x for x in arms if len(x.data.bones)]:   # esqueleto sem ossos (metarig vazio) não recebe a ação
             ad = arm.animation_data_create()
             ad.use_nla = False                                  # trilhas NLA do arquivo (ex.: "Pose" em solo) anulariam a ação
             ad.action = act
             if hasattr(arm.animation_data, 'action_slot') and act.slots: arm.animation_data.action_slot = act.slots[0]
+            if a.anim_extra:                                    # ação complementar (ex.: tronco e pernas separados), tocada junto
+                extra = bpy.data.actions.get(a.anim_extra)
+                if not extra: raise SystemExit(f"--anim-extra '{a.anim_extra}' não existe")
+                for t in list(ad.nla_tracks): ad.nla_tracks.remove(t)
+                t = ad.nla_tracks.new(); st = t.strips.new(extra.name, int(extra.frame_range[0]), extra)
+                st.extrapolation = 'HOLD'; st.blend_type = 'COMBINE'; ad.use_nla = True
         f0, f1 = round(act.frame_range[0]), round(act.frame_range[1])
         frames = [round(f0 + (f1 - f0) * i / a.quadros) for i in range(a.quadros)]   # ciclo: o último quadro não repete o 1º
     else: frames = [sc.frame_current]
@@ -299,7 +341,7 @@ def main():
     ims.color_depth = '32'
     sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ.get('PIXELY_THREADS', '16'))
 
-    meta = {'modelo': os.path.abspath(a.modelo), 'anim': act.name if act else '', 'frames': frames, 'altura': a.altura,
+    meta = {'modelo': os.path.abspath(a.modelo), 'anim': (f'nla:{trecho[1].name}' if trecho else (act.name if act else '')), 'frames': frames, 'altura': a.altura,
             'W': W, 'H': H, 'super': a.super, 'elevacao': a.elevacao, 'texturas_ligadas': mats[0], 'materiais_sem_textura': mats[1],
             'deslocamento_cancelado': not a.com_deslocamento, 'arquivos': []}
     for nome, yaw in DIRS.items():

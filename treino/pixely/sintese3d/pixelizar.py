@@ -66,6 +66,8 @@ def main():
     ap.add_argument('--cores', type=int, default=24); ap.add_argument('--niveis', type=int, default=4)
     ap.add_argument('--brilho', type=float, default=0.35, help='limiar do especular (luminância) para o brilho pontual')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
+    for velho in os.listdir(a.saida):                      # quadros de uma passada anterior (outro nº de quadros) não podem sobrar
+        if velho.endswith('.png'): os.remove(os.path.join(a.saida, velho))
     meta = json.load(open(os.path.join(a.render, 'render.json'))); s = meta['super']
     celulas = []
     for item in meta['arquivos']:
