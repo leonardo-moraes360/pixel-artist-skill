@@ -1,0 +1,173 @@
+{
+  "itens": 164892,
+  "grupos": 11938,
+  "splits": {
+    "treino": 149391,
+    "validacao": 7662,
+    "teste": 7839
+  },
+  "detalhe": {
+    "medio": 101455,
+    "alto": 63437
+  },
+  "sintetico": 0,
+  "fracao_sintetica": 0.0,
+  "bloco_A_criterio": "pares_v5: coluna com 2+ dirs (costas/esquerda/frente/direita), h>=48 por quadro",
+  "bloco_A_frames_h48": 20005,
+  "bloco_A_chaves_h48": 1849,
+  "bloco_A_personagens_2plus_dirs": 1266,
+  "bloco_A_colunas_2plus_dirs": 5469,
+  "bloco_A_meta_sem_compose_lpc": 681,
+  "bloco_A_meta_colunas_sem_compose_lpc": 2186,
+  "bloco_A_meta_nota": "v6_eliza_compose e v6_lpc_compose ficam no dataset mas nao contam para a meta 1500",
+  "bloco_B": 137508,
+  "bloco_C": 3514,
+  "bloco_D": 5833,
+  "vista": {
+    "(vazia)": 117015,
+    "costas": 10007,
+    "lado": 23780,
+    "frente": 12875,
+    "tres_quartos": 1215
+  },
+  "por_fonte_top": [
+    [
+      "wesnoth_addons",
+      66993
+    ],
+    [
+      "v6_eliza_compose",
+      31841
+    ],
+    [
+      "lpc_v3",
+      13019
+    ],
+    [
+      "oga",
+      12732
+    ],
+    [
+      "stendhal",
+      7106
+    ],
+    [
+      "wesnoth",
+      6284
+    ],
+    [
+      "contentdb",
+      6046
+    ],
+    [
+      "v6_lpc_compose",
+      5673
+    ],
+    [
+      "cdda_v3",
+      2276
+    ],
+    [
+      "opengfx",
+      1844
+    ],
+    [
+      "mana_evol",
+      1318
+    ],
+    [
+      "v6_raw_extra",
+      1132
+    ],
+    [
+      "mana_tmw2",
+      1009
+    ],
+    [
+      "lpc",
+      988
+    ],
+    [
+      "crawl_main",
+      733
+    ],
+    [
+      "v6_wesnoth_core",
+      682
+    ],
+    [
+      "v6_liberated_pixel_cup",
+      616
+    ],
+    [
+      "v6_mana_evol",
+      557
+    ],
+    [
+      "crawl",
+      553
+    ],
+    [
+      "mana_tmwa",
+      535
+    ],
+    [
+      "cdda_extra",
+      294
+    ],
+    [
+      "cdda",
+      270
+    ],
+    [
+      "v6_mana_tmw2",
+      269
+    ],
+    [
+      "v6_mana_tmwa",
+      215
+    ],
+    [
+      "tuxemon_v3",
+      177
+    ],
+    [
+      "superpowers",
+      163
+    ],
+    [
+      "commons",
+      135
+    ],
+    [
+      "v6_mana-tmw-art",
+      128
+    ],
+    [
+      "pixel_dungeon",
+      116
+    ],
+    [
+      "v6_mana-tmw2",
+      112
+    ]
+  ],
+  "stats_build": {
+    "ok": 164892,
+    "from_v5": 122978,
+    "detalhe_medio": 101455,
+    "detalhe_alto": 63437,
+    "rej_lic": 6078,
+    "dup_exata": 9739,
+    "rej_pixel": 2252,
+    "rej_baixo": 2203282,
+    "rej_minimo": 1748,
+    "dup_dhash": 19862,
+    "rej_folha": 1335,
+    "rej_vazio": 151,
+    "rej_wes_nodir": 42,
+    "rej_grande": 1317,
+    "rej_grade": 256,
+    "rej_mapa_preto": 652
+  }
+}

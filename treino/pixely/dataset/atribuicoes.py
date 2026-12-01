@@ -49,12 +49,45 @@ NOTAS = {
     'crossfire': 'Crossfire (crossfire-projects/crossfire-arch @ a2e1728f): o repositório não tem arquivo de licença; só entra arte com sidecar `<nome>.LICENSE` (licença e autoria por arquivo).',
     'solarus': 'Children of Solarus (solarus-games/children-of-solarus @ 4d495304): dados CC BY-SA 4.0 (license.txt); créditos por arquivo no mesmo license.txt e no da Solarus Free Resource Pack.',
     'commons': 'Wikimedia Commons: licença por arquivo (modelos de licença da página do arquivo); só arquivos com primeiro upload antes de 2023-01-01. Página do arquivo na coluna `url`.',
+    'v6_eliza_compose': 'Personagens compostos a partir de camadas ElizaWy/LPC @ 386731c5 (OGA-BY-3.0). Autoria = união dos Credits.txt das camadas usadas.',
+    'v6_lpc_compose': 'Personagens compostos via `gerador/pares_lpc.py` + CREDITS.csv do Universal LPC (raw_v3). Autoria e licença = união das camadas.',
 }
 POR_ARQUIVO = ('stendhal', 'mana_tmwa', 'mana_evol', 'mana_tmw2', 'mana_sourceoftales', 'crossfire', 'solarus', 'commons')
+POR_GRUPO = (
+    'lpc', 'tuxemon', 'wesnoth_addons', 'cdda_extra', 'oga', 'tuxemon_v3', 'lpc_v3', 'cdda_v3',
+    'v6_eliza_compose', 'v6_lpc_compose',
+)
+
+def _tabela_por_autoria(rows, exemplo='grupo'):
+    g = collections.OrderedDict()
+    for r in sorted(rows, key=lambda r: (r['autoria'], r['licenca'])):
+        k = (r['licenca'], r['autoria'])
+        n, ex = g.get(k, (0, r['url'] if exemplo == 'url' else r['grupo']))
+        g[k] = (n + 1, ex)
+    lines = ['| autoria | licença | itens | exemplo |\n', '|---|---|---|---|\n']
+    for (lic, au), (n, ex) in g.items():
+        lines.append(f"| {au.replace('|', '/')} | {lic} | {n} | {ex} |\n")
+    lines.append('\n')
+    return lines
+
+def _tabela_por_grupo(rows, col='grupo', com_extra=False):
+    g = collections.OrderedDict()
+    for r in sorted(rows, key=lambda r: r['grupo']):
+        key = r['url'] if col in ('repositório', 'página') else (r['autoria'][:120] if col == 'tileset' else r['grupo'])
+        g.setdefault(key, (r['licenca'], r['autoria'], r['extra'] if com_extra else '', 0))
+        lic, au, ex, n = g[key]
+        g[key] = (lic, au, ex, n + 1)
+    lines = [f'| {col} | itens | licença | autoria |' + (' camadas |' if com_extra else '') + '\n']
+    lines.append('|---|---|---|---|' + ('---|' if com_extra else '') + '\n')
+    for k, (lic, au, ex, n) in g.items():
+        cam = ' | ' + ex.replace('|', '<br>') if com_extra else ''
+        lines.append(f'| {k} | {n} | {lic} | {au}{cam} |\n')
+    lines.append('\n')
+    return lines
 
 def main(data):
     mp = os.path.join(data, 'metadata.csv')
-    rows = list(csv.DictReader(open(mp) if os.path.exists(mp) else gzip.open(mp + '.gz', 'rt', encoding='utf-8')))
+    rows = list(csv.DictReader(open(mp, newline='') if os.path.exists(mp) else gzip.open(mp + '.gz', 'rt', encoding='utf-8')))
     por_fonte = collections.defaultdict(list)
     for r in rows: por_fonte[r['fonte']].append(r)
     import re
@@ -67,29 +100,17 @@ def main(data):
     out.append('\n')
     for f in sorted(por_fonte):
         out.append(f'## {f}\n\n{NOTAS.get(f, "")}\n\n')
-        if f in POR_ARQUIVO:   # v5: créditos por (licença, autoria), com o número de itens e um grupo/página de exemplo
-            g = collections.OrderedDict()
-            for r in sorted(por_fonte[f], key=lambda r: (r['autoria'], r['licenca'])):
-                k = (r['licenca'], r['autoria'])
-                n, ex = g.get(k, (0, r['url'] if f == 'commons' else r['grupo'])); g[k] = (n + 1, ex)
-            out.append('| autoria | licença | itens | exemplo |\n|---|---|---|---|\n')
-            for (lic, au), (n, ex) in g.items():
-                out.append(f"| {au.replace('|', '/')} | {lic} | {n} | {ex} |\n")
-            out.append('\n'); continue
-        if f in ('lpc', 'tuxemon', 'wesnoth_addons', 'cdda_extra', 'oga', 'tuxemon_v3', 'lpc_v3', 'cdda_v3'):
-            g = collections.OrderedDict()
-            for r in sorted(por_fonte[f], key=lambda r: r['grupo']):
-                key = r['url'] if f in ('wesnoth_addons', 'oga') else (r['autoria'][:120] if f == 'cdda_v3' else r['grupo'])
-                g.setdefault(key, (r['licenca'], r['autoria'], r['extra'] if f in ('lpc', 'lpc_v3') else '', 0))
-                lic, au, ex, n = g[key]; g[key] = (lic, au, ex, n + 1)
+        if f in POR_ARQUIVO:
+            out.extend(_tabela_por_autoria(por_fonte[f], 'url' if f == 'commons' else 'grupo'))
+            continue
+        if f in POR_GRUPO:
             col = {'wesnoth_addons': 'repositório', 'oga': 'página', 'cdda_v3': 'tileset'}.get(f, 'grupo')
-            L = f in ('lpc', 'lpc_v3')
-            out.append(f'| {col} | itens | licença | autoria |' + (' camadas |' if L else '') + '\n')
-            out.append('|---|---|---|---|' + ('---|' if L else '') + '\n')
-            for k, (lic, au, ex, n) in g.items():
-                cam = ' | ' + ex.replace('|', '<br>') if L else ''
-                out.append(f'| {k} | {n} | {lic} | {au}{cam} |\n')
-            out.append('\n')
+            out.extend(_tabela_por_grupo(por_fonte[f], col=col, com_extra=f in ('lpc', 'lpc_v3')))
+            continue
+        if f.startswith('v6_') or f not in NOTAS:
+            out.extend(_tabela_por_autoria(por_fonte[f]))
+            continue
+        out.extend(_tabela_por_grupo(por_fonte[f]))
     open(os.path.join(data, 'ATRIBUICOES.md'), 'w').write(''.join(out))
     print(os.path.join(data, 'ATRIBUICOES.md'), sum(len(v) for v in por_fonte.values()))
 
