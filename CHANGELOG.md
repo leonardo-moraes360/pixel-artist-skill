@@ -16,7 +16,7 @@ Primeira versão do binário `pixely`.
 - Paridade com a inferência Python que o binário substitui:
   - revisor: JSON idêntico em 135 de 135 casos;
   - crítico: diferença 0;
-  - gerador: 100% dos pixels iguais com o mesmo ruído.
+  - gerador: 100% dos pixels iguais com o mesmo ruído na mesma CPU dos goldens (o int8 varia com o kernel da CPU).
 - Cache por conteúdo (pixels + parâmetros + versão dos modelos) em memória e em disco.
 - Skill 0.14.0: o revisor passa a ser chamado pelo MCP (`revisar_sprite`) ou por `pixely revisar`, e o plugin declara
   o MCP em `.mcp.json`.
