@@ -2,7 +2,7 @@
 
 ## Motivação
 Base de pixel art com mais detalhe (altura ≥32/48, paletas mais ricas) para o gerador e o crítico do pixely.
-Coleta bruta em `~/Downloads/pixel-art-training/`; build: `python3 -I build_v6.py`.
+Coleta bruta em `~/Downloads/pixel-art-training/`; build: `cd treino && python -m pixely.dataset.build_v6`.
 
 ## Composição
 
@@ -34,7 +34,7 @@ alto 63.437 · medio 101.455 · baixo 0 · sintético **0**.
 1. Workers W01–W10 em `~/Downloads/pixel-art-training/`.
 2. `build_v6.py`: v5 medio+alto; W05; W04 Wesnoth agrupado; Eliza/LPC compose; sheets fatiáveis;
    Mana/Solarus/Commons; rejeita `Other`, mapas pretos, folhas/grades (`rej_grade`), `detalhe=baixo`.
-3. `atribuicoes.py data_v6` (créditos por fonte/`v6_*`).
+3. `python -m pixely.dataset.atribuicoes ../datasets/v6` (créditos por fonte/`v6_*`).
 
 ## Limitações
 - Meta A (681) ainda longe de 1.500 sem sintético aprovado / permissões / fontes ≥48 px.

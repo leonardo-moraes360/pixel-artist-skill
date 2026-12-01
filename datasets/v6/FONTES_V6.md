@@ -4,7 +4,7 @@ Política de licenças: a do v4/v5 sem mudança. Regra anti-IA: commit/upload fi
 
 **Sintético:** fora do `metadata.csv` até o dono aprovar o pipeline.
 
-Build: `build_v6.py` → **164.892** itens (`summary.json`). Coleta: `~/Downloads/pixel-art-training/`.
+Build: `treino/pixely/dataset/build_v6.py` → **164.892** itens (`summary.json`). Coleta: `~/Downloads/pixel-art-training/`.
 
 ## Bloco A (critério `pares_v5.py`, h≥48)
 

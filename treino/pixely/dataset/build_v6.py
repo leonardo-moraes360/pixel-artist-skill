@@ -5,14 +5,15 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build_dataset as B
-from build_v3 import binar, pixel_estrito, key_hash, key_dh, semi_frac
+from pixely.dataset import build_dataset as B
+from pixely.dataset.build_v3 import binar, pixel_estrito, key_hash, key_dh, semi_frac
 
-ROOT = Path(__file__).resolve().parent
+# Layout do repositório: treino/pixely/dataset/build_v6.py; dados brutos em treino/raw*; datasets em datasets/vN
+ROOT = Path(__file__).resolve().parents[2]          # treino/
+REPO = ROOT.parent
 TRAIN = Path.home() / 'Downloads' / 'pixel-art-training'
-OUT = ROOT / 'data_v6'
-V5 = ROOT / 'data_v5'
+OUT = REPO / 'datasets' / 'v6'
+V5 = REPO / 'datasets' / 'v5'
 SEED = 20261201
 
 CAMPOS = [
@@ -800,7 +801,7 @@ def ingest_w02_universal_compose(b, n_chars=600):
             fn = (row.get('filename') or '').strip()
             if fn:
                 credits[fn] = ((row.get('authors') or '').strip(), (row.get('licenses') or '').strip())
-    from gerador import pares_lpc as PL
+    from pixely.gerador import pares_lpc as PL
     rng = random.Random(SEED + 99)
     n = 0
     chars = 0
