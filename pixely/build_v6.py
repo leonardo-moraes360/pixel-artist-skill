@@ -140,6 +140,51 @@ def parece_folha(c):
     return False
 
 
+def _componentes(mask):
+    H, W = mask.shape
+    seen = np.zeros_like(mask, dtype=bool)
+    sizes = []
+    for y in range(H):
+        for x in range(W):
+            if not mask[y, x] or seen[y, x]:
+                continue
+            stack = [(y, x)]
+            seen[y, x] = True
+            n = 0
+            while stack:
+                cy, cx = stack.pop()
+                n += 1
+                for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    ny, nx = cy + dy, cx + dx
+                    if 0 <= ny < H and 0 <= nx < W and mask[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        stack.append((ny, nx))
+            sizes.append(n)
+    return sizes
+
+
+def parece_grade(c):
+    H, W = c.shape[:2]
+    if H < 64 or W < 64:
+        return False
+    step = 4 if max(H, W) >= 128 else 2
+    mask = c[::step, ::step, 3] > 0
+    if float(mask.mean()) < 0.02:
+        return False
+    sizes = _componentes(mask)
+    if len(sizes) < 8:
+        return False
+    total = int(mask.sum())
+    if total <= 0:
+        return False
+    sizes.sort(reverse=True)
+    if sizes[0] > 0.25 * total:
+        return False
+    lim = max(8, total // 40)
+    pequenos = sum(1 for s in sizes if s <= lim)
+    return pequenos >= 8 and pequenos >= 0.7 * len(sizes)
+
+
 def parece_texto(c):
     H, W = c.shape[:2]
     if H < 10 and W > 40:
@@ -262,6 +307,9 @@ class Builder:
             return False
         if meta.get('reject_folha') and parece_folha(c):
             self.stats['rej_folha'] += 1
+            return False
+        if meta.get('reject_folha') and not meta.get('from_v5') and parece_grade(c):
+            self.stats['rej_grade'] += 1
             return False
         if not meta.get('from_v5') and parece_mapa_preto(c):
             self.stats['rej_mapa_preto'] += 1
@@ -567,6 +615,64 @@ def _compose_sheet(paths):
     return None if sheet is None else np.array(sheet)
 
 
+def _parse_artists_credits(path):
+    names = []
+    try:
+        text = Path(path).read_text(encoding='utf-8', errors='ignore')
+    except Exception:
+        return names
+    has_artist = False
+    for line in text.splitlines():
+        m = re.search(r'ARTIST\(S\):\s*(.+)$', line.strip(), re.I)
+        if m:
+            has_artist = True
+            for part in re.split(r',|;', m.group(1)):
+                n = part.strip()
+                if n:
+                    names.append(n)
+    if has_artist:
+        return names
+    for line in text.splitlines():
+        m = re.match(r'^\t([A-Za-z][^:]{2,80})$', line)
+        if not m:
+            continue
+        n = m.group(1).strip()
+        low = n.lower()
+        if any(x in low for x in ('http', 'patreon', 'twitter', 'twitch', 'itch.io', 'animation', 'original', 'edited', 'source', 'license')):
+            continue
+        names.append(n)
+    return names
+
+
+def _eliza_autoria(layers):
+    authors = []
+    seen = set()
+    for p in layers:
+        for parent in [p.parent, *p.parents]:
+            cred = parent / 'Credits.txt'
+            if not cred.exists():
+                continue
+            for n in _parse_artists_credits(cred):
+                if n not in seen:
+                    seen.add(n)
+                    authors.append(n)
+            break
+    root_cred = TRAIN / 'w02' / 'eliza_lpc' / 'Credits.txt'
+    if root_cred.exists():
+        for n in _parse_artists_credits(root_cred):
+            if n not in seen:
+                seen.add(n)
+                authors.append(n)
+    if not authors:
+        authors = [
+            'Eliza Wyatt (DeathsDarling)', 'Lanea Zimmerman (Sharm)',
+            'Stephen Challener (Redshrike)', 'Johannes Sjölund (Wulax)',
+            'BlueCarrot16', 'BenCreating', 'Durrani', 'YuriNikolai',
+            'Craftpix.net 2D Game Assets',
+        ]
+    return '; '.join(authors)
+
+
 def ingest_w02_eliza_compose(b, n_chars=900):
     root = TRAIN / 'w02' / 'eliza_lpc' / 'Characters'
     if not root.exists():
@@ -620,7 +726,7 @@ def ingest_w02_eliza_compose(b, n_chars=900):
             anims.append('Run')
         ok_char = False
         pid = f'{chars:04d}_{sexo}_{skin}_{rng.randrange(1<<20):05x}'
-        autoria = 'Eliza Wyatt (DeathsDarling); LPC Revised contributors (Credits.txt)'
+        autoria = _eliza_autoria(layers)
         for anim_name in anims:
             paths = []
             for layer in layers:
@@ -907,11 +1013,15 @@ def write_metadata(rows):
         fout.write(fin.read())
 
 
+COMPOSE_SEM_META = {'v6_eliza_compose', 'v6_lpc_compose'}
+
+
 def summary(rows, stats):
     blocos = collections.Counter()
     por_fonte = collections.Counter()
     vista_c = collections.Counter()
     pers = collections.defaultdict(dict)
+    fonte_chave = {}
     frames_a = 0
     for r in rows:
         por_fonte[r['fonte']] += 1
@@ -940,17 +1050,24 @@ def summary(rows, stats):
             q = 0
         chave = (r['grupo'], parts.get('anim', ''), parts.get('folha', ''))
         pers[chave][(DIRS_MAIN.index(d), q)] = r['id']
+        fonte_chave[chave] = r['fonte']
         frames_a += 1
     grupos_a = 0
     colunas_a = 0
+    meta_a = 0
+    meta_colunas = 0
     for chave, cel in pers.items():
         by_q = collections.defaultdict(set)
         for (di, q) in cel:
             by_q[q].add(di)
         cols = sum(1 for ds in by_q.values() if len(ds) >= 2)
-        if cols:
-            grupos_a += 1
-            colunas_a += cols
+        if not cols:
+            continue
+        grupos_a += 1
+        colunas_a += cols
+        if fonte_chave.get(chave) not in COMPOSE_SEM_META:
+            meta_a += 1
+            meta_colunas += cols
     out = {
         'itens': len(rows),
         'grupos': len({r['grupo'] for r in rows}),
@@ -958,10 +1075,14 @@ def summary(rows, stats):
         'detalhe': dict(collections.Counter(r['detalhe'] for r in rows)),
         'sintetico': 0,
         'fracao_sintetica': 0.0,
+        'bloco_A_criterio': 'pares_v5: coluna com 2+ dirs (costas/esquerda/frente/direita), h>=48 por quadro',
         'bloco_A_frames_h48': frames_a,
-        'bloco_A_chaves': len(pers),
+        'bloco_A_chaves_h48': len(pers),
         'bloco_A_personagens_2plus_dirs': grupos_a,
         'bloco_A_colunas_2plus_dirs': colunas_a,
+        'bloco_A_meta_sem_compose_lpc': meta_a,
+        'bloco_A_meta_colunas_sem_compose_lpc': meta_colunas,
+        'bloco_A_meta_nota': 'v6_eliza_compose e v6_lpc_compose ficam no dataset mas nao contam para a meta 1500',
         'bloco_B': blocos['B'],
         'bloco_C': blocos['C'],
         'bloco_D': blocos['D'],
@@ -1039,7 +1160,8 @@ def main():
     write_metadata(b.rows)
     sm = summary(b.rows, b.stats)
     print(
-        'summary A=', sm['bloco_A_personagens_2plus_dirs'],
+        'summary A_h48=', sm['bloco_A_personagens_2plus_dirs'],
+        'meta_sem_compose=', sm['bloco_A_meta_sem_compose_lpc'],
         'colunas=', sm['bloco_A_colunas_2plus_dirs'],
         'B=', sm['bloco_B'], 'C=', sm['bloco_C'], 'D=', sm['bloco_D'],
     )

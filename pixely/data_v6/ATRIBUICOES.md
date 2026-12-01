@@ -34,29 +34,29 @@ seguem a GPL (Wesnoth: GPL v2 ou posterior, ou CC BY-SA 4.0 quando o arquivo/rep
 | superpowers | 163 | CC0-1.0 | https://github.com/sparklinlabs/superpowers-asset-packs |
 | tuxemon | 33 | CC BY 4.0; CC BY-SA 4.0 | https://github.com/Tuxemon/Tuxemon |
 | tuxemon_v3 | 177 | CC-BY-SA-4.0; CC0-1.0 | https://github.com/Tuxemon/Tuxemon |
-| v6_Fairyolica-World | 70 | CC-BY-SA-3.0 | https://github.com/Zefk/Fairyolica-World |
+| v6_Fairyolica-World | 69 | CC-BY-SA-3.0 | https://github.com/Zefk/Fairyolica-World |
 | v6_browserquest | 4 | CC-BY-SA-3.0 | https://github.com/mozilla/BrowserQuest |
 | v6_commons | 13 | GPL-2.0 | 13 repositórios |
-| v6_diarandor-art | 53 | CC-BY-SA-4.0 | https://github.com/solarus-games/diarandor-art |
+| v6_diarandor-art | 35 | CC-BY-SA-4.0 | https://github.com/solarus-games/diarandor-art |
 | v6_eliza_compose | 31841 | OGA-BY-3.0 | https://github.com/ElizaWy/LPC/tree/386731c5 |
 | v6_liberated_pixel_cup | 616 | CC-BY-SA-3.0; GPL-3.0 | https://github.com/OpenGameArt/LiberatedPixelCup |
 | v6_lpc_compose | 5673 | CC-BY 3.0; CC-BY 3.0+; CC-BY-SA 3.0; GPL 2.0; GPL 3.0; OGA-BY 3.0; OGA-BY 3.0+ | https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator |
-| v6_mana-evol | 124 | CC-BY-SA-3.0; CC-BY-SA-4.0; GPL-2.0 | https://gitlab.com/evol/clientdata |
+| v6_mana-evol | 108 | CC-BY-SA-3.0; CC-BY-SA-4.0; GPL-2.0 | https://gitlab.com/evol/clientdata |
 | v6_mana-fwo | 15 | CC-BY-SA-3.0; GPL-2.0; GPL-3.0 | https://gitlab.com/fantasy-world-online/clientdata |
-| v6_mana-sourceoftales | 50 | CC-BY-SA-3.0 | https://gitlab.com/tales/sourceoftales |
-| v6_mana-tmw-art | 130 | GPL-2.0 | https://gitlab.com/themanaworld/legacy/tmw-art |
+| v6_mana-sourceoftales | 46 | CC-BY-SA-3.0 | https://gitlab.com/tales/sourceoftales |
+| v6_mana-tmw-art | 128 | GPL-2.0 | https://gitlab.com/themanaworld/legacy/tmw-art |
 | v6_mana-tmw-evolved | 38 | GPL-3.0 | https://gitlab.com/themanaworld/evolved/clientdata |
-| v6_mana-tmw2 | 123 | CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; GPL-2.0; GPL-3.0 | https://gitlab.com/TMW2/clientdata |
-| v6_mana-tmw2-art | 98 | CC-BY-SA-3.0; GPL-2.0; GPL-3.0 | https://gitlab.com/TMW2/Art |
-| v6_mana-tmwa-legacy | 20 | GPL-2.0 | https://gitlab.com/themanaworld/legacy/tmwa-client-data |
+| v6_mana-tmw2 | 112 | CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; GPL-2.0; GPL-3.0 | https://gitlab.com/TMW2/clientdata |
+| v6_mana-tmw2-art | 93 | CC-BY-SA-3.0; GPL-2.0; GPL-3.0 | https://gitlab.com/TMW2/Art |
+| v6_mana-tmwa-legacy | 19 | GPL-2.0 | https://gitlab.com/themanaworld/legacy/tmwa-client-data |
 | v6_mana_evol | 557 | CC-BY-SA-3.0; CC-BY-SA-4.0; GPL-2.0; GPL-3.0 | https://gitlab.com/evol/clientdata |
 | v6_mana_sourceoftales | 4 | CC-BY-SA-3.0; GPL-3.0 | https://gitlab.com/tales/sourceoftales |
 | v6_mana_tmw2 | 269 | CC-BY-SA-3.0; GPL-2.0; MIT | https://gitlab.com/TMW2/clientdata |
 | v6_mana_tmwa | 215 | CC-BY-SA-3.0; GPL-2.0; MIT | https://github.com/themanaworld/tmwa-client-data |
-| v6_oceans-heart-free-assets | 111 | CC-BY-SA-4.0 | https://github.com/solarus-games/oceans-heart-free-assets |
+| v6_oceans-heart-free-assets | 43 | CC-BY-SA-4.0 | https://github.com/solarus-games/oceans-heart-free-assets |
 | v6_raw_extra | 1132 | GPL-2.0-or-later | https://github.com/Elvish_Pillager/wesnoth-Marinaccio_Dragons, https://github.com/wesnoth/wesnoth |
-| v6_solarus-nrfh | 7 | CC-BY-SA-3.0 | https://github.com/Renkineko/solarus-nrfh |
-| v6_solarus-quest-editor | 30 | CC-BY-SA-3.0 | https://gitlab.com/solarus-games/solarus-quest-editor |
+| v6_solarus-nrfh | 5 | CC-BY-SA-3.0 | https://github.com/Renkineko/solarus-nrfh |
+| v6_solarus-quest-editor | 19 | CC-BY-SA-3.0 | https://gitlab.com/solarus-games/solarus-quest-editor |
 | v6_stendhal | 48 | CC-BY-3.0; CC-BY-4.0; CC-BY-SA-3.0; OGA-BY-3.0 | https://github.com/arianne/stendhal |
 | v6_tuxemon | 106 | GPL-3.0 | https://github.com/Tuxemon/Tuxemon |
 | v6_universal_lpc | 24 | CC-BY-SA-3.0; CC0-1.0; GPL-3.0 | https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator |
@@ -69,9 +69,259 @@ seguem a GPL (Wesnoth: GPL v2 ou posterior, ou CC BY-SA 4.0 quando o arquivo/rep
 
 BrowserQuest (mozilla/BrowserQuest @ af32d247): conteúdo CC BY-SA 3.0 (README). Arte de Little Workshop para a Mozilla.
 
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| browserquest/boss | 22 | CC-BY-SA-3.0 | Little Workshop (Franck Lecollinet, Guillaume Lecollinet) para a Mozilla (BrowserQuest) |
+| browserquest/mapa/0_0 | 5 | CC-BY-SA-3.0 | Little Workshop (Franck Lecollinet, Guillaume Lecollinet) para a Mozilla (BrowserQuest) |
+| browserquest/mapa/0_1 | 3 | CC-BY-SA-3.0 | Little Workshop (Franck Lecollinet, Guillaume Lecollinet) para a Mozilla (BrowserQuest) |
+| browserquest/mapa/0_2 | 11 | CC-BY-SA-3.0 | Little Workshop (Franck Lecollinet, Guillaume Lecollinet) para a Mozilla (BrowserQuest) |
+| browserquest/mapa/0_3 | 4 | CC-BY-SA-3.0 | Little Workshop (Franck Lecollinet, Guillaume Lecollinet) para a Mozilla (BrowserQuest) |
+| browserquest/mapa/1_0 | 1 | CC-BY-SA-3.0 | Little Workshop (Franck Lecollinet, Guillaume Lecollinet) para a Mozilla (BrowserQuest) |
+| browserquest/mapa/1_3 | 1 | CC-BY-SA-3.0 | Little Workshop (Franck Lecollinet, Guillaume Lecollinet) para a Mozilla (BrowserQuest) |
+
 ## cdda
 
 Cataclysm: DDA, tileset UltimateCataclysm (I-am-Erk/CDDA-Tilesets), CC BY-SA 3.0.
+
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| cdda/afs_headless_horror | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/alpha_razorclaw | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/ant_acid_queen | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/bee_mega_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/beekeeper | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/beekeeper_fungal | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/biollante | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/blob_brain | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/blood_sacrifice | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/boomer | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/boomer_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/broken_cyborg | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/centipede | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/centipede_mom | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/chasmosaurus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/chickenbot | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/civilian_icu | 6 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/civilian_panic | 4 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/civilian_police | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/civilian_police_rifle | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/civilian_zombiefighter | 3 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/civilian_zombiegunner | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/copbot | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/cow2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/cow3 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/cow4 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/cow5 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/creeper_hub | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/creeper_vine | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/crows_m240 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/dark_wyrm | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/deer_buck | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/deer_doe | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/deer_mutant_spider_buck | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/deer_mutant_spider_doe | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/dispatch | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/dispatch_military | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/dragon_dummy | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/eigenspectre | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/exodii_quadruped | 4 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/exodii_turret | 2 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/exodii_worker | 4 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_armored_battleaxe | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_armored_battleaxe2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_armored_mace | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_armored_mace2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_axe | 2 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_cop | 5 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_crowbar | 2 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_fancy_crossbow | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_fancy_crossbow2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_fancy_rapier | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_fancy_rapier2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_human_axe_fungal_infected | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_human_crowbar_fungal_infected | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_human_telekin | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_human_tool | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_human_tool2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_human_vita | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_jackboot | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_labsecurity_9mm | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_labsecurity_flashlight | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_maid_candlestick | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_maid_knife2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_militia | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_militia2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_prepper_knife | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_prepper_knife_BLACK | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_prepper_knife_JACKET | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_prepper_knife_JACKET_BLOODY | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_prepper_mace | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_prepper_mace_BLACK | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_sapien_spear | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_sapien_spear2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_soldier | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_soldier2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_survivalist | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_survivalist2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/feral_swimmer_kickboard | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/fetch_daffodil_warrior | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/flaming_eye | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/flying_polyp1 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/flying_polyp2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/flying_polyp3 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/frog_mother | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/fungal_blossom0 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/fungal_blossom2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/fungal_blossom4 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/fungal_blossom7 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/fungal_tendril | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/fungal_wall | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/fungaloid_queen | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/fungaloid_seeder0 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/fungaloid_shambler | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/fungaloid_tower | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/gas_zombie | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/giant_appendage | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/graboid | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/hallu_mom | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/hologram | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/human_snail | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/jabberwock | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/laserturret | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/leech_blossom | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/lieutenant_shadow | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/lizardfolk_warrior | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/locust | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/marloss_zealot | 2 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mech_combat | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mech_lifter | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mi_go | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mi_go_guard | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mi_go_myrmidon | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mi_go_scout | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mi_go_slaver | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mi_go_surgeon | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/moxie_regenerator | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/moxie_scavenger | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mutant_alpha | 4 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mutant_antler | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mutant_arthropod | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mutant_evolved | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mutant_experimental | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/mutant_mollusk | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/nakedmolerat | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/nanuqsaurus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/nether_huntsman_Range | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/nuckalavee | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/nursebot | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/plasticgolem | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/prototype_cyborg | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/reindeer | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/riotbot | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/science_bot | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/secubot | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/secubot_america | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/shia | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/shifter | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/shoggoth | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/skeletal_juggernaut | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/skeleton | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/skeleton_brute | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/skeleton_electric | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/skeleton_hulk_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/skeleton_master | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/slime_ocularium | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/slug | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/smoker_brute | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/spider_web | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/stag_beetle_larva | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/styracosaurus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/talon_m202a1 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/tentacle_dog | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/thing | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/triffid_flower | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/triffid_heart | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/turret_bmg | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/turret_searchlight | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/turret_speaker | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/wasp_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/wasp_guard_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/wasp_mega_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/wolf_mutant | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/yugg | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zeer | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zeer_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zeindeer | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_armored | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_bio_op | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_bruiser | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_brute | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_brute_grappler | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_brute_shocker | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_brute_var2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_brute_var3 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_brute_var4 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_brute_winged | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_cop | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_corrosive | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_crushed | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_ears | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_electric | 2 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_fat | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_fat_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_fireman | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_gasbag_crawler | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_gasbag_immobile | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_giant_heart | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_hammer_hands | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_hazmat | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_horse | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_horse_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_hulk | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_kevlar | 2 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_labsecurity | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_lashing | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_marine | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_medical_regenerating | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_military_pilot | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_necro_boomer | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_nemesis | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_nullfield | 2 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_plated | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_prisoner_brute | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_prisoner_tough | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_reenactor_red | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_regenerating | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_relax_gasbag | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_resort_bouncer | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_resort_dancer1 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_resort_dancer2 | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_runner_fungal | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_scissorlimbs | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_skull | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_smoker | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_smoker_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_soldier | 2 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_soldier_acid | 2 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_soldier_blackops | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_static | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_strider | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_swat | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_tear_gasbag | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_tentacle | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_thorny | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_tough | 2 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombie_tough_fungal | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zombull | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zoose | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zoose_brute | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zoose_fungus | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zoose_thorny | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zougar | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zougar_hunter | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zougar_shady | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
+| cdda/zow | 1 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (UltimateCataclysm) |
 
 ## cdda_extra
 
@@ -309,13 +559,814 @@ Wikimedia Commons: licença por arquivo (modelos de licença da página do arqui
 
 ContentDB do Luanti (content.luanti.org): `media_license` declarada por pacote na API; versão = release e sha256 do zip. Autores do pacote na coluna `autoria`.
 
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| contentdb/1248/castrum | 5 | LGPL-2.1-only | 1248 e contribuidores (ver créditos do pacote) |
+| contentdb/1248/regnum | 47 | CC-BY-SA-3.0 | 1248 e contribuidores (ver créditos do pacote) |
+| contentdb/1faco/beautiflowers | 7 | CC0-1.0 | 1faco e contribuidores (ver créditos do pacote) |
+| contentdb/56independent/britsignals | 161 | MIT | 56independent e contribuidores (ver créditos do pacote) |
+| contentdb/8a7l/npc_core | 14 | CC0-1.0 | 8a7l e contribuidores (ver créditos do pacote) |
+| contentdb/AbbyRead/glitch_photosensitivity_mod | 1 | CC-BY-4.0 | AbbyRead e contribuidores (ver créditos do pacote) |
+| contentdb/AiTechEye/aliveai | 23 | CC-BY-SA-4.0 | AiTechEye e contribuidores (ver créditos do pacote) |
+| contentdb/AiTechEye/mesetec | 1 | CC-BY-SA-4.0 | AiTechEye e contribuidores (ver créditos do pacote) |
+| contentdb/AiTechEye/portalgun | 4 | CC-BY-SA-4.0 | AiTechEye e contribuidores (ver créditos do pacote) |
+| contentdb/AiTechEye/tempsurvive | 2 | CC-BY-SA-4.0 | AiTechEye e contribuidores (ver créditos do pacote) |
+| contentdb/AiTechEye/xaenvironment | 11 | CC-BY-SA-4.0 | AiTechEye e contribuidores (ver créditos do pacote) |
+| contentdb/AirplaneMan/crimsonmt | 4 | MIT | AirplaneMan e contribuidores (ver créditos do pacote) |
+| contentdb/AirplaneMan/terralibmt | 3 | MIT | AirplaneMan e contribuidores (ver créditos do pacote) |
+| contentdb/Amaz/lordofthetest | 45 | LGPL-2.1-only | Amaz, fishyWET e contribuidores (ver créditos do pacote) |
+| contentdb/AndrOn/artelhum | 338 | MIT | AndrOn e contribuidores (ver créditos do pacote) |
+| contentdb/Andrey01/luxury_decor | 8 | MIT | Andrey01 e contribuidores (ver créditos do pacote) |
+| contentdb/Andrey01/multidecor | 46 | MIT | Andrey01 e contribuidores (ver créditos do pacote) |
+| contentdb/Andrey01/real_elevators | 2 | MIT | Andrey01 e contribuidores (ver créditos do pacote) |
+| contentdb/Andrey01/trainpack | 19 | CC-BY-SA-3.0 | Andrey01 e contribuidores (ver créditos do pacote) |
+| contentdb/Annalysa/cheese | 14 | CC-BY-3.0 | Annalysa e contribuidores (ver créditos do pacote) |
+| contentdb/Annalysa/sandwiches | 8 | LGPL-2.1-only | Annalysa e contribuidores (ver créditos do pacote) |
+| contentdb/Anonymous_moose/banner | 2 | CC0-1.0 | Anonymous_moose e contribuidores (ver créditos do pacote) |
+| contentdb/AntumDeluge/asteroids | 6 | CC-BY-3.0 | AntumDeluge e contribuidores (ver créditos do pacote) |
+| contentdb/AntumDeluge/equip_exam | 2 | CC0-1.0 | AntumDeluge e contribuidores (ver créditos do pacote) |
+| contentdb/AntumDeluge/hovercraft_ad | 15 | CC-BY-SA-4.0 | AntumDeluge e contribuidores (ver créditos do pacote) |
+| contentdb/AntumDeluge/minimalist_currency | 1 | CC-BY-SA-4.0 | AntumDeluge e contribuidores (ver créditos do pacote) |
+| contentdb/AntumDeluge/skeleton | 1 | CC-BY-SA-3.0 | AntumDeluge e contribuidores (ver créditos do pacote) |
+| contentdb/AntumDeluge/wardrobe_outfits | 21 | CC-BY-SA-3.0 | AntumDeluge e contribuidores (ver créditos do pacote) |
+| contentdb/Astrobe/minefall | 2 | AGPL-3.0-or-later | Astrobe e contribuidores (ver créditos do pacote) |
+| contentdb/Atlante/cat_plushies | 5 | MIT | Atlante e contribuidores (ver créditos do pacote) |
+| contentdb/Atlante/swamp | 2 | CC-BY-SA-3.0 | Atlante e contribuidores (ver créditos do pacote) |
+| contentdb/Aurailus/aurora_tech | 9 | CC-BY-SA-3.0 | Aurailus e contribuidores (ver créditos do pacote) |
+| contentdb/Aurailus/lexa | 7 | CC-BY-4.0 | Aurailus e contribuidores (ver créditos do pacote) |
+| contentdb/Avicennia_g/nc_luxgate | 1 | MIT | Avicennia_g e contribuidores (ver créditos do pacote) |
+| contentdb/Avicennia_g/satchel | 2 | CC-BY-4.0 | Avicennia_g e contribuidores (ver créditos do pacote) |
+| contentdb/BRNSystems/blocky_portaling | 20 | CC-BY-SA-4.0 | BRNSystems e contribuidores (ver créditos do pacote) |
+| contentdb/Beerholder/painted_3d_armor | 35 | CC0-1.0 | Beerholder e contribuidores (ver créditos do pacote) |
+| contentdb/Big_Caballito/no_mans_land | 2 | CC-BY-SA-4.0 | Big_Caballito e contribuidores (ver créditos do pacote) |
+| contentdb/BirgitLachner/turtleminer | 14 | GPL-3.0-only | BirgitLachner e contribuidores (ver créditos do pacote) |
+| contentdb/Blockhead/sotm | 3 | CC-BY-SA-4.0 | Blockhead e contribuidores (ver créditos do pacote) |
+| contentdb/BuckarooBanzay/blockexchange | 1 | CC-BY-SA-3.0 | BuckarooBanzay e contribuidores (ver créditos do pacote) |
+| contentdb/BuckarooBanzay/mesecons_lab | 28 | CC-BY-SA-3.0 | BuckarooBanzay e contribuidores (ver créditos do pacote) |
+| contentdb/BuckarooBanzay/replacements | 10 | CC-BY-SA-3.0 | BuckarooBanzay e contribuidores (ver créditos do pacote) |
+| contentdb/BuckarooBanzay/super_sam | 4 | CC-BY-SA-4.0 | BuckarooBanzay e contribuidores (ver créditos do pacote) |
+| contentdb/BuszmoPL/resource_crops_additions | 4 | MIT | BuszmoPL e contribuidores (ver créditos do pacote) |
+| contentdb/CalebJ/3dforniture | 12 | GPL-2.0-or-later | CalebJ e contribuidores (ver créditos do pacote) |
+| contentdb/Casimir/voxelgarden | 6 | CC-BY-SA-3.0 | Casimir, EmoryNB e contribuidores (ver créditos do pacote) |
+| contentdb/Change-Goose/your_skin_v2 | 2 | MIT | Change-Goose e contribuidores (ver créditos do pacote) |
+| contentdb/Chiragon/voxels_reworked | 16 | CC-BY-SA-4.0 | Chiragon e contribuidores (ver créditos do pacote) |
+| contentdb/Chrithon/laptop_extend_pack_2 | 3 | CC-BY-4.0 | Chrithon e contribuidores (ver créditos do pacote) |
+| contentdb/ClassicAdam/mt_block_and_asset_pack | 8 | CC-BY-4.0 | ClassicAdam e contribuidores (ver créditos do pacote) |
+| contentdb/ClassicAdam/tile_floors | 12 | CC0-1.0 | ClassicAdam e contribuidores (ver créditos do pacote) |
+| contentdb/Clyde/aqua_farming | 1 | GPL-3.0-only | Clyde e contribuidores (ver créditos do pacote) |
+| contentdb/Clyde/cucina_vegana | 4 | LGPL-3.0-only | Clyde e contribuidores (ver créditos do pacote) |
+| contentdb/Clyde/poi | 1 | CC0-1.0 | Clyde e contribuidores (ver créditos do pacote) |
+| contentdb/CocoMarck/cm_drawtextures | 41 | GPL-3.0-only | CocoMarck e contribuidores (ver créditos do pacote) |
+| contentdb/Crystal741/pink_details | 1 | CC-BY-SA-4.0 | Crystal741, Panquesito7 e contribuidores (ver créditos do pacote) |
+| contentdb/D00Med/scifi_nodes | 9 | CC-BY-SA-3.0 | D00Med, BuckarooBanzay e contribuidores (ver créditos do pacote) |
+| contentdb/D00Med/vehicles | 8 | LGPL-2.1-only | D00Med e contribuidores (ver créditos do pacote) |
+| contentdb/Desour/meseconometer | 1 | CC-BY-SA-4.0 | Desour e contribuidores (ver créditos do pacote) |
+| contentdb/DimonPython/simple_brick | 19 | MIT | DimonPython e contribuidores (ver créditos do pacote) |
+| contentdb/Don/batmod | 4 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/myadmin | 1 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/myappearance | 2 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/myappliances | 19 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/myboardgames | 6 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mybricks | 15 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mycastle | 4 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mycorners | 6 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mydoors | 99 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/myfurniture | 51 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/myholeinthewall | 12 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mymagic_mp | 41 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mymeshnodes | 17 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mymillwork | 24 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mymineshaft | 7 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mymoney | 4 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mypipes | 1 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/myportal | 1 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/myschool | 3 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mysheetmetal | 12 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mysiding | 8 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/myslopes | 3 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mystreets | 7 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/Don/mytorcheshd | 1 | CC0-1.0 | Don e contribuidores (ver créditos do pacote) |
+| contentdb/DrPlamsa/guinea_pig | 1 | CC-BY-3.0 | DrPlamsa e contribuidores (ver créditos do pacote) |
+| contentdb/DragonWrangler/medieval | 2 | CC-BY-SA-4.0 | DragonWrangler e contribuidores (ver créditos do pacote) |
+| contentdb/Droog71/moontest | 47 | CC-BY-SA-4.0 | Droog71 e contribuidores (ver créditos do pacote) |
+| contentdb/Droog71/moontest_32x32 | 16 | CC-BY-SA-4.0 | Droog71 e contribuidores (ver créditos do pacote) |
+| contentdb/ElCeejo/banshee | 1 | MIT | ElCeejo e contribuidores (ver créditos do pacote) |
+| contentdb/ElCeejo/grave | 1 | GPL-3.0-only | ElCeejo e contribuidores (ver créditos do pacote) |
+| contentdb/ElCeejo/paleotest | 3 | GPL-3.0-only | ElCeejo e contribuidores (ver créditos do pacote) |
+| contentdb/Emiliano/chemistry | 2 | CC-BY-SA-3.0 | Emiliano e contribuidores (ver créditos do pacote) |
+| contentdb/Emojiminetest/apartment | 2 | CC-BY-SA-3.0 | Emojiminetest, Sokomine e contribuidores (ver créditos do pacote) |
+| contentdb/Emojiminetest/ehlphabet | 6 | CC-BY-SA-3.0 | Emojiminetest e contribuidores (ver créditos do pacote) |
+| contentdb/Emojiminetest/linetrack | 1 | CC-BY-SA-3.0 | Emojiminetest e contribuidores (ver créditos do pacote) |
+| contentdb/Emojiminetest/travelnet_redo_fancy | 5 | CC-BY-SA-3.0 | Emojiminetest e contribuidores (ver créditos do pacote) |
+| contentdb/EmoryNB/mcl_decor | 1 | CC-BY-SA-4.0 | EmoryNB e contribuidores (ver créditos do pacote) |
+| contentdb/EmptyStar/asuna | 34 | CC-BY-SA-4.0 | EmptyStar e contribuidores (ver créditos do pacote) |
+| contentdb/EverGardener/evergrowth | 61 | CC-BY-SA-3.0 | EverGardener e contribuidores (ver créditos do pacote) |
+| contentdb/Evil_Gabe/electrica | 2 | CC-BY-SA-3.0 | Evil_Gabe e contribuidores (ver créditos do pacote) |
+| contentdb/Extex/dice_pack | 2 | CC-BY-SA-3.0 | Extex e contribuidores (ver créditos do pacote) |
+| contentdb/Extex/jelys_pizzaria | 3 | CC-BY-SA-3.0 | Extex e contribuidores (ver créditos do pacote) |
+| contentdb/Extex/motorbike | 10 | CC-BY-SA-3.0 | Extex e contribuidores (ver créditos do pacote) |
+| contentdb/FaceDeer/castle_gates | 2 | MIT | FaceDeer e contribuidores (ver créditos do pacote) |
+| contentdb/FaceDeer/commoditymarket_fantasy | 1 | CC-BY-SA-3.0 | FaceDeer e contribuidores (ver créditos do pacote) |
+| contentdb/FaceDeer/dfcaverns | 1 | MIT | FaceDeer e contribuidores (ver créditos do pacote) |
+| contentdb/FaceDeer/hopper | 4 | CC0-1.0 | FaceDeer e contribuidores (ver créditos do pacote) |
+| contentdb/Feaw2008/easy_see_ores | 1 | CC-BY-SA-3.0 | Feaw2008 e contribuidores (ver créditos do pacote) |
+| contentdb/Fhelron/realfantasy | 16 | CC-BY-SA-4.0 | Fhelron e contribuidores (ver créditos do pacote) |
+| contentdb/FreeLikeGNU/goblins | 15 | CC-BY-SA-3.0 | FreeLikeGNU e contribuidores (ver créditos do pacote) |
+| contentdb/FreeLikeGNU/witches | 3 | CC-BY-SA-3.0 | FreeLikeGNU e contribuidores (ver créditos do pacote) |
+| contentdb/FromKaniv/doors_without_window | 2 | CC-BY-SA-3.0 | FromKaniv e contribuidores (ver créditos do pacote) |
+| contentdb/Futuray-pgm/hypotalamussimulator | 2 | CC-BY-4.0 | Futuray-pgm e contribuidores (ver créditos do pacote) |
+| contentdb/GWLT/subway_tracksides | 5 | CC0-1.0 | GWLT e contribuidores (ver créditos do pacote) |
+| contentdb/GamingAssociation39/craft_and_ruin | 1 | GPL-3.0-only | GamingAssociation39 e contribuidores (ver créditos do pacote) |
+| contentdb/GamingAssociation39/laptop | 4 | CC-BY-SA-4.0 | GamingAssociation39 e contribuidores (ver créditos do pacote) |
+| contentdb/Gcbarden/infinity | 2 | CC-BY-SA-3.0 | Gcbarden e contribuidores (ver créditos do pacote) |
+| contentdb/GefTau/techage_reskin | 1 | CC-BY-SA-4.0 | GefTau e contribuidores (ver créditos do pacote) |
+| contentdb/Giga_M/accesories3d | 15 | CC-BY-SA-4.0 | Giga_M e contribuidores (ver créditos do pacote) |
+| contentdb/Giga_M/azada | 1 | CC-BY-SA-3.0 | Giga_M e contribuidores (ver créditos do pacote) |
+| contentdb/Giga_M/sistema_operativo | 3 | CC-BY-SA-3.0 | Giga_M e contribuidores (ver créditos do pacote) |
+| contentdb/Giga_M/torreta | 1 | CC-BY-SA-3.0 | Giga_M e contribuidores (ver créditos do pacote) |
+| contentdb/GiulioLuizValcanaia/mathblocks | 12 | MIT | GiulioLuizValcanaia e contribuidores (ver créditos do pacote) |
+| contentdb/Goops/goops_exchange | 1 | MIT | Goops e contribuidores (ver créditos do pacote) |
+| contentdb/GreenXenith/christmas_decor | 4 | MIT | GreenXenith e contribuidores (ver créditos do pacote) |
+| contentdb/GreenXenith/greek | 4 | MIT | GreenXenith e contribuidores (ver créditos do pacote) |
+| contentdb/GreenXenith/halloween | 12 | MIT | GreenXenith e contribuidores (ver créditos do pacote) |
+| contentdb/Hanuko33/libre_adventure3 | 1 | CC-BY-3.0 | Hanuko33 e contribuidores (ver créditos do pacote) |
+| contentdb/Herkules/elevators | 1 | LGPL-3.0-only | Herkules e contribuidores (ver créditos do pacote) |
+| contentdb/Hi_World/newplanet | 1 | MIT | Hi_World e contribuidores (ver créditos do pacote) |
+| contentdb/Hume2/bike | 1 | MIT | Hume2 e contribuidores (ver créditos do pacote) |
+| contentdb/Hume2/boxworld3d | 3 | CC-BY-SA-3.0 | Hume2 e contribuidores (ver créditos do pacote) |
+| contentdb/IFRFSX/iceflametexture | 22 | CC-BY-4.0 | IFRFSX e contribuidores (ver créditos do pacote) |
+| contentdb/IcyDiamond/elepower | 8 | CC-BY-SA-4.0 | IcyDiamond, sirrobzeroone e contribuidores (ver créditos do pacote) |
+| contentdb/IcyDiamond/magicalities | 1 | MIT | IcyDiamond e contribuidores (ver créditos do pacote) |
+| contentdb/IcyDiamond/melterns | 1 | CC-BY-SA-4.0 | IcyDiamond e contribuidores (ver créditos do pacote) |
+| contentdb/Ingenio/aom_machines_plus | 3 | CC-BY-SA-4.0 | Ingenio e contribuidores (ver créditos do pacote) |
+| contentdb/Irremann/ufowreck | 5 | GPL-3.0-only | Irremann e contribuidores (ver créditos do pacote) |
+| contentdb/J05629/in_the_fog | 2 | CC-BY-SA-3.0 | J05629 e contribuidores (ver créditos do pacote) |
+| contentdb/JALdMIC/assets_warehouse | 5 | CC-BY-SA-3.0 | JALdMIC e contribuidores (ver créditos do pacote) |
+| contentdb/JavaFXpert/qiskitblocks | 3 | AGPL-2.0-only | JavaFXpert e contribuidores (ver créditos do pacote) |
+| contentdb/Jeremiah/mppbj | 13 | MIT | Jeremiah e contribuidores (ver créditos do pacote) |
+| contentdb/JoeEnderman/paintings_lib | 6 | CC0-1.0 | JoeEnderman e contribuidores (ver créditos do pacote) |
+| contentdb/Jolesh/waste | 1 | CC0-1.0 | Jolesh, dino0815 e contribuidores (ver créditos do pacote) |
+| contentdb/Jose_ManuelS18/lootboxes | 3 | MIT | Jose_ManuelS18 e contribuidores (ver créditos do pacote) |
+| contentdb/JustJawmer/bacterial_mod | 1 | CC-BY-4.0 | JustJawmer e contribuidores (ver créditos do pacote) |
+| contentdb/JustJawmer/medival_combat | 3 | CC-BY-SA-3.0 | JustJawmer e contribuidores (ver créditos do pacote) |
+| contentdb/KGuillef/gardenarmy | 2 | CC-BY-4.0 | KGuillef e contribuidores (ver créditos do pacote) |
+| contentdb/KPCOFGS/infectious | 2 | CC-BY-SA-4.0 | KPCOFGS e contribuidores (ver créditos do pacote) |
+| contentdb/KareaGhandTrail/block_assault | 4 | LGPL-2.1-only | KareaGhandTrail e contribuidores (ver créditos do pacote) |
+| contentdb/Kimapr/nc_ctf | 1 | CC0-1.0 | Kimapr e contribuidores (ver créditos do pacote) |
+| contentdb/Kimapr/nonsensical_skyblock | 8 | CC-BY-SA-3.0 | Kimapr e contribuidores (ver créditos do pacote) |
+| contentdb/KomputerOverload/snowmen | 4 | CC-BY-SA-3.0 | KomputerOverload e contribuidores (ver créditos do pacote) |
+| contentdb/Krock/bitchange | 5 | CC0-1.0 | Krock e contribuidores (ver créditos do pacote) |
+| contentdb/Krunegan/hl_marker | 1 | CC-BY-4.0 | Krunegan e contribuidores (ver créditos do pacote) |
+| contentdb/LEGOCanon/historical_flags | 31 | CC0-1.0 | LEGOCanon e contribuidores (ver créditos do pacote) |
+| contentdb/LMD/epidermis | 1 | CC-BY-SA-3.0 | LMD e contribuidores (ver créditos do pacote) |
+| contentdb/Legacy_Tall_grass/ore_works | 1 | CC0-1.0 | Legacy_Tall_grass e contribuidores (ver créditos do pacote) |
+| contentdb/Liil/12345 | 2 | GPL-3.0-only | Liil e contribuidores (ver créditos do pacote) |
+| contentdb/Liil/livingdesert | 2 | MIT | Liil e contribuidores (ver créditos do pacote) |
+| contentdb/Liil/livingfloatlands | 10 | MIT | Liil e contribuidores (ver créditos do pacote) |
+| contentdb/Liil/marinaramobs | 6 | MIT | Liil e contribuidores (ver créditos do pacote) |
+| contentdb/Liil/nativevillages | 64 | MIT | Liil e contribuidores (ver créditos do pacote) |
+| contentdb/Liil/naturalbiomes | 3 | MIT | Liil e contribuidores (ver créditos do pacote) |
+| contentdb/Liil/people | 5 | CC0-1.0 | Liil e contribuidores (ver créditos do pacote) |
+| contentdb/Lokrates/biofuel | 3 | CC-BY-SA-4.0 | Lokrates e contribuidores (ver créditos do pacote) |
+| contentdb/Lokrates/polygonia | 471 | CC-BY-SA-4.0 | Lokrates e contribuidores (ver créditos do pacote) |
+| contentdb/Lolzsicka/lolzsickacore_64x | 9 | GPL-3.0-only | Lolzsicka e contribuidores (ver créditos do pacote) |
+| contentdb/Lone_Wolf/voxel_knights | 5 | MIT | Lone_Wolf e contribuidores (ver créditos do pacote) |
+| contentdb/LoopyAntenna/plastic_textures | 1 | CC-BY-SA-3.0 | LoopyAntenna e contribuidores (ver créditos do pacote) |
+| contentdb/Ludus/bed_time | 16 | CC-BY-SA-3.0 | Ludus e contribuidores (ver créditos do pacote) |
+| contentdb/Luka22r/lukasblocks | 1 | MIT | Luka22r e contribuidores (ver créditos do pacote) |
+| contentdb/Mantar/exile | 37 | CC-BY-SA-3.0 | Mantar e contribuidores (ver créditos do pacote) |
+| contentdb/Marnack/classic_coaches | 9 | CC-BY-SA-4.0 | Marnack e contribuidores (ver créditos do pacote) |
+| contentdb/Marnack/classic_coaches_generic_livery_pack | 4 | CC-BY-SA-3.0 | Marnack e contribuidores (ver créditos do pacote) |
+| contentdb/Marnack/dlxtrains | 35 | CC-BY-SA-3.0 | Marnack e contribuidores (ver créditos do pacote) |
+| contentdb/Mathias/minercantile | 3 | GPL-3.0-only | Mathias e contribuidores (ver créditos do pacote) |
+| contentdb/Mathias/survival | 2 | CC0-1.0 | Mathias e contribuidores (ver créditos do pacote) |
+| contentdb/Matvei850/xtraores | 2 | CC-BY-SA-3.0 | Matvei850 e contribuidores (ver créditos do pacote) |
+| contentdb/MatyasP/owires | 2 | CC-BY-4.0 | MatyasP e contribuidores (ver créditos do pacote) |
+| contentdb/MatyasP/pizzas | 1 | CC-BY-4.0 | MatyasP e contribuidores (ver créditos do pacote) |
+| contentdb/MatyasP/pizzas_pack1 | 1 | CC-BY-4.0 | MatyasP e contribuidores (ver créditos do pacote) |
+| contentdb/Michela/loot_chests | 1 | MIT | Michela, Nexarith e contribuidores (ver créditos do pacote) |
+| contentdb/Miniontoby/doorbell | 1 | AGPL-2.0-only | Miniontoby e contribuidores (ver créditos do pacote) |
+| contentdb/Mirtilo/bauniclonia | 22 | CC-BY-SA-4.0 | Mirtilo e contribuidores (ver créditos do pacote) |
+| contentdb/Mirtilo/baunilha | 17 | CC-BY-SA-4.0 | Mirtilo e contribuidores (ver créditos do pacote) |
+| contentdb/Mish7913/craftoplus | 21 | GPL-3.0-or-later | Mish7913 e contribuidores (ver créditos do pacote) |
+| contentdb/Mish7913/natural_habitat | 1 | GPL-2.0-or-later | Mish7913 e contribuidores (ver créditos do pacote) |
+| contentdb/MrFreeman/minetest_email | 1 | CC-BY-SA-4.0 | MrFreeman e contribuidores (ver créditos do pacote) |
+| contentdb/Ms_Elodie/blockcolor | 11 | CC-BY-SA-3.0 | Ms_Elodie e contribuidores (ver créditos do pacote) |
+| contentdb/MysticTempest/refi_textures | 18 | CC-BY-SA-4.0 | MysticTempest e contribuidores (ver créditos do pacote) |
+| contentdb/NO11/balloonair | 1 | GPL-3.0-only | NO11 e contribuidores (ver créditos do pacote) |
+| contentdb/Nathan.S/asrs | 3 | CC-BY-SA-3.0 | Nathan.S e contribuidores (ver créditos do pacote) |
+| contentdb/Nathan.S/drinks | 1 | CC-BY-SA-3.0 | Nathan.S e contribuidores (ver créditos do pacote) |
+| contentdb/Nathan.S/kobo | 1 | CC-BY-SA-4.0 | Nathan.S e contribuidores (ver créditos do pacote) |
+| contentdb/Nathan.S/mylandscaping | 4 | CC-BY-SA-4.0 | Nathan.S e contribuidores (ver créditos do pacote) |
+| contentdb/Nathan.S/rob_opr | 14 | CC-BY-4.0 | Nathan.S e contribuidores (ver créditos do pacote) |
+| contentdb/Nathan.S/sss | 11 | CC-BY-SA-4.0 | Nathan.S e contribuidores (ver créditos do pacote) |
+| contentdb/NathanielFreeman/bones | 1 | CC-BY-SA-4.0 | NathanielFreeman e contribuidores (ver créditos do pacote) |
+| contentdb/Neuromancer/hero_jetpack | 1 | CC-BY-4.0 | Neuromancer e contribuidores (ver créditos do pacote) |
+| contentdb/Neuromancer/hero_mines | 1 | CC-BY-3.0 | Neuromancer e contribuidores (ver créditos do pacote) |
+| contentdb/Neuromancer/phonics_english | 34 | MIT | Neuromancer e contribuidores (ver créditos do pacote) |
+| contentdb/Neuromancer/phonics_lib | 1 | CC0-1.0 | Neuromancer e contribuidores (ver créditos do pacote) |
+| contentdb/Neuromancer/phonics_spanish | 3 | CC0-1.0 | Neuromancer e contribuidores (ver créditos do pacote) |
+| contentdb/Neuromancer/pineapple | 1 | MIT | Neuromancer e contribuidores (ver créditos do pacote) |
+| contentdb/Neuromancer/scripted_world_editor | 1 | CC-BY-SA-3.0 | Neuromancer e contribuidores (ver créditos do pacote) |
+| contentdb/Nigel/symmetool | 1 | MIT | Nigel e contribuidores (ver créditos do pacote) |
+| contentdb/Nigel/vbots | 39 | CC-BY-3.0 | Nigel e contribuidores (ver créditos do pacote) |
+| contentdb/Noodlemire/placeable_buckets | 23 | LGPL-2.1-only | Noodlemire e contribuidores (ver créditos do pacote) |
+| contentdb/Noodlemire/voxeldungeon | 7 | GPL-3.0-only | Noodlemire e contribuidores (ver créditos do pacote) |
+| contentdb/NotaB/tolkientest | 11 | LGPL-2.1-only | NotaB e contribuidores (ver créditos do pacote) |
+| contentdb/OgelGames/quickstack | 1 | CC-BY-SA-4.0 | OgelGames e contribuidores (ver créditos do pacote) |
+| contentdb/Olesya_95/ta_apiary | 2 | CC-BY-SA-3.0 | Olesya_95 e contribuidores (ver créditos do pacote) |
+| contentdb/Opons/technic_many_machines | 4 | CC-BY-3.0 | Opons e contribuidores (ver créditos do pacote) |
+| contentdb/Palige/moremesecons | 1 | WTFPL | Palige e contribuidores (ver créditos do pacote) |
+| contentdb/Pixelo789/thinkingwitharrows | 1 | CC-BY-SA-4.0 | Pixelo789 e contribuidores (ver créditos do pacote) |
+| contentdb/Pudding/standart_textures | 1 | CC-BY-SA-4.0 | Pudding, X17 e contribuidores (ver créditos do pacote) |
+| contentdb/R-STEFFES/industrialsurvival | 3 | CC-BY-SA-4.0 | R-STEFFES e contribuidores (ver créditos do pacote) |
+| contentdb/ROllerozxa/3dmaze | 3 | CC-BY-SA-4.0 | ROllerozxa e contribuidores (ver créditos do pacote) |
+| contentdb/ROllerozxa/chest_with_everything | 1 | MIT | ROllerozxa e contribuidores (ver créditos do pacote) |
+| contentdb/ROllerozxa/macrotex | 151 | CC-BY-SA-3.0 | ROllerozxa e contribuidores (ver créditos do pacote) |
+| contentdb/ROllerozxa/mtg_tiled_32x | 83 | CC-BY-SA-3.0 | ROllerozxa e contribuidores (ver créditos do pacote) |
+| contentdb/ROllerozxa/ohceedee | 2 | CC-BY-SA-4.0 | ROllerozxa e contribuidores (ver créditos do pacote) |
+| contentdb/ROllerozxa/vilja_pix_2 | 3 | CC-BY-SA-4.0 | ROllerozxa e contribuidores (ver créditos do pacote) |
+| contentdb/ROllerozxa/zline | 2 | GPL-3.0-only | ROllerozxa e contribuidores (ver créditos do pacote) |
+| contentdb/Ray_F_T76/simple_working_villages | 20 | MIT | Ray_F_T76 e contribuidores (ver créditos do pacote) |
+| contentdb/RealBadAngel/technic | 7 | LGPL-2.1-only | RealBadAngel e contribuidores (ver créditos do pacote) |
+| contentdb/ReinPlayz/mine_calamatia | 9 | CC-BY-4.0 | ReinPlayz e contribuidores (ver créditos do pacote) |
+| contentdb/Replicat/wyrm_cube | 10 | GPL-3.0-or-later | Replicat, RedundantC e contribuidores (ver créditos do pacote) |
+| contentdb/ResendeTech/periodic_elements | 117 | CC0-1.0 | ResendeTech, brylie e contribuidores (ver créditos do pacote) |
+| contentdb/SFENCE/clothing | 1 | CC-BY-SA-3.0 | SFENCE e contribuidores (ver créditos do pacote) |
+| contentdb/SFENCE/composting | 1 | CC-BY-SA-4.0 | SFENCE e contribuidores (ver créditos do pacote) |
+| contentdb/SFENCE/hades_cottages | 3 | CC-BY-SA-3.0 | SFENCE e contribuidores (ver créditos do pacote) |
+| contentdb/SFENCE/hades_extensionmods | 4 | CC-BY-3.0 | SFENCE e contribuidores (ver créditos do pacote) |
+| contentdb/SFENCE/hades_mesecons | 2 | CC-BY-SA-3.0 | SFENCE e contribuidores (ver créditos do pacote) |
+| contentdb/SFENCE/hades_paleotest | 5 | GPL-3.0-only | SFENCE e contribuidores (ver créditos do pacote) |
+| contentdb/SFENCE/hades_pkarcs | 12 | CC-BY-SA-4.0 | SFENCE e contribuidores (ver créditos do pacote) |
+| contentdb/SFENCE/hades_travelnet | 3 | CC0-1.0 | SFENCE e contribuidores (ver créditos do pacote) |
+| contentdb/SFENCE/power_generators | 8 | CC-BY-SA-4.0 | SFENCE e contribuidores (ver créditos do pacote) |
+| contentdb/SFENCE/sculpture | 4 | CC-BY-SA-4.0 | SFENCE e contribuidores (ver créditos do pacote) |
+| contentdb/SaKeL/everness | 22 | CC-BY-SA-4.0 | SaKeL e contribuidores (ver créditos do pacote) |
+| contentdb/SaKeL/spawners | 5 | CC-BY-SA-4.0 | SaKeL e contribuidores (ver créditos do pacote) |
+| contentdb/SaKeL/x_farming | 18 | CC-BY-SA-4.0 | SaKeL e contribuidores (ver créditos do pacote) |
+| contentdb/SaKeL/x_obsidianmese | 2 | CC-BY-SA-4.0 | SaKeL e contribuidores (ver créditos do pacote) |
+| contentdb/Scout339/familiar_craft | 4 | CC-BY-4.0 | Scout339 e contribuidores (ver créditos do pacote) |
+| contentdb/Sharpik/sharpnet_textures | 168 | GPL-3.0-only | Sharpik e contribuidores (ver créditos do pacote) |
+| contentdb/Signal_/artifact_one | 2 | CC0-1.0 | Signal_ e contribuidores (ver créditos do pacote) |
+| contentdb/Skivling/drwho_tardis | 3 | CC-BY-SA-4.0 | Skivling e contribuidores (ver créditos do pacote) |
+| contentdb/SkyBuilder1717/archaeology | 1 | MIT | SkyBuilder1717 e contribuidores (ver créditos do pacote) |
+| contentdb/SkyBuilder1717/essentials | 1 | MIT | SkyBuilder1717 e contribuidores (ver créditos do pacote) |
+| contentdb/SkyBuilder1717/horror_fork | 3 | CC-BY-SA-4.0 | SkyBuilder1717 e contribuidores (ver créditos do pacote) |
+| contentdb/Sokomine/locked_travelnet | 1 | CC-BY-SA-3.0 | Sokomine e contribuidores (ver créditos do pacote) |
+| contentdb/Sokomine/mobf_trader | 2 | CC-BY-SA-3.0 | Sokomine e contribuidores (ver créditos do pacote) |
+| contentdb/Soundwavez/assorted_mecha | 2 | MIT | Soundwavez e contribuidores (ver créditos do pacote) |
+| contentdb/Soundwavez/bam_mod | 14 | MIT | Soundwavez e contribuidores (ver créditos do pacote) |
+| contentdb/Soundwavez/corngirl | 1 | MIT | Soundwavez e contribuidores (ver créditos do pacote) |
+| contentdb/Splizard/buildacity | 2 | CC-BY-3.0 | Splizard e contribuidores (ver créditos do pacote) |
+| contentdb/StarNinjas/simplepixel | 6 | CC0-1.0 | StarNinjas e contribuidores (ver créditos do pacote) |
+| contentdb/Sumianvoice/backroomtest | 3 | CC-BY-4.0 | Sumianvoice e contribuidores (ver créditos do pacote) |
+| contentdb/Sumianvoice/extra_ordinance | 1 | CC-BY-4.0 | Sumianvoice e contribuidores (ver créditos do pacote) |
+| contentdb/Sumianvoice/pmb_core | 14 | CC-BY-4.0 | Sumianvoice e contribuidores (ver créditos do pacote) |
+| contentdb/SuperStarSonic/malmgruve | 13 | CC-BY-SA-3.0 | SuperStarSonic e contribuidores (ver créditos do pacote) |
+| contentdb/SuperStarSonic/reentry | 8 | CC-BY-SA-3.0 | SuperStarSonic e contribuidores (ver créditos do pacote) |
+| contentdb/Sushi7270/capes_mtg | 1 | MIT | Sushi7270 e contribuidores (ver créditos do pacote) |
+| contentdb/Suzakuu/actionpvpforctf | 9 | CC-BY-SA-4.0 | Suzakuu e contribuidores (ver créditos do pacote) |
+| contentdb/TBSHEB/balloonblocks | 6 | MIT | TBSHEB e contribuidores (ver créditos do pacote) |
+| contentdb/TPH/tph_notenode | 1 | CC0-1.0 | TPH e contribuidores (ver créditos do pacote) |
+| contentdb/TX_Miner/horror | 1 | MIT | TX_Miner e contribuidores (ver créditos do pacote) |
+| contentdb/Tarruvi/cropocalypse | 2 | MIT | Tarruvi e contribuidores (ver créditos do pacote) |
+| contentdb/Tarruvi/dynamic_trees | 1 | MIT | Tarruvi e contribuidores (ver créditos do pacote) |
+| contentdb/TechNolaByte/mystical_agriculture | 1 | LGPL-2.1-only | TechNolaByte e contribuidores (ver créditos do pacote) |
+| contentdb/TenPlus1/beds | 5 | CC-BY-SA-3.0 | TenPlus1 e contribuidores (ver créditos do pacote) |
+| contentdb/TenPlus1/dmobs | 3 | CC-BY-SA-3.0 | TenPlus1 e contribuidores (ver créditos do pacote) |
+| contentdb/TenPlus1/doors | 4 | CC-BY-3.0 | TenPlus1 e contribuidores (ver créditos do pacote) |
+| contentdb/TenPlus1/ethereal | 1 | CC-BY-SA-3.0 | TenPlus1 e contribuidores (ver créditos do pacote) |
+| contentdb/TenPlus1/nssm | 22 | CC-BY-4.0 | TenPlus1 e contribuidores (ver créditos do pacote) |
+| contentdb/TenPlus1/nssm_extra | 2 | CC-BY-SA-4.0 | TenPlus1 e contribuidores (ver créditos do pacote) |
+| contentdb/TenPlus1/wine | 1 | CC-BY-SA-4.0 | TenPlus1 e contribuidores (ver créditos do pacote) |
+| contentdb/Termos/wildlife | 2 | CC-BY-SA-3.0 | Termos e contribuidores (ver créditos do pacote) |
+| contentdb/ThePython/why | 8 | CC-BY-SA-3.0 | ThePython e contribuidores (ver créditos do pacote) |
+| contentdb/Thunder1035/etb | 16 | CC-BY-SA-4.0 | Thunder1035 e contribuidores (ver créditos do pacote) |
+| contentdb/Tmanyo/bank_accounts | 5 | AGPL-2.0-only | Tmanyo e contribuidores (ver créditos do pacote) |
+| contentdb/Troodon/uncraft | 1 | MIT | Troodon e contribuidores (ver créditos do pacote) |
+| contentdb/TumeniNodes/ambiguity | 1 | CC-BY-SA-3.0 | TumeniNodes e contribuidores (ver créditos do pacote) |
+| contentdb/TumeniNodes/artdeco | 2 | GPL-2.0-only | TumeniNodes e contribuidores (ver créditos do pacote) |
+| contentdb/TumeniNodes/blacksails | 42 | CC-BY-SA-3.0 | TumeniNodes, Krock e contribuidores (ver créditos do pacote) |
+| contentdb/TumeniNodes/build_pack_01 | 3 | CC-BY-SA-4.0 | TumeniNodes e contribuidores (ver créditos do pacote) |
+| contentdb/TumeniNodes/default_ls | 5 | CC-BY-SA-3.0 | TumeniNodes e contribuidores (ver créditos do pacote) |
+| contentdb/TumeniNodes/over_door_windows | 1 | CC-BY-SA-4.0 | TumeniNodes e contribuidores (ver créditos do pacote) |
+| contentdb/TumeniNodes/stoneworks | 1 | CC-BY-SA-4.0 | TumeniNodes e contribuidores (ver créditos do pacote) |
+| contentdb/UltraSans/ctfplus | 6 | CC-BY-3.0 | UltraSans e contribuidores (ver créditos do pacote) |
+| contentdb/UltraSans/win25695 | 1 | CC-BY-3.0 | UltraSans e contribuidores (ver créditos do pacote) |
+| contentdb/Vasiliy/healing_stick | 1 | CC-BY-SA-3.0 | Vasiliy e contribuidores (ver créditos do pacote) |
+| contentdb/VeproGames/100_minerals_to_success | 1 | CC0-1.0 | VeproGames e contribuidores (ver créditos do pacote) |
+| contentdb/WINNIE/miner16px | 5 | CC-BY-SA-4.0 | WINNIE e contribuidores (ver créditos do pacote) |
+| contentdb/Winter94/wintercore_detailed | 18 | GPL-3.0-or-later | Winter94, Warr1024 e contribuidores (ver créditos do pacote) |
+| contentdb/Winter94/wintercore_dwemer | 42 | CC0-1.0 | Winter94 e contribuidores (ver créditos do pacote) |
+| contentdb/Winter94/wintercore_ornate | 6 | GPL-3.0-or-later | Winter94 e contribuidores (ver créditos do pacote) |
+| contentdb/Winter94/wintercore_thra | 20 | CC0-1.0 | Winter94 e contribuidores (ver créditos do pacote) |
+| contentdb/Wuzzy/eyeballs | 27 | CC-BY-4.0 | Wuzzy e contribuidores (ver créditos do pacote) |
+| contentdb/Wuzzy/giftbox2 | 10 | CC-BY-SA-3.0 | Wuzzy e contribuidores (ver créditos do pacote) |
+| contentdb/Wuzzy/glitch | 1 | CC-BY-4.0 | Wuzzy e contribuidores (ver créditos do pacote) |
+| contentdb/Wuzzy/hades_revisited | 30 | CC-BY-SA-3.0 | Wuzzy e contribuidores (ver créditos do pacote) |
+| contentdb/Wuzzy/lazarr | 4 | CC-BY-SA-4.0 | Wuzzy e contribuidores (ver créditos do pacote) |
+| contentdb/Wuzzy/mineclone2 | 16 | CC-BY-SA-4.0 | Wuzzy, ancientmariner, Herowl e contribuidores (ver créditos do pacote) |
+| contentdb/Wuzzy/mtg_plus | 1 | CC-BY-SA-3.0 | Wuzzy e contribuidores (ver créditos do pacote) |
+| contentdb/Wuzzy/pride_flags | 6 | CC-BY-SA-3.0 | Wuzzy e contribuidores (ver créditos do pacote) |
+| contentdb/Wuzzy/repixture | 3 | CC-BY-SA-4.0 | Wuzzy e contribuidores (ver créditos do pacote) |
+| contentdb/Wuzzy/shadow_forest | 7 | CC-BY-SA-4.0 | Wuzzy e contribuidores (ver créditos do pacote) |
+| contentdb/Wuzzy/xdecor | 2 | CC-BY-4.0 | Wuzzy e contribuidores (ver créditos do pacote) |
+| contentdb/ZenonSeth/blueprint_tool | 3 | CC-BY-SA-3.0 | ZenonSeth e contribuidores (ver créditos do pacote) |
+| contentdb/ZenonSeth/craft_conflict_exchanger | 2 | CC-BY-SA-3.0 | ZenonSeth e contribuidores (ver créditos do pacote) |
+| contentdb/ZenonSeth/logistica | 1 | CC-BY-SA-3.0 | ZenonSeth e contribuidores (ver créditos do pacote) |
+| contentdb/Zughy/block_league | 5 | CC-BY-SA-4.0 | Zughy e contribuidores (ver créditos do pacote) |
+| contentdb/_Irevol_/citadel | 4 | CC-BY-4.0 | _Irevol_ e contribuidores (ver créditos do pacote) |
+| contentdb/aSliceOfCake/fumoplushies | 2 | AGPL-3.0-only | aSliceOfCake e contribuidores (ver créditos do pacote) |
+| contentdb/ademant/technic_farming | 21 | CC-BY-3.0 | ademant e contribuidores (ver créditos do pacote) |
+| contentdb/adikalon/stalker | 1 | CC-BY-SA-4.0 | adikalon e contribuidores (ver créditos do pacote) |
+| contentdb/advtrains_supplemental/advtrains_freight_train | 1 | CC-BY-SA-3.0 | advtrains_supplemental, Blockhead, W3RQ01 e contribuidores (ver créditos do pacote) |
+| contentdb/aerkiaga/nodeverse | 5 | CC-BY-SA-4.0 | aerkiaga e contribuidores (ver créditos do pacote) |
+| contentdb/alerikaisattera/amethyst_new | 2 | CC-BY-SA-4.0 | alerikaisattera e contribuidores (ver créditos do pacote) |
+| contentdb/apercy/ap_airship | 3 | CC-BY-SA-3.0 | apercy e contribuidores (ver créditos do pacote) |
+| contentdb/apercy/automobiles_pck | 12 | CC0-1.0 | apercy e contribuidores (ver créditos do pacote) |
+| contentdb/apercy/demoiselle | 1 | CC0-1.0 | apercy e contribuidores (ver créditos do pacote) |
+| contentdb/apercy/ju52 | 4 | CC0-1.0 | apercy e contribuidores (ver créditos do pacote) |
+| contentdb/apercy/steampunk_blimp | 3 | CC-BY-SA-3.0 | apercy e contribuidores (ver créditos do pacote) |
+| contentdb/apercy/trike | 3 | CC0-1.0 | apercy e contribuidores (ver créditos do pacote) |
+| contentdb/artur99/secret | 2 | CC-BY-3.0 | artur99 e contribuidores (ver créditos do pacote) |
+| contentdb/auto.umdenken/titanic_mod | 57 | CC0-1.0 | auto.umdenken e contribuidores (ver créditos do pacote) |
+| contentdb/auto.umdenken/titanic_mod2 | 44 | CC0-1.0 | auto.umdenken e contribuidores (ver créditos do pacote) |
+| contentdb/awuuwa/refined_textures | 16 | CC-BY-SA-4.0 | awuuwa e contribuidores (ver créditos do pacote) |
+| contentdb/awuuwa/variety_fork | 1 | CC-BY-SA-4.0 | awuuwa e contribuidores (ver créditos do pacote) |
+| contentdb/bell07/qa_block | 1 | GPL-3.0-only | bell07 e contribuidores (ver créditos do pacote) |
+| contentdb/bell07/whynot_game | 45 | GPL-3.0-only | bell07, lazerbeak12345, Duvalon e contribuidores (ver créditos do pacote) |
+| contentdb/bramaudi/pixel_imperfection | 2 | CC-BY-SA-4.0 | bramaudi e contribuidores (ver créditos do pacote) |
+| contentdb/but1YT/automated_chests_retextured | 1 | MIT | but1YT e contribuidores (ver créditos do pacote) |
+| contentdb/but1YT/dumb_ctf_textures | 39 | MIT | but1YT, _cherii, AtomicCheese e contribuidores (ver créditos do pacote) |
+| contentdb/chaosomnium/alien_tools | 1 | CC0-1.0 | chaosomnium e contribuidores (ver créditos do pacote) |
+| contentdb/chaosomnium/randomwalker | 1 | CC0-1.0 | chaosomnium e contribuidores (ver créditos do pacote) |
+| contentdb/cheapie/arrowboards | 3 | The Unlicense | cheapie e contribuidores (ver créditos do pacote) |
+| contentdb/cheapie/celevator | 50 | The Unlicense | cheapie e contribuidores (ver créditos do pacote) |
+| contentdb/cheapie/handdryer | 5 | The Unlicense | cheapie e contribuidores (ver créditos do pacote) |
+| contentdb/cheapie/ltc4000e | 18 | The Unlicense | cheapie e contribuidores (ver créditos do pacote) |
+| contentdb/cheapie/roads | 115 | CC-BY-SA-3.0 | cheapie e contribuidores (ver créditos do pacote) |
+| contentdb/cool_beans/tardis_new | 1 | CC-BY-4.0 | cool_beans e contribuidores (ver créditos do pacote) |
+| contentdb/coolguy1268/backrooms | 2 | MIT | coolguy1268 e contribuidores (ver créditos do pacote) |
+| contentdb/covertiii/mogue | 4 | CC-BY-SA-4.0 | covertiii e contribuidores (ver créditos do pacote) |
+| contentdb/csirolli/stoneage_pack | 1 | CC-BY-SA-3.0 | csirolli e contribuidores (ver créditos do pacote) |
+| contentdb/cx384/dssssa | 9 | CC-BY-SA-4.0 | cx384, Desour e contribuidores (ver créditos do pacote) |
+| contentdb/davidthecreator/equippable_accessories | 6 | CC-BY-SA-4.0 | davidthecreator e contribuidores (ver créditos do pacote) |
+| contentdb/debiankaios/simpletextures | 2 | CC-BY-SA-3.0 | debiankaios e contribuidores (ver créditos do pacote) |
+| contentdb/doxygen_spammer/doxy_mini_tram | 8 | CC-BY-SA-4.0 | doxygen_spammer e contribuidores (ver créditos do pacote) |
+| contentdb/drummyfish/drummyfish | 19 | CC0-1.0 | drummyfish e contribuidores (ver créditos do pacote) |
+| contentdb/ekl/7px | 1 | CC0-1.0 | ekl e contribuidores (ver créditos do pacote) |
+| contentdb/entuland/imaging | 2 | CC-BY-SA-3.0 | entuland e contribuidores (ver créditos do pacote) |
+| contentdb/entuland/tpad | 1 | CC0-1.0 | entuland e contribuidores (ver créditos do pacote) |
+| contentdb/entuland/wesh | 2 | CC0-1.0 | entuland e contribuidores (ver créditos do pacote) |
+| contentdb/epCode/dev_noise | 1 | GPL-3.0-only | epCode e contribuidores (ver créditos do pacote) |
+| contentdb/erey23/elysflowers | 4 | CC-BY-4.0 | erey23 e contribuidores (ver créditos do pacote) |
+| contentdb/farfadet46/dice | 11 | CC0-1.0 | farfadet46 e contribuidores (ver créditos do pacote) |
+| contentdb/frogTheSecond/virt | 2 | Apache-2.0 | frogTheSecond e contribuidores (ver créditos do pacote) |
+| contentdb/grorp/ggraffiti | 1 | CC-BY-SA-4.0 | grorp e contribuidores (ver créditos do pacote) |
+| contentdb/gtzi203/biometer | 1 | CC-BY-SA-3.0 | gtzi203 e contribuidores (ver créditos do pacote) |
+| contentdb/hilol/epic_combat | 30 | CC0-1.0 | hilol, Blocky_Player e contribuidores (ver créditos do pacote) |
+| contentdb/homiak/stoneblocks | 1 | MIT | homiak, margo e contribuidores (ver créditos do pacote) |
+| contentdb/hunter0one/delvers_realm | 6 | CC-BY-SA-3.0 | hunter0one e contribuidores (ver créditos do pacote) |
+| contentdb/isaiah658/zoonami | 2 | CC-BY-SA-4.0 | isaiah658 e contribuidores (ver créditos do pacote) |
+| contentdb/j0j0n4th4n/analogue_clock | 1 | CC0-1.0 | j0j0n4th4n e contribuidores (ver créditos do pacote) |
+| contentdb/jara25/yams | 1 | CC-BY-SA-3.0 | jara25 e contribuidores (ver créditos do pacote) |
+| contentdb/jbb/agriculture | 1 | CC-BY-SA-4.0 | jbb e contribuidores (ver créditos do pacote) |
+| contentdb/jgordon510/gridlocks | 1 | CC-BY-SA-3.0 | jgordon510 e contribuidores (ver créditos do pacote) |
+| contentdb/jmole/turtlebots | 2 | CC-BY-SA-4.0 | jmole e contribuidores (ver créditos do pacote) |
+| contentdb/joe7575/hyperloop | 18 | CC0-1.0 | joe7575 e contribuidores (ver créditos do pacote) |
+| contentdb/joe7575/minecart | 2 | CC0-1.0 | joe7575 e contribuidores (ver créditos do pacote) |
+| contentdb/joe7575/signs_bot | 3 | AGPL-2.0-only | joe7575 e contribuidores (ver créditos do pacote) |
+| contentdb/joe7575/ta4_jetpack | 1 | CC-BY-3.0 | joe7575 e contribuidores (ver créditos do pacote) |
+| contentdb/joe7575/techage_modpack | 25 | CC-BY-SA-3.0 | joe7575 e contribuidores (ver créditos do pacote) |
+| contentdb/joe7575/techpack | 22 | CC-BY-SA-3.0 | joe7575 e contribuidores (ver créditos do pacote) |
+| contentdb/joseanastacio/challenge | 1 | MIT | joseanastacio e contribuidores (ver créditos do pacote) |
+| contentdb/joseanastacio/school_furniture | 1 | MIT | joseanastacio e contribuidores (ver créditos do pacote) |
+| contentdb/joseanastacio/searchandrescue | 1 | MIT | joseanastacio e contribuidores (ver créditos do pacote) |
+| contentdb/joseanastacio/texture_pack_plastic | 1 | CC-BY-SA-3.0 | joseanastacio e contribuidores (ver créditos do pacote) |
+| contentdb/ketwaroo/k_recyclebin | 1 | GPL-3.0-or-later | ketwaroo e contribuidores (ver créditos do pacote) |
+| contentdb/logalog/minegistic | 2 | GPL-3.0-or-later | logalog e contribuidores (ver créditos do pacote) |
+| contentdb/luk3yx/valentine | 2 | CC-BY-SA-4.0 | luk3yx e contribuidores (ver créditos do pacote) |
+| contentdb/m16b/m16b_item_displayed | 19 | CC-BY-SA-4.0 | m16b e contribuidores (ver créditos do pacote) |
+| contentdb/m16b/m16b_mystic_stones | 16 | CC-BY-SA-4.0 | m16b e contribuidores (ver créditos do pacote) |
+| contentdb/m16b/m16b_shields_modpack | 2 | CC-BY-SA-4.0 | m16b e contribuidores (ver créditos do pacote) |
+| contentdb/mathys/potions_and_magic | 1 | MIT | mathys e contribuidores (ver créditos do pacote) |
+| contentdb/mazes/maidroid_ng | 2 | CC-BY-4.0 | mazes e contribuidores (ver créditos do pacote) |
+| contentdb/micu/micupack | 42 | CC-BY-SA-3.0 | micu e contribuidores (ver créditos do pacote) |
+| contentdb/mijutu/deck | 4 | CC0-1.0 | mijutu e contribuidores (ver créditos do pacote) |
+| contentdb/misosya5300/saw | 1 | MIT | misosya5300 e contribuidores (ver créditos do pacote) |
+| contentdb/mmmsued/quartzy | 20 | CC-BY-3.0 | mmmsued e contribuidores (ver créditos do pacote) |
+| contentdb/mooshidungii/new_biomes | 2 | GPL-3.0-only | mooshidungii e contribuidores (ver créditos do pacote) |
+| contentdb/mothnox/vpet | 2 | CC-BY-3.0 | mothnox e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/abriglass | 1 | CC-BY-SA-4.0 | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/animalworld | 103 | MIT | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/basic_signs | 8 | CC-BY-SA-4.0 | mt-mods, VanessaE e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/display_modpack | 1 | CC-BY-SA-3.0 | mt-mods, Niklp e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/dreambuilder_game | 29 | CC-BY-4.0 | mt-mods, VanessaE e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/guidebooks | 1 | CC-BY-SA-4.0 | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/home_workshop_modpack | 3 | CC-BY-SA-4.0 | mt-mods, VanessaE e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/homedecor_modpack | 25 | CC-BY-SA-4.0 | mt-mods, VanessaE e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/ilights | 1 | CC-BY-SA-4.0 | mt-mods, VanessaE e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/jumpdrive | 1 | CC-BY-SA-4.0 | mt-mods, BuckarooBanzay e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/livingcavesmobs | 9 | MIT | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/livingjungle | 1 | MIT | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/livingnether | 3 | MIT | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/lwcolorable | 4 | CC-BY-SA-4.0 | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/lwcreative_tools | 6 | CC-BY-SA-3.0 | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/lwscratch | 2 | CC-BY-SA-3.0 | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/marinara | 3 | MIT | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/meseportals | 1 | CC-BY-SA-4.0 | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/minislots_modpack | 29 | CC-BY-SA-4.0 | mt-mods, VanessaE e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/nss_helicopter | 2 | CC0-1.0 | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/ocular_networks | 7 | CC-BY-SA-4.0 | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/plantlife_modpack | 2 | CC-BY-SA-4.0 | mt-mods, VanessaE e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/poly_decor | 4 | CC-BY-SA-4.0 | mt-mods e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/prefab | 12 | CC-BY-SA-3.0 | mt-mods, OgelGames, BuckarooBanzay, -SX- e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/simple_streetlights | 2 | CC-BY-SA-4.0 | mt-mods, VanessaE e contribuidores (ver créditos do pacote) |
+| contentdb/mt-mods/street_signs | 15 | CC-BY-SA-4.0 | mt-mods, VanessaE e contribuidores (ver créditos do pacote) |
+| contentdb/nephele/orion | 9 | MIT | nephele e contribuidores (ver créditos do pacote) |
+| contentdb/newrizen/deathbox | 3 | MIT | newrizen e contribuidores (ver créditos do pacote) |
+| contentdb/newrizen/grandchaos | 2 | MIT | newrizen e contribuidores (ver créditos do pacote) |
+| contentdb/newrizen/nh | 7 | MIT | newrizen e contribuidores (ver créditos do pacote) |
+| contentdb/nikaaa/heres | 10 | CC0-1.0 | nikaaa e contribuidores (ver créditos do pacote) |
+| contentdb/niwla23/runorfall | 1 | CC-BY-3.0 | niwla23 e contribuidores (ver créditos do pacote) |
+| contentdb/nolombic/more_up_packs | 5 | MIT | nolombic e contribuidores (ver créditos do pacote) |
+| contentdb/noodle_striker/noodle_striker | 6 | CC0-1.0 | noodle_striker e contribuidores (ver créditos do pacote) |
+| contentdb/nurd3/mobkit_sapien | 1 | MIT | nurd3 e contribuidores (ver créditos do pacote) |
+| contentdb/ofg/japanese_letters_modpack | 108 | MIT | ofg e contribuidores (ver créditos do pacote) |
+| contentdb/orwell/advtrains | 6 | CC-BY-SA-3.0 | orwell e contribuidores (ver créditos do pacote) |
+| contentdb/paulwilde/stnodes | 1 | MIT | paulwilde e contribuidores (ver créditos do pacote) |
+| contentdb/pixelzone/ethereal_bosses | 4 | CC-BY-SA-4.0 | pixelzone e contribuidores (ver créditos do pacote) |
+| contentdb/pixelzone/forgotten_monsters | 3 | CC-BY-SA-4.0 | pixelzone e contribuidores (ver créditos do pacote) |
+| contentdb/pixelzone/pixel_animals | 4 | CC-BY-SA-4.0 | pixelzone e contribuidores (ver créditos do pacote) |
+| contentdb/pixelzone/pixel_farming | 1 | CC-BY-SA-4.0 | pixelzone e contribuidores (ver créditos do pacote) |
+| contentdb/pixelzone/pixelfurniture | 67 | CC-BY-SA-4.0 | pixelzone e contribuidores (ver créditos do pacote) |
+| contentdb/pixelzone/zombies4test | 30 | CC-BY-SA-4.0 | pixelzone e contribuidores (ver créditos do pacote) |
+| contentdb/random-wizard/gear_up | 1 | CC-BY-4.0 | random-wizard e contribuidores (ver créditos do pacote) |
+| contentdb/random_geek/morelights | 1 | CC-BY-SA-4.0 | random_geek e contribuidores (ver créditos do pacote) |
+| contentdb/redblad3/advanced_ordnance | 3 | CC-BY-SA-3.0 | redblad3 e contribuidores (ver créditos do pacote) |
+| contentdb/rheo/mobs_mime | 1 | CC-BY-SA-4.0 | rheo e contribuidores (ver créditos do pacote) |
+| contentdb/rlars/occupymoon_game | 6 | MIT | rlars e contribuidores (ver créditos do pacote) |
+| contentdb/rlars/railbuilder | 1 | CC0-1.0 | rlars e contribuidores (ver créditos do pacote) |
+| contentdb/routeros/awards_mcl | 5 | CC-BY-3.0 | routeros e contribuidores (ver créditos do pacote) |
+| contentdb/rstcxk/builders_wand | 1 | AGPL-3.0-or-later | rstcxk e contribuidores (ver créditos do pacote) |
+| contentdb/rubenwardy/conquer | 5 | CC-BY-SA-3.0 | rubenwardy e contribuidores (ver créditos do pacote) |
+| contentdb/ryvnf/mineclonia | 6 | CC-BY-SA-4.0 | ryvnf, cora e contribuidores (ver créditos do pacote) |
+| contentdb/sdd/spiraling_down | 2 | CC-BY-4.0 | sdd e contribuidores (ver créditos do pacote) |
+| contentdb/sebpro_3/mt_bare_bone | 1 | CC-BY-3.0 | sebpro_3 e contribuidores (ver créditos do pacote) |
+| contentdb/shaft/fraktur | 87 | CC0-1.0 | shaft e contribuidores (ver créditos do pacote) |
+| contentdb/shaft/hand_painted_expanded | 43 | CC0-1.0 | shaft e contribuidores (ver créditos do pacote) |
+| contentdb/sirrobzeroone/dungeonsoup | 212 | CC0-1.0 | sirrobzeroone e contribuidores (ver créditos do pacote) |
+| contentdb/sivarajansam/discotrains | 6 | MIT | sivarajansam e contribuidores (ver créditos do pacote) |
+| contentdb/snowyu/country_flags | 147 | MIT | snowyu e contribuidores (ver créditos do pacote) |
+| contentdb/soeren/gravel_a | 1 | EUPL-1.2 | soeren e contribuidores (ver créditos do pacote) |
+| contentdb/sofar/luscious | 1 | CC-BY-SA-4.0 | sofar e contribuidores (ver créditos do pacote) |
+| contentdb/sorcerykid/extra_doors | 7 | CC-BY-SA-3.0 | sorcerykid e contribuidores (ver créditos do pacote) |
+| contentdb/sorcerykid/giftbox | 1 | CC-BY-SA-3.0 | sorcerykid e contribuidores (ver créditos do pacote) |
+| contentdb/suigintou/blobcats | 2 | Apache-2.0 | suigintou e contribuidores (ver créditos do pacote) |
+| contentdb/sylvester_kruin/tieless_tracks | 4 | CC-BY-SA-3.0 | sylvester_kruin e contribuidores (ver créditos do pacote) |
+| contentdb/techniX/ham_radio | 4 | CC-BY-SA-3.0 | techniX e contribuidores (ver créditos do pacote) |
+| contentdb/texmex/good_morning_craft | 3 | CC-BY-SA-4.0 | texmex e contribuidores (ver créditos do pacote) |
+| contentdb/theFox/factory | 20 | MIT | theFox e contribuidores (ver créditos do pacote) |
+| contentdb/thehumanarachnid/infinite_wood | 1 | CC-BY-SA-4.0 | thehumanarachnid e contribuidores (ver créditos do pacote) |
+| contentdb/thvk/sunset_biomes | 1 | CC-BY-SA-4.0 | thvk e contribuidores (ver créditos do pacote) |
+| contentdb/tim56126/wallygoo2 | 1 | CC-BY-SA-4.0 | tim56126 e contribuidores (ver créditos do pacote) |
+| contentdb/ulla/jukeloopbox | 6 | MIT | ulla e contribuidores (ver créditos do pacote) |
+| contentdb/ulla/nodeu | 4 | MIT | ulla e contribuidores (ver créditos do pacote) |
+| contentdb/ulla/summer | 16 | MIT | ulla e contribuidores (ver créditos do pacote) |
+| contentdb/v-rob/bridger | 2 | CC-BY-SA-3.0 | v-rob e contribuidores (ver créditos do pacote) |
+| contentdb/waxtatect/basic_machines | 1 | GPL-3.0-or-later | waxtatect e contribuidores (ver créditos do pacote) |
+| contentdb/webdesigner97/streets | 25 | MIT | webdesigner97 e contribuidores (ver créditos do pacote) |
+| contentdb/wsor4035/farlands_reloaded | 29 | CC-BY-SA-4.0 | wsor4035 e contribuidores (ver créditos do pacote) |
+| contentdb/wsor4035/interior_decor | 3 | CC-BY-4.0 | wsor4035 e contribuidores (ver créditos do pacote) |
+| contentdb/wsor4035/ufo_ship | 1 | CC-BY-4.0 | wsor4035 e contribuidores (ver créditos do pacote) |
+| contentdb/yona/tsalagi_letters_modpack | 84 | MIT | yona e contribuidores (ver créditos do pacote) |
+| contentdb/zanderdev/skyblock_zero | 1 | CC-BY-SA-4.0 | zanderdev e contribuidores (ver créditos do pacote) |
+
 ## crawl
 
 Dungeon Crawl Stone Soup tiles (release Nov-2015). Excluídos os tiles de `TILES_UNDER_UNKNOWN_LICENSE.md`. Artistas: https://github.com/crawl/tiles/blob/master/ARTISTS.md
 
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| crawl/dngn | 6 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/dngn/altars | 13 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/dngn/doors | 21 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/dngn/floor | 91 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/dngn/floor/grass | 15 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/dngn/gateways | 25 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/dngn/trees | 3 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/dngn/vaults | 4 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/dngn/wall | 78 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/dngn/wall/abyss | 45 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/dngn/water | 10 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/item/amulet | 6 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/item/armour/artefact | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/item/armour/headgear | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/item/weapon | 17 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/item/weapon/artefact | 12 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/item/weapon/ranged | 6 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon | 51 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/animals | 9 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/aquatic | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/demons | 14 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/demonspawn | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/draco | 9 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/dragons | 6 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/holy | 3 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/nonliving | 2 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/panlord | 10 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/sprint | 2 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/statues | 9 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/undead | 10 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/undead/skeletons | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/undead/zombies | 3 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/unique | 61 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/mon/vault | 5 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+| crawl/player/base | 2 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver ARTISTS.md) |
+
 ## crawl_main
 
 Repositório principal do Crawl (`crawl-ref/source/rltiles`), CC0. Mesma exclusão de licença desconhecida.
+
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| crawl/dngn | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/dngn/altars | 23 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/dngn/decor | 3 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/dngn/doors | 16 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/dngn/floor | 102 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/dngn/floor/grass | 10 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/dngn/gateways | 6 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/dngn/trees | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/dngn/vaults | 54 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/dngn/wall | 197 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/dngn/water | 8 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/gui/backgrounds | 2 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/item/amulet | 3 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/item/amulet/artefact | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/item/amulet/randarts | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl/item/armour/artefact | 2 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/aberrations/crawling_flesh_cage | 4 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/aberrations/scrapshell_chimera | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/aberrations/screaming_refraction | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/abyss/herald_of_the_abyss | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/abyss/worldbinder | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/amorphous/star_jelly | 4 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/amorphous/void_ooze | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/animals/basilisk | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/animals/caustic_shrike | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/animals/goliath_frog | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/animals/hippogriff | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/animals/inugami | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/animals/manticore | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/animals/obsidian_bat | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/animals/raven | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/animals/seismosaurus | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/animals/sun_moth | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/aquatic/roaming_sludgefish | 4 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/entropy_weaver | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/fenstrider_witch | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/guardian_sphinx | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/harpy | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/jorogumo | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/merfolk/merfolk_aquamancer_water | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/merfolk/merfolk_javelineer | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/merfolk/merfolk_javelineer_water | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/merfolk/merfolk_siren | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/merfolk/merfolk_siren_water | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/naga/naga | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/naga/naga_mage | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/naga/naga_ritualist | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/naga/naga_sharpshooter | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/naga/naga_warrior | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/naga/nagaraja | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/salamander | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/salamander_mystic | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/satyr | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/taurs/yaktaur | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/taurs/yaktaur-melee | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/taurs/yaktaur_captain | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demihumanoids/taurs/yaktaur_captain-melee | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/brimstone_fiend | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/efreet | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/executioner | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/hell_sentinel | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/hellion | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/hellwing | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/nekomata | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/nekomata_phantom | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/neqoxec | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/rakshasa | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/reaper | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/rust_devil | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/sin_beast | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/soul_eater | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/tormentor | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/tzitzimitl | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/demons/zykzyl | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/draco/draco-base-yellow | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/draco/draconian_knight_phased | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/dragons/ice_dragon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/dragons/mongrel_wurm | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/dragons/rime_drake | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/dragons/storm_dragon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/dragons/swamp_dragon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/dragons/wyrmhole | 3 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/eyes/eye_of_draining | 2 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/alderking | 2 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/briar_patch | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/burstshroom | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/deathcap | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/fungal_shambler | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/fungus_gulch | 3 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/fungus_gulch_patch | 3 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/starflower | 3 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/thorn_hunter | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/treant | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/vine_stalker | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/fungi_plants/wandering_mushroom | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/holy/angel | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/holy/cherub | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/holy/fravashi | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/holy/ophan | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/holy/seraph | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/deep_troll | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/deep_troll_earth_mage | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/deep_troll_shaman | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/demonspawn/blood_saint | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/demonspawn/soul_scholar | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_annihilator | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_archer | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_blademaster | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_death_mage | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_demonologist | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_elementalist | 4 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_high_priest | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_knight | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_knight_phased | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_master_archer | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_pyromancer | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/deep_elf_sorcerer | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/elves/elf | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/giants/fire_giant | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/giants/iron_giant | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/giants/juggernaut | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/giants/stone_giant | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/giants/tainted_leviathan | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/gnoll_sergeant | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/goblin_rider | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/goblin_rider_good_spear | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/goblin_rider_spearless | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/humans/arcanist | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/humans/burial_acolyte | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/humans/killer_klown_green | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/humans/killer_klown_yellow | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/humans/vault_warden | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/iron_troll | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/kobold_brigand | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/kobold_geomancer | 2 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/ogre_mage | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/ogre_mage_phased | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/orcs/orc | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/orcs/orc_apostle_priest | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/orcs/orc_apostle_warrior | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/orcs/orc_apostle_wizard | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/orcs/orc_high_priest | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/orcs/orc_knight | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/orcs/orc_priest | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/orcs/orc_sorcerer | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/orcs/orc_warrior | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/orcs/orc_wizard | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/spriggans/spriggan_air_mage | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/spriggans/spriggan_defender | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/spriggans/spriggan_druid | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/spriggans/spriggan_druid_staffless | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/spriggans/spriggan_rider | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/humanoids/swamp_ogre | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/blazeheart_golem | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/creeping_inferno | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/divine_tome | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/earth_elemental | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/flesh_golem | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/globe_of_annihilation_coc | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/globe_of_annihilation_dis | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/jade_crystal_fire | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/mannequins/mannequin_catoblepas | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/mannequins/mannequin_common_demon_winged | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/mannequins/mannequin_fungus | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/mannequins/mannequin_greater_demon_winged | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/mannequins/mannequin_hornet | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/mannequins/mannequin_hound | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/mannequins/mannequin_lizard | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/mannequins/mannequin_merfolk | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/mannequins/mannequin_minotaur | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/monarch_bomb | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/phalanx_beetle | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/shadows/shadow_djinn | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/shadows/shadow_elf | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/shadows/shadow_gargoyle | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/shadows/shadow_gnoll | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/shadows/shadow_merfolk | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/shadows/shadow_oni | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/shadows/shadow_troll | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/thermic_dynamo | 4 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/nonliving/walking_alembic | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/ancient_lich | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/bes_kemwar | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/bound_souls/bound_humanoid | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/cognitogaunt | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/death_cob | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/draugr/draugr_bird | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/draugr/draugr_dragon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/draugr/draugr_drake | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/draugr/draugr_frog | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/draugr/draugr_humanoid_large | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/draugr/draugr_juggernaut | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/draugr/draugr_snake | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/draugr/draugr_troll | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/draugr/draugr_x | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/dread_lich | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/halazid_warlock | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/profane_servitor | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/putrid_mouth | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/revenant | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/royal_mummy | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/skeletal_warrior | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_constrictor | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_dragon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_elemental_giant | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_elephant | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_greater_demon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_greater_demon_flying | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_hydra | 5 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_large | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_quicksilver_dragon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_spider | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_tree | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/spectrals/spectral_two_headed | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/vampire_mage | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_bird | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_elephant | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_golden_dragon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_guardian_serpent | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_iron_dragon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_lernaean_hydra | 10 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_lindwurm | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_merfolk | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_quicksilver_dragon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_tree | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_wyvern | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/undead/zombies/zombie_yaktaur | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/azrael | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/bai_suizhen | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/bai_suizhen_dragon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/blorkula | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/boreas | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/boreas_stampede | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/cerebov_swordless | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/dispater | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/donald | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/enchantress | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/erica | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/erolcha_phased | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/fannar | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/frederick | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/gastronok | 3 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/grum | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/harold | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/jeremiah | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/joseph | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/kit_karsonok | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/lodul | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/lom_lobon | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/mara | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/margery | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/maurice | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/mlioglotl | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/mnoleg | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/nergalle | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/nessos | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/nobody | 3 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/pikel_whipless | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/polyphemus | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/rupert | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/saint_roka | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/shaolinok | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/sideburnok | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/snorg | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/sojobo | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/tiamat_black | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/tiamat_green | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/tiamat_purple | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/tiamat_white | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/urug | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/vashnia | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/xmas-sigmund | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/unique/zenata | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/vault/antique_champion | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/vault/deep_troll_monk_ghost | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
+| crawl_main/vault/hellbinder | 1 | CC0-1.0 | Dungeon Crawl Stone Soup artists (ver github.com/crawl/tiles ARTISTS.md) |
 
 ## crossfire
 
@@ -328,6 +1379,13 @@ Crossfire (crossfire-projects/crossfire-arch @ a2e1728f): o repositório não te
 ## freeciv
 
 Freeciv (freeciv/freeciv @ 92270a75), tilesets trident, isotrident, hex2t, isophex e misc: GPL-2.0-or-later (COPYING); artistas no campo [info] artists de cada .spec.
+
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| freeciv/hex2t/items | 1 | GPL-2.0-or-later | Freeciv artists (ver [info] artists em hex2t/items.spec) |
+| freeciv/hex2t/tiles | 5 | GPL-2.0-or-later | Freeciv artists (ver [info] artists em hex2t/tiles.spec) |
+| freeciv/misc/space | 4 | GPL-2.0-or-later | Freeciv artists (ver [info] artists em misc/space.spec) |
+| freeciv/misc/techs | 23 | GPL-2.0-or-later | Freeciv artists (ver [info] artists em misc/techs.spec) |
 
 ## lpc
 
@@ -2591,6 +3649,13 @@ The Mana World (themanaworld/tmwa-client-data @ 85390d33): licença por arquivo 
 
 Mindustry (Anuken/Mindustry @ 19a0f40d), core/assets-raw/sprites: GPL-3.0 (LICENSE do repositório).
 
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| mindustry/blocks/environment/darksand | 2 | GPL-3.0 | Anuken e contribuidores do Mindustry |
+| mindustry/blocks/environment/metal | 1 | GPL-3.0 | Anuken e contribuidores do Mindustry |
+| mindustry/blocks/environment/sand | 1 | GPL-3.0 | Anuken e contribuidores do Mindustry |
+| mindustry/blocks/fire/fire | 40 | GPL-3.0 | Anuken e contribuidores do Mindustry |
+
 ## oga
 
 OpenGameArt.org: pacotes com licença declarada na página (lista e sha256 dos arquivos em raw_v3/oga/manifest.json; resumo em FONTES_V3.md). Autor e texto de atribuição pedido pelo autor na coluna `autoria`.
@@ -2631,13 +3696,253 @@ NOTE: The assets by Leana "Sharm" Zimmerman and Stephen "Redshrike" Challener ar
 
 OpenGFX, gráficos base do OpenTTD (OpenTTD/OpenGFX @ bdea5513): GPL-2.0 (README.md, seção License; créditos na seção Credits).
 
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| opengfx/AfricanManagerFaces/912 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/913 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/914 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/919 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/920 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/921 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/944 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/945 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/980 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/981 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/982 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/983 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/984 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/985 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/986 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/987 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/988 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/AfricanManagerFaces/989 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/aircraft/BL-LB8-YateYAe46 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/aircraft/Darwin200 | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/aircraft/Darwin300 | 8 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/aircraft/FFPDart | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/aircraft/LB10-11-Galaxy | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/aircraft/YateHaugan | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/aircraft/toyland_aircraft | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/aircraft/vehiclesair021 | 8 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/extra/airport_preview_city | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/extra/airport_preview_commuter | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/extra/airport_preview_helidepot | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/extra/airport_preview_heliport | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/extra/airport_preview_helistation | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/extra/airport_preview_intercontinental | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/extra/airport_preview_international | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/extra/airport_preview_metropolitan | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/extra/airport_preview_small | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/extra/elrails | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/extra/extra-gui-profit | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/gui/gui04 | 20 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/gui/town_indicators | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/1456_1457_parks | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/arcticchurch | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/arctichotel | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-1421.1425.1424-offices | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-1426-1429-flats | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-1467-1469-oldoffice | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-1479-soccer | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-1498 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-1499 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-1519-1523-small-flats | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-1524-1529-small-flats | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-1536-1537-oldflats | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-1538-1539-oldflats | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-1554-football | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-4444.4445.4576-offices | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-4465-arctic-church | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/base-4477-4479.4577-office | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/boot | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/boot_partialwrap | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/buildings | 162 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/iglu | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/iglu_wrapping1 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/iglu_wrapping2 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/morebuilding2 | 9 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/morebuildings | 15 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/statuefountain | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/temprtbuilds | 31 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/tipi | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/tipi_wrapped | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/towns02 | 19 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/toyland_church_base4629 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/toyland_statue_sprite270 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/toyland_wrappedhouses | 13 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/toylandblds | 12 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/toysta | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/trop_4604_church | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/tropical_modern_office | 8 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/houses/tropical_sprites4616-19_drginaldee | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/BatteryFarm | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/BubbleGenerator8bpp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/Support | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/ToyFactory1 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/ToyFactory2 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/ToyFactoryOverlay | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/ToyFactoryStomper | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/ToyShop1 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/ToyShop2 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/ToyShop3 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/bgstockpile | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/coalmine_anim1.gimp | 8 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/coalmine_base.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/colawells | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/factory | 15 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/farm_arctic | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/fizzy-drink-4737-4742 | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/foodfactory_stage2 | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/industries_misc | 106 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/lumbermill | 7 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/oilwell_anim1.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/plantations | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/plasfount | 7 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/sawmill | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/steelmill | 10 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/sweetfactory | 12 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/industries/toffee_quary | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/ToyRdDep | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/airport-hangar | 10 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/airports | 10 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/infra06 | 223 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/infra08 | 112 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/locks_normal.gimp | 24 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/locks_snow14.gimp | 14 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/locks_snow24.gimp | 14 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/locks_snow34.gimp | 14 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/locks_snow44.gimp | 11 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/maglev_tracks_snow | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/maglev_tracks_temperate | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/ramps_deckonly_maglev_8bpp | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/ramps_deckonly_monorail_8bpp | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/ramps_deckonly_rail_8bpp | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/ramps_deckonly_toyland_rail_8bpp | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/roadtunnel | 17 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/infrastructure/tunnel-overlay-sprites | 34 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/landscape/landscape031 | 308 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/miscellaneous/hq | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/miscellaneous/random | 39 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/miscellaneous/toyland_hq | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/ships/ships01 | 18 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/ships/toyland_ships | 9 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/stations/RevStatBuilding_DanMacK | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/bare-03-temperate | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/bare-13-arctic | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/bare-13-temperate | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/bare-13-toyland | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/bare-13-tropical | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/bare-23-arctic | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/bare-23-temperate | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/bare-23-tropical | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/canaldike_desert_cornerE.gimp | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/canaldike_toyland_cornerE.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/canaldike_tropical_cornerE.gimp | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/desert-12 | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/desert-22 | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/field-08-temperate | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/field-18-temperate | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/field-28-temperate | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/field-38-temperate | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/field-48-temperate | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/field-58-temperate | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/field-68-temperate | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/field-78-temperate | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/field-88-temperate | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/grass-arctic-snow14.gimp | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/grass-arctic-snow24.gimp | 14 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/grass-arctic-snow34.gimp | 14 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/grass-arctic.gimp | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/grass-snow.gimp | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/grass-temperate.gimp | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/riverbank_arctic_ne.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/riverbank_arctic_nw.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/riverbank_arctic_snow14_nw.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/riverbank_arctic_snow24_ne.gimp | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/riverbank_arctic_snow24_nw.gimp | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/riverbank_arctic_snow34_ne.gimp | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/riverbank_arctic_snow34_nw.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/riverbank_tropical_ne.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/riverbank_tropical_nw.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/rivermouth_ne.gimp | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/rivermouth_nw.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/riverrapids | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/rocks-arctic | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/rocks-overlay | 9 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/rocks-temperate | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/rocks-tropical | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/rough-arctic | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/seashore_arctic.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/seashore_temperate.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/seashore_tropical.gimp | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/shoretiles | 24 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/terrain/waterfeatures | 19 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/toyland_tree_reversecone | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_01_conifer.gimp | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_01_snow_conifer.gimp | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_04_snow_conifer.gimp | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_05_conifer.gimp | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_05_snow_conifer.gimp | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_06_leaf.gimp | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_06_snow_leaf.gimp | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_07_leaf.gimp | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_07_snow_leaf.gimp | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_08_conifer.gimp | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_08_snow_conifer.gimp | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_09_conifer.gimp | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_09_snow_conifer.gimp | 6 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_10_leaf.gimp | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_10_snow_leaf.gimp | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_wide_02_leaf.gimp | 1 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_wide_03_conifer.gimp | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_wide_05_leaf.gimp | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_wide_07_leaf.gimp | 2 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_wide_11_leaf.gimp | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_wide_12_leaf.gimp | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_wide_13_leaf.gimp | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_wide_16_leaf.gimp | 3 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_wide_17_leaf.gimp | 4 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+| opengfx/trees/tree_wide_18_leaf.gimp | 5 | GPL-2.0 | OpenGFX team (ver README.md, seção Credits) |
+
 ## pixel_dungeon
 
 Shattered Pixel Dungeon (00-Evan/shattered-pixel-dungeon @ 0fbf411d) e Pixel Dungeon (watabou/pixel-dungeon @ ca458a28): GPL-3.0 (LICENSE.txt dos repositórios; a arte está no repositório sob a mesma licença).
 
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| pd/amulet | 1 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/archs | 1 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/back_clusters | 1 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/badges | 3 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/brute | 11 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/cleric | 13 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/crab | 2 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/crystal_guardian | 10 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/crystal_spire | 1 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/dm | 1 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/front_small | 1 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/gnoll | 5 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/gnoll_geomancer | 6 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/hero_icons | 1 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/huntress | 7 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/large_buffs | 1 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/mage | 11 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/mid_mixed | 1 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/ranger | 1 | GPL-3.0 | Pixel Dungeon: Oleg Dolya (Watabou) |
+| pd/scorpio | 2 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/shaman | 6 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/statue | 7 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/warrior | 20 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+| pd/yog_fists | 3 | GPL-3.0 | Shattered Pixel Dungeon: Evan Debenham, Aleksandar Komitov e contribuidores; arte original de Watabou |
+
 ## remixed
 
 Remixed Dungeon (NYRDS/remixed-dungeon @ df68a8ab): GPL-3.0 (LICENSE.txt do repositório); base de Pixel Dungeon (Watabou).
+
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| remixed/mapa/Town | 7 | GPL-3.0 | Remixed Dungeon: NYRDS (Mikhael Garmonov) e contribuidores; base de Pixel Dungeon (Oleg Dolya / Watabou) |
+| remixed/mapa/Tutorial | 3 | GPL-3.0 | Remixed Dungeon: NYRDS (Mikhael Garmonov) e contribuidores; base de Pixel Dungeon (Oleg Dolya / Watabou) |
 
 ## solarus
 
@@ -3196,6 +4501,83 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 
 Superpowers Asset Packs (Sparklin Labs; personagens de Pixel-boy), CC0.
 
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| superpowers/backgrounds/backgrounds/11 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/15 | 3 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/16 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/17 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/18 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/22 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/23 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/27 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/28 | 3 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/29 | 4 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/31 | 4 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/32 | 3 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/34 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/35 | 3 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/36 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/37 | 4 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/38 | 4 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/39 | 4 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/40 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/41 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/5 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/6 | 4 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/backgrounds/8 | 4 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/layers/15 | 3 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/layers/94 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/layers/96 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/backgrounds/preview | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/medieval-fantasy/background-elements/0-tileset | 3 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/ninja-adventure/background-elements/tileset | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/prehistoric-platformer/background-elements/background-1 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/prehistoric-platformer/background-elements/tileset-1 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/prehistoric-platformer/characters/playable/egg-shell | 11 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/1 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/1-night | 3 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/10 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/11 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/12 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/13 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/14 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/15 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/16 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/17 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/18 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/19 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/2 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/2-night | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/20 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/21 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/23 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/24 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/3 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/3-night | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/4-night | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/5 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/6 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/6-night | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/7 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/backgrounds/9 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/char/bowman | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/char/bowman/sprite-sheet-158x173 | 23 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/char/paladin | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/char/paladin/faceset-b | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/rpg-battle-system/char/paladin/sprite-sheet-249x100 | 7 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/space-shooter/backgrounds/1 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/space-shooter/backgrounds/2 | 2 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/space-shooter/backgrounds/3 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/space-shooter/backgrounds/4 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/space-shooter/backgrounds/5 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/space-shooter/ships/1 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/space-shooter/ships/3 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/space-shooter/ships/8 | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/top-down-shooter/background/tileset | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/top-down-shooter/characters/tank | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+| superpowers/top-down-shooter/characters/tank-base | 1 | CC0-1.0 | Sparklin Labs / Pixel-boy (Superpowers asset packs) |
+
 ## tuxemon
 
 Tuxemon: só monstros com entrada em ATTRIBUTIONS.md (atribuição por monstro, abaixo). Demais excluídos.
@@ -3258,113 +4640,2065 @@ Tuxemon @ 4e63c45b: recortes de mapas Tiled renderizados e tiles, só de tileset
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Zefk + OGA contributors (Credit_List.md) | CC-BY-SA-3.0 | 69 | v6/Fairyolica-World/bomb |
+
 ## v6_browserquest
 
 
+
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Little Workshop (Franck Lecollinet, Guillaume Lecollinet) para a Mozilla (BrowserQuest) | CC-BY-SA-3.0 | 4 | v6/browserquest/boss |
 
 ## v6_commons
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Battle for Wesnoth artists | GPL-2.0 | 2 | v6/commons/bc6535c2a4719db9 |
+| Dwarf-berserker.png | GPL-2.0 | 1 | v6/commons/21dfca6ce44d2943 |
+| Elvish-druid.png | GPL-2.0 | 1 | v6/commons/7a25c3dc3364432d |
+| LinCity-NG | GPL-2.0 | 9 | v6/commons/dfbd82dccdde9366 |
+
 ## v6_diarandor-art
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Diarandor | CC-BY-SA-4.0 | 35 | v6/diarandor-art/keys1 v1.0 |
+
 ## v6_eliza_compose
 
+Personagens compostos a partir de camadas ElizaWy/LPC @ 386731c5 (OGA-BY-3.0). Autoria = união dos Credits.txt das camadas usadas.
 
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| eliza_compose/0000_masculine_Bronze_d3ab0 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0001_feminine_Tawny_4a18e | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0002_feminine_Porcelain_3c43c | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0003_feminine_Coffee_f48cf | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0004_feminine_Ivory_afce9 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0005_feminine_Tan_17ea0 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0006_masculine_Brown_08cfe | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0007_feminine_Honey_ddd90 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0008_masculine_Honey_1ba9e | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0009_feminine_Brown_3fbad | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0010_feminine_Honey_50850 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0011_masculine_Peach_23b22 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0012_masculine_Bronze_49382 | 4 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0013_masculine_Ivory_0e7a7 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0014_feminine_Ivory_2717c | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0015_masculine_Peach_9494a | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0016_feminine_Tan_61bc3 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0017_masculine_Tawny_c7563 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0018_masculine_Coffee_f7b89 | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0019_masculine_Porcelain_f0746 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0020_feminine_Brown_c835b | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0021_masculine_Peach_2252d | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0022_feminine_Tawny_d6fc2 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0023_feminine_Honey_dd5ad | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0024_masculine_Coffee_926b3 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0025_masculine_Coffee_2b27c | 19 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0026_feminine_Bronze_52253 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0027_feminine_Honey_2208a | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0028_feminine_Porcelain_6f6dc | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0029_feminine_Tan_c05fc | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0030_feminine_Tawny_92211 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0031_feminine_Ivory_2b6df | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0032_masculine_Peach_d3e54 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0033_feminine_Peach_24fee | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0034_feminine_Honey_f31ed | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0035_masculine_Coffee_b03a9 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0036_feminine_Bronze_24847 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0037_feminine_Bronze_de870 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0038_masculine_Ivory_2e3fd | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0039_feminine_Ivory_a526d | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0040_masculine_Porcelain_f4a75 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0041_feminine_Porcelain_a5937 | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0042_masculine_Bronze_f4492 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0043_feminine_Tan_81fd7 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0044_masculine_Ivory_d8af7 | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0045_feminine_Ivory_1fe80 | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0046_masculine_Porcelain_afda5 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0047_feminine_Peach_752a1 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0048_masculine_Tawny_27b0e | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0049_masculine_Coffee_54f2a | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0050_masculine_Bronze_a0c13 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0051_masculine_Porcelain_c96fd | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0052_feminine_Bronze_b159c | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0053_feminine_Brown_05572 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0054_masculine_Coffee_2da73 | 35 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0055_feminine_Tan_65871 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0056_masculine_Bronze_d0d1a | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0057_masculine_Honey_161df | 57 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0058_masculine_Peach_e3809 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0059_masculine_Tan_2c9b4 | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0060_masculine_Tan_3ab2d | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0061_masculine_Honey_a8b63 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0062_feminine_Tan_0c425 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0063_masculine_Brown_87b7e | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0064_masculine_Ivory_ade5d | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0065_feminine_Brown_be1ab | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0066_masculine_Porcelain_63a50 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0067_masculine_Peach_a46de | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0068_feminine_Bronze_c3dbd | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0069_feminine_Tawny_78e3f | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0070_masculine_Tan_7aee0 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0071_feminine_Tawny_5d8eb | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0072_feminine_Tawny_af557 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0073_masculine_Tan_746f0 | 18 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0074_feminine_Peach_c7cc2 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0075_masculine_Tan_78bcd | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0076_feminine_Peach_e76cc | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0077_masculine_Peach_5eeff | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0078_masculine_Ivory_15f2d | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0079_feminine_Porcelain_9e4e7 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0080_masculine_Tan_8b747 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0081_feminine_Brown_edc1c | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0082_feminine_Tan_8b4d7 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0083_feminine_Bronze_c3a05 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0084_feminine_Brown_ae8ef | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0085_masculine_Tan_3bc75 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0086_feminine_Tawny_0bc25 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0087_masculine_Tawny_0fd64 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0088_masculine_Coffee_617b6 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0089_feminine_Brown_4fa06 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0090_feminine_Coffee_57277 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0091_feminine_Ivory_d1417 | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0092_masculine_Honey_1c528 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0093_masculine_Porcelain_9ef89 | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0094_masculine_Tan_8e929 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0095_masculine_Tan_75f06 | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0096_masculine_Bronze_9a0c0 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0097_masculine_Porcelain_afbc4 | 18 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0098_feminine_Coffee_e2e25 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0099_masculine_Coffee_41afd | 45 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0100_masculine_Coffee_33c6e | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0101_masculine_Tawny_9d774 | 18 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0102_feminine_Ivory_9d19f | 18 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0103_feminine_Porcelain_64ef9 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0104_feminine_Ivory_1e85a | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0105_feminine_Tan_b901e | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0106_masculine_Porcelain_28a7b | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0107_feminine_Ivory_5f891 | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0108_masculine_Brown_ab811 | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0109_masculine_Peach_4c1e3 | 19 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0110_feminine_Bronze_fd88c | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0111_masculine_Ivory_184ed | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0112_feminine_Tawny_44a07 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0113_feminine_Coffee_74f31 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0114_feminine_Peach_fcb11 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0115_masculine_Ivory_4ae94 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0116_masculine_Porcelain_82840 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0117_feminine_Bronze_2bec6 | 57 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0118_feminine_Porcelain_094e2 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0119_feminine_Coffee_5c591 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0120_feminine_Coffee_395aa | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0121_feminine_Ivory_13828 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0122_feminine_Brown_ab00f | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0123_feminine_Brown_044ef | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0124_masculine_Honey_d2c04 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0125_feminine_Brown_9952c | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0126_feminine_Coffee_9deb3 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0127_feminine_Tan_00cd8 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0128_masculine_Porcelain_fd93f | 40 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0129_feminine_Peach_91fac | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0130_masculine_Brown_920dc | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0131_masculine_Honey_f709b | 44 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0132_feminine_Peach_6ea7d | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0133_feminine_Coffee_267f4 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0134_feminine_Bronze_4fe99 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0135_masculine_Coffee_aa3b4 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0136_masculine_Peach_2cf2b | 47 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0137_feminine_Porcelain_a1241 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0138_feminine_Honey_88391 | 44 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0139_feminine_Coffee_be7bf | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0140_feminine_Porcelain_050be | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0141_masculine_Brown_e6a44 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0142_feminine_Porcelain_c2c40 | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0143_feminine_Tan_668f1 | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0144_masculine_Brown_6a7af | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0145_masculine_Tan_ff0d8 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0146_feminine_Bronze_e8a2e | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0147_feminine_Peach_77e66 | 54 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0148_masculine_Tawny_28c70 | 39 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0149_feminine_Tan_95ee7 | 18 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0150_masculine_Peach_c3d70 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0151_masculine_Porcelain_72edd | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0152_feminine_Brown_9b7f6 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0153_feminine_Coffee_9f3af | 16 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0154_feminine_Peach_a4f6e | 41 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0155_masculine_Bronze_60434 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0156_masculine_Peach_be413 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0157_masculine_Tan_afaf7 | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0158_feminine_Tawny_500f4 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0159_masculine_Honey_7efe0 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0160_masculine_Porcelain_574d3 | 47 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0161_masculine_Ivory_ee000 | 19 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0162_feminine_Brown_2738b | 9 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0163_masculine_Porcelain_647be | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0164_feminine_Honey_04eff | 57 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0165_masculine_Tan_00e40 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0166_masculine_Porcelain_2d40b | 41 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0167_masculine_Peach_7ec2c | 47 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0168_masculine_Bronze_e83f9 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0169_feminine_Tan_156f4 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0170_feminine_Peach_b1451 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0171_masculine_Brown_7dbe6 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0172_feminine_Peach_ad90f | 41 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0173_feminine_Peach_76e5e | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0174_masculine_Honey_21a85 | 51 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0175_masculine_Honey_03d37 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0176_masculine_Ivory_096d5 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0177_feminine_Bronze_acb99 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0178_masculine_Peach_44d70 | 9 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0179_feminine_Brown_45f12 | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0180_masculine_Bronze_c9a2d | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0181_feminine_Ivory_d4f2e | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0182_feminine_Bronze_aefce | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0183_feminine_Coffee_03f3f | 41 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0184_masculine_Tan_af676 | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0185_feminine_Honey_98737 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0186_feminine_Tawny_0cae2 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0187_feminine_Ivory_ae865 | 38 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0188_masculine_Bronze_916b3 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0189_masculine_Brown_f789c | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0190_feminine_Bronze_0c9c7 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0191_feminine_Coffee_2157c | 52 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0192_masculine_Brown_24957 | 37 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0193_feminine_Tan_6a391 | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0194_masculine_Peach_d2cd2 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0195_feminine_Coffee_0b822 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0196_masculine_Tan_f1294 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0197_feminine_Ivory_4efa1 | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0198_feminine_Brown_8be92 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0199_masculine_Honey_2406b | 42 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0200_masculine_Tawny_6050b | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0201_feminine_Honey_bab0a | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0202_feminine_Peach_3f7a1 | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0203_masculine_Ivory_6c4ba | 35 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0204_masculine_Ivory_2c268 | 5 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0205_feminine_Coffee_43275 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0206_masculine_Tan_94009 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0207_feminine_Peach_65e0b | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0208_feminine_Porcelain_f72f6 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0209_feminine_Ivory_8f860 | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0210_masculine_Tan_f0680 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0211_feminine_Bronze_fabfc | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0212_masculine_Porcelain_e87f7 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0213_feminine_Peach_edd9a | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0214_masculine_Bronze_a9bab | 14 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0215_masculine_Honey_f3f29 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0216_feminine_Peach_bac2d | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0217_feminine_Brown_fd306 | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0218_feminine_Ivory_a3013 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0219_feminine_Peach_88af3 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0220_masculine_Brown_d68c9 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0221_feminine_Bronze_0034b | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0222_feminine_Brown_dcdd5 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0223_feminine_Peach_abb83 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0224_masculine_Porcelain_d283e | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0225_feminine_Bronze_f5ace | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0226_feminine_Honey_926e9 | 42 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0227_feminine_Coffee_8faaf | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0228_feminine_Honey_87cce | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0229_masculine_Peach_bb69e | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0230_masculine_Honey_b6b9a | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0231_feminine_Ivory_d55bf | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0232_feminine_Tan_ba7bf | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0233_masculine_Ivory_7c4b4 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0234_feminine_Brown_4ee18 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0235_feminine_Coffee_e6586 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0236_masculine_Bronze_b4715 | 45 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0237_feminine_Porcelain_53f7c | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0238_masculine_Ivory_21d3d | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0239_masculine_Honey_ff633 | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0240_feminine_Bronze_df76c | 38 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0241_feminine_Brown_45f2a | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0242_feminine_Tawny_449c5 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0243_masculine_Bronze_05cd9 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0244_masculine_Brown_2f7eb | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0245_masculine_Brown_6c118 | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0246_feminine_Tan_7291e | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0247_feminine_Tawny_550e4 | 44 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0248_masculine_Porcelain_ed014 | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0249_masculine_Brown_6fc17 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0250_feminine_Porcelain_8bd3f | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0251_masculine_Ivory_46781 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0252_feminine_Bronze_82d89 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0253_masculine_Tawny_e3bfd | 45 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0254_masculine_Honey_e7c40 | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0255_masculine_Brown_cf602 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0256_masculine_Tan_36625 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0257_masculine_Honey_6bce2 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0258_feminine_Peach_69bce | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0259_masculine_Coffee_83279 | 51 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0260_feminine_Honey_f03d6 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0261_feminine_Coffee_dd864 | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0262_feminine_Tawny_833e5 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0263_feminine_Peach_3a613 | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0264_feminine_Tan_6572d | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0265_masculine_Honey_49f70 | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0266_feminine_Porcelain_12083 | 49 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0267_masculine_Porcelain_a274a | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0268_masculine_Tawny_cebbf | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0269_masculine_Brown_ed1b2 | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0270_masculine_Tan_662e6 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0271_feminine_Bronze_f4dbe | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0272_feminine_Porcelain_020c0 | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0273_masculine_Brown_4dc5b | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0274_masculine_Bronze_7656b | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0275_feminine_Ivory_17150 | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0276_feminine_Ivory_01023 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0277_feminine_Porcelain_f95cb | 9 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0278_masculine_Brown_b320c | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0279_feminine_Honey_d4057 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0280_feminine_Honey_2d832 | 37 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0281_feminine_Brown_a74e5 | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0282_masculine_Porcelain_9cb45 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0283_feminine_Coffee_0262d | 12 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0284_feminine_Porcelain_67339 | 44 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0285_masculine_Coffee_ff343 | 48 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0286_feminine_Tawny_3c9b8 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0287_masculine_Tan_355cf | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0288_masculine_Tan_76106 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0289_feminine_Coffee_48db4 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0290_masculine_Coffee_2f55a | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0291_masculine_Honey_fa471 | 45 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0292_masculine_Porcelain_e7cd8 | 7 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0293_feminine_Brown_8c8ad | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0294_feminine_Brown_c37ae | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0295_masculine_Tawny_59640 | 16 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0296_masculine_Tan_a79ea | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0297_feminine_Honey_b3f17 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0298_masculine_Brown_9437a | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0299_feminine_Porcelain_67d9e | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0300_feminine_Coffee_3c4d2 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0301_feminine_Tan_6f712 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0302_feminine_Brown_8f47a | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0303_masculine_Peach_fce58 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0304_feminine_Bronze_873b3 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0305_masculine_Porcelain_8591d | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0306_masculine_Honey_6d6c2 | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0307_masculine_Bronze_da9c4 | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0308_masculine_Tawny_4382a | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0309_feminine_Tawny_7a29d | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0310_feminine_Ivory_83b58 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0311_masculine_Honey_386df | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0312_feminine_Honey_e4610 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0313_masculine_Coffee_eba48 | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0314_feminine_Coffee_7480b | 18 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0315_feminine_Ivory_d7f8e | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0316_masculine_Porcelain_1da18 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0317_masculine_Porcelain_1069b | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0318_feminine_Bronze_5caf1 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0319_masculine_Honey_453a8 | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0320_feminine_Brown_2e35c | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0321_masculine_Porcelain_30b6a | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0322_feminine_Ivory_efb01 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0323_masculine_Tan_4f2cc | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0324_masculine_Bronze_cc2cb | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0325_feminine_Honey_5b371 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0326_masculine_Tan_0097e | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0327_masculine_Brown_93c37 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0328_feminine_Ivory_06a93 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0329_feminine_Tawny_5f964 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0330_feminine_Honey_2085f | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0331_masculine_Honey_796e0 | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0332_feminine_Porcelain_9ecb4 | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0333_masculine_Tan_002b2 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0334_feminine_Ivory_8f1a8 | 34 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0335_feminine_Honey_1c250 | 41 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0336_masculine_Porcelain_54b49 | 7 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0337_masculine_Tawny_34f27 | 19 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0338_feminine_Coffee_98d91 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0339_masculine_Brown_4bed4 | 45 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0340_feminine_Brown_a04bb | 47 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0341_feminine_Bronze_4d728 | 16 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0342_masculine_Tan_a2260 | 43 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0343_masculine_Coffee_b2e51 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0344_masculine_Porcelain_7d555 | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0345_masculine_Ivory_4d91d | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0346_feminine_Bronze_062b4 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0347_feminine_Porcelain_7a749 | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0348_feminine_Brown_67a9c | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0349_feminine_Ivory_c9bac | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0350_feminine_Tawny_3ab38 | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0351_masculine_Peach_1c1c6 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0352_feminine_Peach_4e707 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0353_masculine_Tan_53d52 | 14 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0354_masculine_Tawny_9f727 | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0355_masculine_Peach_83eee | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0356_feminine_Tawny_558e8 | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0357_masculine_Tan_3355c | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0358_masculine_Tan_2d2df | 12 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0359_masculine_Bronze_58792 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0360_feminine_Tan_0d825 | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0361_feminine_Porcelain_8dfdd | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0362_masculine_Bronze_4ac8d | 57 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0363_masculine_Tan_f03bd | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0364_feminine_Honey_b66b9 | 39 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0365_feminine_Porcelain_9e9c2 | 47 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0366_feminine_Bronze_6d6f4 | 54 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0367_masculine_Coffee_6e68e | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0368_masculine_Honey_edd7c | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0369_feminine_Coffee_9f037 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0370_masculine_Tawny_8461a | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0371_feminine_Brown_40e9a | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0372_masculine_Peach_536c2 | 16 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0373_masculine_Brown_78217 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0374_masculine_Bronze_dafaf | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0375_masculine_Honey_f4f38 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0376_masculine_Tawny_6b1c2 | 36 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0377_masculine_Honey_df279 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0378_feminine_Honey_98b0d | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0379_masculine_Tan_5baad | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0380_masculine_Honey_60987 | 10 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0381_masculine_Coffee_efcba | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0382_feminine_Porcelain_b2aff | 11 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0383_feminine_Coffee_e4b63 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0384_masculine_Porcelain_02fdb | 49 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0385_masculine_Brown_0cb43 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0386_masculine_Tawny_e8f68 | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0387_masculine_Coffee_be363 | 38 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0388_feminine_Porcelain_b4cb1 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0389_feminine_Porcelain_473c1 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0390_feminine_Peach_b6893 | 10 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0391_feminine_Honey_39172 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0392_feminine_Honey_7550b | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0393_feminine_Bronze_8b5fe | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0394_feminine_Coffee_dc3b6 | 16 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0395_feminine_Porcelain_9b633 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0396_feminine_Honey_d0a63 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0397_feminine_Honey_8d0fb | 39 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0398_feminine_Tawny_21639 | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0399_masculine_Tawny_4889b | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0400_feminine_Brown_f58b6 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0401_feminine_Peach_622c7 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0402_masculine_Tawny_c5e74 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0403_feminine_Coffee_3f60b | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0404_masculine_Peach_e25c4 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0405_masculine_Peach_dffed | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0406_masculine_Coffee_12c3e | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0407_masculine_Bronze_8b1c8 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0408_feminine_Porcelain_aa772 | 57 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0409_feminine_Tan_0cb42 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0410_feminine_Porcelain_51c8f | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0411_feminine_Honey_e87ce | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0412_masculine_Peach_a512a | 42 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0413_feminine_Honey_32ca4 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0414_masculine_Tawny_f91bc | 52 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0415_masculine_Ivory_809df | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0416_masculine_Brown_e01a8 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0417_masculine_Peach_fd072 | 54 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0418_feminine_Ivory_6eea1 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0419_masculine_Coffee_59c7d | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0420_feminine_Brown_fe2d7 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0421_feminine_Tawny_e49ba | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0422_masculine_Brown_30c92 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0423_feminine_Honey_2de2d | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0424_feminine_Tan_613ee | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0425_masculine_Ivory_40303 | 6 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0426_masculine_Ivory_cd9d6 | 14 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0427_masculine_Porcelain_958b7 | 8 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0428_masculine_Tan_11587 | 9 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0429_masculine_Brown_728cf | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0430_masculine_Peach_6d6d7 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0431_feminine_Porcelain_1e82a | 18 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0432_masculine_Tan_493cc | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0433_masculine_Porcelain_c9c42 | 10 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0434_feminine_Ivory_748c3 | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0435_masculine_Tan_6f7d5 | 35 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0436_feminine_Porcelain_14da9 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0437_feminine_Brown_f08b7 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0438_feminine_Tan_f0944 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0439_feminine_Ivory_81348 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0440_feminine_Coffee_b0b6a | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0441_masculine_Ivory_92c0e | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0442_feminine_Ivory_4688c | 9 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0443_feminine_Honey_32e98 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0444_masculine_Bronze_417ce | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0445_masculine_Brown_05073 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0446_feminine_Honey_e35e2 | 42 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0447_masculine_Brown_adfc4 | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0448_feminine_Tan_729b2 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0449_feminine_Tawny_507ea | 36 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0450_feminine_Honey_fe7bf | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0451_masculine_Coffee_2ff37 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0452_feminine_Tawny_a4a82 | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0453_feminine_Honey_2b3df | 36 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0454_masculine_Honey_35d25 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0455_masculine_Tan_9697a | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0456_feminine_Bronze_da90c | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0457_feminine_Ivory_fa839 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0458_masculine_Bronze_dca97 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0459_masculine_Tan_d1682 | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0460_feminine_Bronze_12bf0 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0461_masculine_Ivory_10a3d | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0462_masculine_Brown_b6257 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0463_feminine_Brown_3d1c5 | 39 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0464_masculine_Honey_eb961 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0465_masculine_Peach_ece98 | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0466_masculine_Peach_1d8cb | 7 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0467_masculine_Honey_d3089 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0468_masculine_Coffee_58335 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0469_masculine_Coffee_16c93 | 54 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0470_feminine_Brown_e9393 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0471_feminine_Tan_13d97 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0472_masculine_Peach_d577f | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0473_feminine_Brown_43a3a | 57 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0474_masculine_Tan_c4507 | 36 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0475_masculine_Coffee_475e4 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0476_masculine_Tan_296cc | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0477_feminine_Honey_6e216 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0478_feminine_Brown_b97cc | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0479_masculine_Bronze_55f87 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0480_feminine_Tawny_c0740 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0481_masculine_Ivory_35ecb | 36 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0482_masculine_Porcelain_b43ea | 49 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0483_masculine_Coffee_40804 | 42 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0484_feminine_Porcelain_0a090 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0485_masculine_Tawny_521bd | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0486_masculine_Brown_f103b | 36 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0487_masculine_Coffee_118c7 | 11 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0488_masculine_Bronze_c334a | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0489_feminine_Porcelain_8e975 | 39 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0490_masculine_Tawny_90c52 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0491_feminine_Peach_75d29 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0492_masculine_Coffee_b81fd | 14 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0493_masculine_Peach_1dbba | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0494_masculine_Tan_72891 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0495_masculine_Ivory_45e8a | 9 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0496_masculine_Bronze_81751 | 52 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0497_masculine_Coffee_3f27a | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0498_feminine_Ivory_7d2d3 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0499_feminine_Porcelain_7e8fd | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0500_masculine_Brown_d92e8 | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0501_masculine_Peach_3e15b | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0502_feminine_Peach_f9b49 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0503_masculine_Tan_8ad4d | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0504_feminine_Coffee_cecd7 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0505_masculine_Tawny_fb7cd | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0506_masculine_Ivory_5cd71 | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0507_feminine_Peach_a7eeb | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0508_masculine_Ivory_2fcca | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0509_masculine_Honey_076aa | 6 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0510_feminine_Peach_03cee | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0511_masculine_Coffee_30fa6 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0512_masculine_Bronze_67701 | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0513_feminine_Ivory_9a29f | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0514_masculine_Honey_26f8c | 45 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0515_masculine_Brown_46def | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0516_feminine_Coffee_21087 | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0517_feminine_Porcelain_c3d24 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0518_masculine_Bronze_0e918 | 54 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0519_feminine_Porcelain_7ef6a | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0520_feminine_Ivory_ab32e | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0521_feminine_Ivory_5b7ee | 51 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0522_feminine_Tawny_90761 | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0523_feminine_Coffee_dc76a | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0524_feminine_Ivory_6fd17 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0525_masculine_Brown_557bf | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0526_feminine_Porcelain_c9b2a | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0527_masculine_Honey_a8979 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0528_masculine_Tan_6bbc1 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0529_masculine_Honey_96f8a | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0530_masculine_Tawny_76e04 | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0531_masculine_Peach_fb9e1 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0532_feminine_Coffee_f72e3 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0533_masculine_Porcelain_8d841 | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0534_feminine_Peach_d453d | 9 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0535_masculine_Coffee_2de47 | 18 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0536_masculine_Peach_8dc9e | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0537_feminine_Honey_3c680 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0538_masculine_Ivory_54883 | 8 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0539_masculine_Bronze_7582c | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0540_feminine_Ivory_b4b5c | 54 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0541_masculine_Ivory_9e80c | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0542_masculine_Peach_6027d | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0543_feminine_Peach_a1dd2 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0544_masculine_Tan_eb69e | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0545_feminine_Tan_afd19 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0546_feminine_Tan_a3dfe | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0547_feminine_Ivory_857e1 | 52 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0548_masculine_Ivory_c2b95 | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0549_masculine_Peach_c444f | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0550_feminine_Peach_c7a49 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0551_feminine_Honey_6f112 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0552_feminine_Ivory_a52ae | 48 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0553_masculine_Tan_2cb49 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0554_masculine_Tawny_6ba6f | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0555_feminine_Porcelain_4f1aa | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0556_feminine_Peach_0a547 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0557_feminine_Brown_1fdab | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0558_masculine_Honey_156e8 | 49 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0559_feminine_Coffee_bd2e2 | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0560_feminine_Tan_84453 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0561_feminine_Porcelain_67e32 | 44 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0562_feminine_Peach_c40b2 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0563_feminine_Ivory_96b23 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0564_masculine_Coffee_4d42a | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0565_feminine_Peach_e9877 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0566_masculine_Honey_948b6 | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0567_masculine_Tawny_d451b | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0568_feminine_Tawny_d847e | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0569_feminine_Tawny_3627a | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0570_feminine_Tawny_b84aa | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0571_feminine_Porcelain_f22b8 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0572_masculine_Honey_d64db | 16 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0573_feminine_Coffee_0201b | 11 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0574_feminine_Brown_db13c | 12 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0575_masculine_Bronze_0f3c5 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0576_feminine_Ivory_a0257 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0577_masculine_Tan_981fc | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0578_feminine_Bronze_7225f | 6 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0579_masculine_Ivory_6e62a | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0580_masculine_Peach_6cdd2 | 19 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0581_feminine_Ivory_6d6a7 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0582_masculine_Coffee_8b06a | 47 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0583_feminine_Honey_763fc | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0584_feminine_Honey_1c389 | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0585_masculine_Porcelain_46011 | 12 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0586_feminine_Tawny_a9808 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0587_masculine_Coffee_6beb2 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0588_masculine_Ivory_18da9 | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0589_feminine_Porcelain_3e900 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0590_masculine_Porcelain_27b69 | 19 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0591_masculine_Porcelain_4e12f | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0592_feminine_Ivory_2da38 | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0593_masculine_Honey_1d66b | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0594_masculine_Brown_d89f0 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0595_feminine_Honey_cef5a | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0596_masculine_Bronze_939f2 | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0597_masculine_Bronze_c8263 | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0598_feminine_Tawny_46cf0 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0599_feminine_Coffee_4843c | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0600_masculine_Tawny_24b22 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0601_feminine_Bronze_caf43 | 51 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0602_feminine_Honey_96258 | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0603_feminine_Ivory_bad22 | 44 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0604_masculine_Coffee_eff99 | 10 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0605_masculine_Honey_16591 | 54 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0606_feminine_Ivory_d70c2 | 11 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0607_feminine_Ivory_c4602 | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0608_masculine_Coffee_cb60d | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0609_masculine_Peach_65286 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0610_masculine_Tan_3349f | 36 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0611_masculine_Honey_c2d3c | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0612_feminine_Brown_26eb7 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0613_feminine_Bronze_44f23 | 40 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0614_masculine_Bronze_c064e | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0615_feminine_Tawny_ae4b0 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0616_feminine_Ivory_782a3 | 5 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0617_masculine_Ivory_2d818 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0618_masculine_Honey_d866c | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0619_feminine_Peach_df768 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0620_feminine_Ivory_e4b0e | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0621_feminine_Peach_3e716 | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0622_feminine_Brown_1a6a9 | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0623_feminine_Peach_0a564 | 6 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0624_feminine_Peach_cd5b7 | 12 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0625_masculine_Bronze_1e8c8 | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0626_masculine_Peach_c4f5e | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0627_masculine_Peach_62c7b | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0628_feminine_Porcelain_8461b | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0629_masculine_Honey_03762 | 41 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0630_feminine_Tawny_2931c | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0631_feminine_Tan_14763 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0632_masculine_Bronze_9c38d | 39 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0633_feminine_Tan_86b39 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0634_feminine_Tan_aec9c | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0635_feminine_Peach_c6422 | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0636_feminine_Ivory_8e2ec | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0637_feminine_Porcelain_a970c | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0638_masculine_Ivory_67687 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0639_masculine_Brown_bf825 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0640_feminine_Tan_cc5f8 | 45 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0641_masculine_Tawny_ab34f | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0642_masculine_Ivory_8ebb9 | 6 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0643_masculine_Porcelain_ad4c6 | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0644_masculine_Honey_00c70 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0645_masculine_Tan_86eb6 | 36 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0646_masculine_Brown_3681b | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0647_feminine_Ivory_f5bcf | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0648_feminine_Bronze_afe3b | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0649_masculine_Porcelain_ef66d | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0650_masculine_Coffee_dc466 | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0651_feminine_Peach_0902e | 48 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0652_feminine_Peach_0797c | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0653_feminine_Porcelain_e73be | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0654_masculine_Tawny_842b7 | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0655_masculine_Bronze_da39f | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0656_masculine_Tawny_fe171 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0657_masculine_Coffee_1cbb5 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0658_feminine_Tawny_8a59e | 54 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0659_masculine_Tan_0b3c6 | 48 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0660_masculine_Tan_3d896 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0661_masculine_Tan_6d640 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0662_masculine_Coffee_22090 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0663_feminine_Coffee_85acd | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0664_masculine_Porcelain_b0607 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0665_masculine_Honey_4d16d | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0666_masculine_Porcelain_556f0 | 11 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0667_masculine_Honey_f97f2 | 11 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0668_masculine_Brown_30c90 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0669_masculine_Coffee_6d677 | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0670_masculine_Brown_c8e91 | 52 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0671_masculine_Bronze_e7d99 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0672_masculine_Ivory_6b64f | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0673_masculine_Bronze_a34b7 | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0674_feminine_Coffee_65788 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0675_feminine_Porcelain_a8927 | 16 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0676_feminine_Ivory_7746d | 18 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0677_feminine_Peach_3b566 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0678_feminine_Tawny_16d6d | 16 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0679_feminine_Bronze_87c52 | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0680_masculine_Porcelain_04c8e | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0681_feminine_Honey_29963 | 34 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0682_feminine_Coffee_12ebd | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0683_feminine_Bronze_e9cec | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0684_masculine_Brown_7bf5d | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0685_masculine_Coffee_f36ec | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0686_masculine_Tawny_3ba18 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0687_feminine_Tawny_c4436 | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0688_feminine_Porcelain_d930e | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0689_feminine_Ivory_1ef45 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0690_feminine_Ivory_8d63c | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0691_feminine_Honey_07509 | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0692_feminine_Brown_da30c | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0693_feminine_Peach_7f3a8 | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0694_feminine_Porcelain_366b6 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0695_feminine_Tawny_8b75f | 34 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0696_masculine_Coffee_6884c | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0697_feminine_Porcelain_57467 | 11 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0698_feminine_Bronze_71add | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0699_feminine_Coffee_066dd | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0700_feminine_Coffee_d0917 | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0701_masculine_Coffee_95e12 | 63 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0702_feminine_Brown_f592b | 5 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0703_masculine_Tawny_db363 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0704_feminine_Porcelain_f06c5 | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0705_feminine_Coffee_6e17d | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0706_feminine_Ivory_78b2b | 51 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0707_masculine_Ivory_08dfe | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0708_feminine_Tawny_13eeb | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0709_feminine_Brown_8a0a0 | 61 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0710_feminine_Tawny_95433 | 16 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0711_feminine_Tan_74a8d | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0712_feminine_Peach_71dcf | 7 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0713_feminine_Honey_16741 | 51 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0714_feminine_Bronze_bb469 | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0715_masculine_Ivory_2d2db | 48 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0716_feminine_Ivory_3289e | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0717_feminine_Bronze_1058f | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0718_masculine_Porcelain_717f4 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0719_feminine_Tawny_71b5f | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0720_feminine_Coffee_8b3b2 | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0721_masculine_Bronze_bf28a | 49 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0722_masculine_Bronze_a4ea4 | 14 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0723_masculine_Peach_9d908 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0724_masculine_Peach_d9c61 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0725_masculine_Tawny_2fe8d | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0726_masculine_Coffee_0bc4a | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0727_masculine_Bronze_52378 | 39 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0728_feminine_Coffee_9517b | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0729_feminine_Ivory_e3a2a | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0730_feminine_Honey_ae7c3 | 19 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0731_masculine_Ivory_27ecd | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0732_feminine_Brown_274bb | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0733_feminine_Ivory_6b9c1 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0734_masculine_Bronze_5803b | 16 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0735_feminine_Porcelain_ea4da | 5 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0736_feminine_Porcelain_0b840 | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0737_masculine_Peach_d4cc0 | 34 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0738_feminine_Brown_6e064 | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0739_feminine_Bronze_e2cae | 39 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0740_feminine_Porcelain_70ee7 | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0741_masculine_Ivory_ed570 | 8 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0742_masculine_Ivory_50146 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0743_feminine_Honey_390f4 | 6 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0744_masculine_Brown_e2cfc | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0745_feminine_Porcelain_6e86d | 54 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0746_feminine_Tawny_20da2 | 11 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0747_masculine_Tan_a8d81 | 9 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0748_feminine_Ivory_76996 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0749_masculine_Tan_3112a | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0750_feminine_Tawny_f0b6a | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0751_masculine_Porcelain_54a8b | 8 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0752_masculine_Tawny_851d4 | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0753_feminine_Peach_ec52b | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0754_masculine_Tan_12a90 | 51 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0755_masculine_Ivory_5765f | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0756_masculine_Bronze_4b4f4 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0757_feminine_Ivory_dc408 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0758_masculine_Honey_df8f9 | 43 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0759_feminine_Tan_9f79c | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0760_masculine_Coffee_03761 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0761_feminine_Brown_43767 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0762_feminine_Bronze_8a514 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0763_masculine_Porcelain_7e900 | 44 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0764_masculine_Tawny_602b6 | 57 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0765_masculine_Peach_2968a | 54 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0766_masculine_Coffee_d0eb9 | 7 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0767_feminine_Honey_94b35 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0768_masculine_Peach_294b0 | 38 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0769_masculine_Tan_e68ef | 7 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0770_masculine_Coffee_ffdd1 | 57 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0771_feminine_Tawny_208f1 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0772_feminine_Tan_280bb | 48 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0773_feminine_Porcelain_a5a5c | 38 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0774_masculine_Tawny_a1ee7 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0775_masculine_Honey_e0cf1 | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0776_feminine_Tawny_d8658 | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0777_masculine_Tan_a98f9 | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0778_masculine_Tan_0114b | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0779_feminine_Tawny_5a442 | 4 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0780_feminine_Honey_94748 | 38 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0781_feminine_Honey_3448f | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0782_masculine_Tan_1d105 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0783_masculine_Tawny_4a444 | 6 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0784_feminine_Honey_72cda | 40 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0785_masculine_Peach_3ca51 | 13 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0786_masculine_Coffee_59a34 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0787_feminine_Ivory_3c1bd | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0788_masculine_Ivory_bdc46 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0789_masculine_Peach_7857d | 12 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0790_feminine_Tan_2395d | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0791_masculine_Coffee_40920 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0792_masculine_Bronze_f14d5 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0793_feminine_Porcelain_31b98 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0794_masculine_Porcelain_b5f31 | 43 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0795_feminine_Tawny_2a628 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0796_masculine_Tawny_d939b | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0797_masculine_Tan_1a83e | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0798_masculine_Peach_6353a | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0799_masculine_Brown_468b2 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0800_masculine_Brown_05376 | 36 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0801_masculine_Brown_7ca4e | 11 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0802_masculine_Honey_71466 | 35 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0803_feminine_Brown_e578f | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0804_masculine_Tan_4d61f | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0805_masculine_Ivory_b0c56 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0806_feminine_Brown_b6a0c | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0807_masculine_Tan_64d0e | 43 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0808_masculine_Tan_0586f | 39 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0809_feminine_Tawny_dfb4b | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0810_masculine_Brown_c525b | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0811_masculine_Peach_ae601 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0812_masculine_Honey_eb4ff | 49 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0813_feminine_Tan_0e444 | 35 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0814_masculine_Peach_6d287 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0815_masculine_Tan_085dc | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0816_masculine_Peach_67805 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0817_feminine_Porcelain_a9a16 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0818_masculine_Tawny_d67a1 | 54 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0819_masculine_Ivory_0808b | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0820_feminine_Brown_3199a | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0821_masculine_Brown_48252 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0822_masculine_Peach_80c08 | 34 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0823_masculine_Ivory_d2823 | 2 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0824_masculine_Bronze_93a72 | 62 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0825_masculine_Honey_c682e | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0826_feminine_Brown_f8b14 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0827_masculine_Tan_21344 | 57 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0828_feminine_Tawny_f85bf | 47 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0829_masculine_Honey_c8732 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0830_masculine_Porcelain_e7df3 | 52 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0831_masculine_Coffee_b4d65 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0832_feminine_Brown_bbfdd | 15 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0833_feminine_Coffee_5dda1 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0834_masculine_Brown_df6ee | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0835_masculine_Coffee_24b37 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0836_feminine_Peach_7cf88 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0837_masculine_Tawny_78b46 | 42 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0838_masculine_Porcelain_deb59 | 29 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0839_masculine_Tawny_5c942 | 32 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0840_feminine_Tan_ceee1 | 41 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0841_masculine_Porcelain_70089 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0842_masculine_Honey_7cf36 | 60 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0843_masculine_Brown_62e99 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0844_masculine_Porcelain_c05fd | 56 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0845_masculine_Brown_968d7 | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0846_feminine_Tan_cca4a | 55 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0847_feminine_Tan_80719 | 8 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0848_masculine_Brown_21152 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0849_masculine_Coffee_dfbfa | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0850_feminine_Bronze_66bfa | 19 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0851_masculine_Brown_16b6a | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0852_masculine_Honey_c99b1 | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0853_masculine_Tan_b0b97 | 64 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0854_feminine_Tan_53943 | 21 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0855_masculine_Brown_c5f0a | 10 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0856_masculine_Bronze_b1549 | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0857_masculine_Coffee_0ca76 | 58 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0858_masculine_Tawny_c317f | 47 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0859_feminine_Honey_d64d9 | 51 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0860_feminine_Tawny_f0ada | 31 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0861_masculine_Coffee_fbff8 | 14 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0862_feminine_Tan_dc77b | 12 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0863_masculine_Peach_2c592 | 14 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0864_feminine_Bronze_aca8c | 53 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0865_masculine_Tawny_c585e | 23 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0866_feminine_Brown_a608c | 4 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0867_feminine_Tawny_07e47 | 51 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0868_masculine_Bronze_70267 | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0869_masculine_Honey_1d86b | 30 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0870_masculine_Tan_12153 | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0871_feminine_Coffee_e0fe7 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0872_masculine_Tawny_69d61 | 28 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0873_feminine_Honey_30457 | 25 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0874_feminine_Tawny_b314e | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0875_masculine_Coffee_018c3 | 8 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0876_feminine_Brown_1455e | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0877_masculine_Tan_2f24b | 24 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0878_feminine_Tawny_a1f24 | 49 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0879_masculine_Bronze_a7399 | 59 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0880_masculine_Porcelain_9ac20 | 5 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0881_masculine_Brown_3d1a2 | 39 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0882_feminine_Ivory_41e73 | 40 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0883_masculine_Coffee_3be5e | 10 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0884_feminine_Honey_8a148 | 46 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0885_feminine_Bronze_cf1e1 | 52 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0886_masculine_Tawny_cf2a3 | 43 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0887_masculine_Porcelain_765ee | 16 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0888_feminine_Tawny_b550b | 9 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0889_masculine_Brown_6450d | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0890_feminine_Coffee_466aa | 47 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0891_feminine_Porcelain_9e960 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0892_feminine_Coffee_d7829 | 20 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0893_feminine_Peach_616dd | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0894_feminine_Tawny_977da | 17 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0895_masculine_Honey_48318 | 27 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0896_masculine_Tawny_3bd23 | 22 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Lanea Zimmerman (Sharm); Johannes Sjölund (Wulax); BlueCarrot16; YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0897_feminine_Tawny_43d1c | 26 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0898_masculine_Porcelain_64ef6 | 49 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
+| eliza_compose/0899_masculine_Porcelain_b0570 | 50 | OGA-BY-3.0 | Stephen Challener (Redshrike); Eliza Wyatt (DeathsDarling); Durrani; BenCreating; Johannes Sjölund (Wulax); Thecilekli; BlueCarrot16; Lanea Zimmerman (Sharm); YuriNikolai; Craftpix.net 2D Game Assets |
 
 ## v6_liberated_pixel_cup
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Liberated Pixel Cup contributors | CC-BY-SA-3.0;GPL-3.0 | 616 | v6/liberated_pixel_cup/sprite/character/swing |
+
 ## v6_lpc_compose
 
+Personagens compostos via `gerador/pares_lpc.py` + CREDITS.csv do Universal LPC (raw_v3). Autoria e licença = união das camadas.
 
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| lpc_compose/0001_thrust_human_5f373 | 10 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0002_slash_human_c73f5 | 19 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0003_slash_human_92c34 | 15 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0004_spellcast_animal_4c1de | 17 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0005_spellcast_human_3d035 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0006_spellcast_human_167c0 | 21 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0007_spellcast_human_9e16a | 14 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0008_spellcast_animal_d1809 | 25 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0009_spellcast_human_3f9fe | 11 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0010_spellcast_human_01b19 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0011_spellcast_human_7d259 | 18 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0012_spellcast_animal_cf35e | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0013_slash_human_f358a | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0014_thrust_animal_e7368 | 2 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0016_slash_human_dfb87 | 11 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0018_slash_animal_64d26 | 14 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0019_slash_human_0125d | 6 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0020_slash_human_2b736 | 15 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0021_thrust_human_3ac25 | 24 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0022_slash_human_76b69 | 20 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0023_spellcast_animal_feee6 | 15 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0024_thrust_human_0f888 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0025_spellcast_animal_2a7cc | 3 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0026_spellcast_animal_23173 | 22 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0027_slash_human_c404d | 18 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0028_slash_animal_38fec | 8 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0030_thrust_animal_ccbc5 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0031_spellcast_human_b58b7 | 6 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0032_slash_human_c16e5 | 7 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0033_thrust_animal_70aa5 | 24 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0034_thrust_human_2af56 | 20 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0036_slash_human_4713b | 8 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0038_spellcast_human_deb44 | 5 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0039_spellcast_human_30a59 | 6 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0040_spellcast_animal_d1033 | 19 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0041_thrust_human_8d7c0 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0042_spellcast_animal_566dc | 17 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0043_spellcast_animal_c02fa | 13 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0044_slash_human_55474 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0045_spellcast_animal_8e863 | 24 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0046_thrust_human_996d8 | 30 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0047_spellcast_animal_c042b | 7 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0048_slash_human_a311e | 22 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0049_spellcast_human_e97ba | 20 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0050_spellcast_animal_de5f8 | 13 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0051_spellcast_animal_66e46 | 27 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0052_slash_animal_95b97 | 17 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0053_slash_human_513ef | 17 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0054_slash_animal_74f0f | 23 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0056_thrust_human_b2cf0 | 24 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0057_thrust_human_3de39 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0058_spellcast_human_e51c2 | 8 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0059_thrust_animal_1d007 | 27 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0060_slash_human_ad1f8 | 7 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0061_spellcast_human_bb524 | 16 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0062_spellcast_human_42836 | 5 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0063_thrust_human_3535b | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0065_thrust_human_5a049 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0066_slash_human_53e54 | 20 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0067_slash_human_3ad1b | 5 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0069_spellcast_animal_534ff | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0070_thrust_human_bb781 | 23 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0072_thrust_animal_da489 | 21 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0073_thrust_animal_7b73e | 14 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0075_thrust_human_b7de7 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0076_thrust_animal_d7b2d | 8 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0077_spellcast_animal_a87ce | 21 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0078_spellcast_human_61e79 | 9 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0079_thrust_human_72da3 | 15 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0080_slash_human_04ea6 | 7 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0083_thrust_human_4ef5e | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0085_spellcast_animal_432d0 | 12 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0086_thrust_human_9d065 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0087_slash_animal_7a8e6 | 22 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0088_slash_human_f25f4 | 21 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0089_thrust_human_5a724 | 19 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0090_thrust_human_94eaa | 10 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0092_slash_human_601cf | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0093_thrust_human_59b6e | 5 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0094_spellcast_human_b0010 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0095_spellcast_human_f9fe9 | 16 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0096_thrust_animal_db669 | 25 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0098_spellcast_human_29ff7 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0099_thrust_human_1a12a | 20 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0100_spellcast_human_4eb02 | 11 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0101_thrust_human_0f6a3 | 10 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0103_spellcast_animal_d17f4 | 26 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0105_spellcast_human_9c786 | 20 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0106_spellcast_animal_8c744 | 14 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0108_thrust_human_0f0e7 | 15 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0111_slash_animal_cca42 | 14 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0113_thrust_human_fddee | 19 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0114_spellcast_human_f24bc | 17 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0116_slash_animal_e71a8 | 23 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0117_spellcast_human_248b3 | 14 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0120_thrust_human_e49f1 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0121_slash_human_759a6 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0122_thrust_human_2e904 | 25 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0123_thrust_animal_0f618 | 21 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0124_slash_animal_aab6c | 22 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0125_slash_human_2877b | 22 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0126_thrust_animal_e0f2a | 26 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0127_slash_animal_2175b | 22 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0128_thrust_human_7bfea | 11 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0129_thrust_animal_7863f | 20 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0130_thrust_animal_c620f | 17 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0131_thrust_animal_e1ac9 | 5 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0132_spellcast_human_72f12 | 14 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0136_spellcast_animal_f743f | 3 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0137_thrust_human_0bd55 | 20 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0138_spellcast_human_8fdc1 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0139_slash_animal_3b74c | 20 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0141_thrust_animal_6d682 | 27 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0142_thrust_animal_d7520 | 12 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0143_thrust_animal_2410d | 31 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0144_slash_human_36b82 | 5 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0145_slash_animal_193f9 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0147_thrust_animal_b369c | 18 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0148_thrust_animal_9c882 | 26 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0149_slash_animal_0d4e7 | 17 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0150_spellcast_animal_f2ea7 | 16 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0151_slash_animal_ad385 | 10 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0152_slash_human_59f1a | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0154_thrust_human_35e45 | 25 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0155_thrust_animal_54363 | 20 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0156_thrust_animal_668d0 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0157_thrust_animal_0a9fe | 16 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0158_thrust_animal_91b9e | 11 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0160_slash_animal_27687 | 23 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0161_thrust_animal_7b7ec | 20 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0162_thrust_animal_89a0b | 19 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0163_thrust_animal_135d7 | 27 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0164_spellcast_human_0725e | 15 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0165_thrust_animal_081bb | 7 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0167_slash_human_04c2b | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0168_spellcast_animal_8c54e | 20 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0169_spellcast_human_a883a | 18 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0173_thrust_human_d5269 | 13 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0174_slash_animal_33de3 | 3 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0177_slash_human_e3c5a | 15 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0179_thrust_human_1405b | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0180_spellcast_human_16486 | 19 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0182_spellcast_human_c14c9 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0184_spellcast_human_b0488 | 5 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0185_slash_animal_7b05c | 13 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0186_slash_human_e7b63 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0187_slash_human_d02e8 | 15 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0188_slash_animal_b9676 | 20 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0189_thrust_human_e01dd | 25 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0190_thrust_human_fd3cb | 30 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0191_thrust_human_c0d27 | 22 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0192_spellcast_human_7384c | 13 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0193_slash_animal_eaf0b | 13 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0194_slash_animal_0f78f | 23 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0195_spellcast_animal_de0f8 | 1 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0196_spellcast_animal_41f26 | 9 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0197_thrust_human_02d67 | 8 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0199_slash_human_b8d9b | 18 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0203_thrust_animal_478eb | 6 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0204_slash_human_d751d | 13 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0205_thrust_animal_cd369 | 29 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0207_slash_human_cabbc | 3 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0208_slash_human_8739e | 6 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0209_thrust_animal_bb50b | 12 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0210_spellcast_human_5bc60 | 14 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0211_spellcast_animal_2b749 | 25 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0212_thrust_animal_762d6 | 22 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0214_slash_human_fe3d7 | 10 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0215_slash_human_315ad | 14 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0218_slash_animal_5613b | 18 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0220_thrust_human_e3fee | 26 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0221_slash_human_27f3d | 3 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0222_thrust_animal_c9de1 | 19 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0224_slash_animal_28676 | 11 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0225_slash_human_574b5 | 24 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0227_slash_human_012c8 | 13 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0228_thrust_animal_0be48 | 15 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0229_slash_animal_11940 | 14 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0230_spellcast_human_c9448 | 5 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0231_slash_animal_07b36 | 11 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0232_slash_animal_11ba0 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0233_thrust_animal_dd27e | 3 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0237_slash_animal_a62e0 | 17 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0238_spellcast_human_ecbc1 | 5 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0239_thrust_human_94771 | 5 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0242_slash_animal_9e610 | 16 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0244_slash_human_4824c | 13 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0245_spellcast_human_b0c0b | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0247_thrust_human_b7c71 | 7 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0249_spellcast_human_b541c | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0252_slash_animal_ac684 | 17 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0253_spellcast_animal_67f1d | 8 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0254_slash_human_f9f48 | 9 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0256_thrust_human_2769d | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0258_slash_human_6e0e9 | 3 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0259_slash_animal_8c6bc | 6 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0260_thrust_human_edf11 | 15 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0261_slash_animal_16228 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0262_slash_human_ba788 | 9 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0263_thrust_human_485e6 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0265_slash_animal_b0f6b | 18 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0266_slash_human_0f20d | 12 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0267_thrust_human_23b82 | 21 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0269_thrust_human_204e6 | 14 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0270_spellcast_animal_ba26f | 7 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0273_slash_animal_e9aaf | 20 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0274_thrust_animal_3a952 | 8 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0275_slash_human_9c66e | 3 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0277_slash_animal_02a6c | 24 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0279_slash_human_6fdb2 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0280_thrust_animal_809e1 | 24 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0281_spellcast_animal_e7929 | 5 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0283_slash_human_08407 | 11 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0285_thrust_animal_e9a68 | 6 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0286_spellcast_animal_20e78 | 24 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0287_slash_animal_9064e | 3 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0288_slash_human_9584c | 7 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0292_thrust_animal_b9c97 | 24 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), MuffinElZangano, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0294_thrust_human_9d931 | 10 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0296_thrust_animal_4bce6 | 10 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0297_slash_animal_70b0e | 10 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0298_thrust_animal_36ad8 | 12 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0299_thrust_human_81f35 | 6 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0302_thrust_human_a55dc | 6 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0303_slash_animal_12476 | 1 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0304_spellcast_animal_2a156 | 1 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0305_slash_animal_3ea65 | 14 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0306_slash_human_7ea21 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0307_slash_animal_157dc | 6 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0309_slash_animal_1886e | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0310_slash_animal_c6886 | 16 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0311_thrust_human_11511 | 18 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0313_thrust_animal_4251a | 2 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0314_slash_human_e2897 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0316_slash_animal_b8511 | 14 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0317_thrust_human_d9900 | 22 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0318_slash_human_10aba | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0319_spellcast_human_dddc9 | 13 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0320_spellcast_human_40679 | 15 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0321_thrust_human_b62f6 | 6 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0322_spellcast_human_b8bd1 | 9 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0324_slash_human_2a7cf | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0325_spellcast_animal_74ad0 | 15 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0326_thrust_animal_64cec | 32 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, William.Thompsonj, bluecarrot16, laetissima |
+| lpc_compose/0328_slash_human_f0766 | 11 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0329_slash_human_9cf85 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0331_spellcast_animal_bfddd | 16 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0335_spellcast_animal_270ec | 9 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0338_spellcast_animal_dc206 | 13 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0339_thrust_human_7857d | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0340_spellcast_animal_86153 | 6 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0341_thrust_human_7d28e | 13 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, William.Thompsonj, bluecarrot16, laetissima |
+| lpc_compose/0342_thrust_human_769d6 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0343_spellcast_animal_63a9b | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0346_spellcast_animal_a6f65 | 19 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0348_spellcast_animal_47c1c | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0349_spellcast_animal_42e5c | 15 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0350_slash_human_6fa2c | 10 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0351_slash_human_3aa5e | 8 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0352_thrust_human_111c9 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0353_slash_animal_64323 | 10 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0355_spellcast_animal_35283 | 22 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0357_spellcast_human_69b2b | 15 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0358_spellcast_animal_08e72 | 3 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0359_slash_animal_8a6cf | 23 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0360_spellcast_human_c1261 | 18 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0361_thrust_human_b68dd | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0362_thrust_human_90249 | 5 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0364_thrust_human_7d925 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0365_slash_human_e529a | 21 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0367_slash_animal_b4bce | 24 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0368_slash_animal_0f926 | 12 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0370_slash_animal_393b3 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0371_thrust_human_e48c4 | 27 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0372_thrust_animal_d8c68 | 12 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0373_slash_animal_c08f8 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0374_spellcast_human_a3f6b | 23 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0375_spellcast_animal_682c8 | 15 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0378_thrust_human_1baa8 | 14 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0379_thrust_animal_5733b | 12 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0380_slash_human_09044 | 19 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0381_thrust_animal_7c7b6 | 25 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0382_thrust_human_85afe | 10 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0383_slash_animal_b9ea7 | 1 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0384_thrust_animal_01bcf | 18 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0385_thrust_animal_47a5d | 9 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0386_slash_animal_de2f2 | 5 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0388_slash_animal_2363b | 23 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0389_spellcast_animal_1c552 | 17 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0391_spellcast_animal_44b1d | 15 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0393_slash_human_118af | 12 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0394_slash_animal_a5fd7 | 18 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0395_thrust_animal_a0d8f | 3 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0396_slash_animal_487df | 21 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0397_spellcast_human_c265c | 6 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0399_spellcast_animal_9a651 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0400_slash_human_21bd4 | 5 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0401_spellcast_animal_4cf64 | 7 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0405_slash_human_dbbbb | 20 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0406_slash_animal_928a0 | 24 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0408_slash_animal_02b2d | 17 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0409_spellcast_animal_b76c8 | 25 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0410_thrust_animal_7ccbf | 21 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0412_spellcast_human_d1197 | 3 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0413_thrust_human_53de6 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0414_thrust_animal_e46f4 | 16 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0415_spellcast_animal_6206c | 24 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0417_spellcast_animal_ba086 | 11 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0418_thrust_human_ac138 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0419_spellcast_human_bc553 | 18 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0420_spellcast_animal_fa446 | 21 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0421_slash_animal_4d2ed | 1 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0423_spellcast_human_dab6e | 16 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0424_spellcast_human_c0652 | 13 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0425_slash_human_81eda | 3 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0429_spellcast_animal_bc5f0 | 5 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0431_spellcast_animal_04a63 | 3 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0432_slash_human_5310d | 20 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0433_thrust_human_995c7 | 26 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0434_slash_human_d273c | 7 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0435_slash_human_f2ef9 | 7 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0436_slash_animal_9aead | 21 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0437_spellcast_animal_4521b | 17 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0441_thrust_animal_6fa78 | 26 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0443_slash_animal_d85fc | 23 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0444_spellcast_animal_4ef49 | 22 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0445_thrust_animal_c4537 | 26 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0448_thrust_human_1f7bf | 8 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0450_slash_animal_0ca1d | 15 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0451_thrust_human_4d38e | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0452_thrust_animal_14ac1 | 31 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0453_spellcast_human_095d9 | 13 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0454_spellcast_human_94eb6 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0455_thrust_animal_ecbe0 | 25 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0456_thrust_human_8a9aa | 21 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0459_slash_human_928fa | 11 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0460_thrust_human_4a5b8 | 13 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0462_spellcast_animal_ecceb | 16 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0463_slash_animal_98e5d | 5 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0465_thrust_animal_b94cf | 27 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0466_slash_human_29ace | 14 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0467_slash_human_a8f82 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0468_spellcast_human_1ac98 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0469_spellcast_human_7aa87 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0470_slash_animal_6ec79 | 23 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Ahmad3366, Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0471_thrust_animal_7426c | 15 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0473_slash_human_abd46 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0474_thrust_animal_cbb87 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0475_thrust_human_bdb95 | 29 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0476_spellcast_animal_e6551 | 3 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0477_thrust_human_dddac | 21 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0478_spellcast_animal_c438e | 9 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0479_slash_human_bb552 | 12 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0480_spellcast_human_1c8e3 | 8 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0481_spellcast_animal_14cf8 | 4 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0482_slash_animal_1002e | 21 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0486_thrust_animal_af7eb | 14 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0487_slash_animal_1e3ed | 20 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0488_slash_animal_b2a33 | 4 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0489_slash_animal_c831b | 18 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0491_spellcast_animal_6d65e | 16 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0492_spellcast_animal_c2b49 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0493_thrust_animal_95399 | 28 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0494_thrust_human_fdc05 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0495_spellcast_human_52737 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0496_thrust_human_dcb13 | 14 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0497_spellcast_animal_7ee7a | 21 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0500_thrust_animal_b9784 | 23 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0502_thrust_animal_ee76e | 16 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0503_slash_animal_4fd1f | 20 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0504_slash_animal_a013a | 22 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0505_thrust_animal_8316e | 28 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0506_spellcast_animal_e470d | 28 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Luke Mehl, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0507_spellcast_animal_04dc8 | 1 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0508_slash_human_a71b3 | 13 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0509_thrust_human_aa234 | 30 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0510_spellcast_human_bb333 | 7 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0511_slash_human_4b638 | 2 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0512_thrust_human_85d72 | 8 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0514_spellcast_animal_32cf9 | 4 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0515_thrust_human_7c0ea | 23 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0517_slash_animal_00052 | 24 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Ahmad3366, Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0518_thrust_human_4fb4a | 11 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0520_spellcast_animal_17190 | 4 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0521_spellcast_animal_e8d54 | 9 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0522_slash_animal_f55be | 16 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0525_thrust_human_55772 | 4 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0526_slash_human_3e649 | 9 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0527_thrust_animal_79017 | 3 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0528_spellcast_human_aafbc | 22 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0529_thrust_human_c9da2 | 15 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0530_thrust_human_f871f | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0531_spellcast_animal_b0b70 | 3 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0532_thrust_animal_6350e | 11 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0533_spellcast_human_12a74 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0534_spellcast_human_14d53 | 17 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0535_spellcast_human_a7a46 | 3 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0536_slash_human_37104 | 21 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0537_slash_animal_8ed84 | 5 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0539_slash_animal_2542c | 22 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0540_slash_human_ab705 | 20 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0541_thrust_animal_52fcf | 17 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0542_slash_human_19e33 | 7 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0544_slash_human_c8f6c | 10 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0545_slash_animal_e6d80 | 21 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0548_slash_human_fb28e | 6 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0549_spellcast_human_5b24f | 23 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0550_spellcast_animal_80148 | 13 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0552_slash_animal_ea42a | 23 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0553_spellcast_animal_4902b | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0554_thrust_animal_b9c1b | 17 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0555_slash_animal_6cdf5 | 11 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0556_slash_animal_ddbdf | 3 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0557_thrust_human_0372f | 11 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0558_thrust_animal_8e2d3 | 32 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0559_spellcast_animal_a6af2 | 17 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0564_slash_animal_7d96f | 21 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0565_spellcast_human_22e7c | 2 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0567_slash_human_6336e | 14 | CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0568_spellcast_animal_ac063 | 27 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0572_spellcast_animal_39f0d | 13 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0573_slash_human_4072f | 19 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0574_spellcast_animal_bf0d8 | 14 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0575_thrust_human_c8401 | 9 | CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0576_thrust_animal_5ac6e | 12 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0577_spellcast_animal_16d3e | 20 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0578_spellcast_human_db399 | 20 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0580_thrust_human_9c2ac | 22 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), Thane Brimhall (pennomi), TheraHedwig, bluecarrot16, laetissima |
+| lpc_compose/0582_thrust_animal_e4e68 | 28 | CC-BY 3.0;CC-BY-SA 3.0;GPL 2.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0583_thrust_human_b6c7c | 9 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0584_slash_human_6e934 | 1 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0587_spellcast_animal_e3187 | 24 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0588_thrust_human_5eeea | 9 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0589_thrust_animal_bfa8f | 23 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0590_slash_animal_a8c74 | 19 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0592_spellcast_animal_c8c05 | 7 | CC-BY 3.0;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0593_thrust_animal_2fea9 | 2 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Matthew Krohn (makrohn), MuffinElZangano, Pierre Vigier (pvigier), Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
+| lpc_compose/0595_spellcast_animal_e941f | 21 | CC-BY 3.0;CC-BY 3.0+;CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0;OGA-BY 3.0+ | Benjamin K. Smith (BenCreating), Bluecarrot16, Daniel Eddeland (daneeklu), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Napsio (Vitruvian Studio), Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0597_slash_human_52a8c | 13 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Bluecarrot16, Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), MuffinElZangano, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16 |
+| lpc_compose/0599_slash_animal_8b945 | 20 | CC-BY-SA 3.0;GPL 3.0;OGA-BY 3.0 | Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Johannes Sjölund (wulax), Mandi Paugh, Matthew Krohn (makrohn), MuffinElZangano, Sander Frenken (castelonia), Stephen Challener (Redshrike), TheraHedwig, William.Thompsonj, bluecarrot16 |
 
 ## v6_mana-evol
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| :grey_question: | GPL-2.0 | 3 | v6/mana-evol/honeybee |
+| Alige, IvanMorve | CC-BY-SA-3.0 | 1 | v6/mana-evol/artis-fountain-x3x2 |
+| Bagzie | CC-BY-SA-3.0 | 1 | v6/mana-evol/artis-fountain-x1x4 |
+| Crush | CC-BY-SA-3.0 | 2 | v6/mana-evol/wisp |
+| Crush, Len, Modanung, Reid, Yosuhara | CC-BY-SA-3.0 | 1 | v6/mana-evol/box |
+| EJlol, Hal9000, Micksha, Reid | CC-BY-SA-3.0 | 1 | v6/mana-evol/artis-sewer-x3x3 |
+| EJlol, Reid | CC-BY-SA-3.0 | 2 | v6/mana-evol/artis-harbour-x4x6 |
+| FotherJ | CC-BY-SA-3.0 | 1 | v6/mana-evol/spider |
+| Hal9000 | CC-BY-SA-3.0 | 2 | v6/mana-evol/tree-x3x3 |
+| Hal9000, Modanung, Reid | CC-BY-SA-3.0 | 1 | v6/mana-evol/interactive |
+| Hal9000, Reid | CC-BY-SA-3.0 | 1 | v6/mana-evol/cookiemaster |
+| Irukard | CC-BY-SA-3.0 | 1 | v6/mana-evol/carpet |
+| IvanMorve | CC-BY-SA-3.0 | 1 | v6/mana-evol/windmill-tower |
+| IvanMorve, Reid | CC-BY-SA-3.0 | 1 | v6/mana-evol/artis-house |
+| Jesusalva | CC-BY-SA-3.0 | 1 | v6/mana-evol/marine-2 |
+| LEGACY | GPL-2.0 | 5 | v6/mana-evol/swamp-ground |
+| LEGACY, Micksha | CC-BY-SA-3.0 | 1 | v6/mana-evol/desert-hut-indoor-accessory-x1x3 |
+| Len, Saphy | CC-BY-SA-3.0 | 2 | v6/mana-evol/tree-x3x4 |
+| Lien, Reid | GPL-2.0 | 1 | v6/mana-evol/cryingchild |
+| Micksha | CC-BY-SA-3.0 | 13 | v6/mana-evol/dagger |
+| Micksha | CC-BY-SA-4.0 | 32 | v6/mana-evol/person-sitting |
+| Modanung, Nard, Reid | GPL-2.0 | 1 | v6/mana-evol/unanimated-tall |
+| Reid | CC-BY-SA-3.0 | 31 | v6/mana-evol/emote |
+| Reid, Nard | CC-BY-SA-3.0 | 1 | v6/mana-evol/artis-indoor-x1x3 |
+| Salmondine | GPL-2.0 | 1 | v6/mana-evol/snowflower |
+
 ## v6_mana-fwo
 
 
+
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| ? | GPL-2.0 | 2 | v6/mana-fwo/hlw_dracula |
+| Fantasy World Online contributors | GPL-3.0 | 1 | v6/mana-fwo/desert_x5 |
+| Jesusalva | GPL-3.0 | 11 | v6/mana-fwo/001-2 |
+| Saulc | CC-BY-SA-3.0 | 1 | v6/mana-fwo/016-7 |
 
 ## v6_mana-sourceoftales
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Source of Tales (see AUTHORS.txt) | CC-BY-SA-3.0 | 46 | v6/mana-sourceoftales/SwordMagical |
+
 ## v6_mana-tmw-art
 
 
+
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| The Mana World art contributors | GPL-2.0 | 128 | v6/mana-tmw-art/cliffs-ivanmore |
 
 ## v6_mana-tmw-evolved
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| The Mana World Evolved contributors | GPL-3.0 | 38 | v6/mana-tmw-evolved/kirin |
+
 ## v6_mana-tmw2
 
 
+
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| +seeds, BoxOfShame | CC-BY-SA-4.0 | 1 | v6/mana-tmw2/piouknight |
+| - | CC0-1.0 | 1 | v6/mana-tmw2/arrows |
+| ? | CC-BY-SA-3.0 | 1 | v6/mana-tmw2/aquarium-stairs |
+| ? | GPL-2.0 | 12 | v6/mana-tmw2/grade_x3 |
+| ? | GPL-3.0 | 1 | v6/mana-tmw2/snow_water |
+| ?,Modanung | GPL-2.0 | 1 | v6/mana-tmw2/witchjacko |
+| ?,wushin | GPL-2.0 | 1 | v6/mana-tmw2/desert_x5 |
+| Casper Nilsson | CC-BY-SA-3.0 | 1 | v6/mana-tmw2/victorian_house |
+| ChefChelios | CC-BY-SA-3.0 | 1 | v6/mana-tmw2/icegladius |
+| ChefChelios | GPL-2.0 | 1 | v6/mana-tmw2/spinning_wheel |
+| Daniel Armstrong | CC-BY-SA-3.0 | 3 | v6/mana-tmw2/castlefloors |
+| Fate, Varuna, Enchilado, Wushin | GPL-2.0 | 1 | v6/mana-tmw2/wood_lab |
+| FotherJ | CC-BY-SA-3.0 | 3 | v6/mana-tmw2/pixie2 |
+| Irukard, Saulc, Rakinorf | CC-BY-SA-4.0 | 1 | v6/mana-tmw2/freecast |
+| Jesusalva | GPL-2.0 | 1 | v6/mana-tmw2/cartbox |
+| Jesusalva | GPL-3.0 | 43 | v6/mana-tmw2/032-3 |
+| Lanea Zimmerman | CC-BY-SA-3.0 | 2 | v6/mana-tmw2/house |
+| Lanea Zimmerman, Casper Nilsson | CC-BY-SA-3.0 | 1 | v6/mana-tmw2/stairs |
+| Manatauro | GPL-3.0 | 1 | v6/mana-tmw2/moubihat |
+| Meway | GPL-2.0 | 1 | v6/mana-tmw2/vampirebat |
+| Micksha | CC-BY-SA-4.0 | 2 | v6/mana-tmw2/tower |
+| Mistergrey | CC-BY-SA-3.0 | 1 | v6/mana-tmw2/goblinbear |
+| Octalot | GPL-2.0 | 1 | v6/mana-tmw2/cave_ani_wetwall |
+| Reid | CC-BY-SA-3.0 | 1 | v6/mana-tmw2/collision |
+| Reid, Jesusalva | CC-BY-SA-3.0 | 1 | v6/mana-tmw2/queststatus |
+| Rob Colvil | CC-BY-SA-4.0 | 1 | v6/mana-tmw2/fishingnet |
+| Saulc | CC-BY-SA-3.0 | 7 | v6/mana-tmw2/water3 |
+| Saulc | GPL-2.0 | 2 | v6/mana-tmw2/presente-surpresa |
+| Skipy | GPL-2.0 | 2 | v6/mana-tmw2/gun |
+| Spiney, ztn | CC0-1.0 | 1 | v6/mana-tmw2/fire |
+| TMW2 / Moubootaur Legends contributors | GPL-3.0 | 1 | v6/mana-tmw2/halloweenjack'o |
+| Viktor | CC0-1.0 | 1 | v6/mana-tmw2/boulder |
+| YuckFou | CC-BY-SA-3.0 | 1 | v6/mana-tmw2/backslide |
+| jak1, kytty | CC-BY-SA-3.0 | 1 | v6/mana-tmw2/wheel_stand |
+| jesusalva | GPL-3.0 | 2 | v6/mana-tmw2/sc |
+| kytty | CC-BY-SA-3.0 | 7 | v6/mana-tmw2/aquarium-round-water |
+| mkwong98 | CC0-1.0 | 1 | v6/mana-tmw2/snowflake |
+| seeds | CC-BY-SA-4.0 | 1 | v6/mana-tmw2/piou_accessories |
 
 ## v6_mana-tmw2-art
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Nami | CC-BY-SA-3.0 | 10 | v6/mana-tmw2-art/dress2 |
+| Skipy | GPL-2.0 | 1 | v6/mana-tmw2-art/guntmw |
+| TMW2 Art contributors | GPL-3.0 | 81 | v6/mana-tmw2-art/pot_01 |
+| skipy | GPL-2.0 | 1 | v6/mana-tmw2-art/guntmwicon |
+
 ## v6_mana-tmwa-legacy
 
 
+
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| The Mana World legacy contributors | GPL-2.0 | 19 | v6/mana-tmwa-legacy/011-4 |
 
 ## v6_mana_evol
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Hal9000 (com Reid) (Evol Online) | CC-BY-SA-3.0 | 4 | v6/mana/flask |
+| Hocus Pocus Fidibus (Evol Online) | CC-BY-SA-4.0;GPL-3.0 | 53 | v6/mana/mister-prickel |
+| IvanMorve (com Reid) (Evol Online) | CC-BY-SA-3.0 | 2 | v6/mana/hammock-animated |
+| LEGACY (Evol Online) | GPL-2.0 | 1 | v6/mana/mana-ghost |
+| Modanung, Talaroc (com Alige, Arikel, Micksha, Reid, Saphy) (Evol Online) | CC-BY-SA-3.0 | 11 | v6/mana/ukar-male-pink |
+| Modanung, Talaroc (com Alige, Arikel, Reid, Saphy) (Evol Online) | CC-BY-SA-3.0 | 3 | v6/mana/ukar-male |
+| Modanung, Talaroc (com Alige, Micksha, Reid, Saphy) (Evol Online) | CC-BY-SA-3.0 | 188 | v6/mana/human-female-dark |
+| Modanung, Talaroc (com Alige, Reid, Saphy) (Evol Online) | CC-BY-SA-3.0 | 267 | v6/mana/demon-female |
+| Reid (Evol Online) | CC-BY-SA-3.0 | 27 | v6/mana/jenna |
+| Saphy (com Reid) (Evol Online) | CC-BY-SA-3.0 | 1 | v6/mana/tree-x4x5 |
+
 ## v6_mana_sourceoftales
 
 
+
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Johannes Sjölund (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 4 | v6/mana/combat_dummy |
 
 ## v6_mana_tmw2
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| ?, lunovox (com TMW-Br, LoF) (Moubootaur Legends (TMW2)) | GPL-2.0 | 12 | v6/mana/dragon |
+| ??? (com TMW.org) (Moubootaur Legends (TMW2)) | GPL-2.0 | 36 | v6/mana/giantmutatedbat |
+| Alige, Skipy, Wombat (Moubootaur Legends (TMW2)) | GPL-2.0 | 13 | v6/mana/bandit |
+| ChefChelios (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 27 | v6/mana/goldenskull |
+| Hocus (Moubootaur Legends (TMW2)) | MIT | 50 | v6/mana/moubootaur |
+| Kr0n05931 (com mishana) (Moubootaur Legends (TMW2)) | GPL-2.0 | 3 | v6/mana/terranite |
+| Modanung, Talaroc (com Alige, Reid, Saphy, Jesusalva) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 27 | v6/mana/savior-female |
+| Ozthokk (com Jesusalva - Do not use) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 18 | v6/mana/lof-bodymodel |
+| Pateame, Virtual Reality (Moubootaur Legends (TMW2)) | GPL-2.0 | 21 | v6/mana/junglefowl |
+| Saulc (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 5 | v6/mana/candorghost |
+| Saulc (com Bcs86, Hkurn, Skipy) (Moubootaur Legends (TMW2)) | GPL-2.0 | 2 | v6/mana/yetifly |
+| Saulc (com Black DOn) (Moubootaur Legends (TMW2)) | GPL-2.0 | 3 | v6/mana/assassin |
+| Saulc (com Saulc) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 19 | v6/mana/oceanpirate |
+| Saulc (com TMW-Br) (Moubootaur Legends (TMW2)) | GPL-2.0 | 19 | v6/mana/nightdragon |
+| Saulc (com Yuuki) (Moubootaur Legends (TMW2)) | GPL-2.0 | 1 | v6/mana/alphamouboo |
+| Scar (com TMW-Br) (Moubootaur Legends (TMW2)) | GPL-2.0 | 1 | v6/mana/scar |
+| TMW German (Moubootaur Legends (TMW2)) | GPL-2.0 | 12 | v6/mana/whirlybird |
+
 ## v6_mana_tmwa
 
 
+
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Alige, Skipy, Wombat (The Mana World) | GPL-2.0 | 62 | v6/mana/bandit-lord |
+| ChefChelios (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 18 | v6/mana/skull-ice |
+| FotherJ (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 39 | v6/mana/snail |
+| Hocus (The Mana World) | MIT;GPL-2.0;CC-BY-SA-3.0 | 93 | v6/mana/golem-red |
+| Kr0n05931 (The Mana World) | GPL-2.0 | 2 | v6/mana/terranite |
+| Modanung, Pateame (The Mana World) | GPL-2.0 | 1 | v6/mana/moggun |
 
 ## v6_oceans-heart-free-assets
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Max Mraz | CC-BY-SA-4.0 | 43 | v6/oceans-heart-free-assets/pirate_overworld_test.tiles |
+
 ## v6_raw_extra
 
 
+
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Marinaccio Dragons contributors | GPL-2.0-or-later | 1023 | v6/wesnoth/monsters/gold-dragon-fire |
+| Tales of Two Sisters contributors | GPL-2.0-or-later | 109 | v6/wesnoth/dwarves/technocrat |
 
 ## v6_solarus-nrfh
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Renkineko / Solarus contributors (per LICENSE free list) | CC-BY-SA-3.0 | 5 | v6/solarus-nrfh/billy |
+
 ## v6_solarus-quest-editor
 
 
+
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Solarus team / Yusuke Kamiyamane (icons) / Free Resource Pack & Max Mraz assets in initial_quest | CC-BY-SA-3.0 | 19 | v6/solarus-quest-editor/eldran3_sword_loading |
 
 ## v6_stendhal
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Kimmo Rundelin (kiheru) | CC-BY-SA-3.0 | 2 | v6/stendhal/ghost |
+| Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), DkuCook, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | v6/stendhal/archrat |
+| Svetlana Kushnariova (Cabbit), diamonddmgirl, Rawdanitsu, olonu, Jordan Irwin (AntumDeluge) | CC-BY-3.0;CC-BY-4.0 | 9 | v6/stendhal/elfprincessnpc |
+| Svetlana Kushnariova (Cabbit), wulax, DkuCook, olonu, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | v6/stendhal/emperor_dalmung |
+| Wolf W. (Ouren), Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 12 | v6/stendhal/necrosophia |
+| onu/olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 1 | v6/stendhal/elite_sheepman |
+
 ## v6_tuxemon
 
 
+
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Tuxemon contributors (ver ATTRIBUTIONS.md / AUTHORS do projeto) | GPL-3.0 | 106 | v6/tuxemon/aardart |
 
 ## v6_universal_lpc
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| LordNeo, Michael Whitlock (bigbeargames) | CC0-1.0 | 10 | v6/universal_lpc/spritesheets/weapon/10 |
+| Stephen Challener (Redshrike), Johannes Sj?lund (wulax), Sander Frenken (castelonia), Benjamin K. Smith (BenCreating), bluecarrot16 | CC-BY-SA-3.0;GPL-3.0 | 11 | v6/universal_lpc/spritesheets/body/amber |
+| drjamgo@hotmail.com | CC0-1.0 | 3 | v6/universal_lpc/spritesheets/weapon/crossbow |
+
 ## v6_wesnoth_core
 
 
 
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) | GPL-2.0-or-later;CC-BY-SA-4.0 | 682 | v6/wesnoth/human-loyalists/spearman |
+
 ## wesnoth
 
 Battle for Wesnoth (core + campanhas oficiais). README do projeto: arte GPL v2+; contribuições novas CC BY-SA 4.0. Créditos de artistas em `data/core/about.cfg` e https://wiki.wesnoth.org/Wesnoth:Copyrights. A faixa magenta (cor de time) foi recolorida com uma das cores de time do jogo (coluna `extra`).
+
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| wesnoth/Dead_Water/merfolk | 4 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Dead_Water/undead | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Descent_Into_Darkness/apprentice | 15 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Descent_Into_Darkness/dark | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Descent_Into_Darkness/neutral | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Dusk_of_Dawn/golem | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Dusk_of_Dawn/saurians | 16 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Dusk_of_Dawn/trolls | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Eastern_Invasion/ant | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Eastern_Invasion/banneret | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Eastern_Invasion/dacyn | 33 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Eastern_Invasion/gate | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Eastern_Invasion/naga | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Eastern_Invasion/ogres | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Eastern_Invasion/owaec | 57 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Eastern_Invasion/royal | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Eastern_Invasion/terraent | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Eastern_Invasion/townsfolk | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Eastern_Invasion/undead | 79 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/alchemist | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/asheviere | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/bloodaxe | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/caravan | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/delfador | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/elvish | 20 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/gryphon | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/gryphons | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/konrad | 75 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/lisar | 29 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/maddock | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/mage | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/mechanical | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/moremirmu | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/orcs | 13 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/sea | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/shackled | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/undead | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne/vampire | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne_Classic/human | 31 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne_Classic/konrad | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Heir_To_The_Throne_Classic/quintain | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Liberty/human | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Liberty/maddock | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Of_Pearls_and_Pirates/pirate | 16 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Of_Pearls_and_Pirates/thea | 39 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Sceptre_of_Fire/heroes | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Sceptre_of_Fire/monsters | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Secrets_of_the_Ancients/ancient | 4 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Secrets_of_the_Ancients/bone | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Secrets_of_the_Ancients/delinquent | 21 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Secrets_of_the_Ancients/dunefolk | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Secrets_of_the_Ancients/leech | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Secrets_of_the_Ancients/noble | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Secrets_of_the_Ancients/orcish | 4 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Secrets_of_the_Ancients/rastabahn | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Secrets_of_the_Ancients/sailor | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Secrets_of_the_Ancients/sea | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Secrets_of_the_Ancients/undead | 21 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Son_Of_The_Black_Eye/elder | 4 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Son_Of_The_Black_Eye/novice | 4 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Son_Of_The_Black_Eye/orcish | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Deceivers_Gambit/arand | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Deceivers_Gambit/asheviere | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Deceivers_Gambit/beacon | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Deceivers_Gambit/civilian | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Deceivers_Gambit/delfador | 34 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Deceivers_Gambit/deoran | 37 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Deceivers_Gambit/eldred | 20 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Deceivers_Gambit/eyestalk | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Deceivers_Gambit/garard | 23 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Deceivers_Gambit/orcs | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Deceivers_Gambit/saurian | 43 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Hammer_of_Thursagan/grenadier | 27 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Hammer_of_Thursagan/karrag | 10 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Hammer_of_Thursagan/masked | 54 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Rise_Of_Wesnoth/autumn | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Rise_Of_Wesnoth/familiar | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Rise_Of_Wesnoth/jevyan | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Rise_Of_Wesnoth/kalian | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Rise_Of_Wesnoth/noble | 26 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Rise_Of_Wesnoth/undead | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_Rise_Of_Wesnoth/wesfolk | 16 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_South_Guard/arand | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_South_Guard/asheviere | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_South_Guard/deoran | 46 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_South_Guard/garard | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_South_Guard/infantry | 10 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_South_Guard/mari | 22 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_South_Guard/quintain | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/The_South_Guard/statue | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Under_the_Burning_Suns/alien | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Under_the_Burning_Suns/humans | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Under_the_Burning_Suns/monsters | 19 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Under_the_Burning_Suns/nagas | 13 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Under_the_Burning_Suns/other | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Under_the_Burning_Suns/quenoth | 132 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Under_the_Burning_Suns/undead | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Winds_of_Fate/caravel | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Winds_of_Fate/outrigger | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Winds_of_Fate/stymphalian | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/Winds_of_Fate/wyrm | 4 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/arbiter | 24 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/armageddon | 32 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/blademaster | 30 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/burner | 30 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/clasher | 23 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/enforcer | 28 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/fighter | 30 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/fire | 30 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/flameheart | 32 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/flare | 32 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/glider | 25 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/hurricane | 30 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/inferno | 30 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/sky | 28 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/slasher | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/thrasher | 27 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/warden | 24 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/drakes/warrior | 30 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/burner/burner | 21 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/burner/firetrooper | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/burner/scorcher | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/herbalist/alchemist | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/herbalist/apothecary | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/herbalist/herbalist | 12 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/herbalist/luminary | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/rider/cataphract | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/rider/horse | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/rider/marauder | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/rider/raider | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/rider/rider | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/rider/sunderer | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/rider/windbolt | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/rover/explorer | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/rover/rover | 25 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/rover/wayfarer | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/skirmisher/falconer | 12 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/skirmisher/harrier | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/skirmisher/skirmisher | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/skirmisher/sky | 12 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/skirmisher/strider | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/soldier/blademaster | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/soldier/captain | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/soldier/paragon | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/soldier/soldier | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/soldier/spearguard | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/soldier/spearmaster | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/soldier/swordsman | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/soldier/warmaster | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dunefolk/wyvern | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/arcanister | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/berserker/berserker | 20 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/dragonguard/dragonguard | 62 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/explorer | 12 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/fighter | 51 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/gryphon | 18 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/guard | 50 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/lord | 64 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/miner | 10 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/pathfinder | 29 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/runemaster | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/runesmith | 18 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/scout | 25 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/sentinel | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/stalwart | 19 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/stalwart/stalwart | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/steelclad | 64 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/thunderer/thunderer | 44 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/thunderguard/thunderguard | 57 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/dwarves/ulfserker | 23 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/archer | 61 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/avenger | 26 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/captain | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/champion | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/druid | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/enchantress | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/fighter | 12 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/fighter/fighter | 30 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/hero | 23 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/high | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/lady | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/lord | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/marksman | 30 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/marshal | 25 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/outrider/outrider | 10 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/ranger | 26 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/rider/rider | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/scout/scout | 15 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/shaman | 18 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/sharpshooter | 27 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/shyde | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/sorceress | 16 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/elves-wood/sylph | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/goblins/direwolver | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/goblins/impaler | 16 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/goblins/knight | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/goblins/pillager | 12 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/goblins/rouser | 13 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/goblins/spearman | 22 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/goblins/wolf | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/bowman | 22 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/cavalier/cavalier | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/cavalryman/cavalryman | 15 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/dragoon/dragoon | 24 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/duelist | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/fencer | 30 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/general | 20 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/grand-knight/grand | 22 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/halberdier | 23 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/horseman/horseman | 64 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/javelineer | 10 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/knight/knight | 62 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/lancer/lancer | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/lieutenant | 19 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/longbowman | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/marshal | 23 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/master | 23 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/masterbowman | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/paladin/paladin | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/pikeman | 16 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/royal | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/royalguard | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/sergeant | 25 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/siegetrooper | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/spearman | 57 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-loyalists/swordsman | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-magi/arch | 36 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-magi/elder | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-magi/great | 12 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-magi/mage | 48 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-magi/red | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-magi/silver | 22 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-magi/white | 52 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/assassin | 18 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/bandit | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/footpad | 24 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/fugitive | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/highwayman | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/huntsman | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/outlaw | 21 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/poacher | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/ranger | 13 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/rogue | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/thief | 50 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/thug | 16 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-outlaws/trapper | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-peasants/peasant | 29 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-peasants/ruffian | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/human-peasants/woodsman | 24 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/brawler | 10 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/citizen | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/diviner | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/enchantress | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/entangler | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/fighter | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/hoplite | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/hunter | 19 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/initiate | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/javelineer | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/netcaster | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/priestess | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/siren | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/spearman | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/triton | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/merfolk/warrior | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/ant/fire | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/ant/firebane | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/ant/firebomb | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/ant/queen | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/bear/bear | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/boar/woodland | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/caribe/caribe | 19 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/cat/jumpcat | 23 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/cat/redtail | 32 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/croc/crocodile | 31 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/cuttlefish | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/deep | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/dragonfly/grand/dragonfly | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/dragonfly/young/dragonfly | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/fire | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/firewraith/firewraith | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/giant | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/gryphon | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/horse/horse | 21 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/icemonax/great | 22 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/icemonax/young | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/jinn/jinn | 19 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/jumping | 16 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/raven/harbinger | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/raven/herald | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/raven/raven | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/roc | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/scarab/scarab | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/scorpion/rock | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/scorpion/sand | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/scorpion/scorpion | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/scorpion/scorpling | 15 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/seaserpent | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/spider | 20 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/water | 18 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/wyvern/wild | 28 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/monsters/yeti | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/nagas/fighter/fighter | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/nagas/fighter/myrmidon | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/nagas/fighter/warrior | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/nagas/guardian/guardian | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/nagas/guardian/sentinel | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/nagas/guardian/warden | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/nagas/mixed/dirkfang | 21 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/nagas/mixed/ophidian | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/nagas/mixed/ringcaster | 18 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/nagas/mixed/sicarius | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/nagas/mixed/zephyr | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/ogres/ogre | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/ogres/young | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/archer | 46 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/assassin | 37 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/grunt | 41 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/leader | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/nightblade | 39 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/ruler | 15 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/slayer | 19 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/slurbow | 16 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/sovereign | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/warlord | 26 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/warrior | 21 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/orcs/xbowman | 16 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/saurians/ambusher/ambusher | 58 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/saurians/augur/augur | 46 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/saurians/flanker/flanker | 58 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/saurians/javelineer/javelineer | 58 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/saurians/oracle/oracle | 59 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/saurians/prophet/prophet | 59 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/saurians/seer/seer | 59 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/saurians/skirmisher/skirmisher | 47 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/saurians/soothsayer/soothsayer | 57 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/saurians/spearthrower/spearthrower | 60 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/derelict | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/elven/cutter | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/elven/sloop | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/fireship | 5 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/ghost | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/orc/barge | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/orc/battle | 4 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/orc/rig | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/orc/warship | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/pirate | 9 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/raft/canoe | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/raft/raft | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/raider/bob | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/raider/coastal | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/raider/die | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/raider/hit | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/raider/iron | 20 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/raider/move | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/transport/skiff/skiff | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/trolls/great | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/trolls/grunt | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/trolls/lobber | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/trolls/shaman | 11 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/trolls/troll | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/trolls/warrior | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-necromancers/adept | 38 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-necromancers/ancient | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-necromancers/dark | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-necromancers/lich | 10 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-necromancers/necromancer | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/archer/archer | 42 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/banebow | 13 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/bone | 21 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/boneknight | 17 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/chocobone | 7 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/deathblade | 14 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/deathknight | 15 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/deathsquire | 10 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/draug | 13 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/revenant/revenant | 31 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/rider | 21 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead-skeletal/skeleton/skeleton | 59 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead/ghast | 8 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead/soulless | 32 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/undead/zombie | 28 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/woses/elder | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/core/woses/wose | 59 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/items/armor | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/items/bow | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/items/chest | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/items/cloak | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/items/coffin | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/items/flame | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/items/gold | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/items/orcish | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/items/spear | 4 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/items/staff | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/items/sword | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
 
 ## wesnoth_addons
 
@@ -3894,4 +7228,28 @@ Maintainer: KameRamen (add-on Girl unDead 1.4.2) |
 ## wesnoth_v3
 
 Battle for Wesnoth @ 1f8b69bd: terreno, cenário e itens (core + campanhas). GPL v2+ / CC BY-SA 4.0 (README e copyrights.csv do projeto).
+
+| grupo | itens | licença | autoria |
+|---|---|---|---|
+| wesnoth/items/Heir_To_The_Throne/./dwarven-keep | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/scenery/./flames | 15 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/castle/cobbles | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/castle/elven-ruin/keep | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/castle/elven/keep | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/castle/snowy/cobbles | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/cave/beam | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/floodfill/marker-high | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/floodfill/marker-low | 2 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/frozen/snow | 3 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/interior/cave-rug/rug | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/interior/cave-rug/rug-hex | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/interior/regular-rug/rug | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/interior/regular-rug/rug-hex | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/swamp/water | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/unwalkable/lava | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/walls/stone/wall-stone-mine-corner | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/water/coast-tropical-A | 6 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/water/ocean-A | 15 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/water/ocean-grey | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
+| wesnoth/terrain/water/ocean-tropical | 1 | GPL-2.0-or-later;CC-BY-SA-4.0 | Battle for Wesnoth artists (ver data/core/about.cfg e https://wiki.wesnoth.org/Wesnoth:Copyrights) |
 

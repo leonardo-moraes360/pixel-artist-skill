@@ -1,26 +1,30 @@
 {
-  "itens": 165031,
-  "grupos": 12076,
+  "itens": 164892,
+  "grupos": 11938,
   "splits": {
-    "treino": 149568,
-    "validacao": 7617,
-    "teste": 7846
+    "treino": 149391,
+    "validacao": 7662,
+    "teste": 7839
   },
   "detalhe": {
-    "medio": 101491,
-    "alto": 63540
+    "medio": 101455,
+    "alto": 63437
   },
   "sintetico": 0,
   "fracao_sintetica": 0.0,
+  "bloco_A_criterio": "pares_v5: coluna com 2+ dirs (costas/esquerda/frente/direita), h>=48 por quadro",
   "bloco_A_frames_h48": 20005,
-  "bloco_A_chaves": 1849,
+  "bloco_A_chaves_h48": 1849,
   "bloco_A_personagens_2plus_dirs": 1266,
   "bloco_A_colunas_2plus_dirs": 5469,
-  "bloco_B": 137647,
+  "bloco_A_meta_sem_compose_lpc": 681,
+  "bloco_A_meta_colunas_sem_compose_lpc": 2186,
+  "bloco_A_meta_nota": "v6_eliza_compose e v6_lpc_compose ficam no dataset mas nao contam para a meta 1500",
+  "bloco_B": 137508,
   "bloco_C": 3514,
   "bloco_D": 5833,
   "vista": {
-    "(vazia)": 117154,
+    "(vazia)": 117015,
     "costas": 10007,
     "lado": 23780,
     "frente": 12875,
@@ -137,32 +141,33 @@
     ],
     [
       "v6_mana-tmw-art",
-      130
+      128
     ],
     [
-      "v6_mana-evol",
-      124
+      "pixel_dungeon",
+      116
     ],
     [
       "v6_mana-tmw2",
-      123
+      112
     ]
   ],
   "stats_build": {
-    "ok": 165031,
+    "ok": 164892,
     "from_v5": 122978,
-    "detalhe_medio": 101491,
-    "detalhe_alto": 63540,
+    "detalhe_medio": 101455,
+    "detalhe_alto": 63437,
     "rej_lic": 6078,
-    "dup_exata": 9782,
-    "rej_pixel": 2318,
+    "dup_exata": 9739,
+    "rej_pixel": 2252,
     "rej_baixo": 2203282,
     "rej_minimo": 1748,
-    "dup_dhash": 19870,
+    "dup_dhash": 19862,
     "rej_folha": 1335,
     "rej_vazio": 151,
     "rej_wes_nodir": 42,
     "rej_grande": 1317,
+    "rej_grade": 256,
     "rej_mapa_preto": 652
   }
 }
