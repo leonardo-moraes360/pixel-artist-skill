@@ -56,3 +56,25 @@ Envie `dist/pixel-artist.zip` em Configurações → Capacidades → Skills.
 - A skill só muda com aprovação explícita do dono (seção 9 do `SKILL.md`). Propostas vão para `docs/propostas/`.
 - Commits sem linha de coautoria.
 - Ao mexer no dataset, mantenha `ATRIBUICOES.md` (`pixely/data*/`; regenerar com `atribuicoes.py`) e as colunas de licença do `metadata.csv`: itens LPC, Wesnoth, CDDA e Tuxemon exigem atribuição e CC-BY-SA/GPL.
+
+## Grafo (graphify) e vault Obsidian: consulta e atualização obrigatórias
+
+O repositório tem dois mapas de conhecimento, ambos **obrigatórios** para qualquer agente que trabalhe aqui:
+
+- **graphify** (`graphify-out/`): grafo de código e docs (`graph.json`, `GRAPH_REPORT.md`, `graph.html`). O que entra é controlado por `.graphifyignore` (imagens de dataset e `ATRIBUICOES.md` ficam fora).
+- **Vault Obsidian**: a raiz do repositório é o vault (config em `.obsidian/`; datasets, `raw*/` e `runs*/` são ignorados). A exportação do grafo fica em `graphify-out/obsidian/`, navegável no mesmo vault. Notas novas vão para `docs/notas/`.
+
+**Antes** de responder perguntas sobre o projeto ou começar uma tarefa:
+
+1. Ler `graphify-out/GRAPH_REPORT.md` e consultar o grafo: `graphify query "<pergunta>"`, `graphify explain "<nó>"`, `graphify path "A" "B"`. Só depois recorrer a grep/leitura de arquivos.
+2. Se `graphify-out/graph.json` não existir (clone novo), gerar com `/graphify . --obsidian` antes de seguir.
+3. Consultar no vault as notas ligadas ao tema (backlinks de `docs/propostas/`, `docs/handoffs/`, `docs/notas/`).
+
+**Depois** de qualquer mudança, antes de encerrar a tarefa ou commitar:
+
+1. Código alterado: `graphify update .` (sem LLM).
+2. Docs (`.md`) alterados ou criados: `/graphify . --update --obsidian` (reextrai só o que mudou e regenera o vault em `graphify-out/obsidian/`).
+3. Decisão, achado ou handoff relevante: registrar como nota em `docs/notas/` (ou `docs/handoffs/`, `docs/propostas/`) com links Markdown relativos para os arquivos citados, para que entre no vault e no próximo `--update` do grafo.
+4. Pasta nova que não deve entrar no grafo/vault: incluir em `.graphifyignore` e em `userIgnoreFilters` de `.obsidian/app.json`.
+
+`graphify-out/` é local (está no `.gitignore`); `.obsidian/app.json`, `.obsidian/core-plugins.json` e `.graphifyignore` são versionados.
