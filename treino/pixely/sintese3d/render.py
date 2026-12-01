@@ -40,40 +40,87 @@ def importar(caminho):
     else: raise SystemExit(f'formato não suportado: {ext}')
 
 IMG_EXT = ('.png', '.jpg', '.jpeg', '.tga', '.bmp', '.tif', '.tiff')
-NAO_COR = re.compile(r'normal|nrm|bump|height|disp|spec|rough|metal|gloss|emiss|ao\b|occlusion|mask', re.I)
+NAO_COR = re.compile(r'normal|nrm|bump|height|disp|spec|rough|metal|gloss|emiss|glow|ao\b|occlusion|occ\b|mask|lut|brdf|cube|ibl', re.I)
+COR = re.compile(r'diff|albedo|base_?color|basecolor|color|col\b|baked|tex', re.I)
 
 def _chave(nome):
     n = os.path.splitext(os.path.basename(nome))[0].lower()
     return re.sub(r'^(mat|tex|texture|material|m|t)[_\-. ]+|[_\-. ]*(diffuse|diff|color|col|albedo|base|basecolor|d)$', '', n)
 
+def _palavras(nome):
+    return {w for w in re.split(r'[^a-z0-9]+', os.path.splitext(os.path.basename(nome))[0].lower()) if len(w) >= 3}
+
+def _ligar(m, fonte):
+    """`fonte`: caminho de arquivo ou uma imagem já carregada (empacotada no .blend)."""
+    nt = m.node_tree; img = fonte if isinstance(fonte, bpy.types.Image) else bpy.data.images.load(fonte, check_existing=True)
+    bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None) or nt.nodes.new('ShaderNodeBsdfPrincipled')
+    tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = img
+    nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+    for out in [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'] or [nt.nodes.new('ShaderNodeOutputMaterial')]:
+        nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])      # arquivos antigos têm uma saída por motor
+
+def _ligar_cor_vertice(m, attr):
+    nt = m.node_tree
+    bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None) or nt.nodes.new('ShaderNodeBsdfPrincipled')
+    vc = nt.nodes.new('ShaderNodeVertexColor'); vc.layer_name = attr
+    nt.links.new(vc.outputs['Color'], bsdf.inputs['Base Color'])
+    for out in [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'] or [nt.nodes.new('ShaderNodeOutputMaterial')]:
+        nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
+
 def consertar_materiais(pasta):
-    """Materiais sem nó de imagem (texturas do Blender Internal, perdidas na conversão de arquivos 2.6x): procura a
-    imagem de cor pelo nome do material (ex.: mat_corpo_1 <-> tex_corpo_1.png) entre as imagens do arquivo e os
-    arquivos da pasta do modelo, e liga Imagem -> Base Color do Principled. Devolve o que ligou e o que ficou sem."""
-    cands = {}
+    """Materiais sem textura utilizável (texturas do Blender Internal, perdidas na conversão de arquivos 2.6x). Procura a
+    imagem de cor entre as imagens do arquivo e os arquivos da pasta do modelo, nesta ordem:
+    1. nome parecido com o do material (mat_corpo_1 <-> tex_corpo_1.png);
+    2. palavra em comum com o nome do material ou do objeto (Cultist <-> Cultist.png, cloth <-> 'cloth uv.png');
+    3. a única imagem "de cor" (diffuse, basecolor, baked; sem normal, spec, AO, glow nem LUT) entre as que o modelo
+       referencia, ou, se não houver, entre as da pasta. Imagens empacotadas no .blend contam.
+    4. se ainda sobrarem várias, a ainda não usada de nome mais curto, marcada como "(palpite)" no render.json.
+    Sem imagem nenhuma, mas com cor por vértice na malha, liga a cor por vértice. Devolve o que ligou e o que ficou sem."""
+    cands = {}                                             # chave -> caminho em disco ou imagem empacotada no .blend
     for i in bpy.data.images:
-        if i.source == 'FILE' and os.path.exists(bpy.path.abspath(i.filepath)) and not NAO_COR.search(i.name): cands[_chave(i.name)] = bpy.path.abspath(i.filepath)
-    for raiz_, _, arqs in os.walk(pasta):
-        if raiz_.count(os.sep) - pasta.count(os.sep) > 3: continue
-        for a in arqs:
-            if a.lower().endswith(IMG_EXT) and not NAO_COR.search(a): cands.setdefault(_chave(a), os.path.join(raiz_, a))
+        if i.source != 'FILE' or NAO_COR.search(i.name + ' ' + os.path.basename(i.filepath)): continue
+        if i.packed_file: cands[_chave(i.filepath or i.name)] = i
+        elif os.path.exists(bpy.path.abspath(i.filepath)): cands[_chave(i.filepath)] = bpy.path.abspath(i.filepath)
+    do_arquivo = list(cands.values())                      # imagens que o próprio modelo referencia valem antes das da pasta
+    # a pasta do modelo e até duas acima (packs com Blends/ e Textures/ lado a lado), sem passar da pasta do item
+    bases = [pasta, os.path.dirname(pasta), os.path.dirname(os.path.dirname(pasta))]
+    bases = [b for b in bases if '_extraido' in b or b == pasta]
+    for base in bases:
+        for raiz_, _, arqs in os.walk(base):
+            if raiz_.count(os.sep) - base.count(os.sep) > 3: continue
+            for a in arqs:
+                if a.lower().endswith(IMG_EXT) and not NAO_COR.search(a): cands.setdefault(_chave(a), os.path.join(raiz_, a))
+    nome = lambda c: os.path.basename(c.filepath or c.name) if isinstance(c, bpy.types.Image) else os.path.basename(c)
+    de_cor = sorted({c for c in cands.values() if COR.search(nome(c))}, key=lambda c: (len(nome(c)), nome(c)))
     ligados, sem = {}, []
-    usados = {m for o in malhas() for m in o.data.materials if m}
-    for m in usados:
+    donos = {}
+    for o in malhas():
+        for m in o.data.materials:
+            if m: donos.setdefault(m, []).append(o)
+    for m, objs in donos.items():
         if not m.node_tree: m.use_nodes = True
         nt = m.node_tree
         if any(n.type == 'TEX_IMAGE' and n.image and (n.image.packed_file or n.image.has_data or os.path.exists(bpy.path.abspath(n.image.filepath)))
                for n in nt.nodes):
             continue
         ach = difflib.get_close_matches(_chave(m.name), list(cands), n=1, cutoff=0.6)
-        if not ach: sem.append(m.name); continue
-        img = bpy.data.images.load(cands[ach[0]], check_existing=True)
-        bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None) or nt.nodes.new('ShaderNodeBsdfPrincipled')
-        saidas = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'] or [nt.nodes.new('ShaderNodeOutputMaterial')]
-        tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = img
-        nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
-        for out in saidas: nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])   # arquivos antigos têm uma saída por motor
-        ligados[m.name] = os.path.basename(cands[ach[0]])
+        cam = cands[ach[0]] if ach else None
+        if not cam:
+            alvo = _palavras(m.name) | {w for o in objs for w in _palavras(o.name)}
+            comuns = [(len(alvo & _palavras(nome(c))), -len(nome(c)), nome(c), c) for c in cands.values() if alvo & _palavras(nome(c))]
+            cam = max(comuns, key=lambda t: t[:3])[3] if comuns else None
+        if not cam:
+            cor_arq = [c for c in de_cor if any(c is d or c == d for d in do_arquivo)]
+            cam = cor_arq[0] if len(cor_arq) == 1 else (de_cor[0] if len(de_cor) == 1 else None)
+        palpite = False
+        if not cam:                                        # várias imagens de cor sobrando: a ainda não usada de nome mais curto
+            livres = [c for c in de_cor if nome(c) not in ligados.values()]
+            livres = [c for c in livres if any(c is d or c == d for d in do_arquivo)] or livres
+            if livres: cam = livres[0]; palpite = True
+        if cam: _ligar(m, cam); ligados[m.name] = nome(cam) + (' (palpite)' if palpite else ''); continue
+        attr = next((o.data.color_attributes.active_color.name for o in objs if o.data.color_attributes and o.data.color_attributes.active_color), None)
+        if attr: _ligar_cor_vertice(m, attr); ligados[m.name] = f'cor por vértice ({attr})'; continue
+        sem.append(m.name)
     return ligados, sem
 
 def deslocamentos(frames, piv):
