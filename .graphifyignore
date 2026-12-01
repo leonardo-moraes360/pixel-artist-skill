@@ -1,0 +1,11 @@
+# graphify: grafo cobre código e docs. Imagens (datasets e saídas de experimento)
+# e listas de atribuição gigantes ficam fora: não têm relação semântica útil.
+*.png
+*.gif
+*.jpg
+*.jpeg
+*.webp
+ATRIBUICOES.md
+.obsidian/
+graphify-out/
+dist/
