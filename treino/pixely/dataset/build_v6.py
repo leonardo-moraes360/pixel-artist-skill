@@ -27,6 +27,7 @@ LIC_OK = re.compile(
     r'MIT|The Unlicense|Unlicense|0BSD|WTFPL|Apache-2\.0|BSD-[23]-Clause(-FreeBSD)?|'
     r'EUPL-1\.[12]|Zlib|ISC|MPL-2\.0|GPL-2\.0|GPL-3\.0|CC0)$'
 )
+LIC_SO_SERVIDOR = re.compile(r'add-ons\.wesnoth\.org')   # licença só "conforme o servidor de add-ons"
 
 DIR_NORM = {
     'frente': 'frente', 'down': 'frente', 'south': 'frente', 's': 'frente',
@@ -98,7 +99,7 @@ def licenca_ok(lic):
             continue
         if p == 'Other (Free/Open)' or ('Other' in p and 'Free' in p):
             return False
-        if 'GPL-compatible' in p or 'add-ons.wesnoth.org' in p:
+        if 'GPL-compatible' in p or LIC_SO_SERVIDOR.search(p):
             return False
         pl = normaliza_licenca_parte(p)
         if not LIC_OK.match(pl) and not LIC_OK.match(p):
