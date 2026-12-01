@@ -1,0 +1,76 @@
+{
+ "threads": 4,
+ "n": 300,
+ "tamanho_mb": {
+  "fp32": 20.17,
+  "fp16": 10.09,
+  "int8_tudo": 5.11,
+  "int8_parcial": 5.24,
+  "int8_percentil": 5.13
+ },
+ "variantes": {
+  "fp32": {
+   "dif_prob_media": 0.0,
+   "dif_prob_max": 0.0,
+   "concorda_hipotese": 1.0,
+   "auc_media": 0.938,
+   "mapa_dif_media": 0.0,
+   "mapa_concorda_regiao": 1.0,
+   "revisor_imagens_iguais": 1.0,
+   "revisor_hipoteses_iguais": 1.0
+  },
+  "fp16": {
+   "dif_prob_media": 0.0001,
+   "dif_prob_max": 0.0043,
+   "concorda_hipotese": 0.9997,
+   "auc_media": 0.938,
+   "mapa_dif_media": 0.0,
+   "mapa_concorda_regiao": 1.0,
+   "revisor_imagens_iguais": 1.0,
+   "revisor_hipoteses_iguais": 1.0
+  },
+  "int8_tudo": {
+   "dif_prob_media": 0.0065,
+   "dif_prob_max": 0.5583,
+   "concorda_hipotese": 0.9967,
+   "auc_media": 0.9385,
+   "mapa_dif_media": 0.0034,
+   "mapa_concorda_regiao": 0.9985,
+   "revisor_imagens_iguais": 0.95,
+   "revisor_hipoteses_iguais": 0.9143
+  },
+  "int8_parcial": {
+   "dif_prob_media": 0.0061,
+   "dif_prob_max": 0.5513,
+   "concorda_hipotese": 0.9961,
+   "auc_media": 0.9383,
+   "mapa_dif_media": 0.0027,
+   "mapa_concorda_regiao": 0.999,
+   "revisor_imagens_iguais": 0.9333,
+   "revisor_hipoteses_iguais": 0.8857
+  },
+  "int8_percentil": {
+   "dif_prob_media": 0.0098,
+   "dif_prob_max": 0.3919,
+   "concorda_hipotese": 0.9961,
+   "auc_media": 0.9407,
+   "mapa_dif_media": 0.0033,
+   "mapa_concorda_regiao": 0.9987,
+   "revisor_imagens_iguais": 0.9333,
+   "revisor_hipoteses_iguais": 0.8611
+  }
+ },
+ "segundos": {
+  "revisar_fp32": 0.038,
+  "avaliar_fp32": 0.0089,
+  "revisar_fp16": 0.039,
+  "avaliar_fp16": 0.0066,
+  "revisar_int8_tudo": 0.02,
+  "avaliar_int8_tudo": 0.0032,
+  "revisar_int8_parcial": 0.02,
+  "avaliar_int8_parcial": 0.002,
+  "revisar_int8_percentil": 0.022,
+  "avaliar_int8_percentil": 0.0032,
+  "avaliar_pytorch_fp32": 0.0084
+ }
+}
