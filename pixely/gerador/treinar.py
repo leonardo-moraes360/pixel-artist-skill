@@ -83,6 +83,63 @@ class FluxoGPU:
         src, tgt = src.gather(3, idxc), tgt.gather(3, idxc)
         return self._t(tgt), self._t(src), d, e, prox.long()
 
+# ------------------------------------------------------------------ g02: vários conjuntos com máscara de quadros
+def carregar(caminhos):
+    """Concatena conjuntos (LPC, v5...). Conjuntos sem `disp` (LPC) ganham a máscara pelos quadros válidos `nq`."""
+    fols, disps, splits, orig = [], [], [], []
+    for k, c in enumerate(caminhos):
+        d = np.load(c); f = d['folhas']
+        if 'disp' in d: disp = d['disp']
+        else: disp = np.arange(f.shape[2])[None, None, :] < d['nq'][:, None, None].astype(int); disp = np.repeat(disp, 4, 1)
+        fols.append(f); disps.append(disp); splits.append(d['split']); orig.append(np.full(len(f), k))
+    return np.concatenate(fols), np.concatenate(disps), np.concatenate(splits), np.concatenate(orig)
+
+def tuplas(disp, idx):
+    """Pares válidos: direção (i, q, d, e) com d != e nas duas direções disponíveis no quadro q; próximo quadro (i, d, q)."""
+    dr, px = [], []
+    for i in idx:
+        for q in range(disp.shape[2]):
+            ds = np.nonzero(disp[i, :, q])[0]
+            dr += [(i, q, d, e) for d in ds for e in ds if d != e]
+            if q + 1 < disp.shape[2]: px += [(i, d, q) for d in np.nonzero(disp[i, :, q] & disp[i, :, q + 1])[0]]
+    return np.array(dr, np.int64).reshape(-1, 4), np.array(px, np.int64).reshape(-1, 3)
+
+class FluxoGPU2(FluxoGPU):
+    """Como FluxoGPU, mas sorteia de listas de pares válidos (respeita quadros ausentes) e sobreamostra os conjuntos depois
+    do primeiro (`p_extra`): são eles que trazem estilos e proporções além do LPC."""
+    def __init__(self, fol, disp, orig, idx, lote, semente, p_prox=0.3, p_extra=0.5):
+        self.fol = torch.from_numpy(fol).to(DEV); self.lote, self.p_prox = lote, p_prox
+        self.g = torch.Generator(device=DEV).manual_seed(semente); self.troca = torch.tensor([0, 3, 2, 1], device=DEV)
+        dr, px = tuplas(disp, idx)
+        def pesos(i):
+            extra = orig[i] > 0; n_ex = max(1, extra.sum()); n_lp = max(1, (~extra).sum())
+            return torch.tensor(np.where(extra, p_extra / n_ex, (1 - p_extra) / n_lp) if extra.any() else np.ones(len(i)), dtype=torch.float, device=DEV)
+        self.dr, self.px = torch.from_numpy(dr).to(DEV), torch.from_numpy(px).to(DEV)
+        self.wdr, self.wpx = pesos(dr[:, 0]), pesos(px[:, 0])
+    def lote_(self):
+        B, g = self.lote, self.g
+        n_px = int((torch.rand(B, device=DEV, generator=g) < self.p_prox).sum()); n_dr = B - n_px
+        a = self.dr[torch.multinomial(self.wdr, n_dr, replacement=True, generator=g)]
+        b = self.px[torch.multinomial(self.wpx, n_px, replacement=True, generator=g)]
+        i = torch.cat([a[:, 0], b[:, 0]]); q = torch.cat([a[:, 1], b[:, 2]]); qa = torch.cat([a[:, 1], b[:, 2] + 1])
+        d = torch.cat([a[:, 2], b[:, 1]]); e = torch.cat([a[:, 3], b[:, 1]]); prox = torch.cat([torch.zeros(n_dr, dtype=torch.bool, device=DEV), torch.ones(n_px, dtype=torch.bool, device=DEV)])
+        src, tgt = self.fol[i, d, q], self.fol[i, e, qa]
+        esp = torch.rand(B, device=DEV, generator=g) < 0.5
+        src = torch.where(esp[:, None, None, None], src.flip(2), src); tgt = torch.where(esp[:, None, None, None], tgt.flip(2), tgt)
+        d = torch.where(esp, self.troca[d], d); e = torch.where(esp, self.troca[e], e)
+        perm = self.PERMS.to(DEV)[torch.randint(6, (B,), device=DEV, generator=g)]
+        idxc = torch.cat([perm, torch.full((B, 1), 3, device=DEV)], 1)[:, None, None, :].expand(-1, 64, 64, -1)
+        return self._t(tgt.gather(3, idxc)), self._t(src.gather(3, idxc)), d, e, prox.long()
+
+def conjunto_fixo2(fol, disp, idx, n, semente, p_prox=0.3):
+    dr, px = tuplas(disp, idx); rng = np.random.default_rng(semente); out = []
+    for _ in range(n):
+        if len(px) and rng.random() < p_prox:
+            i, d, q = px[rng.integers(len(px))]; out.append((fol[i, d, q], fol[i, d, q + 1], int(d), int(d), 1))
+        elif len(dr):
+            i, q, d, e = dr[rng.integers(len(dr))]; out.append((fol[i, d, q], fol[i, e, q], int(d), int(e), 0))
+    return out
+
 def conjunto_fixo(fol, nq, idx, n, semente):
     rng = np.random.default_rng(semente); out = []
     for _ in range(n): out.append(sortear(fol, nq, idx, rng))
@@ -129,23 +186,28 @@ def painel(exemplos, caminho, z=3):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--dados', required=True); ap.add_argument('--saida', required=True)
+    ap.add_argument('--dados', required=True, nargs='+', help='um ou mais .npz (o 1º é a base; os seguintes são sobreamostrados por --p-extra)')
+    ap.add_argument('--saida', required=True)
+    ap.add_argument('--p-extra', type=float, default=0.5, help='fração dos pares vinda dos conjuntos depois do primeiro')
+    ap.add_argument('--init', help='checkpoint ema.pt para começar (ajuste fino)')
     ap.add_argument('--passos', type=int, default=40000); ap.add_argument('--lote', type=int, default=128); ap.add_argument('--lr', type=float, default=3e-4)
     ap.add_argument('--d', type=int, default=256); ap.add_argument('--camadas', type=int, default=8); ap.add_argument('--patch', type=int, default=2)
     ap.add_argument('--reforco', type=float, default=0.25, help='fração de timesteps em ruído alto U(0.8, 1)')
     ap.add_argument('--carga', type=float, default=0.5, help='fração do tempo com a GPU trabalhando (pausa entre passos; consumo médio menor)')
     ap.add_argument('--n-aval', type=int, default=480); ap.add_argument('--teste', action='store_true'); ap.add_argument('--so-avaliar', action='store_true')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
-    torch.manual_seed(0); d = np.load(a.dados); fol, nq, split = d['folhas'], d['nq'], d['split']
+    torch.manual_seed(0); fol, disp, split, orig = carregar(a.dados)
     tr, va, te = np.nonzero(split == 0)[0], np.nonzero(split == 1)[0], np.nonzero(split == 2)[0]
-    rede = M.GeradorDiT(64, a.patch, a.d, a.camadas).to(DEV); ema = copy.deepcopy(rede).eval()
+    rede = M.GeradorDiT(64, a.patch, a.d, a.camadas).to(DEV)
+    if a.init: rede.load_state_dict(torch.load(a.init, map_location=DEV, weights_only=True)['state_dict'])
+    ema = copy.deepcopy(rede).eval()
     nparams = sum(p.numel() for p in rede.parameters())
     print(json.dumps({'device': str(DEV), 'params': nparams, 'treino': len(tr), 'val': len(va), 'teste': len(te)}), flush=True)
     ck = os.path.join(a.saida, 'ema.pt')
     if not a.so_avaliar:
         opt = torch.optim.AdamW(rede.parameters(), lr=a.lr, weight_decay=0.01)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 1000) * 0.5 * (1 + np.cos(np.pi * min(s, a.passos) / a.passos)))
-        fg = FluxoGPU(fol, nq, tr, a.lote, 1)
+        fg = FluxoGPU2(fol, disp, orig, tr, a.lote, 1, p_extra=a.p_extra)
         t0 = time.time(); acc = 0.0; hist = []
         for s in range(1, a.passos + 1):
             tp = time.time()
@@ -166,12 +228,14 @@ def main():
         json.dump(hist, open(os.path.join(a.saida, 'history.json'), 'w'))
     else:
         ema.load_state_dict(torch.load(ck, map_location=DEV, weights_only=True)['state_dict'])
-    pares = conjunto_fixo(fol, nq, te if a.teste else va, a.n_aval, 303 if a.teste else 101)
-    resumo, ex = avaliar(ema, pares)
-    nome = 'teste' if a.teste else 'validacao'
-    json.dump({'params': nparams, 'cfg': vars(a), nome: resumo}, open(os.path.join(a.saida, f'resultado_{nome}.json'), 'w'), indent=1, ensure_ascii=False)
-    painel(ex, os.path.join(a.saida, f'painel_{nome}.png'))
-    print(json.dumps(resumo, ensure_ascii=False))
+    nome = 'teste' if a.teste else 'validacao'; base = te if a.teste else va; tudo = {}
+    for k, cam in enumerate(a.dados):        # avaliação separada por conjunto (LPC, v5...)
+        idx = base[orig[base] == k]
+        if not len(idx): continue
+        pares = conjunto_fixo2(fol, disp, idx, a.n_aval, 303 if a.teste else 101)
+        resumo, ex = avaliar(ema, pares); rot = os.path.splitext(os.path.basename(cam))[0]; tudo[rot] = resumo
+        painel(ex, os.path.join(a.saida, f'painel_{nome}_{rot}.png')); print(rot, json.dumps(resumo, ensure_ascii=False), flush=True)
+    json.dump({'params': nparams, 'cfg': vars(a), nome: tudo}, open(os.path.join(a.saida, f'resultado_{nome}.json'), 'w'), indent=1, ensure_ascii=False)
 
 if __name__ == '__main__':
     main()
