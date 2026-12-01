@@ -196,6 +196,9 @@ def coleta(a):
     if a.raw_v4:   # fontes do v4 (fontes_v4.py; crawlers contentdb_fetch.py e wesnoth_addons_fetch.py)
         import fontes_v4 as F4
         gens += [('contentdb', lambda: F4.contentdb(a.raw_v4, rng2)), ('wesnoth_addons_v4', lambda: F4.wesnoth_addons_v4(a.raw_v4, rng2, a.raw))]
+    if a.raw_v5:   # fontes do v5 (fontes_v5.py; fetch_sources_v5.sh e commons_fetch.py)
+        import fontes_v5 as F5
+        gens += [(n, (lambda n=n: getattr(F5, n)(a.raw_v5, rng2))) for n in F5.GERADORES]
     so = set(a.so.split(',')) if a.so else None
     for name, g in gens:
         if so and name not in so: continue
@@ -287,6 +290,11 @@ def seleciona(a):
     items = v2 + keep
     # split por grupo: grupos do v2 mantêm o split do v2; grupos novos 70/15/15 estratificado pela categoria dominante
     split_of = {r['grupo']: r['split'] for r in v2}
+    if a.split_de:   # v5: grupos que já existiam no dataset anterior mantêm o split dele (teste do v4 continua teste)
+        import gzip
+        mp = os.path.join(a.split_de, 'metadata.csv')
+        fh = open(mp) if os.path.exists(mp) else gzip.open(mp + '.gz', 'rt')
+        for r in csv.DictReader(fh): split_of.setdefault(r['grupo'], r['split'])
     groups = collections.OrderedDict()
     for it in keep:
         if it['grupo'] not in split_of: groups.setdefault(it['grupo'], []).append(it)
@@ -331,9 +339,11 @@ def main():
     c.add_argument('--v2', default='data_v2'); c.add_argument('--so', default=''); c.add_argument('--lpc-n', type=int, default=300); c.add_argument('--lpc-ini', type=int, default=0); c.add_argument('--teste', action='store_true')
     c.add_argument('--anexar', action='store_true', help='acrescenta ao pool existente (use com --so)')
     c.add_argument('--raw-v4', default='', help='pasta das fontes do v4 (habilita os geradores contentdb e wesnoth_addons_v4)')
+    c.add_argument('--raw-v5', default='', help='pasta das fontes do v5 (habilita os geradores de fontes_v5.GERADORES)')
     c.add_argument('--refazer', default='', help='com --anexar: tira estas fontes do pool antes de coletar')
     s = sub.add_parser('seleciona'); s.add_argument('pool'); s.add_argument('out'); s.add_argument('--v2', default='data_v2')
     s.add_argument('--tudo', action='store_true', help='v4: sem limites de mistura (o balanceamento fica no sampler do treino)')
+    s.add_argument('--split-de', default='', help='v5: dataset anterior (metadata.csv ou .gz) cujos grupos mantêm o split')
     a = ap.parse_args()
     coleta(a) if a.cmd == 'coleta' else seleciona(a)
 
