@@ -3,10 +3,10 @@
 **Status:** aprovada e aplicada em 2026-11-30 (plugin 0.12.0): 76 e 82 no §8; 77, 78, 81 e 83 na §6; 79 na §1; 80 na §2 e em
 `tools/roteiro.py --tipo`; 84 no §8 item 3.
 **Origem:**
-- `experiments/lote_referencias/`: 36 assets originais, cada um com uma referência de estilo do dataset v3 e uma
+- `experiments/lotes/referencias/`: 36 assets originais, cada um com uma referência de estilo do dataset v3 e uma
   combinação diferente de parâmetros, desenhados no Aseprite por 12 subagentes com a skill 0.11.0. Votos em `votos.json`:
   o dono gostou de 18, sete deles marcados como excelentes.
-- `experiments/ruivo/`: replicação de um personagem em 6 rodadas.
+- `experiments/replicacao/ruivo/`: replicação de um personagem em 6 rodadas.
 - Rodada 15 da raposa.
 
 ## Evidência

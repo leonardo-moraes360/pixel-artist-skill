@@ -1,0 +1,236 @@
+# Checagem de PR. O job `plano` olha o diff e decide quais jobs rodam; o job `resultado` é o check obrigatório da
+# proteção de branch (passa se todo job necessário passou ou foi pulado por não ter mudança na área).
+name: PR
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  plano:
+    name: plano
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      go: ${{ steps.f.outputs.go }}
+      python: ${{ steps.f.outputs.python }}
+      skill: ${{ steps.f.outputs.skill }}
+      dados: ${{ steps.f.outputs.dados }}
+      docs: ${{ steps.f.outputs.docs }}
+      workflows: ${{ steps.f.outputs.workflows }}
+    steps:
+      # diff pelo git (token vazio): a API do GitHub lista no máximo 3.000 arquivos por PR
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: f
+        with:
+          token: ''
+          base: ${{ github.event.pull_request.base.sha }}
+          filters: |
+            go:
+              - 'go.mod'
+              - 'go.sum'
+              - 'cmd/**'
+              - 'internal/**'
+              - 'Makefile'
+              - 'plugins/pixel-artist/skills/pixel-artist/SKILL.md'
+            python:
+              - 'treino/**'
+              - 'plugins/pixel-artist/skills/pixel-artist/tools/**'
+            skill:
+              - 'plugins/**'
+              - '.claude-plugin/**'
+              - 'scripts/package_skill.sh'
+            dados:
+              - 'datasets/**'
+              - 'treino/pixely/dataset/atribuicoes.py'
+              - 'treino/scripts/checar_licencas.py'
+            docs:
+              - '**/*.md'
+            workflows:
+              - '.github/**'
+      - name: Resumo
+        env:
+          GO: ${{ steps.f.outputs.go }}
+          PY: ${{ steps.f.outputs.python }}
+          SK: ${{ steps.f.outputs.skill }}
+          DA: ${{ steps.f.outputs.dados }}
+          DO: ${{ steps.f.outputs.docs }}
+          WF: ${{ steps.f.outputs.workflows }}
+        run: |
+          {
+            echo "### Jobs deste PR"
+            echo "| área | roda? |"
+            echo "|---|---|"
+            echo "| go (binário pixely) | $GO |"
+            echo "| python (treino e ferramentas da skill) | $PY |"
+            echo "| skill (plugin e marketplace) | $SK |"
+            echo "| dados (licenças e atribuições) | $DA |"
+            echo "| docs (links) | $DO |"
+            echo "| workflows | $WF |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  go:
+    needs: plano
+    if: needs.plano.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Formatação e vet
+        run: |
+          test -z "$(gofmt -l cmd internal)" || { gofmt -l cmd internal; exit 1; }
+          go vet ./...
+      - name: staticcheck
+        run: go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            internal/models/dados
+            internal/engine/ort/lib
+          key: modelos-${{ hashFiles('internal/models/MANIFESTO', 'internal/engine/ort/MANIFESTO', 'plugins/pixel-artist/skills/pixel-artist/SKILL.md') }}
+      - name: Modelos e ONNX Runtime (sha256 conferido)
+        run: |
+          test -f internal/models/dados/meta.json || make modelos
+          test -f internal/engine/ort/lib/libonnxruntime.so.zst || make ort
+      - name: Testes (inclui paridade com os goldens)
+        run: go test -race ./...
+
+  python:
+    needs: plano
+    if: needs.plano.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Instalar (sem torch)
+        run: python -m pip install -e "treino[dev]"
+      - name: ruff
+        run: ruff check --config treino/pyproject.toml treino plugins/pixel-artist/skills/pixel-artist/tools
+      - name: Compilar
+        run: python -m compileall -q treino/pixely plugins/pixel-artist/skills/pixel-artist/tools
+      - name: pytest
+        run: python -m pytest -q treino/tests
+
+  skill:
+    needs: plano
+    if: needs.plano.outputs.skill == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Manifestos e frontmatter
+        run: |
+          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+          python3 -m json.tool plugins/pixel-artist/.claude-plugin/plugin.json > /dev/null
+          python3 -m json.tool plugins/pixel-artist/.mcp.json > /dev/null
+          head -5 plugins/pixel-artist/skills/pixel-artist/SKILL.md | grep -q '^name: "pixel-artist"'
+      - name: SKILL.md mudou exige versão nova
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE" HEAD -- plugins/pixel-artist/skills/pixel-artist/SKILL.md; then exit 0; fi
+          antes=$(git show "$BASE:plugins/pixel-artist/.claude-plugin/plugin.json" | python3 -c 'import sys,json;print(json.load(sys.stdin)["version"])')
+          agora=$(python3 -c 'import json;print(json.load(open("plugins/pixel-artist/.claude-plugin/plugin.json"))["version"])')
+          echo "versão: $antes -> $agora"
+          test "$antes" != "$agora"
+      - name: claude plugin validate
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .
+          claude plugin validate ./plugins/pixel-artist
+      - name: Pacote para claude.ai
+        run: ./scripts/package_skill.sh && test -s dist/pixel-artist.zip
+
+  dados:
+    needs: plano
+    if: needs.plano.outputs.dados == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e treino
+      - name: Licenças por item (lista permitida, sem NC/ND, autoria e URL preenchidas)
+        run: python treino/scripts/checar_licencas.py datasets/v1 datasets/v2 datasets/v3 datasets/v4 datasets/v5
+      - name: ATRIBUICOES.md regenerado igual (v2 a v5; o v1 é escrito à mão)
+        run: |
+          for v in v2 v3 v4 v5; do python -m pixely.dataset.atribuicoes "datasets/$v"; done
+          git diff --exit-code -- datasets
+
+  docs:
+    needs: plano
+    if: needs.plano.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Links relativos (lychee, sem rede)
+        env:
+          VERSAO: lychee-v0.24.2
+          SHA: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+        run: |
+          curl -fsSL -o lychee.tgz "https://github.com/lycheeverse/lychee/releases/download/$VERSAO/lychee-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$SHA  lychee.tgz" | sha256sum -c -
+          tar -xzf lychee.tgz
+          lychee=$(find . -maxdepth 3 -name lychee -type f -perm -u+x | head -1)
+          "$lychee" --offline --no-progress README.md AGENTS.md CONTRIBUTING.md SECURITY.md CHANGELOG.md \
+            'docs/**/*.md' 'treino/*.md' 'plugins/**/*.md'
+
+  workflows:
+    needs: plano
+    if: needs.plano.outputs.workflows == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: actionlint
+        env:
+          SHA: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          curl -fsSL -o actionlint.tgz https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "$SHA  actionlint.tgz" | sha256sum -c -
+          tar -xzf actionlint.tgz actionlint
+          ./actionlint -color
+
+  resultado:
+    name: resultado
+    if: always()
+    needs: [plano, go, python, skill, dados, docs, workflows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Todos os jobs necessários passaram
+        env:
+          RESULTADOS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTADOS"
+          echo "$RESULTADOS" | python3 -c 'import sys,json; r=json.load(sys.stdin); sys.exit(any(x not in ("success","skipped") for x in r))'

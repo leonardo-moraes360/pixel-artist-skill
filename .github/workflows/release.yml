@@ -1,0 +1,60 @@
+# Build e release do binário pixely, disparado por push de tag v* (ex.: v0.1.0). Só linux/amd64 por enquanto; outros
+# sistemas e arquiteturas: docs/desenvolvimento/compilar.md. As tags pixely-v*, dataset-v* e pesos-historicos são de
+# modelos e dados e não disparam este workflow.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  linux-amd64:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # criar a Release
+      id-token: write       # atestação de proveniência
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Modelos e ONNX Runtime (sha256 conferido)
+        run: make modelos ort
+      - name: Testes
+        run: go test ./...
+      - name: Build
+        env:
+          VERSAO: ${{ github.ref_name }}
+        run: make build VERSAO="$VERSAO" BIN=dist/pixely && ./dist/pixely versao
+      - name: Empacotar
+        env:
+          VERSAO: ${{ github.ref_name }}
+        run: |
+          nome="pixely_${VERSAO}_linux_amd64"
+          mkdir -p "dist/$nome"
+          cp dist/pixely LICENSE "dist/$nome/"
+          cp .cache/build/pacote/LICENCAS.md .cache/build/pacote/MODEL_CARD.md .cache/build/pacote/ATRIBUICOES.md "dist/$nome/"
+          tar -C dist -czf "dist/$nome.tar.gz" "$nome"
+          ./scripts/package_skill.sh
+          cd dist && sha256sum "$nome.tar.gz" pixel-artist.zip > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.tar.gz
+            dist/pixel-artist.zip
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ github.ref_name }}
+        run: |
+          # notas: a seção da versão no CHANGELOG.md
+          awk -v v="${VERSAO#v}" '$0 ~ "^## \\[?"v"\\]?" {p=1; next} /^## / && p {exit} p' CHANGELOG.md > notas.md
+          test -s notas.md || echo "Binário pixely $VERSAO." > notas.md
+          gh release create "$VERSAO" --title "pixely $VERSAO" --notes-file notas.md --verify-tag \
+            dist/*.tar.gz dist/pixel-artist.zip dist/SHA256SUMS

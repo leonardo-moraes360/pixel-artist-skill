@@ -1,0 +1,38 @@
+{
+ "categoria": "prop",
+ "defeitos": [
+  {
+   "defeito": "preto_puro",
+   "estado": "invalidada",
+   "evidencia": [
+    "corrigir 15.3% dos pixels derrubou P(preto_puro) de 0.74 para 0.02",
+    "instável: espelhada 0.03, matiz girado 0.03",
+    "a correção não encontrou nada a mudar na região"
+   ],
+   "prob": 0.738,
+   "prob_apos_correcao": 0.0239,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     3,
+     23,
+     20
+    ],
+    "do_mapa": true,
+    "pixels": 63
+   },
+   "regra": "Sombras com tons da paleta, nunca preto puro."
+  }
+ ],
+ "escala_desfeita": 1,
+ "limpo_antes": 0.104,
+ "limpo_depois": 0.373,
+ "modo": "realista",
+ "realismo": "desconhecido",
+ "retornos": 1,
+ "tamanho": [
+  23,
+  28
+ ],
+ "voltas": 4
+}

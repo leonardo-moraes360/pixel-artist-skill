@@ -1,3 +1,0 @@
-{"lote": "experiments/cavaleiro", "n": 10, "composicao": {"media": 0.968, "desvio": 0.139}, "paleta_deltaE": {"media": 15.12, "desvio": 2.69}, "massa_escura_dispersao": {"x": 0.05, "y": 0.103}}
-{"lote": "experiments/cavaleiro_criativo", "n": 10, "composicao": {"media": 1.139, "desvio": 0.236}, "paleta_deltaE": {"media": 17.96, "desvio": 3.27}, "massa_escura_dispersao": {"x": 0.088, "y": 0.149}}
-{"lote": "experiments/cavaleiro_v05", "n": 10, "composicao": {"media": 1.136, "desvio": 0.186}, "paleta_deltaE": {"media": 17.83, "desvio": 3.6}, "massa_escura_dispersao": {"x": 0.105, "y": 0.141}}

@@ -1,8 +1,6 @@
 # Proposta: binário único em Go (MCP) com crítico, revisor e gerador do pixely
 
-Status: **ideia registrada, para depois** (2026-12-01). Prioridade atual: melhorar a skill, o discriminador (crítico e
-revisor), o gerador e a integração dos três. Esta proposta não muda a skill. A mudança na seção de setup do `SKILL.md`
-precisa de aprovação do dono (seção 9).
+Status: **aprovada e aplicada em 2026-12-01** (binário `pixely` v0.1.0; ver CHANGELOG.md e docs/desenvolvimento/binario.md). O texto abaixo é o registro da ideia original; a implementação seguiu o plano, com o ONNX Runtime embutido.
 
 ## Ideia do dono
 - Um binário em Go distribui o gerador e o discriminador, com os modelos e scripts embutidos (`embed`), comprimidos e

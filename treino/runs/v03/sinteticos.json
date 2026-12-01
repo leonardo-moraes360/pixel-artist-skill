@@ -1,0 +1,72 @@
+{
+  "run": "treino/runs/v03",
+  "n": 1000,
+  "medias": {
+    "atlas": {
+      "bandas": 0.0972,
+      "chuvisco": 0.1462,
+      "contorno_preto": 0.2838,
+      "flat": 0.0605,
+      "limpo": 0.2365,
+      "pillow": 0.145,
+      "reamostrado": 0.0307
+    },
+    "azygod": {
+      "bandas": 0.1607,
+      "chuvisco": 0.1172,
+      "contorno_preto": 0.0439,
+      "flat": 0.0946,
+      "limpo": 0.3923,
+      "pillow": 0.1341,
+      "reamostrado": 0.0572
+    },
+    "real": {
+      "bandas": 0.113,
+      "chuvisco": 0.1127,
+      "contorno_preto": 0.0158,
+      "flat": 0.0795,
+      "limpo": 0.5337,
+      "pillow": 0.1104,
+      "reamostrado": 0.035
+    }
+  },
+  "cores_medias": {
+    "atlas": 23.1,
+    "azygod": 25.32,
+    "real": 24.99
+  },
+  "auc": {
+    "atlas": {
+      "bandas": 0.49388099999999996,
+      "chuvisco": 0.5990315,
+      "contorno_preto": 0.7214555,
+      "flat": 0.47235000000000005,
+      "limpo": 0.20010799999999995,
+      "pillow": 0.5967809999999999,
+      "reamostrado": 0.43065099999999995
+    },
+    "azygod": {
+      "bandas": 0.6559314999999999,
+      "chuvisco": 0.49980600000000003,
+      "contorno_preto": 0.602,
+      "flat": 0.6254004999999999,
+      "limpo": 0.34878200000000004,
+      "pillow": 0.6226495,
+      "reamostrado": 0.5318345
+    },
+    "sinteticos": {
+      "bandas": 0.57490625,
+      "chuvisco": 0.5494187500000001,
+      "contorno_preto": 0.6617277500000001,
+      "flat": 0.54887525,
+      "limpo": 0.27444499999999994,
+      "pillow": 0.6097152499999999,
+      "reamostrado": 0.4812427499999999
+    }
+  },
+  "falhas": {
+    "atlas": 0,
+    "azygod": 0,
+    "real": 0
+  }
+}

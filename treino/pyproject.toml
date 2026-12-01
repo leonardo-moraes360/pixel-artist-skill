@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixely"
+version = "0.5.0"
+description = "Treino e export do pixely: crítico de pixel art, categoria e gerador condicionado (a inferência roda no binário pixely, em Go)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "Pillow>=10"]
+
+[project.optional-dependencies]
+# treino e export para ONNX (torch CPU ou CUDA)
+treino = ["torch>=2.6", "onnx>=1.17", "onnxruntime>=1.31", "onnxscript>=0.1", "matplotlib>=3.8", "pyarrow>=15"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["pixely*"]
+
+[tool.setuptools.package-data]
+"pixely.dataset" = ["*.txt"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+# código de pesquisa denso (várias instruções por linha): só erros reais
+select = ["F", "E9", "B006", "B008"]
+ignore = ["F401", "F841"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

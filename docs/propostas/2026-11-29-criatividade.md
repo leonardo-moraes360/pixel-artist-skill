@@ -72,7 +72,7 @@ referência nem de uma obra conhecida — confira por distância de dHash e de s
 usadas. Criar algo original é recombinar princípios (paleta, luz, técnica), não reproduzir composição e personagem.
 
 ## 36. Medir diversidade sem premiar ruído (benchmark)
-No benchmark `pixelart` (`experiments/skillopt/`), a mesma tarefa roda 3 vezes. Acrescentar uma nota de **diversidade entre
+No benchmark `pixelart` (`experiments/agentes/skillopt/`), a mesma tarefa roda 3 vezes. Acrescentar uma nota de **diversidade entre
 repetições** só para cenas e só entre as imagens que passam no corte de qualidade: distância de composição (silhueta e valores
 em 16×9), de paleta (cores dominantes em Lab) e de layout (posição do ponto focal). Assim o otimizador não aprende que variar
 ao acaso dá ponto. O voto do dono continua sendo o juiz do gosto; o benchmark só mede se a variedade existe.
