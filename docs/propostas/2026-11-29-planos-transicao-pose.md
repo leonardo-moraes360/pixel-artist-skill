@@ -1,7 +1,7 @@
 # Proposta (aprovada e aplicada): continuidade entre planos, transição suave e pose
 
 **Status:** aprovada e aplicada ao `SKILL.md` (plugin 0.5.0) em 2026-11-29; perfil de profundidade em `tools/planos.py --perfil`.
-**Origem:** lote do cavaleiro com criatividade alta (skill 0.4.0, `experiments/cavaleiro_criativo/`). O dono aprovou g01,
+**Origem:** lote do cavaleiro com criatividade alta (skill 0.4.0, `experiments/cavaleiro/criativo/`). O dono aprovou g01,
 g03 (vegetação), g04, g05 (vegetação) e g09, e apontou três problemas no conjunto:
 1. os planos de trás ficam simples demais, sem detalhes de continuidade e integração entre os planos;
 2. não há passagem entre o detalhe de um plano e o do outro (gradiente, desfoque ou controle de detalhe): a quebra é grande;
@@ -9,7 +9,7 @@ g03 (vegetação), g04, g05 (vegetação) e g09, e apontou três problemas no co
 
 ## Evidência medida
 
-`experiments/cavaleiro_criativo/perfil_planos.py` divide a cena em 12 faixas horizontais (de cima, longe, para baixo, perto)
+`experiments/cavaleiro/criativo/perfil_planos.py` divide a cena em 12 faixas horizontais (de cima, longe, para baixo, perto)
 e mede o detalhe (fração de pixels que mudam de cor para o vizinho) em cada uma.
 
 - Nos dois lotes (20 cenas), a faixa do horizonte (colina, vila) cai para **0,08–0,18** de detalhe, e logo abaixo o chão

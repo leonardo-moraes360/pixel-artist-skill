@@ -1,37 +1,54 @@
+# Python
 __pycache__/
 *.pyc
+.venv/
+*.egg-info/
+
+# Go e build do binário
+bin/
 dist/
-pixely/raw/
-pixely/runs/*/best.pt.tmp
-experiments/raposa/ref/
-experiments/raposa/out/
-skill-backups/
-.DS_Store
-pixely/raw_extra/
-pixely/.venv/
-pixely/runs_v2/
-experiments/raposa/ml/shading_model_tonemap.npz
+.cache/
+internal/models/dados/*
+!internal/models/dados/LEIAME.md
+internal/engine/ort/lib/*
+!internal/engine/ort/lib/LEIAME.md
+
+# Treino: dados brutos, runs locais e pesos (os pesos publicados ficam nas Releases)
+treino/raw*/
+treino/runs_*/
+treino/runs/**/*.pt
+treino/runs/**/*.tmp
+treino/runs/**/pixely_weights.json
+
+# Datasets: imagens e metadados descomprimidos ficam nas Releases dataset-vN (python -m pixely.dataset.baixar)
+datasets/*/images/
+datasets/v3/contato/
+datasets/v4/contato/
+datasets/v5/contato/
+datasets/v6/contato/
+datasets/v4/metadata.csv
+datasets/v5/metadata.csv
+datasets/v6/metadata.csv
+datasets/v3/metadata.csv
+
+# Layout antigo (antes de treino/ e datasets/): dados locais que ainda estejam em pixely/
+pixely/
+
+# Experimentos
 geracoes/
-experiments/skillopt/skill_inicial.md
-experiments/skillopt/.env.skillopt
-pixely/raw_v3/
-pixely/runs_v3/
-pixely/runs/*/pixely_weights.json
-pixely/data_v3/images/
-pixely/data_v3/contato/
-pixely/raw_v4/
-pixely/data_v4/images/
-pixely/runs_v4/
-experiments/gosto/dados/
-experiments/gosto/*.npz
-experiments/inkling_dev/log.jsonl
-pixely/data_v4/metadata.csv
-pixely/runs_v5/
-pixely/raw_v5/
-pixely/data_v5/images/
-pixely/data_v5/contato/
-pixely/data_v5/metadata.csv
-pixely/data_v6/images/
-pixely/data_v6/contato/
-pixely/data_v6/metadata.csv
-pixely/runs_gerador/
+experiments/replicacao/raposa/ref/
+experiments/replicacao/raposa/out/
+experiments/replicacao/raposa/ml/shading_model_tonemap.npz
+experiments/agentes/skillopt/skill_inicial.md
+experiments/agentes/skillopt/.env.skillopt
+experiments/avaliacao/gosto/dados/
+experiments/avaliacao/gosto/*.npz
+experiments/agentes/inkling_dev/log.jsonl
+
+# Ferramentas locais
+skill-backups/
+graphify-out/
+.DS_Store
+.obsidian/*
+!.obsidian/app.json
+!.obsidian/core-plugins.json

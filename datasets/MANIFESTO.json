@@ -1,0 +1,28 @@
+{
+ "datasets": {
+  "v1": {
+   "url": "https://github.com/leonardo-moraes360/pixel-artist-skill/releases/download/dataset-v1/pixely-dataset-v1.tar",
+   "sha256": "71d7c4d1fdc5a35ed5b5750f2bb43959336b70ae4e0c5389d183b6fe78521794"
+  },
+  "v2": {
+   "url": "https://github.com/leonardo-moraes360/pixel-artist-skill/releases/download/dataset-v2/pixely-dataset-v2.tar",
+   "sha256": "1943756ccaf89c629ac2664128944b5f63dc42d6ce4ef35e79cade07d88bdd1c"
+  },
+  "v3": {
+   "url": "https://github.com/leonardo-moraes360/pixel-artist-skill/releases/download/dataset-v3/pixely-dataset-v3.tar",
+   "sha256": "db8527cac4426c8c87ad984a31ce993a7fc22987dc27d8a64b317d28185f5bb1"
+  },
+  "v4": {
+   "url": "https://github.com/leonardo-moraes360/pixel-artist-skill/releases/download/dataset-v4/pixely-dataset-v4.tar",
+   "sha256": "fa805729ee22048b5d27ea3fe6b6defd7d82c416c89f859701fb534ca6918e8c"
+  },
+  "v5": {
+   "url": "https://github.com/leonardo-moraes360/pixel-artist-skill/releases/download/dataset-v5/pixely-dataset-v5.tar",
+   "sha256": "43e43a743645fd1048373136fc4f4b660f8e748caf4dd8b929a1b7b843fc6e08"
+  }
+ },
+ "pesos": {
+  "url": "https://github.com/leonardo-moraes360/pixel-artist-skill/releases/download/pesos-historicos/pixely-pesos-v0.1-v0.5.tar",
+  "sha256": "615823ecaa856eff170a0d96c11e19396c3e32943d8d942d1be7e0f7559cd7c1"
+ }
+}

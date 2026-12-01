@@ -49,7 +49,7 @@ O dono pediu essas três mudanças explicitamente (descrição, tags e o canal p
 | Battle for Wesnoth | `wesnoth/wesnoth` @ `1f8b69bd14282c3cb27c617ad45af9fd8e540d51` | `data/core/images/units/` — 7.192 PNGs em 24 pastas: `bats`, `drakes`, `saurians`, `merfolk`, `nagas`, `monsters` (ant, wolf, gryphon, spider…), `woses`, `trolls`, `ogres`, humanos, elfos, anões, orcs, mortos-vivos | GPL-2.0+ (orientação do projeto: GPL v2 ou CC BY-SA 4.0, com atribuição ao Battle for Wesnoth). Autoria por arquivo em `copyrights.csv` na raiz. |
 | Cataclysm: DDA — UltiCa | `I-am-Erk/CDDA-Tilesets` @ `eab55f0e2e4686345e1fbc4b1ce8f2bb1b459bed` | `gfx/UltimateCataclysm/` — 998 sprites `mon_*.png` (animais e monstros, tom realista e sombrio, 32×32 e maiores); `gfx/Chibi_Ultica/` (mesmo conteúdo em estilo chibi, bom contraste para o eixo de modo) | CC-BY-SA 3.0 (`LICENSE.txt`). |
 | Tuxemon | `Tuxemon/Tuxemon` @ `4e63c45b436d372daae9f802bb5efa44232fe151` | `mods/tuxemon/gfx/sprites/battle/*-sheet.png` (413 folhas de criaturas, frente/costas 64×64) | Licença no `LICENSE` + **atribuição por monstro** em `ATTRIBUTIONS.md` (obrigatória). |
-| v1 (já no repo) | crawl/tiles, superpowers-asset-packs, Universal-LPC | 3.045 sprites | CC0 / OGA-BY / CC-BY-SA / GPL — ver `pixely/data/ATRIBUICOES.md` |
+| v1 (já no repo) | crawl/tiles, superpowers-asset-packs, Universal-LPC | 3.045 sprites | CC0 / OGA-BY / CC-BY-SA / GPL — ver `datasets/v1/ATRIBUICOES.md` |
 | LPC: cabeças de animais | `LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator` @ `86a3719ee4a7e2e9fb27c7c152e29a741d3e930a` | `spritesheets/head/heads/` não humanas (ex.: `boarman`; listar as demais) sobre corpos → antropomórficos 64 px | Licença por camada em `CREDITS.csv` |
 
 Use `git clone --depth 1 --filter=blob:none --sparse` e `git sparse-checkout set --no-cone <padrões>` (o Wesnoth inteiro tem GBs). Localmente, Hugging Face e OpenGameArt também devem estar acessíveis. Datasets como as coleções OpenGameArt por licença no Hugging Face são opção, **desde que** filtrados por licença e com atribuição por item.
@@ -132,20 +132,20 @@ python pixely/eval_test.py runs/<melhor>
 - Não modificar sistemas externos, não fazer deploy nem merge sem autorização.
 - Usa Aseprite localmente; quer o pixely como verificador independente no loop da skill.
 
-## Depois do pixely v2: raposa (experiments/raposa/)
+## Depois do pixely v2: raposa (experiments/replicacao/raposa/)
 
-Pendências da v12: mancha escura no topo da cabeça (mapeamento por frequência concentra a faixa escura sutil da referência); olhos menores que os da referência (7 px de altura contra 10 e 8); boca pouco visível (o extrator mede mal a inclinação da boca quando a sombra do creme fica na mesma faixa de luminância). A imagem de referência **não** está no repo (licença desconhecida): peça ao dono e coloque em `experiments/raposa/ref/ref.png`. Use o pixely v2 como segundo verificador e aceite ruído só se os dois verificadores concordarem.
+Pendências da v12: mancha escura no topo da cabeça (mapeamento por frequência concentra a faixa escura sutil da referência); olhos menores que os da referência (7 px de altura contra 10 e 8); boca pouco visível (o extrator mede mal a inclinação da boca quando a sombra do creme fica na mesma faixa de luminância). A imagem de referência **não** está no repo (licença desconhecida): peça ao dono e coloque em `experiments/replicacao/raposa/ref/ref.png`. Use o pixely v2 como segundo verificador e aceite ruído só se os dois verificadores concordarem.
 
 ## Arquivos para ler ao retomar
 
 - `AGENTS.md`: estrutura e regras do repositório.
-- `pixely/MODEL_CARD.md`: resultados e limitações do v0.1 (base de comparação).
-- `pixely/data/DATASHEET.md`: como o v1 foi construído.
+- `treino/MODEL_CARD.md`: resultados e limitações do v0.1 (base de comparação).
+- `datasets/v1/DATASHEET.md`: como o v1 foi construído.
 - `pixely/build_dataset.py`: fatiamento, escala nativa, dedup, split por grupo, `CAPS`.
 - `pixely/pixely/train.py`: treino, `TrainStream`, `DEV`, export JSON.
 - `pixely/pixely/corrupt.py`: corrupções do crítico.
 - `docs/propostas/2026-11-29-ml-local-e-medicao.md`: mudanças da skill aguardando aprovação.
-- `experiments/raposa/skill-feedback.jsonl`: 12 casos para o SkillOpt (meta: 20+).
+- `experiments/replicacao/raposa/skill-feedback.jsonl`: 12 casos para o SkillOpt (meta: 20+).
 
 ---
 
@@ -167,7 +167,7 @@ Pendências da v12: mancha escura no topo da cabeça (mapeamento por frequência
 `pixely/.venv`, Python 3.12 + torch 2.11.0+cu128, capability (12, 0). Sanidade do v1 na GPU: 30 épocas em 15 s, crítico
 val 0,483, categoria val 0,742 (bate com o model card do v0.1). No zsh, passe argumentos em array (`C=(...)`), não string.
 
-### Dataset v2 (`pixely/data_v2/`, 76 MB, ver `DATASHEET.md`, `ATRIBUICOES.md`, `FONTES_EXTRA.md`)
+### Dataset v2 (`datasets/v2/`, 76 MB, ver `DATASHEET.md`, `ATRIBUICOES.md`, `FONTES_EXTRA.md`)
 - **15.838 sprites**, 2.855 grupos (meta 10–20 mil: ok). `animal` + `antropomorfico` **35,8%** (meta ≥30%: ok).
   Resolução alta **16,6%** (meta 20%: **não atingida**). `hiper_realista` 1.408 (só Wesnoth, muita cavalaria; teste com 87).
 - Fontes: v1 (mesmo split, `--v1-splits`), Wesnoth core + campanhas, **22 add-ons do Wesnoth** (fork de coleta, licença por
@@ -178,7 +178,7 @@ val 0,483, categoria val 0,742 (bate com o model card do v0.1). No zsh, passe ar
 - Auditoria: nenhum item sem licença, sem autoria ou NC/ND.
 - Reprodução: `./fetch_sources.sh raw && ./fetch_sources_extra.sh raw_extra && python3 -I build_dataset.py raw data_v2 --v1-splits data/metadata.csv --extra raw_extra`.
 
-### Modelo v0.2 (`pixely/runs/v02/`, ver `MODEL_CARD.md`)
+### Modelo v0.2 (`treino/runs/v02/`, ver `MODEL_CARD.md`)
 - Largura 64, profundidade 4, crítico com sprite inteiro em escala nativa (canvas 64); checkpoints por cabeça
   (`best_critic.pt`, `best_cat.pt`, 9 MB cada); JSON de pesos (102 MB) **não** versionado, gerado pelo `export.py`.
 - **Teste (avaliado uma vez):** crítico 0,858 (macro-F1 0,853), categoria 0,742 (0,785), modo 0,931 (0,786).

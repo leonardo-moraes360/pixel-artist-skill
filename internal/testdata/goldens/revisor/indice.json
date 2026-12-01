@@ -1,0 +1,272 @@
+[
+ {
+  "id": "000",
+  "origem": "experiments/ruivo/saidas/ruivo_v2.png",
+  "escala": 1,
+  "janelas": 3
+ },
+ {
+  "id": "001",
+  "origem": "experiments/raposa/aseprite/fox_v13.png",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "002",
+  "origem": "experiments/raposa/saidas/fox_v13.png",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "003",
+  "origem": "experiments/raposa/saidas/fox_v7.png",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "004",
+  "origem": "experiments/cavaleiro/g05/cena.png",
+  "escala": 1,
+  "janelas": 28
+ },
+ {
+  "id": "005",
+  "origem": "experiments/raposa/aseprite/layers/30_detalhes_contorno.png",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "006",
+  "origem": "experiments/raposa/aseprite/layers/15_chest.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "007",
+  "origem": "experiments/raposa/saidas/fox_v14.png",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "008",
+  "origem": "experiments/raposa/aseprite/layers/29_muzzle.png",
+  "escala": 1,
+  "janelas": 2
+ },
+ {
+  "id": "009",
+  "origem": "experiments/ruivo/saidas/ruivo_v3.png",
+  "escala": 1,
+  "janelas": 3
+ },
+ {
+  "id": "010",
+  "origem": "experiments/raposa/aseprite/layers/08_pants.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "011",
+  "origem": "experiments/raposa/saidas/fox_v1.png",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "012",
+  "origem": "experiments/raposa/saidas/fox_v15.png",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "013",
+  "origem": "experiments/raposa/aseprite/layers/10_sleeve_r.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "014",
+  "origem": "experiments/raposa/aseprite/layers/12_sleeve_l.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "015",
+  "origem": "experiments/raposa/saidas/fox_v5.png",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "016",
+  "origem": "experiments/ruivo/saidas/ruivo_v4.png",
+  "escala": 1,
+  "janelas": 3
+ },
+ {
+  "id": "017",
+  "origem": "experiments/raposa/aseprite/layers/18_pouch2.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "018",
+  "origem": "experiments/raposa/saidas/fox_v6.png",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "019",
+  "origem": "experiments/raposa/aseprite/layers/19_bag.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "020",
+  "origem": "experiments/raposa/aseprite/layers/28_ear_in_r.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "021",
+  "origem": "experiments/raposa/aseprite/layers/16_belt.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "022",
+  "origem": "experiments/raposa/aseprite/layers/27_ear_in_l.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "023",
+  "origem": "experiments/raposa/aseprite/layers/26_head.png",
+  "escala": 1,
+  "janelas": 2
+ },
+ {
+  "id": "024",
+  "origem": "experiments/raposa/saidas/fox_v10.png",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "025",
+  "origem": "experiments/raposa/aseprite/layers/11_tunic.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "026",
+  "origem": "experiments/raposa/aseprite/layers/09_arm_r.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "027",
+  "origem": "experiments/raposa/aseprite/layers/24_guard.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "028",
+  "origem": "experiments/raposa/aseprite/layers/01_tail_tip.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "029",
+  "origem": "experiments/raposa/aseprite/layers/25_glove_r.png",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "030",
+  "origem": "experiments/ruivo/saidas/ruivo_v2.png#pillow",
+  "escala": 1,
+  "janelas": 3
+ },
+ {
+  "id": "031",
+  "origem": "experiments/raposa/aseprite/fox_v13.png#bandas",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "032",
+  "origem": "experiments/raposa/saidas/fox_v13.png#doubles",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "033",
+  "origem": "experiments/raposa/saidas/fox_v7.png#grade",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "034",
+  "origem": "experiments/cavaleiro/g05/cena.png#alfa_parcial",
+  "escala": 1,
+  "janelas": 28
+ },
+ {
+  "id": "035",
+  "origem": "experiments/raposa/aseprite/layers/30_detalhes_contorno.png#degraus",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "036",
+  "origem": "experiments/raposa/aseprite/layers/15_chest.png#chuvisco",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "037",
+  "origem": "experiments/raposa/saidas/fox_v14.png#preto_puro",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "038",
+  "origem": "experiments/raposa/aseprite/layers/29_muzzle.png#grade",
+  "escala": 1,
+  "janelas": 3
+ },
+ {
+  "id": "039",
+  "origem": "experiments/ruivo/saidas/ruivo_v3.png#doubles",
+  "escala": 1,
+  "janelas": 3
+ },
+ {
+  "id": "040",
+  "origem": "experiments/raposa/aseprite/layers/08_pants.png#flat",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "041",
+  "origem": "experiments/raposa/saidas/fox_v1.png#doubles",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "042",
+  "origem": "experiments/raposa/saidas/fox_v15.png#bandas",
+  "escala": 1,
+  "janelas": 24
+ },
+ {
+  "id": "043",
+  "origem": "experiments/raposa/aseprite/layers/10_sleeve_r.png#chuvisco",
+  "escala": 1,
+  "janelas": 1
+ },
+ {
+  "id": "044",
+  "origem": "experiments/raposa/aseprite/layers/12_sleeve_l.png#preto_puro",
+  "escala": 1,
+  "janelas": 1
+ }
+]

@@ -1,0 +1,37 @@
+{
+ "categoria": "animal",
+ "defeitos": [
+  {
+   "defeito": "doubles",
+   "estado": "apenas_modelo",
+   "evidencia": [
+    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
+    "estável a espelho (0.44) e matiz (0.44)"
+   ],
+   "prob": 0.475,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     1,
+     9,
+     119,
+     199
+    ],
+    "do_mapa": true,
+    "pixels": 18
+   },
+   "regra": "Linhas de 1 px sem doubles (pixels redundantes em L); espessura constante."
+  }
+ ],
+ "escala_desfeita": 1,
+ "limpo_antes": 0.295,
+ "limpo_depois": 0.295,
+ "modo": "chibi",
+ "realismo": "realista",
+ "retornos": 0,
+ "tamanho": [
+  135,
+  203
+ ],
+ "voltas": 2
+}

@@ -1,0 +1,38 @@
+{
+ "categoria": "animal",
+ "defeitos": [
+  {
+   "defeito": "preto_puro",
+   "estado": "confirmada",
+   "evidencia": [
+    "queda parcial de P(preto_puro): 0.72 -> 0.59",
+    "corrigir 13.0% dos pixels derrubou P(preto_puro) de 0.72 para 0.02",
+    "estável a espelho (0.54) e matiz (0.61)"
+   ],
+   "prob": 0.72,
+   "prob_apos_correcao": 0.0243,
+   "regiao": {
+    "caixa_xyxy": [
+     2,
+     9,
+     113,
+     204
+    ],
+    "do_mapa": true,
+    "pixels": 984
+   },
+   "regra": "Sombras com tons da paleta, nunca preto puro."
+  }
+ ],
+ "escala_desfeita": 1,
+ "limpo_antes": 0.171,
+ "limpo_depois": 0.248,
+ "modo": "hiper_realista",
+ "realismo": "chibi",
+ "retornos": 0,
+ "tamanho": [
+  135,
+  204
+ ],
+ "voltas": 3
+}

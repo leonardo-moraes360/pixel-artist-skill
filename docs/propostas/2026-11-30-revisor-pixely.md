@@ -1,8 +1,8 @@
 # Proposta (aprovada e aplicada): a skill passa a usar o revisor do pixely v0.5
 
 **Status:** aprovada pelo dono e aplicada em 2026-11-30 (plugin 0.13.0).
-**Origem:** pixely v0.5 (`pixely/MODEL_CARD.md`), revisor em 3 camadas (`pixely/pixely/revisor.py`) e voto cego do gosto
-(`experiments/gosto/README.md`).
+**Origem:** pixely v0.5 (`treino/MODEL_CARD.md`), revisor em 3 camadas (`pixely/pixely/revisor.py`) e voto cego do gosto
+(`experiments/avaliacao/gosto/README.md`).
 
 ## Evidência
 - O crítico do v0.5 detecta 12 defeitos ao mesmo tempo, condicionados ao realismo (F1 macro 0,680 no teste), e diz
@@ -23,7 +23,7 @@ trate `apenas_modelo` como dica a conferir no zoom; ignore `invalidada` e `insta
 painel da rodada. Nunca use P(`limpo`) como nota de qualidade: ele mede higiene, e o dono prefere arte rica, que o
 crítico lê como "menos limpa".
 
-**94 (§10).** Opcional, quando houver o modelo de gosto (`experiments/gosto/`): usar o voto do `classificador:gosto_dino`
+**94 (§10).** Opcional, quando houver o modelo de gosto (`experiments/avaliacao/gosto/`): usar o voto do `classificador:gosto_dino`
 só como sinal de ordenação entre variantes de um mesmo lote, nunca como portão.
 
 ## Pendências antes de aplicar

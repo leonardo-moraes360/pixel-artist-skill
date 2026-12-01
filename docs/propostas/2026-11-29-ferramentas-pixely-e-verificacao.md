@@ -2,7 +2,7 @@
 
 **Status:** itens 11–18 aprovados e aplicados em 2026-11-29 (plugin 0.2.0: `SKILL.md`, `tools/`, `pixely/pixely/export.py`). Item 19 segue como pesquisa.
 **Origem:** dataset pixely v2 e modelo v0.2 (PR #3, Release `pixely-v0.2`), rodada 13 da raposa (PR #4,
-`experiments/raposa/skill-feedback.jsonl`, caso 13) e revisão do plugin em 2026-11-29.
+`experiments/replicacao/raposa/skill-feedback.jsonl`, caso 13) e revisão do plugin em 2026-11-29.
 **Relação com a proposta anterior:** complementa `2026-11-29-ml-local-e-medicao.md` (10 itens, ainda pendente). As rodadas
 12 e 13 reforçam aquela proposta; nada nelas a contradiz. Os itens abaixo continuam a numeração dela (11 em diante).
 
@@ -79,7 +79,7 @@ referência quando houver referência; 2% só sem referência.
 A §4 já proíbe reproduzir personagens protegidos. Falta separar **referência** de **dado**: imagens só "visíveis" (Pinterest,
 repostagens) não podem virar dataset, ajuste de modelo ou asset distribuído. Para dataset, só fontes com licença por item
 (CC0, CC BY, CC BY-SA, OGA-BY, GPL), com atribuição registrada; NC e ND não entram. Foi a regra aplicada no pixely v2
-(`pixely/data_v2/DATASHEET.md`).
+(`datasets/v2/DATASHEET.md`).
 
 ## E. Lacuna que pede pesquisa antes de virar regra
 
@@ -90,8 +90,8 @@ contrapeso. **Não proposto como texto agora:** regras de anatomia precisam de f
 sugerido: pesquisa com fontes de anatomia comparada e de design de criaturas, e uma proposta própria.
 
 ## Evidência e arquivos
-- `pixely/MODEL_CARD.md` (v0.2), `pixely/data_v2/DATASHEET.md`, Release `pixely-v0.2`.
-- `experiments/raposa/skill-feedback.jsonl` (caso 13), `experiments/raposa/README.md`.
+- `treino/MODEL_CARD.md` (v0.2), `datasets/v2/DATASHEET.md`, Release `pixely-v0.2`.
+- `experiments/replicacao/raposa/skill-feedback.jsonl` (caso 13), `experiments/replicacao/raposa/README.md`.
 - `plugins/pixel-artist/skills/pixel-artist/tools/*.py` (constantes de recorte).
 
 ## Ordem sugerida

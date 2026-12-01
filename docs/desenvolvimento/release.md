@@ -1,0 +1,48 @@
+# Releases
+
+| tag | o que publica | como |
+|---|---|---|
+| `vX.Y.Z` | binário `pixely` linux/amd64, `pixel-artist.zip` (skill para o claude.ai), `SHA256SUMS` e atestação de proveniência | push da tag; `.github/workflows/release.yml` |
+| `pixely-v0.x` | modelos: pacote ONNX (`pixely-v0.5-onnx.tar`) que o binário embute | manual (abaixo) |
+| `dataset-vN` | imagens, metadados e atribuições de cada dataset | manual |
+| `pesos-historicos` | checkpoints `.pt` do crítico v0.1 a v0.5 | manual |
+
+## Binário
+
+1. Na `main` atualizada, registre a versão no [CHANGELOG.md](../../CHANGELOG.md) (seção `## [X.Y.Z]`). A seção vira a
+   nota da Release.
+2. `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. O workflow:
+   - baixa os modelos e o ONNX Runtime, conferindo os sha256 dos manifestos;
+   - roda os testes;
+   - compila com a versão injetada;
+   - empacota `pixely_vX.Y.Z_linux_amd64.tar.gz` com o binário, a LICENSE, LICENCAS, MODEL_CARD e ATRIBUICOES;
+   - gera o `pixel-artist.zip`, o `SHA256SUMS` e a atestação, e publica a Release.
+4. Confira: `gh attestation verify pixely_vX.Y.Z_linux_amd64.tar.gz --repo leonardo-moraes360/pixel-artist-skill`.
+
+## Modelos (quando houver crítico ou gerador novo)
+
+```bash
+cd treino
+python -m pixely.exportar --run runs/v06 --gerador runs_gerador/g03 --saida runs_gerador/pacote
+cd runs_gerador/pacote
+tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='AAAA-MM-DD 00:00Z' -cf ../pixely-v0.6-onnx.tar \
+  critico.onnx categoria.onnx gerador.onnx meta.json LICENCAS.md MODEL_CARD.md ATRIBUICOES.md
+cd .. && sha256sum pixely-v0.6-onnx.tar
+gh release create pixely-v0.6 pixely-v0.6-onnx.tar --title "pixely v0.6 (modelos)"
+```
+
+Depois:
+1. Atualize `MODELOS_TAG`/`MODELOS_ARQ` no `Makefile` e o sha256 em `internal/models/MANIFESTO`.
+2. Gere goldens novos se o comportamento mudar de propósito.
+3. Rode `make modelos test`.
+4. Corte uma tag `vX.Y.Z` do binário.
+
+## Datasets e pesos
+
+Imagens e checkpoints não vão para o git. Para publicar um dataset novo:
+1. Gere o `.tar` com os documentos, o `metadata.csv.gz` e `images/`.
+2. Publique numa Release `dataset-vN`.
+3. Registre a URL e o sha256 em `datasets/MANIFESTO.json`.
+
+O `python -m pixely.dataset.baixar vN` baixa e confere.

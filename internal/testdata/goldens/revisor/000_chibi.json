@@ -1,0 +1,15 @@
+{
+ "categoria": "personagem",
+ "defeitos": [],
+ "escala_desfeita": 1,
+ "limpo_antes": 0.682,
+ "limpo_depois": 0.682,
+ "modo": "chibi",
+ "realismo": "chibi",
+ "retornos": 0,
+ "tamanho": [
+  50,
+  127
+ ],
+ "voltas": 1
+}

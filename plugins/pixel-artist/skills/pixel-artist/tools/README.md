@@ -30,14 +30,12 @@ material `leather` conta como bota. Marco sem caixa não é medido. Exemplo (rap
 
 ## pixely v0.5 (crítico de 12 defeitos com mapa por pixel + revisor em 3 camadas)
 
-Fica fora do plugin. Baixe o pacote da Release `pixely-v0.5` em
-https://github.com/leonardo-moraes360/pixel-artist-skill/releases, confira o hash com o arquivo `.sha256` e rode o
-revisor que vem no pacote (precisa de PyTorch, numpy, scipy e Pillow; roda em CPU):
+Fica fora do plugin, no binário `pixely` (MCP), que embute os modelos e não precisa de Python. Instalação e
+verificação do SHA256: README do repositório. Com o MCP registrado, use a ferramenta `revisar_sprite`; na linha de
+comando:
 
 ```bash
-sha256sum -c pixely-v0.5.zip.sha256
-unzip pixely-v0.5.zip && cd pixely-v0.5
-python3 -I pixely/revisor.py sprite.png --run . --realismo realista --painel painel.png
+pixely revisar sprite.png --realismo realista --painel painel.png
 ```
 
 O JSON lista cada defeito com estado (`confirmada`, `apenas_modelo`, `instavel`, `inconclusiva`, `invalidada`), região,

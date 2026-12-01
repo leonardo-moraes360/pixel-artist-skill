@@ -8,7 +8,7 @@
     {
       "name": "pixel-artist",
       "source": "./plugins/pixel-artist",
-      "description": "Cria e revisa pixel art de jogos em modo chibi, realista ou hiper-realista, para Aseprite e engines 2D/2.5D."
+      "description": "Cria e revisa pixel art de jogos em realismo chibi, estilizado, realista ou hiper-realista, para Aseprite e engines 2D/2.5D."
     }
   ]
 }

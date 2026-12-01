@@ -1,0 +1,36 @@
+{
+ "categoria": "prop",
+ "defeitos": [
+  {
+   "defeito": "alfa_parcial",
+   "estado": "invalidada",
+   "evidencia": [
+    "a correção não encontrou nada a mudar na região"
+   ],
+   "prob": 0.38,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     4,
+     0,
+     9,
+     6
+    ],
+    "do_mapa": true,
+    "pixels": 26
+   },
+   "regra": "Alfa binário em tudo: glow, sombra e AA usam cor opaca da paleta, nunca transparência parcial."
+  }
+ ],
+ "escala_desfeita": 1,
+ "limpo_antes": 0.186,
+ "limpo_depois": 0.186,
+ "modo": "realista",
+ "realismo": "realista",
+ "retornos": 0,
+ "tamanho": [
+  9,
+  13
+ ],
+ "voltas": 2
+}

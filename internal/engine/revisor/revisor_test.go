@@ -1,0 +1,169 @@
+package revisor
+
+import (
+	"encoding/json"
+	"fmt"
+	"math"
+	"os"
+	"path/filepath"
+	"sort"
+	"testing"
+
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/imagem"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/ort"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/models"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/npy"
+)
+
+const goldens = "../../testdata/goldens/revisor"
+
+func pixely(t *testing.T) *Pixely {
+	t.Helper()
+	if !models.Disponivel() {
+		t.Skip("sem modelos embutidos (make modelos)")
+	}
+	p, err := Novo()
+	if err != nil {
+		t.Skipf("ONNX Runtime indisponível: %v", err)
+	}
+	return p
+}
+
+type caso struct {
+	ID      string
+	Janelas int
+}
+
+func casos(t *testing.T) []caso {
+	b, err := os.ReadFile(filepath.Join(goldens, "indice.json"))
+	if err != nil {
+		t.Skip("sem goldens")
+	}
+	var cs []caso
+	if err := json.Unmarshal(b, &cs); err != nil {
+		t.Fatal(err)
+	}
+	return cs
+}
+
+// TestCriticoParidade: logits e mapa do crítico iguais aos do Python (< 1e-3) com as mesmas janelas.
+func TestCriticoParidade(t *testing.T) {
+	p := pixely(t)
+	pior := 0.0
+	for _, c := range casos(t) {
+		g, err := npy.LerNpz(filepath.Join(goldens, c.ID+".npz"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		img, _ := imagem.Ler(filepath.Join(goldens, c.ID+".png"))
+		a, _, err := Preparar(img)
+		if err != nil {
+			t.Fatal(err)
+		}
+		js := p.janelas(a)
+		if len(js) != c.Janelas {
+			t.Fatalf("%s: %d janelas, esperado %d", c.ID, len(js), c.Janelas)
+		}
+		x := make([]float32, 0)
+		for _, j := range js {
+			x = append(x, imagem.ToArray(j.img)...)
+		}
+		for i, v := range x {
+			if math.Abs(float64(v)-g["janelas_x"].F[i]) > 1e-7 {
+				t.Fatalf("%s: entrada difere no índice %d", c.ID, i)
+			}
+		}
+		av, err := p.Avaliar(a, "desconhecido")
+		if err != nil {
+			t.Fatal(err)
+		}
+		_ = av
+		out, err := p.critico.Rodar(entradas(x, len(js))...)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, v := range out[0].Dados {
+			pior = math.Max(pior, math.Abs(float64(v)-g["logits"].F[i]))
+		}
+		if m, ok := g["mapa"]; ok {
+			for i, v := range out[1].Dados {
+				pior = math.Max(pior, math.Abs(float64(v)-m.F[i]))
+			}
+		}
+	}
+	t.Logf("maior diferença de logit/mapa: %.2e", pior)
+	if pior > 1e-3 {
+		t.Errorf("crítico difere do Python em %.2e (> 1e-3)", pior)
+	}
+}
+
+type relPy struct {
+	Categoria string
+	Modo      string
+	Defeitos  []struct {
+		Defeito string
+		Estado  string
+	}
+}
+
+func chave(r relPy) string {
+	var ks []string
+	for _, d := range r.Defeitos {
+		ks = append(ks, d.Defeito+"="+d.Estado)
+	}
+	sort.Strings(ks)
+	return fmt.Sprint(ks)
+}
+
+// TestRevisorParidade: (defeito, estado) iguais ao Python em >= 95% dos casos (45 sprites x 3 realismos).
+func TestRevisorParidade(t *testing.T) {
+	p := pixely(t)
+	total, iguais, catIguais, jsonIguais := 0, 0, 0, 0
+	for _, c := range casos(t) {
+		img, _ := imagem.Ler(filepath.Join(goldens, c.ID+".png"))
+		for _, real := range []string{"desconhecido", "chibi", "realista"} {
+			b, err := os.ReadFile(filepath.Join(goldens, fmt.Sprintf("%s_%s.json", c.ID, real)))
+			if err != nil {
+				t.Fatal(err)
+			}
+			var py relPy
+			json.Unmarshal(b, &py)
+			r, err := p.Revisar(img, real)
+			if err != nil {
+				t.Fatal(err)
+			}
+			bgo, _ := json.Marshal(r.Relatorio)
+			var gor relPy
+			json.Unmarshal(bgo, &gor)
+			total++
+			if chave(py) == chave(gor) {
+				iguais++
+			} else {
+				t.Logf("%s/%s: python %s | go %s", c.ID, real, chave(py), chave(gor))
+			}
+			var m1, m2 any
+			json.Unmarshal(b, &m1)
+			json.Unmarshal(bgo, &m2)
+			if fmt.Sprint(m1) == fmt.Sprint(m2) {
+				jsonIguais++
+			} else if testing.Verbose() {
+				t.Logf("%s/%s JSON difere:\n py %v\n go %v", c.ID, real, m1, m2)
+			}
+			if py.Categoria == gor.Categoria && py.Modo == gor.Modo {
+				catIguais++
+			}
+		}
+	}
+	t.Logf("revisor: %d/%d iguais; JSON idêntico: %d/%d; categoria/modo: %d/%d", iguais, total, jsonIguais, total, catIguais, total)
+	if float64(iguais) < 0.95*float64(total) {
+		t.Errorf("paridade %d/%d abaixo de 95%%", iguais, total)
+	}
+	if catIguais != total {
+		t.Errorf("categoria/modo diferem em %d casos", total-catIguais)
+	}
+}
+
+func entradas(x []float32, b int) []ort.Entrada {
+	c := make([]int64, b)
+	return []ort.Entrada{{F32: x, Forma: []int64{int64(b), 4, 64, 64}}, {I64: c, Forma: []int64{int64(b)}}}
+}

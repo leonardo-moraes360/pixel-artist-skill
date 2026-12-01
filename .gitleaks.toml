@@ -1,0 +1,19 @@
+# Regras padrão do gitleaks + exceções deste repositório (hashes e dados que parecem segredo e não são).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "hashes de commit/sha256 de fontes e manifestos, metadados de datasets, resultados gerados"
+paths = [
+  '''^datasets/''',
+  '''^pixely/data[^/]*/''',          # layout antigo dos datasets (histórico)
+  '''^treino/runs/''',
+  '''^docs/resultados/''',
+  '''^internal/testdata/''',
+  '''^experiments/.*/(resultados|saidas|out)[^/]*/''',
+  '''(^|/)go\.sum$''',
+  '''(^|/)MANIFESTO$''',
+]
+regexes = [
+  '''OPENAI_COMPATIBLE_API_KEY=local''',
+]

@@ -1,7 +1,7 @@
 # Proposta (aprovada e aplicada): anatomia de quadrúpedes e animais realistas
 
 **Status:** aprovada pelo dono e aplicada em 2026-11-30 (plugin 0.13.0).
-**Origem:** `experiments/lote_vivos/`: 12 briefs de seres vivos desenhados por subagentes Claude com a skill 0.12.0 e votados
+**Origem:** `experiments/lotes/vivos/`: 12 briefs de seres vivos desenhados por subagentes Claude com a skill 0.12.0 e votados
 às cegas pelo dono em 4 níveis.
 
 ## Evidência
@@ -66,13 +66,13 @@ regra 86 (tolerância ±20%).
 
 ## Evidência adicional (lote misto, 2026-11-30)
 
-No `experiments/lote_misto/`, o brief de três animais realistas (cervo, javali, gato) tinha **uma frase** pedindo para estudar
+No `experiments/lotes/misto/`, o brief de três animais realistas (cervo, javali, gato) tinha **uma frase** pedindo para estudar
 a anatomia real do quadrúpede: proporção, articulações, massa do peito e da garupa. Os três ficaram em "bom" no voto cego,
 contra 0/4 no lote de seres vivos sem essa frase. Só a instrução já ajuda. As regras 85–91 a tornam concreta e medível.
 
 ## Como medir se funcionou
 
-No lote misto em votação (`experiments/lote_misto/`), três animais realistas (cervo, javali, gato) servem de linha de base
+No lote misto em votação (`experiments/lotes/misto/`), três animais realistas (cervo, javali, gato) servem de linha de base
 com a skill 0.12. A dica de anatomia no brief deles foi só uma frase, o que torna a base um pouco otimista. Depois da
 aprovação, um lote com os mesmos 3 temas e os 4 do lote de seres vivos (raposa, lobo, cavalo, urso), refeitos com as
 regras 85–91, vai para o voto cego. A regra fica se os animais realistas subirem de "razoável" para bom na maioria.

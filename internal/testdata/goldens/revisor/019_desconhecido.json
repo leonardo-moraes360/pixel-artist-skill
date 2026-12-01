@@ -1,0 +1,39 @@
+{
+ "categoria": "ui",
+ "defeitos": [
+  {
+   "defeito": "pillow",
+   "estado": "instavel",
+   "evidencia": [
+    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
+    "instável: espelhada 0.15, matiz girado 0.47",
+    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
+    "instável: espelhada 0.15, matiz girado 0.47"
+   ],
+   "prob": 0.48,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     0,
+     42,
+     39
+    ],
+    "do_mapa": false,
+    "pixels": 1267
+   },
+   "regra": "Proibido pillow shading: valor pela forma (seções transversais), nunca pela distância à borda."
+  }
+ ],
+ "escala_desfeita": 1,
+ "limpo_antes": 0.203,
+ "limpo_depois": 0.203,
+ "modo": "realista",
+ "realismo": "desconhecido",
+ "retornos": 2,
+ "tamanho": [
+  42,
+  39
+ ],
+ "voltas": 4
+}

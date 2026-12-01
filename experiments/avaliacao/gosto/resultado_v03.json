@@ -1,0 +1,36 @@
+{
+ "run": "treino/runs/v03",
+ "n": 66,
+ "n_pos": 32,
+ "faltando": 0,
+ "auc_por_lote": {
+  "cavaleiro": 0.2,
+  "cavaleiro_criativo": 0.4,
+  "cavaleiro_v05": 0.5,
+  "lote_refs": 0.4660493827160494
+ },
+ "auc_media": 0.3915123456790124,
+ "p_permutacao": 0.862,
+ "C_escolhido_por_dobra": {
+  "cavaleiro": 0.01,
+  "cavaleiro_criativo": 0.01,
+  "cavaleiro_v05": 0.1,
+  "lote_refs": 1.0
+ },
+ "linha_de_base": {
+  "limpo": 0.5188425925925926,
+  "limpo_neg": 0.4811574074074074,
+  "flat": 0.46665123456790125,
+  "flat_neg": 0.5333487654320987,
+  "pillow": 0.4197530864197531,
+  "pillow_neg": 0.5802469135802469,
+  "bandas": 0.5091898148148148,
+  "bandas_neg": 0.4908101851851852,
+  "chuvisco": 0.5423456790123458,
+  "chuvisco_neg": 0.45765432098765435,
+  "contorno_preto": 0.49016203703703703,
+  "contorno_preto_neg": 0.5098379629629629,
+  "reamostrado": 0.483179012345679,
+  "reamostrado_neg": 0.516820987654321
+ }
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "0_0",
+  "de": "costas",
+  "para": "costas",
+  "tarefa": "proximo_quadro",
+  "passos": 8
+ },
+ {
+  "id": "0_1",
+  "de": "frente",
+  "para": "esquerda",
+  "tarefa": "direcao",
+  "passos": 8
+ },
+ {
+  "id": "0_2",
+  "de": "direita",
+  "para": "direita",
+  "tarefa": "proximo_quadro",
+  "passos": 8
+ },
+ {
+  "id": "1_0",
+  "de": "direita",
+  "para": "direita",
+  "tarefa": "proximo_quadro",
+  "passos": 8
+ },
+ {
+  "id": "1_1",
+  "de": "esquerda",
+  "para": "costas",
+  "tarefa": "direcao",
+  "passos": 8
+ },
+ {
+  "id": "1_2",
+  "de": "direita",
+  "para": "direita",
+  "tarefa": "proximo_quadro",
+  "passos": 8
+ }
+]

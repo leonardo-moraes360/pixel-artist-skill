@@ -1,7 +1,7 @@
 # Proposta (aprovada e aplicada): geometria antes de tom, escurecer por luminância e cota de tons em peça que mudou de forma
 
 **Status:** aprovada e aplicada em 2026-11-29 (plugin 0.7.0): 46 no §8 item 3, 47 e 48 na §6 (regras de sombra e tons).
-**Origem:** rodada 14 da replicação da raposa (skill 0.6.0, `experiments/raposa/`, linha 14 de `skill-feedback.jsonl`).
+**Origem:** rodada 14 da replicação da raposa (skill 0.6.0, `experiments/replicacao/raposa/`, linha 14 de `skill-feedback.jsonl`).
 O erro médio por região caiu de 12,6 para 10,6, e o discriminador e o pixely concordaram que não houve regressão.
 O subagente que fez a rodada apontou duas lacunas na skill. A terceira lacuna vem da mudança que a rodada rejeitou.
 
