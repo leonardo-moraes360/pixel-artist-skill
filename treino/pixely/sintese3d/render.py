@@ -10,7 +10,8 @@ presa à câmera. A escala ortográfica é única para todos os quadros e direç
 não variar e os pés ficarem na mesma linha.
 
 Uso (venv com bpy, Python 3.11): python treino/pixely/sintese3d/render.py <modelo.glb|.gltf|.fbx|.blend> <saida> --altura 112 [--quadros 8] [--anim Walk]
-       [--elevacao 30] [--super 6] [--amostras 16] [--ocultar 'regex']
+       [--elevacao 30] [--super 6] [--amostras 16] [--ocultar 'regex'] [--mostrar 'regex']
+       [--anim-arquivo walk.glb] [--pele skin.png]
 """
 import os, re, sys, json, math, difflib, argparse
 import bpy
@@ -97,6 +98,25 @@ def posicionar(piv, yaw, f, desl):
     piv.rotation_euler = (0, 0, math.radians(yaw)); bpy.context.scene.frame_set(f)
     piv.location = -(Matrix.Rotation(math.radians(yaw), 3, 'Z') @ desl[f])
 
+def importar_animacoes(caminho):
+    """Pack com animações em arquivos separados (Kenney Animated Characters): importa o arquivo, guarda as ações dele
+    (com usuário falso, para não sumirem) e apaga os objetos que vieram junto."""
+    antes = set(bpy.data.objects); acts_antes = set(bpy.data.actions); importar(caminho)
+    for a in set(bpy.data.actions) - acts_antes: a.use_fake_user = True
+    for o in set(bpy.data.objects) - antes: bpy.data.objects.remove(o)
+
+def aplicar_pele(img_caminho):
+    """Troca a textura de cor de todas as malhas pela pele escolhida (skins do Kenney: uma imagem por visual)."""
+    img = bpy.data.images.load(os.path.abspath(img_caminho), check_existing=True)
+    for m in {m for o in malhas() for m in o.data.materials if m}:
+        m.use_nodes = True; nt = m.node_tree
+        bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None) or nt.nodes.new('ShaderNodeBsdfPrincipled')
+        tex = next((n for n in nt.nodes if n.type == 'TEX_IMAGE'), None) or nt.nodes.new('ShaderNodeTexImage')
+        tex.image = img; nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+        if not bsdf.inputs['Metallic'].is_linked: bsdf.inputs['Metallic'].default_value = 0.0   # glTF sem metallic vem 1 e zera o difuso
+        for out in [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'] or [nt.nodes.new('ShaderNodeOutputMaterial')]:
+            nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
+
 def malhas(): return [o for o in bpy.data.objects if o.type == 'MESH' and o.visible_get()]
 
 def raiz():
@@ -145,6 +165,8 @@ def main():
     ap.add_argument('--super', type=int, default=6, help='superamostragem: o render sai com altura*super pixels')
     ap.add_argument('--amostras', type=int, default=16); ap.add_argument('--margem', type=int, default=2)
     ap.add_argument('--ocultar', help='regex de objetos a esconder (armas e escudos extras do pack, por exemplo)')
+    ap.add_argument('--anim-arquivo', help='arquivo só com animações (mesmo esqueleto), quando o pack separa modelo e animação')
+    ap.add_argument('--pele', help='imagem de textura a aplicar em todas as malhas (skins trocáveis)')
     ap.add_argument('--mostrar', help='regex de malhas escondidas a mostrar (roupas de packs modulares)')
     ap.add_argument('--com-deslocamento', action='store_true', help='não cancela o deslocamento do osso raiz')
     a = ap.parse_args(argv); os.makedirs(a.saida, exist_ok=True)
@@ -165,6 +187,7 @@ def main():
         rx = re.compile(a.ocultar)
         for o in list(bpy.data.objects):
             if o.type == 'MESH' and rx.search(o.name): bpy.data.objects.remove(o)
+    if a.anim_arquivo: importar_animacoes(a.anim_arquivo)
     piv = raiz()
     arms, acts = acoes(a.anim)
     act = acts[0] if acts else None
@@ -184,6 +207,7 @@ def main():
     cam.location = (0, -dist * math.cos(el), dist * math.sin(el)); cam.rotation_euler = (math.pi / 2 - el, 0, 0)
     bpy.context.view_layer.update()
 
+    if a.pele: aplicar_pele(a.pele)
     mats = consertar_materiais(os.path.dirname(os.path.abspath(a.modelo)))
     desl = deslocamentos(frames, piv) if not a.com_deslocamento else {f: Vector((0, 0, 0)) for f in frames}
     x0, x1, y0, y1 = caixa(frames, piv, desl)
