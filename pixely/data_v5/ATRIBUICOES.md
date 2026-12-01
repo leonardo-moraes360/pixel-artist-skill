@@ -12,6 +12,7 @@ seguem a GPL (Wesnoth: GPL v2 ou posterior, ou CC BY-SA 4.0 quando o arquivo/rep
 | cdda | 821 | CC-BY-SA-3.0 | https://github.com/I-am-Erk/CDDA-Tilesets |
 | cdda_extra | 1076 | CC-BY-SA-3.0 | https://github.com/I-am-Erk/CDDA-Tilesets |
 | cdda_v3 | 15038 | CC-BY-SA-3.0; CC-BY-SA-4.0 | https://github.com/I-am-Erk/CDDA-Tilesets |
+| commons | 380 | CC-BY-3.0; CC-BY-SA-2.5; CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; GPL-2.0 | 222 repositórios |
 | contentdb | 49118 | 0BSD; AGPL-2.0-only; AGPL-3.0-only; AGPL-3.0-or-later; Apache-2.0; BSD-3-Clause; CC-BY-3.0; CC-BY-4.0; CC-BY-SA-3.0; CC-BY-SA-4.0; CC0-1.0; EUPL-1.2; GPL-2.0-only; GPL-2.0-or-later; GPL-3.0-only; GPL- | 1585 repositórios |
 | crawl | 2474 | CC0-1.0 | https://github.com/crawl/tiles |
 | crawl_main | 2924 | CC0-1.0 | https://github.com/crawl/crawl |
@@ -795,6 +796,45 @@ Cataclysm: DDA, I-am-Erk/CDDA-Tilesets @ eab55f0e (tilesets UltimateCataclysm, M
 | CDDA-Tilesets contributors (Altica; créditos em gfx/Altica/tileset.txt e credits.txt) | 30 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (Altica; créditos em gfx/Altica/tileset.txt e credits.txt) |
 | CDDA-Tilesets contributors (IsoMSX+; créditos em gfx/IsoMSX+/tileset.txt e credits.txt) | 53 | CC-BY-SA-3.0 | CDDA-Tilesets contributors (IsoMSX+; créditos em gfx/IsoMSX+/tileset.txt e credits.txt) |
 
+## commons
+
+Wikimedia Commons: licença por arquivo (modelos de licença da página do arquivo); só arquivos com primeiro upload antes de 2023-01-01. Página do arquivo na coluna `url`.
+
+| autoria | licença | itens | exemplo |
+|---|---|---|---|
+| 7Soul1 | CC0-1.0 | 171 | https://commons.wikimedia.org/wiki/File:E_Wood03.png |
+| Boerger (@pixelplaza.de) | CC-BY-SA-3.0 | 1 | https://commons.wikimedia.org/wiki/File:Pixel-Art_K%C3%A4pt'n_B%C3%B6rgers_Piratennest.gif |
+| Corentin Bettiol | CC-BY-SA-4.0 | 1 | https://commons.wikimedia.org/wiki/File:Autorpg-sword.png |
+| Frijfuhs | CC0-1.0 | 1 | https://commons.wikimedia.org/wiki/File:Incineration_plant_map_icon.png |
+| Fwen | CC-BY-SA-3.0 | 1 | https://commons.wikimedia.org/wiki/File:Existenz.png |
+| ImInYourBasement | CC-BY-SA-3.0 | 1 | https://commons.wikimedia.org/wiki/File:Flat_Screen_TV_Isometric_-_Transparency.png |
+| Instrumenova | CC-BY-SA-4.0 | 1 | https://commons.wikimedia.org/wiki/File:Sword_Pixel_art_-_Radin.png |
+| Kasuga~commonswiki | CC-BY-SA-3.0;CC-BY-SA-2.5 | 1 | https://commons.wikimedia.org/wiki/File:Wikipe-tan_chibi_icon.png |
+| Kriplozoik | CC-BY-3.0 | 1 | https://commons.wikimedia.org/wiki/File:Sprite-example.gif |
+| Kurt Kaiser | CC0-1.0 | 136 | https://commons.wikimedia.org/wiki/File:Hit_Lightning_Animation.gif |
+| Laurel Schwulst | CC-BY-SA-4.0 | 15 | https://commons.wikimedia.org/wiki/File:Laurel-shwulst-horse-slow.gif |
+| LucasVB | CC-BY-SA-3.0 | 2 | https://commons.wikimedia.org/wiki/File:Pixelart-tv-iso.png |
+| NanaAwesome | CC-BY-SA-4.0 | 1 | https://commons.wikimedia.org/wiki/File:Pixil-frame-0_(3).png |
+| Numerobis (@pixelplaza.de) | CC-BY-SA-3.0 | 9 | https://commons.wikimedia.org/wiki/File:Pixel-Art_TAI%D0%AFAUQIT%D0%98A.gif |
+| Pingus | GPL-2.0 | 1 | https://commons.wikimedia.org/wiki/File:Pingus-Blocker-All.png |
+| Powerhoof | CC-BY-SA-3.0 | 1 | https://commons.wikimedia.org/wiki/File:Powerhoof_pixelated_heads.png |
+| Reff Pixels | CC-BY-SA-4.0 | 1 | https://commons.wikimedia.org/wiki/File:Pixel_art_Wizard_Portrait.png |
+| Ricktails | CC-BY-SA-4.0 | 3 | https://commons.wikimedia.org/wiki/File:Test-tubes_-_Pixel_Art.png |
+| Seahen | CC-BY-SA-3.0;CC-BY-SA-2.5 | 12 | https://commons.wikimedia.org/wiki/File:8bit-boxes.png |
+| Snitz Communications | GPL-2.0 | 1 | https://commons.wikimedia.org/wiki/File:Icon_smile_clown.png |
+| Tetzemann | CC0-1.0 | 1 | https://commons.wikimedia.org/wiki/File:FairyDustPixel.png |
+| Thwippa | CC-BY-SA-4.0 | 2 | https://commons.wikimedia.org/wiki/File:Solid_Yellow_BMC_Thwip.gif |
+| ToxicZawad | CC0-1.0 | 4 | https://commons.wikimedia.org/wiki/File:Retro_Arcade_Pixel_Art.gif |
+| User:Kieff , User:Mysid | CC-BY-SA-3.0 | 1 | https://commons.wikimedia.org/wiki/File:2xsai_example.png |
+| VGPaleontologist | CC-BY-SA-4.0 | 1 | https://commons.wikimedia.org/wiki/File:Peeper_Pixel_Art.png |
+| Watabou | GPL-2.0 | 1 | https://commons.wikimedia.org/wiki/File:Pixel_Dungeon_-_warrior_tileset.png |
+| YHTBTR-character.png : Mazapan (Kian Bashiri) derivative work: Hr. Satz | CC-BY-SA-3.0 | 1 | https://commons.wikimedia.org/wiki/File:YHTBTR-character-noback.png |
+| Zanorin | CC-BY-SA-4.0 | 1 | https://commons.wikimedia.org/wiki/File:Borne_arcade_pixel.png |
+| autor no Wikimedia Commons | CC-BY-SA-3.0 | 2 | https://commons.wikimedia.org/wiki/File:Wikipe-tan_pixel_art.png |
+| autor no Wikimedia Commons | GPL-2.0 | 3 | https://commons.wikimedia.org/wiki/File:RoboWar_robot.png |
+| chris 論 | CC-BY-3.0 | 1 | https://commons.wikimedia.org/wiki/File:Bildpunkt-Titelbild.png |
+| cpro | CC-BY-SA-3.0 | 1 | https://commons.wikimedia.org/wiki/File:Wikipe-tan_pixel_art_x4_cropped.png |
+
 ## contentdb
 
 ContentDB do Luanti (content.luanti.org): `media_license` declarada por pacote na API; versão = release e sha256 do zip. Autores do pacote na coluna `autoria`.
@@ -814,14 +854,14 @@ Crossfire (crossfire-projects/crossfire-arch @ a2e1728f): o repositório não te
 | autoria | licença | itens | exemplo |
 |---|---|---|---|
 | Based on original artwork by SilverNexus, created for Crossfire in May 2016. Modified by Nicolas Weeger | CC0-1.0 | 1 | crossfire/monster/animal/broken_bird_gen.base |
-| David Gervais | CC-BY-3.0 | 96 | crossfire/monster/undead/wight.clsc |
-| Grizzly Bear | CC-BY-2.0 | 8 | crossfire/monster/animal/Bear/bear.clsc |
+| David Gervais | CC-BY-3.0 | 96 | crossfire/monster/beholder/beholder.clsc |
+| Grizzly Bear | CC-BY-2.0 | 8 | crossfire/monster/animal/Bear/polarbear.clsc |
 | Original artwork by SilverNexus, referencing clsc hill giant generator. Created for Crossfire in November 2012. | CC0-1.0 | 1 | crossfire/monster/giant/giant_gen.base |
 | Original artwork by SilverNexus, referencing clsc kobold generator. Created for Crossfire in February 2021. | CC0-1.0 | 1 | crossfire/monster/goblin/Kobold/kobold_gen.base |
 | Original artwork by SilverNexus, referencing clsc ogre generator. Created for Crossfire in October 2012. | CC0-1.0 | 1 | crossfire/monster/goblin/ogre_gen.base |
 | Original artwork by SilverNexus. Created for Crossfire in May 2016. | CC0-1.0 | 1 | crossfire/monster/animal/bird_gen.base |
 | Yann "Lauwenmark" Chachkoff | CC-BY-SA-4.0 | 12 | crossfire/player/race/fenx.base |
-| Yann "Lauwenmark" Chachkoff, Nicolas Weeger | CC-BY-SA-4.0 | 65 | crossfire/player/race/fenx_bow.base |
+| Yann "Lauwenmark" Chachkoff, Nicolas Weeger | CC-BY-SA-4.0 | 65 | crossfire/player/race/fenx_karate.base |
 
 ## freeciv
 
@@ -2963,7 +3003,7 @@ Evol Online (gitlab.com/evol/clientdata @ 00c57198): licença por arquivo em LIC
 
 | autoria | licença | itens | exemplo |
 |---|---|---|---|
-| :grey_question: (com Micksha) (Evol Online) | GPL-2.0 | 55 | mana/scorpion |
+| :grey_question: (com Micksha) (Evol Online) | GPL-2.0 | 55 | mana/flower |
 | Aeonchild (Evol Online) | CC-BY-SA-3.0 | 2 | mana/pumpkish |
 | Alige (Evol Online) | CC-BY-SA-3.0 | 1 | mana/pikpik |
 | Alige (com Reid); Bagzie, IvanMorve, Len, Reid (com Crush); Crush, Saweres (com Reid, Yosuhara); EJlol, IvanMorve, Len, Reid (com Saweres); IvanMorve, Reid; Len, Saphy (com Modanung, Reid); Mikko; Reid (com Kestrel) (Evol Online) | CC-BY-SA-3.0 | 1 | mana/mapa/evol/001 |
@@ -3009,17 +3049,17 @@ Evol Online (gitlab.com/evol/clientdata @ 00c57198): licença por arquivo em LIC
 | Bagzie, IvanMorve, Len, Reid (com Crush); Hal9000 (com Reid); Len, Saphy (com Modanung, Reid); Micksha (Evol Online) | CC-BY-SA-3.0 | 1 | mana/mapa/evol/012 |
 | Bagzie, IvanMorve, Len, Reid (com Crush); IvanMorve (com Micksha); Micksha (Evol Online) | CC-BY-SA-3.0 | 1 | mana/mapa/evol/008 |
 | Bagzie, IvanMorve, Len, Reid (com Crush); IvanMorve, Reid; Mikko; Reid (com Kestrel) (Evol Online) | CC-BY-SA-3.0 | 1 | mana/mapa/evol/001 |
-| Bagzie, IvanMorve, Len, Reid (com Crush); Len, Saphy (com Modanung, Reid) (Evol Online) | CC-BY-SA-3.0 | 5 | mana/mapa/evol/012 |
-| Bagzie, IvanMorve, Len, Reid (com Crush); Len, Saphy (com Modanung, Reid); Micksha (Evol Online) | CC-BY-SA-3.0 | 6 | mana/mapa/evol/008 |
+| Bagzie, IvanMorve, Len, Reid (com Crush); Len, Saphy (com Modanung, Reid) (Evol Online) | CC-BY-SA-3.0 | 5 | mana/mapa/evol/000 |
+| Bagzie, IvanMorve, Len, Reid (com Crush); Len, Saphy (com Modanung, Reid); Micksha (Evol Online) | CC-BY-SA-3.0 | 6 | mana/mapa/evol/012 |
 | Bagzie, IvanMorve, Len, Reid (com Crush); Lunovox, Reid (com Alige, Hal9000, Saci); Saulc (Evol Online) | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0 | 1 | mana/mapa/evol/marine |
-| Bagzie, IvanMorve, Len, Reid (com Crush); Micksha (Evol Online) | CC-BY-SA-3.0 | 2 | mana/mapa/evol/008 |
+| Bagzie, IvanMorve, Len, Reid (com Crush); Micksha (Evol Online) | CC-BY-SA-3.0 | 2 | mana/mapa/evol/012 |
 | Bagzie, IvanMorve, Len, Reid (com Crush); Micksha; Reid (com Micksha) (Evol Online) | CC-BY-SA-3.0 | 4 | mana/mapa/evol/008 |
 | Bagzie; Bagzie, IvanMorve, Len, Reid (com Crush); IvanMorve, Reid; Len, Saphy (com Modanung, Reid) (Evol Online) | CC-BY-SA-3.0 | 1 | mana/mapa/evol/001 |
 | Chayenne, :grey_question:, Alige, Lizandra, Salmondine (Evol Online) | GPL-2.0 | 21 | mana/nutcracker |
 | ChefChelios (com Micksha, Reid) (Evol Online) | CC-BY-SA-3.0 | 5 | mana/toichi |
 | ChefChelios (com Reid) (Evol Online) | CC-BY-SA-3.0 | 5 | mana/chelios |
 | Coolkid782 (Evol Online) | CC-BY-SA-3.0 | 54 | mana/ratto |
-| Coolkid782 (com Reid) (Evol Online) | CC-BY-SA-3.0 | 47 | mana/blub-little |
+| Coolkid782 (com Reid) (Evol Online) | CC-BY-SA-3.0 | 47 | mana/tortuga |
 | Crush (com Micksha) (Evol Online) | CC-BY-SA-3.0;GPL-2.0 | 32 | mana/pinkie |
 | Crush (com Reid, Yosuhara); Crush, Len, Modanung, Reid, Yosuhara (com Alige, Enchilado, Saweres); Crush, Saweres (com Reid, Yosuhara); EJlol, IvanMorve, Len, Reid (com Saweres); Irukard (com Reid); Len (com Reid); Micksha; Reid, Nard (com Bagzie) (Evol Online) | CC-BY-SA-3.0 | 2 | mana/mapa/evol/012 |
 | Crush (com Reid, Yosuhara); Crush, Len, Modanung, Reid, Yosuhara (com Alige, Enchilado, Saweres); Irukard (com Reid); Len (com Reid); Len, Reid, Saweres; Lunovox (com Reid, Saci); Reid (com Hal9000) (Evol Online) | CC-BY-SA-3.0;GPL-2.0 | 1 | mana/mapa/evol/000 |
@@ -3111,7 +3151,7 @@ Evol Online (gitlab.com/evol/clientdata @ 00c57198): licença por arquivo em LIC
 | EJlol, IvanMorve, Len, Reid (com Saweres); Len (com Reid); Reid, Nard (com Bagzie); Reid, Saweres (com IvanMorve, Lien) (Evol Online) | CC-BY-SA-3.0 | 1 | mana/mapa/evol/001 |
 | EJlol, IvanMorve, Len, Reid (com Saweres); Reid (com Hal9000); Reid, Nard (com Bagzie); Reid, Saweres (com IvanMorve, Lien) (Evol Online) | CC-BY-SA-3.0 | 1 | mana/mapa/evol/001 |
 | EJlol, Reid (Evol Online) | CC-BY-SA-3.0 | 9 | mana/harbour |
-| Hal9000 (Evol Online) | CC-BY-SA-3.0 | 11 | mana/crocotree |
+| Hal9000 (Evol Online) | CC-BY-SA-3.0 | 11 | mana/chest-big |
 | Hal9000 (com Talaroc) (Evol Online) | CC-BY-SA-3.0 | 5 | mana/chefgado |
 | Hal9000, Modanung, Reid (Evol Online) | CC-BY-SA-3.0 | 1 | mana/interactive |
 | Hal9000, Reid (com Alige) (Evol Online) | CC-BY-SA-3.0 | 3 | mana/cookiemaster |
@@ -3120,9 +3160,9 @@ Evol Online (gitlab.com/evol/clientdata @ 00c57198): licença por arquivo em LIC
 | Irukard (com Reid); Micksha (Evol Online) | CC-BY-SA-3.0 | 1 | mana/mapa/evol/008 |
 | Irukard (com Reid); Micksha; Reid, Saweres (com IvanMorve, Lien) (Evol Online) | CC-BY-SA-3.0 | 2 | mana/mapa/evol/008 |
 | Irukard (com Reid); Micksha; Reid; Reid (com Crush) (Evol Online) | CC-BY-SA-3.0 | 2 | mana/mapa/evol/008 |
-| IvanMorve, Reid (Evol Online) | CC-BY-SA-3.0 | 18 | mana/artisindoor |
+| IvanMorve, Reid (Evol Online) | CC-BY-SA-3.0 | 18 | mana/artisindoor-wood |
 | Kr0n0 (com Alige, Reid) (Evol Online) | CC-BY-SA-3.0 | 8 | mana/edouard |
-| LEGACY (Evol Online) | GPL-2.0 | 35 | mana/giant-maggot |
+| LEGACY (Evol Online) | GPL-2.0 | 35 | mana/moonshroom |
 | LEGACY (com Micksha) (Evol Online) | GPL-2.0 | 64 | mana/skeleton |
 | LEGACY (com Micksha); Len, Saphy (com Modanung, Reid); Micksha (Evol Online) | CC-BY-SA-3.0;GPL-2.0 | 1 | mana/mapa/evol/009 |
 | LEGACY (com Micksha); Micksha (Evol Online) | CC-BY-SA-3.0;GPL-2.0 | 10 | mana/mapa/evol/009 |
@@ -3133,16 +3173,16 @@ Evol Online (gitlab.com/evol/clientdata @ 00c57198): licença por arquivo em LIC
 | Lien, Modanung, Reid (com Crush, Fother, Nami, Talaroc) (Evol Online) | CC-BY-SA-3.0 | 1 | mana/unanimated |
 | Lunovox (Evol Online) | GPL-2.0 | 16 | mana/cuco |
 | Meway (com Micksha) (Evol Online) | CC-BY-SA-3.0;GPL-2.0 | 16 | mana/mana-bug |
-| Micksha (Evol Online) | CC-BY-SA-3.0 | 190 | mana/beehive |
+| Micksha (Evol Online) | CC-BY-SA-3.0 | 190 | mana/firedummy |
 | Micksha; Reid (com Micksha) (Evol Online) | CC-BY-SA-3.0 | 4 | mana/mapa/evol/008 |
 | Micksha; Reid, Saweres (com IvanMorve, Lien) (Evol Online) | CC-BY-SA-3.0 | 1 | mana/mapa/evol/008 |
 | Modanung, Nard, Reid (com Yuuki) (Evol Online) | GPL-2.0 | 1 | mana/unanimated-tall |
 | Modanung, Talaroc (com Alige, Arikel, Micksha, Reid, Saphy) (Evol Online) | CC-BY-SA-3.0 | 35 | mana/ukar-male-pink |
 | Modanung, Talaroc (com Alige, Arikel, Reid, Saphy) (Evol Online) | CC-BY-SA-3.0 | 14 | mana/ukar-male |
-| Modanung, Talaroc (com Alige, Micksha, Reid, Saphy) (Evol Online) | CC-BY-SA-3.0 | 206 | mana/human-female-dark |
+| Modanung, Talaroc (com Alige, Micksha, Reid, Saphy) (Evol Online) | CC-BY-SA-3.0 | 206 | mana/human-male-medium |
 | Modanung, Talaroc (com Alige, Reid, Saphy) (Evol Online) | CC-BY-SA-3.0 | 309 | mana/orc-male |
 | Neoriceisgood (com Micksha) (Evol Online) | GPL-2.0 | 28 | mana/maggot |
-| Reid (Evol Online) | CC-BY-SA-3.0 | 71 | mana/blub-toppy |
+| Reid (Evol Online) | CC-BY-SA-3.0 | 71 | mana/plushroom |
 | Reid (com Coolkid782, Enchilado) (Evol Online) | CC-BY-SA-3.0 | 64 | mana/croc |
 | Reid (com Coolkid782, Modanung, Talaroc) (Evol Online) | CC-BY-SA-3.0 | 3 | mana/rattosailor |
 | Reid (com Crush) (Evol Online) | CC-BY-SA-3.0 | 3 | mana/sleepingorc |
@@ -3153,7 +3193,7 @@ Evol Online (gitlab.com/evol/clientdata @ 00c57198): licença por arquivo em LIC
 | Reid (com Hal9000); Reid, Nard (com Bagzie); Reid, Saweres (com IvanMorve, Lien) (Evol Online) | CC-BY-SA-3.0 | 1 | mana/mapa/evol/001 |
 | Reid (com Kansu) (Evol Online) | CC-BY-SA-3.0 | 6 | mana/eugene |
 | Reid (com Len, Modanung) (Evol Online) | CC-BY-SA-3.0 | 5 | mana/magicarpan |
-| Reid (com Modanung) (Evol Online) | CC-BY-SA-3.0 | 16 | mana/julia |
+| Reid (com Modanung) (Evol Online) | CC-BY-SA-3.0 | 16 | mana/sapartan |
 | Reid (com Modanung, Talaroc) (Evol Online) | CC-BY-SA-3.0 | 16 | mana/elmo-artis |
 | Reid (com Salva) (Evol Online) | CC-BY-SA-3.0 | 2 | mana/terry |
 | Reid, Nard (com Bagzie); Reid, Saweres (com IvanMorve, Lien) (Evol Online) | CC-BY-SA-3.0 | 1 | mana/mapa/evol/001 |
@@ -3186,15 +3226,15 @@ Source of Tales (gitlab.com/tales/sourceoftales @ 516b33a3): arte CC BY-SA 3.0 +
 | Guido Bos; Lanea Zimmerman (AKA Sharm); Leo Villeveygoux, modified by Przemysław Grzywacz; Source of Tales contributors (ver AUTHORS.txt) (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 1 | mana/mapa/sourceoftales/main |
 | Guido Bos; Lanea Zimmerman (AKA Sharm); Source of Tales contributors (ver AUTHORS.txt) (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 1 | mana/mapa/sourceoftales/main |
 | Hyptosis (www.lorestrome.com); Lanea Zimmerman (AKA Sharm); Przemysław Grzywacz; Source of Tales contributors (ver AUTHORS.txt) (Source of Tales) | CC-BY-SA-3.0;CC0-1.0;GPL-3.0 | 4 | mana/mapa/sourceoftales/casern |
-| Hyptosis (www.lorestrome.com); Lanea Zimmerman (AKA Sharm); Source of Tales contributors (ver AUTHORS.txt) (Source of Tales) | CC-BY-SA-3.0;CC0-1.0;GPL-3.0 | 3 | mana/mapa/sourceoftales/cave |
-| Johannes Sjölund (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 130 | mana/skeleton_spellcast |
+| Hyptosis (www.lorestrome.com); Lanea Zimmerman (AKA Sharm); Source of Tales contributors (ver AUTHORS.txt) (Source of Tales) | CC-BY-SA-3.0;CC0-1.0;GPL-3.0 | 3 | mana/mapa/sourceoftales/casern |
+| Johannes Sjölund (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 130 | mana/skeleton_hurt |
 | Lanea Zimmerman (AKA Sharm); Przemysław Grzywacz; Source of Tales contributors (ver AUTHORS.txt) (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 6 | mana/mapa/sourceoftales/casern |
 | Lanea Zimmerman (AKA Sharm); Skyler Robert Colladay (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 1 | mana/mapa/sourceoftales/cave |
 | Lanea Zimmerman (AKA Sharm); Skyler Robert Colladay; Source of Tales contributors (ver AUTHORS.txt) (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 1 | mana/mapa/sourceoftales/cave |
-| Lanea Zimmerman (AKA Sharm); Source of Tales contributors (ver AUTHORS.txt) (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 24 | mana/mapa/sourceoftales/cave |
+| Lanea Zimmerman (AKA Sharm); Source of Tales contributors (ver AUTHORS.txt) (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 24 | mana/mapa/sourceoftales/casern |
 | Lanea Zimmerman; Lanea Zimmerman (AKA Sharm); Przemysław Grzywacz; Source of Tales contributors (ver AUTHORS.txt) (Source of Tales) | CC-BY-3.0;CC-BY-SA-3.0;GPL-3.0 | 1 | mana/mapa/sourceoftales/casern |
 | Source of Tales contributors (ver AUTHORS.txt) (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 14 | mana/mapa/sourceoftales/terrain |
-| Stephen Challener (AKA Redshrike) (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 108 | mana/female_slash |
+| Stephen Challener (AKA Redshrike) (Source of Tales) | CC-BY-SA-3.0;GPL-3.0 | 108 | mana/male_walkcycle |
 | Stephen Challener (Source of Tales) | CC-BY-SA-3.0;GPL-2.0 | 6 | mana/beetle |
 | cemkalyoncu (OpenGameArt.org) (Source of Tales) | CC-BY-3.0;CC-BY-SA-3.0;GPL-2.0 | 4 | mana/beetle_death |
 
@@ -3232,7 +3272,7 @@ Moubootaur Legends / TMW2 (gitlab.com/TMW2/clientdata @ 9e151abe): licença por 
 | ? (com Reid, Saweres, IvanMorve, Lien, kytty, jak1); Bjorn, Octalot; Hal9000, Reid; Irukard (com Saulc); Irvkard (com TMW-BR); Saulc; kytty (com jak1) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0 | 1 | mana/mapa/tmw2/026 |
 | ? (com Saulc); ? (com TMW-BR, LoF); ? (com TMW-BR, TMW Org.); ? (com TMW.org); ?, Crush (com gumi) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0 | 1 | mana/mapa/tmw2/024 |
 | ? (com TMW-BR) (Moubootaur Legends (TMW2)) | GPL-2.0;GPL-3.0 | 1 | mana/mapa/tmw2/029 |
-| ? (com TMW-BR); ? (com TMW-BR, LoF); ? (com TMW.org) (Moubootaur Legends (TMW2)) | GPL-2.0;GPL-3.0 | 9 | mana/mapa/tmw2/024 |
+| ? (com TMW-BR); ? (com TMW-BR, LoF); ? (com TMW.org) (Moubootaur Legends (TMW2)) | GPL-2.0;GPL-3.0 | 9 | mana/mapa/tmw2/022 |
 | ? (com TMW-BR); ? (com TMW-BR, LoF); ?, Crush (com gumi); ?, bagzie (com gumi) (Moubootaur Legends (TMW2)) | GPL-2.0 | 2 | mana/mapa/tmw2/001 |
 | ? (com TMW-BR); ? (com TMW-BR, TMW Org.); ? (com Tametomo - Aethyra) (Moubootaur Legends (TMW2)) | GPL-2.0;GPL-3.0 | 2 | mana/mapa/tmw2/031 |
 | ? (com TMW-BR); ? (com TMW-Br); Bjorn, Modanung (com Georg, Octalot, Len, Enchilado, Fother, wushin, Saulc, TMW-BR); Irukard (com Saulc) (Moubootaur Legends (TMW2)) | CC-BY-SA-4.0;GPL-2.0 | 1 | mana/mapa/tmw2/sec |
@@ -3242,7 +3282,7 @@ Moubootaur Legends / TMW2 (gitlab.com/TMW2/clientdata @ 9e151abe): licença por 
 | ? (com TMW-BR); ?, Crush, Wombat, enchilado; ?,wushin; ?,wushin (com TMW-BR) (Moubootaur Legends (TMW2)) | GPL-2.0 | 3 | mana/mapa/tmw2/025 |
 | ? (com TMW-BR); ?, Crush, Wombat, enchilado; Alige (com EJlol, Irukard, IvanMorve Len, MerlinX420); Bjorn (com Modanung, Georg, Octalot, Len, Enchilado, Fother, wushin, Saulc); Bjorn, Modanung (com Georg, Octalot, Len, Enchilado, Fother, wushin, Saulc, TMW-BR); Bjorn, Octalot; FotherJ (com wushin, Saulc) (Moubootaur Legends (TMW2)) | GPL-2.0 | 1 | mana/mapa/tmw2/026 |
 | ? (com TMW-BR); ?, Crush, Wombat, enchilado; Alige (com EJlol, Irukard, IvanMorve Len, MerlinX420); Bjorn (com Modanung, Georg, Octalot, Len, Enchilado, Fother, wushin, Saulc); Bjorn, Modanung (com Georg, Octalot, Len, Enchilado, Fother, wushin, Saulc, TMW-BR); Irukard (com Saulc); Irukard, Salmondine (Moubootaur Legends (TMW2)) | CC-BY-SA-4.0;GPL-2.0 | 1 | mana/mapa/tmw2/026 |
-| ? (com TMW-BR); ?, Crush, Wombat, enchilado; Daniel Armstrong (com Source of Tales); Lanea Zimmerman (com Source of Tales) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0;GPL-3.0 | 5 | mana/mapa/tmw2/017 |
+| ? (com TMW-BR); ?, Crush, Wombat, enchilado; Daniel Armstrong (com Source of Tales); Lanea Zimmerman (com Source of Tales) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0;GPL-3.0 | 5 | mana/mapa/tmw2/027 |
 | ? (com TMW-BR); ?, Crush, Yosuhara; Bjorn, Modanung (com Georg, Octalot, Len, Enchilado, Fother, wushin, Saulc, TMW-BR); Irukard (com Saulc); Irvkard (com TMW-BR) (Moubootaur Legends (TMW2)) | CC-BY-SA-4.0;GPL-2.0 | 1 | mana/mapa/tmw2/026 |
 | ? (com TMW-BR); ?, Crush, Yosuhara; Bjorn, Octalot; FotherJ (com wushin, Saulc); Irukard (com Saulc); Irvkard (com TMW-BR) (Moubootaur Legends (TMW2)) | CC-BY-SA-4.0;GPL-2.0 | 1 | mana/mapa/tmw2/026 |
 | ? (com TMW-BR, LoF) (Moubootaur Legends (TMW2)) | GPL-2.0 | 9 | mana/mapa/tmw2/022 |
@@ -3257,16 +3297,16 @@ Moubootaur Legends / TMW2 (gitlab.com/TMW2/clientdata @ 9e151abe): licença por 
 | ?, Crush (com gumi); ?, Crush, Len, Saphy, wushin; ?, Crush, Wombat, enchilado (Moubootaur Legends (TMW2)) | GPL-2.0 | 1 | mana/mapa/tmw2/005 |
 | ?, Crush (com gumi); ?, Crush, Len, Saphy, wushin; ?, Crush, Wombat, enchilado; ?,wushin (com TMW-BR) (Moubootaur Legends (TMW2)) | GPL-2.0 | 1 | mana/mapa/tmw2/025 |
 | ?, Crush (com gumi); ?, Crush, Wombat, enchilado; Diogo (com TMW-BR) (Moubootaur Legends (TMW2)) | GPL-2.0 | 1 | mana/mapa/tmw2/011 |
-| ?, Crush (com gumi); ?, Crush, Yosuhara (Moubootaur Legends (TMW2)) | GPL-2.0 | 4 | mana/mapa/tmw2/034 |
+| ?, Crush (com gumi); ?, Crush, Yosuhara (Moubootaur Legends (TMW2)) | GPL-2.0 | 4 | mana/mapa/tmw2/014 |
 | ?, Crush (com gumi); ?, Crush, Yosuhara; ?, Crush, tux9th (Moubootaur Legends (TMW2)) | GPL-2.0 | 2 | mana/mapa/tmw2/034 |
 | ?, Crush, Len, Saphy, wushin; ?, Crush, Wombat, enchilado (Moubootaur Legends (TMW2)) | GPL-2.0 | 2 | mana/mapa/tmw2/018 |
 | ?, Crush, Len, Saphy, wushin; ?, Crush, Wombat, enchilado; Daniel Armstrong (com Source of Tales); Lanea Zimmerman (com Source of Tales) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0;GPL-3.0 | 1 | mana/mapa/tmw2/017 |
 | ?, Crush, Len, Saphy; ?, Crush, Len, Saphy, wushin; ?, Crush, Wombat, enchilado; Alige (com Reid, Jesusalva); Hal9000, Reid (com Alige); IvanMorve, Reid; Jesusalva (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0 | 2 | mana/mapa/tmw2/005 |
 | ?, Crush, Octalot (Moubootaur Legends (TMW2)) | GPL-2.0 | 10 | mana/mapa/tmw2/001 |
 | ?, Crush, Wombat, enchilado; Crush, Len, Modanung, Reid, Yosuhara (com Alige, Enchilado, Saweres); Len, Reid, Saweres; Lunovox (com Hal9000,  Reid, Saci) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0 | 2 | mana/mapa/tmw2/012 |
-| ?, Crush, Wombat, enchilado; Daniel Armstrong (com Source of Tales); Lanea Zimmerman (com Source of Tales) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0;GPL-3.0 | 3 | mana/mapa/tmw2/017 |
-| ?, Crush, Wombat, enchilado; Hyptosis (com lorestrome.com/gameart.htm); Lanea Zimmerman (com Source of Tales) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;CC0-1.0;GPL-2.0;GPL-3.0 | 5 | mana/mapa/tmw2/017 |
-| ?, Crush, Wombat, enchilado; Lanea Zimmerman (com Source of Tales) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0;GPL-3.0 | 2 | mana/mapa/tmw2/017 |
+| ?, Crush, Wombat, enchilado; Daniel Armstrong (com Source of Tales); Lanea Zimmerman (com Source of Tales) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0;GPL-3.0 | 3 | mana/mapa/tmw2/027 |
+| ?, Crush, Wombat, enchilado; Hyptosis (com lorestrome.com/gameart.htm); Lanea Zimmerman (com Source of Tales) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;CC0-1.0;GPL-2.0;GPL-3.0 | 5 | mana/mapa/tmw2/027 |
+| ?, Crush, Wombat, enchilado; Lanea Zimmerman (com Source of Tales) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0;GPL-3.0 | 2 | mana/mapa/tmw2/027 |
 | ?, Crush, Yosuhara (Moubootaur Legends (TMW2)) | GPL-2.0 | 10 | mana/mapa/tmw2/033 |
 | ?, Crush, Yosuhara; ?, Crush, tux9th (Moubootaur Legends (TMW2)) | GPL-2.0 | 3 | mana/mapa/tmw2/024 |
 | ?, Crush, Yosuhara; ?, Crush, tux9th; ?, bagzie (com gumi); Alige, Irukard, Salmondine; Irukard; Reid (com Hal9000) (Moubootaur Legends (TMW2)) | CC-BY-4.0;CC-BY-SA-3.0;GPL-2.0 | 2 | mana/mapa/tmw2/020 |
@@ -3298,7 +3338,7 @@ Moubootaur Legends / TMW2 (gitlab.com/TMW2/clientdata @ 9e151abe): licença por 
 | ?, Crush; ?, Crush, Yosuhara; Alige, Irukard, Salmondine; Irukard (com Saulc) (Moubootaur Legends (TMW2)) | CC-BY-SA-4.0;GPL-2.0 | 3 | mana/mapa/tmw2/003 |
 | ?, Crush; ?, Crush, Yosuhara; Black Don, Crush, Irukard, Skipy (com Spit23, Wushin); Irukard (Moubootaur Legends (TMW2)) | CC-BY-4.0;GPL-2.0 | 4 | mana/mapa/tmw2/029 |
 | ?, Crush; ?, Crush, Yosuhara; Irukard (Moubootaur Legends (TMW2)) | CC-BY-4.0;GPL-2.0 | 1 | mana/mapa/tmw2/024 |
-| ?, Crush; ?, Crush, Yosuhara; Irukard (com Saulc) (Moubootaur Legends (TMW2)) | CC-BY-SA-4.0;GPL-2.0 | 6 | mana/mapa/tmw2/012 |
+| ?, Crush; ?, Crush, Yosuhara; Irukard (com Saulc) (Moubootaur Legends (TMW2)) | CC-BY-SA-4.0;GPL-2.0 | 6 | mana/mapa/tmw2/024 |
 | ?, Crush; ?, Crush, Yosuhara; Lunovox? (com TMW-Br) (Moubootaur Legends (TMW2)) | GPL-2.0 | 6 | mana/mapa/tmw2/009 |
 | ?, Neoriceisgood (com Saulc) (Moubootaur Legends (TMW2)) | GPL-2.0 | 10 | mana/cavemaggot |
 | ?, Saulc (com Saulc) (Moubootaur Legends (TMW2)) | GPL-2.0 | 12 | mana/candorscorpion |
@@ -3308,7 +3348,7 @@ Moubootaur Legends / TMW2 (gitlab.com/TMW2/clientdata @ 9e151abe): licença por 
 | ?, bagzie, gumi, wushin (Moubootaur Legends (TMW2)) | GPL-2.0 | 1 | mana/mapa/tmw2/020 |
 | ?, jesusalva (com TMW-Br) (Moubootaur Legends (TMW2)) | GPL-2.0 | 7 | mana/mimic |
 | ?, lunovox (com TMW-Br, LoF) (Moubootaur Legends (TMW2)) | GPL-2.0 | 1 | mana/dragon |
-| ?,Modanung (com Saulc) (Moubootaur Legends (TMW2)) | GPL-2.0 | 55 | mana/witchjacko |
+| ?,Modanung (com Saulc) (Moubootaur Legends (TMW2)) | GPL-2.0 | 55 | mana/halloweenjack'o |
 | ?,wushin (com Saulc); FotherJ (com wushin); Modanung (com wushin); Moubootaur Legends contributors (não listado no LICENSE: GPL-3 por padrão) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0;GPL-3.0 | 2 | mana/mapa/tmw2/032 |
 | ?,wushin (com Saulc); Modanung (com wushin) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;GPL-2.0 | 4 | mana/mapa/tmw2/003 |
 | ?,wushin; ?,wushin (com Saulc) (Moubootaur Legends (TMW2)) | GPL-2.0 | 5 | mana/mapa/tmw2/009 |
@@ -3389,7 +3429,7 @@ Moubootaur Legends / TMW2 (gitlab.com/TMW2/clientdata @ 9e151abe): licença por 
 | LoF Team (com ????, Crush, Fate, Haay, Lien, Qwerty Dragon, Salmondine, Skipy, Wombat, pydsigner, Ozthokk, Black Don) (Moubootaur Legends (TMW2)) | GPL-2.0 | 1 | mana/npcs-lof |
 | Lunovox (com TMW-BR) (Moubootaur Legends (TMW2)) | GPL-2.0 | 1 | mana/pet-dog |
 | Meway, ? (com TMW-Br, dangerDuck) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 1 | mana/darkduck |
-| Micksha (Moubootaur Legends (TMW2)) | CC-BY-SA-4.0 | 61 | mana/mapa/tmw2/025 |
+| Micksha (Moubootaur Legends (TMW2)) | CC-BY-SA-4.0 | 61 | mana/mapa/tmw2/018 |
 | Micksha; Reid, Saweres (com IvanMorve, Lien) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0;CC-BY-SA-4.0 | 8 | mana/mapa/tmw2/042 |
 | Milla (com Mrgrey, Nami, Salmondine) (Moubootaur Legends (TMW2)) | GPL-2.0 | 1 | mana/child |
 | Mistergrey (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 36 | mana/goblinbear |
@@ -3399,17 +3439,17 @@ Moubootaur Legends / TMW2 (gitlab.com/TMW2/clientdata @ 9e151abe): licença por 
 | Pateame, Virtual Reality (Moubootaur Legends (TMW2)) | GPL-2.0 | 8 | mana/junglefowl |
 | Reid (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 4 | mana/dummy |
 | Reid, Saweres (com IvanMorve, Lien) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 1 | mana/mapa/tmw2/test |
-| Saulc (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 71 | mana/thorn |
+| Saulc (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 71 | mana/moubooslime |
 | Saulc (Moubootaur Legends (TMW2)) | GPL-2.0 | 6 | mana/presente-surpresa |
 | Saulc (com Bcs86, Hkurn, Skipy) (Moubootaur Legends (TMW2)) | GPL-2.0 | 8 | mana/yetifly |
 | Saulc (com Black DOn) (Moubootaur Legends (TMW2)) | GPL-2.0 | 58 | mana/assassin |
 | Saulc (com Neoriceisgood) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 10 | mana/desertmaggot |
 | Saulc (com Polaczek) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 1 | mana/bigbif |
 | Saulc (com Reid) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 10 | mana/chagashroom |
-| Saulc (com Reid, FotherJ) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 45 | mana/manapiou |
+| Saulc (com Reid, FotherJ) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 45 | mana/forestpiou |
 | Saulc (com Saulc) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 37 | mana/oceanpirate |
 | Saulc (com Saulc, Reid) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 2 | mana/nicholas |
-| Saulc (com TMW-Br) (Moubootaur Legends (TMW2)) | GPL-2.0 | 2 | mana/nightdragon |
+| Saulc (com TMW-Br) (Moubootaur Legends (TMW2)) | GPL-2.0 | 2 | mana/reddragon |
 | Saulc (com TMW.org) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 1 | mana/pumpkandy |
 | Saulc (com TMW.org) (Moubootaur Legends (TMW2)) | GPL-2.0 | 23 | mana/michel |
 | Saulc (com Yuuki) (Moubootaur Legends (TMW2)) | CC-BY-SA-3.0 | 21 | mana/forestmushroom |
@@ -3445,21 +3485,21 @@ The Mana World (themanaworld/tmwa-client-data @ 85390d33): licença por arquivo 
 | Cassy, Yuuki, Jesusalva (The Mana World) | GPL-2.0 | 36 | mana/mushroom-void |
 | Chayenne, desconhecido, Alige, Lizandra, Salmondine (The Mana World) | GPL-2.0 | 45 | mana/nutcracker |
 | ChefChelios (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 43 | mana/serqet |
-| Crush (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 34 | mana/pinkie |
+| Crush (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 34 | mana/npc-lumberjack |
 | Crush, Meway (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 32 | mana/bluepar |
 | Enchilado (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 1 | mana/presentbox |
 | Fother (The Mana World) | GPL-2.0 | 9 | mana/penguin |
-| FotherJ (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 187 | mana/spider |
+| FotherJ (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 187 | mana/troll |
 | Hocus (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 64 | mana/tengu |
 | Kr0n05931 (The Mana World) | GPL-2.0 | 46 | mana/terranite |
 | Len, Pateame (The Mana World) | GPL-2.0 | 48 | mana/lizard |
 | Lien (The Mana World) | GPL-2.0 | 9 | mana/npc-chronos |
 | Lien, Modanung, Reid, Crush, Fother, Nami, Talaroc (The Mana World) | CC-BY-SA-3.0 | 1 | mana/anon |
 | Meway (The Mana World) | GPL-2.0 | 4 | mana/vampire-bat |
-| Meway (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 59 | mana/butterfly |
+| Meway (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 59 | mana/duck |
 | Micksha; desconhecido, Crush, Wombat, enchilado (The Mana World) | CC-BY-SA-3.0;GPL-2.0 | 6 | mana/mapa/tmwa/099 |
 | Miloslav Číž (The Mana World) | CC0-1.0 | 5 | mana/switch |
-| Modanung (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 11 | mana/skull-fire |
+| Modanung (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 11 | mana/npc-creepysurgeon |
 | Modanung, Pateame (The Mana World) | GPL-2.0 | 27 | mana/moggun |
 | Neoriceisgood (The Mana World) | GPL-2.0 | 28 | mana/maggot |
 | Pateame (The Mana World) | GPL-2.0 | 64 | mana/wolvern |
@@ -3468,7 +3508,7 @@ The Mana World (themanaworld/tmwa-client-data @ 85390d33): licença por arquivo 
 | Skipy, Wombat (The Mana World) | GPL-2.0 | 15 | mana/npc-dice |
 | Wombat (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 10 | mana/slime-littleslime |
 | Xtreem (The Mana World) | GPL-2.0;CC-BY-SA-3.0 | 38 | mana/sasquatch |
-| Yuuki (The Mana World) | GPL-2.0 | 47 | mana/mushroom-red |
+| Yuuki (The Mana World) | GPL-2.0 | 47 | mana/mushroom-spiky |
 | desconhecido, Crush, Wombat, enchilado; desconhecido, Len, Saphy (The Mana World) | GPL-2.0 | 1 | mana/mapa/tmwa/099 |
 | desconhecido, Crush, Yosuhara (The Mana World) | GPL-2.0 | 2 | mana/mapa/tmwa/099 |
 | desconhecido, Crush; desconhecido, Crush, Wombat, enchilado; desconhecido, Crush, Yosuhara (The Mana World) | GPL-2.0 | 4 | mana/mapa/tmwa/099 |
@@ -3476,7 +3516,7 @@ The Mana World (themanaworld/tmwa-client-data @ 85390d33): licença por arquivo 
 | desconhecido, Crush; desconhecido, Crush, Yosuhara (The Mana World) | GPL-2.0 | 3 | mana/mapa/tmwa/099 |
 | desconhecido, Crush; desconhecido, Crush, Yosuhara; desconhecido, Crush, tux9th (The Mana World) | GPL-2.0 | 1 | mana/mapa/tmwa/099 |
 | desconhecido, Modanung (The Mana World) | GPL-2.0 | 26 | mana/ghost-pumpkin |
-| desconhecido, Neoriceisgood (The Mana World) | GPL-2.0 | 147 | mana/goblin-fire |
+| desconhecido, Neoriceisgood (The Mana World) | GPL-2.0 | 147 | mana/slime |
 | desconhecido, Wombat (The Mana World) | GPL-2.0 | 16 | mana/archant |
 | neoriceisgood (The Mana World) | GPL-2.0 | 2 | mana/bat |
 
@@ -3593,9 +3633,9 @@ Children of Solarus (solarus-games/children-of-solarus @ 4d495304): dados CC BY-
 | autoria | licença | itens | exemplo |
 |---|---|---|---|
 | @PyroNet | CC-BY-SA-4.0 | 40 | solarus/enemies/apyronet/bosses/khorneth_right_blade |
-| Diarandor | CC-BY-SA-4.0 | 9 | solarus/mapa/store |
-| Newlink | CC-BY-SA-4.0 | 302 | solarus/enemies/newlink/bosses/arbror_root |
-| Solarus team (Christopho, Diarandor, Olivier Cléro, Newlink, Eduardo Dueñas, Bertram) | CC-BY-SA-4.0 | 679 | solarus/npc/thief |
+| Diarandor | CC-BY-SA-4.0 | 9 | solarus/mapa/out |
+| Newlink | CC-BY-SA-4.0 | 302 | solarus/enemies/newlink/bosses/gelidrak |
+| Solarus team (Christopho, Diarandor, Olivier Cléro, Newlink, Eduardo Dueñas, Bertram) | CC-BY-SA-4.0 | 679 | solarus/animals/clucko_white |
 
 ## stendhal
 
@@ -3610,18 +3650,18 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Angry Amish, Jordan Irwin (AntumDeluge); Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;CC0-1.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/Level -2/orril |
 | Angry Amish, Jordan Irwin (AntumDeluge); Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/ados |
 | Angry Amish, Jordan Irwin (AntumDeluge); Katie Russell (kymara) | GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/ados |
-| Angry Amish, Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 5 | stendhal/mapa/tiled/Level -2/orril |
+| Angry Amish, Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 5 | stendhal/mapa/tiled/interiors/ados |
 | Angry Amish, Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/Level -2/orril |
 | Angry Amish, Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); Lanea Zimmerman (Sharm), William Thompson, mold, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0;OGA-BY-3.0 | 7 | stendhal/mapa/tiled/Level -2/orril |
 | Angry Amish, Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/Level -2/orril |
 | Angry Amish, Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Tuomo Untinen (Reemax); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/ados |
-| Angry Amish, Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 17 | stendhal/mapa/tiled/Level -2/orril |
-| Angry Amish, Jordan Irwin (AntumDeluge); Katie Russell (kymara); bleutailfly | GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/semos |
+| Angry Amish, Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 17 | stendhal/mapa/tiled/interiors/ados |
+| Angry Amish, Jordan Irwin (AntumDeluge); Katie Russell (kymara); bleutailfly | GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/ados |
 | Angry Amish, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/Level -6/kanmararn |
 | Angry Amish, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); StumpyStrust, Charlie | CC-BY-3.0;CC-BY-SA-3.0;CC0-1.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level -5/ados |
 | Angry Amish, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Rachel J Morris (Moosader) | CC-BY-SA-3.0;CC0-1.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level -5/ados |
 | Artisticdude | CC0-1.0 | 12 | stendhal/myling |
-| Calciumtrice, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 23 | stendhal/deer |
+| Calciumtrice, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 23 | stendhal/reindeer |
 | Casper Nilsson (C.Nilsson); Kimmo Rundelin (kiheru); Xenodora | CC-BY-3.0;CC-BY-SA-3.0 | 1 | stendhal/mapa/tiled/Level 0/semos |
 | Casper Nilsson, Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/magic |
 | Casper Nilsson, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0 | 1 | stendhal/mapa/tiled/interiors/abstract |
@@ -3636,7 +3676,7 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Casper Nilsson; Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/interiors/kirdneh |
 | Casper Nilsson; Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Tuomo Untinen (Reemax) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/kirdneh |
 | Casper Nilsson; Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/ados |
-| Casper Nilsson; Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/interiors/kirdneh |
+| Casper Nilsson; Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/interiors/ados |
 | Casper Nilsson; Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/ados |
 | Casper Nilsson; Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/kirdneh |
 | Casper Nilsson; Jordan Irwin (AntumDeluge); Katie Russell (kymara); Lanea Zimmerman (Sharm), Tuomo Untinen (Reemax); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/kirdneh |
@@ -3644,16 +3684,16 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Casper Nilsson; Jordan Irwin (AntumDeluge); Katie Russell (kymara); bleutailfly; bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/kirdneh |
 | Casper Nilsson; Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/ados |
 | Casper Nilsson; Katie Russell (kymara); Katie Russell (kymara), tigertoes; Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/semos |
-| Casper Nilsson; Katie Russell (kymara); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0 | 5 | stendhal/mapa/tiled/interiors/kirdneh |
+| Casper Nilsson; Katie Russell (kymara); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0 | 5 | stendhal/mapa/tiled/interiors/fado |
 | Casper Nilsson; Katie Russell (kymara); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0;OGA-BY-3.0 | 5 | stendhal/mapa/tiled/interiors/magic |
 | Casper Nilsson; Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-3.0;CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/magic |
 | Casper Nilsson; Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0 | 3 | stendhal/mapa/tiled/Level -1/fado |
 | Casper Nilsson; Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level -1/fado |
 | Casper Nilsson; Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/kalavan |
-| Casper Nilsson; Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 18 | stendhal/mapa/tiled/interiors/kirdneh |
+| Casper Nilsson; Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 18 | stendhal/mapa/tiled/interiors/ados |
 | Casper Nilsson; Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Katie Russel (kymara) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/kirdneh |
 | Casper Nilsson; Katie Russell (kymara); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/kirdneh |
-| Casper Nilsson; Katie Russell (kymara); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/kirdneh |
+| Casper Nilsson; Katie Russell (kymara); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/kalavan |
 | Casper Nilsson; Katie Russell (kymara); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/kirdneh |
 | Casper Nilsson; Kimmo Rundelin (kiheru) | CC-BY-SA-3.0 | 1 | stendhal/mapa/tiled/Level 0/semos |
 | Casper Nilsson; Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/semos |
@@ -3683,7 +3723,7 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Daniel Cook; Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); amaranthia, Michael Williams (BizmasterStudios), Jordan Irwin (AntumDeluge) | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/orril |
 | Daniel Cook; Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); Stephen Challener (Redshrike); bleutailfly | CC-BY-3.0;CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/orril |
 | Daniel Cook; Kimmo Rundelin (kiheru); bleutailfly | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/deniran |
-| Daniel Eddeland (daneeklu) | CC-BY-3.0 | 18 | stendhal/piglet |
+| Daniel Eddeland (daneeklu) | CC-BY-3.0 | 18 | stendhal/chicken |
 | Daniel Eddeland (daneeklu), Benjamin K. Smith (BenCreating), Commissioned by Castelonia | CC-BY-SA-3.0 | 12 | stendhal/boar |
 | Daniel Eddeland (daneeklu), Zachariah Husiar (Zabin), Jetrel; Kimmo Rundelin (kiheru); Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0 | 1 | stendhal/mapa/tiled/Level 0/ados |
 | Daniel Eddeland (daneeklu), isaiah658, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 12 | stendhal/cavalryman |
@@ -3702,7 +3742,7 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | F0x0ne; Kimmo Rundelin (kiheru); bleutailfly | CC-BY-4.0;CC-BY-SA-3.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/deniran |
 | Fabzy, Svetlana Kushnariova (Cabbit), Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/xpphunternpc |
 | Firkin, Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;CC0-1.0;GPL-2.0 | 1 | stendhal/mapa/tiled/interiors/kalavan |
-| Groundhug McHamster (h4mt4ro) | GPL-2.0 | 60 | stendhal/spider |
+| Groundhug McHamster (h4mt4ro) | GPL-2.0 | 60 | stendhal/wolf |
 | Hansjörg Malthaner (Varkalandar), Jordan Irwin (AntumDeluge); Jetrel, Zabin, Bertram; Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level 0/orril |
 | Hansjörg Malthaner (Varkalandar), Jordan Irwin (AntumDeluge); Katie Russell (kymara), tigertoes; Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level -1/ados |
 | Hansjörg Malthaner (Varkalandar), Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Katie Russell (kymara); Kimmo Rundelin (kiheru), bleutailfly; Lanea Zimmerman (Sharm); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level 0/semos |
@@ -3719,7 +3759,7 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Hyptosis, Jordan Irwin (AntumDeluge); Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly | CC-BY-SA-3.0;CC0-1.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level -2/kirdneh |
 | Hyptosis, Jordan Irwin (AntumDeluge); Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); bluecarrot16, Alex Smith (cynicmusic) | CC-BY-SA-3.0;CC0-1.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level 0/athor |
 | Hyptosis, Jordan Irwin (AntumDeluge); Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;CC0-1.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/Level -2/kirdneh |
-| Hyptosis, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;CC0-1.0 | 5 | stendhal/mapa/tiled/Level -1/semos |
+| Hyptosis, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;CC0-1.0 | 5 | stendhal/mapa/tiled/Level 0/ados |
 | Hyptosis, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Lanea Zimmerman (Sharm) | CC-BY-SA-3.0;CC0-1.0 | 2 | stendhal/mapa/tiled/Level 0/fado |
 | Hyptosis, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Yar | CC-BY-3.0;CC-BY-SA-3.0;CC0-1.0 | 1 | stendhal/mapa/tiled/Level 0/ados |
 | Hyptosis, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;CC0-1.0 | 1 | stendhal/mapa/tiled/interiors/semos |
@@ -3757,7 +3797,7 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Johann C; Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; n4 | CC-BY-SA-3.0;CC0-1.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/semos |
 | Johann C; Jordan Irwin (AntumDeluge); Rayane Félix (RayaneFLX) | CC-BY-SA-3.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/Level -3/athor |
 | Johann C; Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; n4 | CC-BY-SA-3.0;CC0-1.0 | 2 | stendhal/mapa/tiled/interiors/semos |
-| Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 61 | stendhal/cobra |
+| Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 61 | stendhal/bullseye |
 | Jordan Irwin (AntumDeluge),  David E. Gervais | CC-BY-3.0 | 12 | stendhal/mino_king |
 | Jordan Irwin (AntumDeluge), Ogrebane; Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge) | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 8 | stendhal/mapa/tiled/Level -2/deniran |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara) | GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/nalwor |
@@ -3771,7 +3811,7 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Katie Russell (kymara), tigertoes | GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/nalwor |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Katie Russell (kymara), tigertoes; Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;CC0-1.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/semos |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Katie Russell (kymara), tigertoes; bleutailfly | GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/semos |
-| Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 10 | stendhal/mapa/tiled/interiors/kirdneh |
+| Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 10 | stendhal/mapa/tiled/interiors/magic |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru) Katie Russell (kymara); bleutailfly; bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/kirdneh |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/ados |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru), bleutailfly; Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/kirdneh |
@@ -3784,7 +3824,7 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level 0/fado |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/kirdneh |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Tyler Olsen (Roots), Jetrel; bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/kirdneh |
-| Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/kirdneh |
+| Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/fado |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; bleutailfly; tigertoes | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/kirdneh |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), William Thompson, mold, Jordan Irwin (AntumDeluge); Tyler Olsen (Roots), Jetrel; bleutailfly; bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/ados |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), bluecarrot16, Kimmo Rundelin (kiheru), Hyptosis, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/ados |
@@ -3794,40 +3834,40 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/fado |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Tuomo Untinen (Reemax); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/magic |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/ados |
-| Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/interiors/kirdneh |
+| Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/interiors/ados |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; bleutailfly; n4 | CC-BY-SA-3.0;CC0-1.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/semos |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); b_o, bleutailfly; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/abstract |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;CC0-1.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/semos |
-| Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 48 | stendhal/mapa/tiled/interiors/kirdneh |
+| Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 48 | stendhal/mapa/tiled/interiors/magic |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/ados |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/semos |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Katie Russel (kymara) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/ados |
-| Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 8 | stendhal/mapa/tiled/interiors/kirdneh |
+| Jordan Irwin (AntumDeluge); Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 8 | stendhal/mapa/tiled/interiors/ados |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Lanea Zimmerman (Sharm), bluecarrot16, Kimmo Rundelin (kiheru), Hyptosis, Jordan Irwin (AntumDeluge); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru), Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/interiors/ados |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Lanea Zimmerman (Sharm); Lanea Zimmerman (Sharm), William Thompson, mold, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/kirdneh |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Lanea Zimmerman (Sharm); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/kirdneh |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Lanea Zimmerman (Sharm); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/kirdneh |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/kirdneh |
-| Jordan Irwin (AntumDeluge); Katie Russell (kymara); bleutailfly | GPL-2.0;OGA-BY-3.0 | 9 | stendhal/mapa/tiled/interiors/kirdneh |
+| Jordan Irwin (AntumDeluge); Katie Russell (kymara); bleutailfly | GPL-2.0;OGA-BY-3.0 | 9 | stendhal/mapa/tiled/interiors/magic |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/fado |
 | Jordan Irwin (AntumDeluge); Katie Russell (kymara); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/kirdneh |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;CC0-1.0;OGA-BY-3.0 | 7 | stendhal/mapa/tiled/Level -1/athor |
-| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;OGA-BY-3.0 | 92 | stendhal/mapa/tiled/Level 0/nalwor |
+| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;OGA-BY-3.0 | 92 | stendhal/mapa/tiled/Level 0/ados |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru) Katie Russell (kymara); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/deniran |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge) | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/Level -2/deniran |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-3.0;CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/orril |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-3.0;CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level -1/fado |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level 0/kalavan |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); bleutailfly; bleutailfly, Katie Russel (kymara) | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level 0/kalavan |
-| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 7 | stendhal/mapa/tiled/Level -1/fado |
+| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 7 | stendhal/mapa/tiled/Level 0/ados |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); Stephen Challener (Redshrike); bleutailfly | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/orril |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/kirdneh |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly; bleutailfly, Katie Russel (kymara) | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/ados |
-| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 17 | stendhal/mapa/tiled/Level 0/nalwor |
+| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 17 | stendhal/mapa/tiled/Level 0/fado |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level 0/kalavan |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm) | CC-BY-SA-3.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/abstract |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Jetrel, Hyptosis, Jordan Irwin (AntumDeluge); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru), Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/atlantis |
-| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), William Thompson, mold, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/atlantis |
+| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), William Thompson, mold, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/deniran |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), William Thompson, mold, Jordan Irwin (AntumDeluge); bleutailfly; n4 | CC-BY-SA-3.0;CC0-1.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/semos |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), liftarn, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/atlantis |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm); Lanea Zimmerman (Sharm), Daniel Armstrong (HughSpectrum), bluecarrot16, Tuomo Untinen (Reemax); Xenodora | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/Level 0/deniran |
@@ -3843,11 +3883,11 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); amaranthia, Michael Williams (BizmasterStudios), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/deniran |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/deniran |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel | CC-BY-SA-3.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/atlantis |
-| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/atlantis |
+| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/deniran |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; bleutailfly; bleutailfly, Katie Russel (kymara) | CC-BY-SA-3.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/deniran |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; n4 | CC-BY-SA-3.0;CC0-1.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/semos |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Yar | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level 0/ados |
-| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 27 | stendhal/mapa/tiled/Level 0/kalavan |
+| Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 27 | stendhal/mapa/tiled/interiors/deniran |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); bleutailfly, Jordan Irwin (AntumDeluge); tigertoes | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/abstract |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/deniran |
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Jordan Irwin (AntumDeluge); tigertoes | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/abstract |
@@ -3858,14 +3898,14 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); bluecarrot16, Alex Smith (cynicmusic) | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level 0/athor |
 | Jordan Irwin (AntumDeluge); Lanea Zimmerman (Sharm), Jetrel, Hyptosis, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/atlantis |
 | Jordan Irwin (AntumDeluge); Lanea Zimmerman (Sharm), liftarn, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/deniran |
-| Jordan Irwin (AntumDeluge); Rayane Félix (RayaneFLX) | CC-BY-SA-3.0;OGA-BY-3.0 | 7 | stendhal/mapa/tiled/Level -3/semos |
+| Jordan Irwin (AntumDeluge); Rayane Félix (RayaneFLX) | CC-BY-SA-3.0;OGA-BY-3.0 | 7 | stendhal/mapa/tiled/Level -3/athor |
 | Jordan Irwin (AntumDeluge); Rayane Félix (RayaneFLX); Rayane Félix (RayaneFLX), Hyptosis, bluecarrot16, Leonard Pabin, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level -4/deniran |
 | Jordan Irwin (AntumDeluge); Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); amaranthia, Michael Williams (BizmasterStudios), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/deniran |
 | Jordan Irwin (AntumDeluge); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/deniran |
 | Jordan Irwin (AntumDeluge); Tyler Olsen (Roots), Jetrel; bleutailfly; bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/deniran |
 | Jordan Irwin (AntumDeluge); amaranthia, Michael Williams (BizmasterStudios), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/deniran |
-| Jordan Irwin (AntumDeluge); bleutailfly | OGA-BY-3.0 | 6 | stendhal/mapa/tiled/interiors/atlantis |
-| Katie Russell (kymara), durkham, David E. Gervais, Dungeon Crawl Stone Soup, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0 | 2 | stendhal/mapa/tiled/Level -4/ados |
+| Jordan Irwin (AntumDeluge); bleutailfly | OGA-BY-3.0 | 6 | stendhal/mapa/tiled/interiors/deniran |
+| Katie Russell (kymara), durkham, David E. Gervais, Dungeon Crawl Stone Soup, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0 | 2 | stendhal/mapa/tiled/interiors/kalavan |
 | Katie Russell (kymara), durkham, David E. Gervais, Dungeon Crawl Stone Soup, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Tuomo Untinen (Reemax); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/deniran |
 | Katie Russell (kymara), durkham, David E. Gervais, Dungeon Crawl Stone Soup, Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 7 | stendhal/mapa/tiled/interiors/deniran |
 | Katie Russell (kymara), tigertoes; Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0 | 2 | stendhal/mapa/tiled/Level -1/ados |
@@ -3878,11 +3918,11 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Katie Russell (kymara); Katie Russell (kymara), tigertoes; Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0 | 1 | stendhal/mapa/tiled/interiors/ados |
 | Katie Russell (kymara); Katie Russell (kymara), tigertoes; Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 8 | stendhal/mapa/tiled/interiors/nalwor |
 | Katie Russell (kymara); Katie Russell (kymara), tigertoes; bleutailfly | GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/nalwor |
-| Katie Russell (kymara); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0 | 162 | stendhal/mapa/tiled/interiors/kirdneh |
+| Katie Russell (kymara); Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0 | 162 | stendhal/mapa/tiled/interiors/nalwor |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru) Katie Russell (kymara); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/ados |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru) Katie Russell (kymara); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/kirdneh |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-3.0;GPL-2.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/interiors/magic |
-| Katie Russell (kymara); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-4.0;GPL-2.0;OGA-BY-3.0 | 10 | stendhal/mapa/tiled/Level -1/fado |
+| Katie Russell (kymara); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-4.0;GPL-2.0;OGA-BY-3.0 | 10 | stendhal/mapa/tiled/interiors/magic |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru) Katie Russell (kymara); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/ados |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-3.0;CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/interiors/magic |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0 | 17 | stendhal/mapa/tiled/interiors/nalwor |
@@ -3893,8 +3933,8 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly; bleutailfly, Katie Russel (kymara) | CC-BY-SA-3.0;CC-BY-SA-4.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/Level -1/fado |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly | CC-BY-SA-3.0;GPL-2.0 | 3 | stendhal/mapa/tiled/interiors/ados |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/kirdneh |
-| Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 5 | stendhal/mapa/tiled/interiors/kirdneh |
-| Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 11 | stendhal/mapa/tiled/interiors/kirdneh |
+| Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 5 | stendhal/mapa/tiled/interiors/ados |
+| Katie Russell (kymara); Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 11 | stendhal/mapa/tiled/interiors/fado |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Tuomo Untinen (Reemax) | CC-BY-SA-3.0;GPL-2.0 | 4 | stendhal/mapa/tiled/interiors/nalwor |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Tuomo Untinen (Reemax); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/nalwor |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), William Thompson, mold, Jordan Irwin (AntumDeluge); Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/ados |
@@ -3909,27 +3949,27 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Stephen Challener (Redshrike); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/semos |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Svetlana Kushnariova (Cabbit), Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/nalwor |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); Svetlana Kushnariova (Cabbit), Jordan Irwin (AntumDeluge); Tyler Olsen (Roots), Jetrel | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/nalwor |
-| Katie Russell (kymara); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel | CC-BY-SA-3.0;GPL-2.0 | 8 | stendhal/mapa/tiled/interiors/kirdneh |
+| Katie Russell (kymara); Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel | CC-BY-SA-3.0;GPL-2.0 | 8 | stendhal/mapa/tiled/interiors/nalwor |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); amaranthia, Michael Williams (BizmasterStudios), Jordan Irwin (AntumDeluge); bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-3.0;CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/nalwor |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); b_o, bleutailfly | CC-BY-SA-3.0;GPL-2.0 | 1 | stendhal/mapa/tiled/interiors/abstract |
-| Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 65 | stendhal/mapa/tiled/interiors/kirdneh |
+| Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 65 | stendhal/mapa/tiled/interiors/magic |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/nalwor |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 4 | stendhal/mapa/tiled/interiors/nalwor |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Katie Russel (kymara) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/nalwor |
-| Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 19 | stendhal/mapa/tiled/interiors/kirdneh |
+| Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 19 | stendhal/mapa/tiled/interiors/ados |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru); tigertoes | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/ados |
 | Katie Russell (kymara); Kimmo Rundelin (kiheru); bleutailfly; n4 | CC-BY-SA-3.0;CC0-1.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/ados |
 | Katie Russell (kymara); Lanea Zimmerman (Sharm); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/kirdneh |
 | Katie Russell (kymara); Tyler Olsen (Roots), Jetrel; bleutailfly | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/kirdneh |
 | Katie Russell (kymara); Tyler Olsen (Roots), Jetrel; bleutailfly; bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/kirdneh |
-| Katie Russell (kymara); bleutailfly | GPL-2.0;OGA-BY-3.0 | 12 | stendhal/mapa/tiled/interiors/kirdneh |
+| Katie Russell (kymara); bleutailfly | GPL-2.0;OGA-BY-3.0 | 12 | stendhal/mapa/tiled/interiors/magic |
 | Katie Russell (kymara); bleutailfly; bleutailfly, Jordan Irwin (AntumDeluge) | GPL-2.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/kirdneh |
 | Katie Russell (kymara); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/kirdneh |
 | Katie Russell; Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;GPL-2.0 | 1 | stendhal/mapa/tiled/Level -1/semos |
 | Kelvin Shadewing, Jordan Irwin (AntumDeluge) | CC-BY-SA-4.0 | 12 | stendhal/penguin |
 | Kemono & Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/snarfkin |
-| Kevin Smith (TKZ Productions), Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 24 | stendhal/robot_aruthon |
-| Kimmo Rundelin (kiheru) | CC-BY-SA-3.0 | 440 | stendhal/mapa/tiled/Level -1/semos |
+| Kevin Smith (TKZ Productions), Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 24 | stendhal/dark_aruthon |
+| Kimmo Rundelin (kiheru) | CC-BY-SA-3.0 | 440 | stendhal/mapa/tiled/Level 0/ados |
 | Kimmo Rundelin (kiheru), Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 22 | stendhal/wooden_golem |
 | Kimmo Rundelin (kiheru), Svetlana Kushnariova (Cabbit), Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 10 | stendhal/oldmannpc |
 | Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru) Katie Russell (kymara); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/fado |
@@ -3940,20 +3980,20 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge) | CC-BY-3.0;CC-BY-SA-3.0;CC-BY-SA-4.0 | 2 | stendhal/mapa/tiled/Level -1/fado |
 | Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); Rayane Félix (RayaneFLX) | CC-BY-3.0;CC-BY-SA-3.0 | 5 | stendhal/mapa/tiled/Level -3/deniran |
 | Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Rachel J Morris (Moosader), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/abstract |
-| Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0 | 20 | stendhal/mapa/tiled/Level -1/fado |
+| Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0 | 20 | stendhal/mapa/tiled/Level 0/ados |
 | Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/fado |
-| Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/Level -1/fado |
+| Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), Viktor Hahn (Viktor.Hahn@web.de), compmend, Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/interiors/ados |
 | Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly | CC-BY-SA-3.0 | 14 | stendhal/mapa/tiled/Level 0/fado |
-| Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Lanea Zimmerman (Sharm) | CC-BY-SA-3.0 | 11 | stendhal/mapa/tiled/Level 0/semos |
+| Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Lanea Zimmerman (Sharm) | CC-BY-SA-3.0 | 11 | stendhal/mapa/tiled/Level 0/ados |
 | Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Lanea Zimmerman (Sharm); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 14 | stendhal/mapa/tiled/Level 0/semos |
-| Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Lanea Zimmerman (Sharm); patvanmackelberg | CC-BY-SA-3.0;CC0-1.0 | 22 | stendhal/mapa/tiled/Level 0/semos |
+| Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; Lanea Zimmerman (Sharm); patvanmackelberg | CC-BY-SA-3.0;CC0-1.0 | 22 | stendhal/mapa/tiled/Level 0/ados |
 | Kimmo Rundelin (kiheru); Kimmo Rundelin (kiheru), bleutailfly; rubberduck, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level 0/semos |
-| Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm) | CC-BY-SA-3.0 | 18 | stendhal/mapa/tiled/Level 0/sikhw |
+| Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm) | CC-BY-SA-3.0 | 18 | stendhal/mapa/tiled/Level 0/ados |
 | Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Daniel Armstrong (HughSpectrum), bluecarrot16, Tuomo Untinen (Reemax) | CC-BY-SA-3.0 | 3 | stendhal/mapa/tiled/Level 0/ados |
-| Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Daniel Armstrong (HughSpectrum), bluecarrot16, Tuomo Untinen (Reemax); Yar | CC-BY-3.0;CC-BY-SA-3.0 | 2 | stendhal/mapa/tiled/Level 0/deniran |
+| Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Daniel Armstrong (HughSpectrum), bluecarrot16, Tuomo Untinen (Reemax); Yar | CC-BY-3.0;CC-BY-SA-3.0 | 2 | stendhal/mapa/tiled/Level 0/ados |
 | Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Daniel Armstrong (HughSpectrum), bluecarrot16; NoLogoGames; Yar; Zachariah Husiar (Zabin) | CC-BY-3.0;CC-BY-4.0;CC-BY-SA-3.0 | 2 | stendhal/mapa/tiled/Level 0/deniran |
 | Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Tuomo Untinen (Reemax); Stephen Challener (Redshrike), Zachariah Husiar (Zabin), Jordan Irwin (AntumDeluge); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/orril |
-| Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Tuomo Untinen (Reemax); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 8 | stendhal/mapa/tiled/Level -1/semos |
+| Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), Tuomo Untinen (Reemax); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 8 | stendhal/mapa/tiled/interiors/deniran |
 | Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), William Thompson, mold, Jordan Irwin (AntumDeluge); Tyler Olsen (Roots), Jetrel | CC-BY-SA-3.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/interiors/ados |
 | Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), liftarn, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0 | 1 | stendhal/mapa/tiled/interiors/abstract |
 | Kimmo Rundelin (kiheru); Lanea Zimmerman (Sharm), liftarn, Jordan Irwin (AntumDeluge); bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/interiors/abstract |
@@ -3989,10 +4029,10 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; n4 | CC-BY-SA-3.0;CC0-1.0 | 2 | stendhal/mapa/tiled/interiors/semos |
 | Kimmo Rundelin (kiheru); Tyler Olsen (Roots), Jetrel; n4; tigertoes | CC-BY-SA-3.0;CC0-1.0 | 1 | stendhal/mapa/tiled/interiors/semos |
 | Kimmo Rundelin (kiheru); Wolthera van Hövell tot Westerflier (TheraHedwig); n4 | CC-BY-SA-3.0;CC0-1.0 | 1 | stendhal/mapa/tiled/interiors/semos |
-| Kimmo Rundelin (kiheru); Xenodora | CC-BY-SA-3.0 | 11 | stendhal/mapa/tiled/Level 0/nalwor |
-| Kimmo Rundelin (kiheru); Yar | CC-BY-3.0;CC-BY-SA-3.0 | 6 | stendhal/mapa/tiled/Level -7/deniran |
+| Kimmo Rundelin (kiheru); Xenodora | CC-BY-SA-3.0 | 11 | stendhal/mapa/tiled/Level 0/ados |
+| Kimmo Rundelin (kiheru); Yar | CC-BY-3.0;CC-BY-SA-3.0 | 6 | stendhal/mapa/tiled/Level 0/orril |
 | Kimmo Rundelin (kiheru); Zachariah Husiar (Zabin); bleutailfly | CC-BY-3.0;CC-BY-SA-3.0;OGA-BY-3.0 | 3 | stendhal/mapa/tiled/interiors/semos |
-| Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 46 | stendhal/mapa/tiled/Level 0/nalwor |
+| Kimmo Rundelin (kiheru); bleutailfly | CC-BY-SA-3.0;OGA-BY-3.0 | 46 | stendhal/mapa/tiled/Level 0/ados |
 | Kimmo Rundelin (kiheru); bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0 | 3 | stendhal/mapa/tiled/interiors/kalavan |
 | Kimmo Rundelin (kiheru); bleutailfly; bleutailfly, Kimmo Rundelin (kiheru) | CC-BY-SA-3.0;OGA-BY-3.0 | 5 | stendhal/mapa/tiled/interiors/kalavan |
 | Kimmo Rundelin (kiheru); bleutailfly; formconstant, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;CC-BY-SA-4.0;OGA-BY-3.0 | 1 | stendhal/mapa/tiled/Level 0/ados |
@@ -4000,11 +4040,11 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Kimmo Rundelin (kiheru); bleutailfly; rubberduck, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;OGA-BY-3.0 | 2 | stendhal/mapa/tiled/Level 0/orril |
 | Kimmo Rundelin (kiheru); bluecarrot16, Alex Smith (cynicmusic) | CC-BY-SA-3.0 | 1 | stendhal/mapa/tiled/Level 0/athor |
 | Kimmo Rundelin (kiheru); n4 | CC-BY-SA-3.0;CC0-1.0 | 1 | stendhal/mapa/tiled/interiors/semos |
-| Kimmo Rundelin (kiheru); rubberduck, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/Level 0/deniran |
-| Lori Angela Nagel (Jastiv) | CC-BY-3.0;CC-BY-4.0 | 60 | stendhal/death_knight |
+| Kimmo Rundelin (kiheru); rubberduck, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0;OGA-BY-3.0 | 6 | stendhal/mapa/tiled/Level 0/orril |
+| Lori Angela Nagel (Jastiv) | CC-BY-3.0;CC-BY-4.0 | 60 | stendhal/dead_lich |
 | Megajack64 (Megajack64) | CC-BY-3.0;CC-BY-4.0 | 3 | stendhal/elemental_legendary_ice |
 | Michele Bucelli (Buch), olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/cyclops |
-| Nila122, Stephen Challener (Redshrike), olonu | CC-BY-SA-3.0 | 38 | stendhal/gargoyle |
+| Nila122, Stephen Challener (Redshrike), olonu | CC-BY-SA-3.0 | 38 | stendhal/elder_gargoyle |
 | Onno Timmerman (Enquest), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/pigeon |
 | Rexi Andriansyah (Rexes), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/xenocium |
 | ScratchIO, bleutailfly | OGA-BY-3.0 | 12 | stendhal/bear |
@@ -4012,20 +4052,20 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Stendhal contributors | CC0-1.0 | 12 | stendhal/heraldnpc |
 | Stephen Challener (Redshirke), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/elder_skeleton |
 | Stephen Challener (Redshirke), oksmith, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 21 | stendhal/grim_reaper2_npc |
-| Stephen Challener (Redshrike) | OGA-BY-3.0 | 168 | stendhal/scarab |
+| Stephen Challener (Redshrike) | OGA-BY-3.0 | 168 | stendhal/chaos_sorceror |
 | Stephen Challener (Redshrike), Bertram | CC-BY-SA-3.0 | 12 | stendhal/chaos_soldier |
-| Stephen Challener (Redshrike), Bertram, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 48 | stendhal/chaos_lord |
+| Stephen Challener (Redshrike), Bertram, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 48 | stendhal/chaos_warrior |
 | Stephen Challener (Redshrike), Bertram, johnny_automatic, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/chaos_overlord |
-| Stephen Challener (Redshrike), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 25 | stendhal/soldier_goblin |
+| Stephen Challener (Redshrike), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 25 | stendhal/beholder |
 | Stephen Challener (Redshrike), LordNeo, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/imperial_knight |
 | Stephen Challener (Redshrike), Lori Angela Nagel (Jastiv), artisticdude, olonu, Jordan Irwin (AntumDeluge) | CC-BY-3.0;CC-BY-4.0 | 12 | stendhal/lich |
 | Stephen Challener (Redshrike), William Thompson (William.Thompsonj) | OGA-BY-3.0 | 12 | stendhal/ghosthound |
 | Stephen Challener (Redshrike), William.Thompsonj | OGA-BY-3.0 | 31 | stendhal/reddemonnpc |
 | Stephen Challener (Redshrike), William.Thompsonj, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/werewolf |
-| Stephen Challener (Redshrike), William.Thompsonj, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/winged_blue_imp |
+| Stephen Challener (Redshrike), William.Thompsonj, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/imp |
 | Stephen Challener (Redshrike), olonu | OGA-BY-3.0 | 12 | stendhal/fallen_high_priest |
 | Stephen Challener (Redshrike), wulax, olonu | CC-BY-SA-3.0 | 12 | stendhal/madaram_cavalry |
-| Svetlana Kushnariova (Cabbit) | OGA-BY-3.0 | 24 | stendhal/fireelementalnpc |
+| Svetlana Kushnariova (Cabbit) | OGA-BY-3.0 | 24 | stendhal/magic_jesternpc |
 | Svetlana Kushnariova (Cabbit), Andrew Kelley (superjoe), olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/vampirette_transformation |
 | Svetlana Kushnariova (Cabbit), Carl Olsson (surt), bleutailfly, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/barbarian_chaman |
 | Svetlana Kushnariova (Cabbit), Charles Gabriel, AlexCons, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 12 | stendhal/green_phantom |
@@ -4034,14 +4074,14 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Svetlana Kushnariova (Cabbit), DezrasDragons, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 36 | stendhal/samurai1npc |
 | Svetlana Kushnariova (Cabbit), Dungeon Crawl Stone Soup, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/albino_elf_swordsman |
 | Svetlana Kushnariova (Cabbit), Eldiran, bleutailfly | OGA-BY-3.0 | 12 | stendhal/deniran_stormtrooper |
-| Svetlana Kushnariova (Cabbit), Fabzy, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 64 | stendhal/naughtyteennpc |
+| Svetlana Kushnariova (Cabbit), Fabzy, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 64 | stendhal/naughtyteen2npc |
 | Svetlana Kushnariova (Cabbit), Fabzy, bleutailfly | CC-BY-SA-3.0 | 24 | stendhal/librarianconstantinenpc |
 | Svetlana Kushnariova (Cabbit), Fabzy, bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/paulnpc |
 | Svetlana Kushnariova (Cabbit), Fabzy, leangoro, olonu | CC-BY-SA-3.0 | 12 | stendhal/littlefairy |
 | Svetlana Kushnariova (Cabbit), Fabzy, olonu | CC-BY-SA-3.0 | 12 | stendhal/red_roohako |
-| Svetlana Kushnariova (Cabbit), Fabzy, olonu, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 36 | stendhal/wellroundedguynpc |
+| Svetlana Kushnariova (Cabbit), Fabzy, olonu, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 36 | stendhal/little_assassin |
 | Svetlana Kushnariova (Cabbit), Gwes, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/imperial_chief |
-| Svetlana Kushnariova (Cabbit), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 1412 | stendhal/woman_009_npc |
+| Svetlana Kushnariova (Cabbit), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 1412 | stendhal/brownwizardnpc |
 | Svetlana Kushnariova (Cabbit), Kimmo Rundelin (kiheru), Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/grandadnpc |
 | Svetlana Kushnariova (Cabbit), LokiF, David E. Gervais, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/master_giant |
 | Svetlana Kushnariova (Cabbit), LordNeo, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/imperial_elite_guardian |
@@ -4054,7 +4094,7 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Svetlana Kushnariova (Cabbit), Michele Bucelli (Buch), Nila122, olonu, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/madaram_soldier |
 | Svetlana Kushnariova (Cabbit), Michele Bucelli (Buch), Shawneth, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/madaram_trooper |
 | Svetlana Kushnariova (Cabbit), Michele Bucelli (Buch), hernandack, LordNeo, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/madaram_hero |
-| Svetlana Kushnariova (Cabbit), Michele Bucelli (Buch), olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 52 | stendhal/madaram_stalker |
+| Svetlana Kushnariova (Cabbit), Michele Bucelli (Buch), olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 52 | stendhal/madaram_queen |
 | Svetlana Kushnariova (Cabbit), Michele Bucelli (Buch), onu/olonu, Guyome41, rones, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/oni_priest |
 | Svetlana Kushnariova (Cabbit), Michele Bucelli (Buch), onu/olonu, LordNeo | OGA-BY-3.0 | 12 | stendhal/oni_warrior |
 | Svetlana Kushnariova (Cabbit), Michele Bucelli (Buch), onu/olonu, SoCay | OGA-BY-3.0 | 12 | stendhal/oni_archer |
@@ -4065,7 +4105,7 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Svetlana Kushnariova (Cabbit), Nila122, SCay, olonu, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/dark_elf_elite_archer |
 | Svetlana Kushnariova (Cabbit), Nila122, Sollision, olonu, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/amazoness_imperator |
 | Svetlana Kushnariova (Cabbit), Nila122, olonu, leangoro, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 15 | stendhal/oracle1npc |
-| Svetlana Kushnariova (Cabbit), One Man Army, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/bakernpc |
+| Svetlana Kushnariova (Cabbit), One Man Army, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/chefnpc |
 | Svetlana Kushnariova (Cabbit), One Man Army, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/bbqgrillmasternpc |
 | Svetlana Kushnariova (Cabbit), Razare2015, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/duergar_king |
 | Svetlana Kushnariova (Cabbit), Sebastian Riedel (Baŝto), Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 24 | stendhal/icecreamsellernpc |
@@ -4073,14 +4113,14 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Svetlana Kushnariova (Cabbit), Spring, olonu, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 12 | stendhal/imperial_defender |
 | Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike) | OGA-BY-3.0 | 12 | stendhal/easterbunnynpc |
 | Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), Bertram, olonu | CC-BY-SA-3.0 | 12 | stendhal/imperial_demon_servant |
-| Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), David E. Gervais, olonu, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 16 | stendhal/mithril_knight |
-| Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 82 | stendhal/oldratwomannpc |
+| Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), David E. Gervais, olonu, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 16 | stendhal/soldier_knight |
+| Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 82 | stendhal/high_lich |
 | Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), One Man Army, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/ratchefnpc |
 | Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), William.Thompsonj, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/arachne |
 | Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), William.Thompsonj, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 21 | stendhal/imperial_mutant |
 | Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), William.Thompsonj, patvanmackelberg, olonu, bleutailfly, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/barbarian_wolf |
 | Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), olonu, Andrew Kelley (superjoe), johnny_automatic, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/imperial_demon_lord |
-| Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 66 | stendhal/mithril_sergeant |
+| Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 66 | stendhal/dark_elf_knight |
 | Svetlana Kushnariova (Cabbit), Stephen Challener (Redshrike), onu/olonu | CC-BY-SA-3.0 | 12 | stendhal/dark_mutant |
 | Svetlana Kushnariova (Cabbit), Tracy, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 12 | stendhal/kid5npc |
 | Svetlana Kushnariova (Cabbit), Tracy, bleutailfly | CC-BY-3.0 | 12 | stendhal/princess2npc |
@@ -4090,8 +4130,8 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Svetlana Kushnariova (Cabbit), Yamilian, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/slim_woman_npc |
 | Svetlana Kushnariova (Cabbit), Yamilian, bleutailfly | CC-BY-SA-3.0 | 12 | stendhal/lamia |
 | Svetlana Kushnariova (Cabbit), bearmetal, SCay, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 14 | stendhal/soldier_elite_archer |
-| Svetlana Kushnariova (Cabbit), bleutailfly | OGA-BY-3.0 | 107 | stendhal/postelfnpc |
-| Svetlana Kushnariova (Cabbit), bleutailfly, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 144 | stendhal/woman_013_npc |
+| Svetlana Kushnariova (Cabbit), bleutailfly | OGA-BY-3.0 | 107 | stendhal/woman_008_npc |
+| Svetlana Kushnariova (Cabbit), bleutailfly, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 144 | stendhal/signguynpc |
 | Svetlana Kushnariova (Cabbit), bleutailfly, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 30 | stendhal/gardenernpc |
 | Svetlana Kushnariova (Cabbit), bluecarrot16, Michael Williams (BizmasterStudios), olonu, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 12 | stendhal/blue_mohiko |
 | Svetlana Kushnariova (Cabbit), daimonddmgirl, bleutailfly, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/wannabekingnpc |
@@ -4101,7 +4141,7 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, Fabzy, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 6 | stendhal/kid8npc |
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, Fabzy, omero, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/sickleinghalfelfnpc |
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, Jordan Irwin (AntumDeluge) | CC-BY-3.0;CC-BY-4.0 | 12 | stendhal/hoeingmannpc |
-| Svetlana Kushnariova (Cabbit), diamonddmgirl, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 215 | stendhal/manwithhatnpc |
+| Svetlana Kushnariova (Cabbit), diamonddmgirl, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 215 | stendhal/zoologistnpc |
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, Michael Williams (BizmasterStudios), olonu, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 12 | stendhal/amazoness_archer_commander |
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, Michele Bucelli (Buch), onu/olonu | OGA-BY-3.0 | 12 | stendhal/oni_king |
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, Michele Bucelli (Buch), onu/olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/oni_queen |
@@ -4112,31 +4152,31 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, johnny_automatic, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 5 | stendhal/devil_queen |
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, kanaya2529, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/dark_elf_admiral |
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, olonu | OGA-BY-3.0 | 27 | stendhal/woman_001_npc |
-| Svetlana Kushnariova (Cabbit), diamonddmgirl, olonu, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 24 | stendhal/imperial_high_priest |
-| Svetlana Kushnariova (Cabbit), diamonddmgirl, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 160 | stendhal/assassin |
+| Svetlana Kushnariova (Cabbit), diamonddmgirl, olonu, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 24 | stendhal/albinoelf2npc |
+| Svetlana Kushnariova (Cabbit), diamonddmgirl, olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 160 | stendhal/taxmannpc |
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, olonu, LordNeo, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/duergar_elite |
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, olonu, bleutailfly, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/estateagentnpc |
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, olonu, qubodup, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/duergar_wizard |
 | Svetlana Kushnariova (Cabbit), diamonddmgirl, onu/olonu | CC-BY-3.0 | 12 | stendhal/blacksheepnpc |
-| Svetlana Kushnariova (Cabbit), johnny_automatic, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 19 | stendhal/violet_avenger |
-| Svetlana Kushnariova (Cabbit), liftarn, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 58 | stendhal/dark_angel |
+| Svetlana Kushnariova (Cabbit), johnny_automatic, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 19 | stendhal/fallen_angel |
+| Svetlana Kushnariova (Cabbit), liftarn, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 58 | stendhal/angel |
 | Svetlana Kushnariova (Cabbit), olonu | OGA-BY-3.0 | 71 | stendhal/scarletarmynpc |
 | Svetlana Kushnariova (Cabbit), olonu, 59naga, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/dark_elf_matronmother |
 | Svetlana Kushnariova (Cabbit), olonu, Andrew Kelley (superjoe), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/dark_elf_master |
 | Svetlana Kushnariova (Cabbit), olonu, Chris Hamons, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/militia_elf |
 | Svetlana Kushnariova (Cabbit), olonu, Eldiran LordNeo, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/ogre_soldier |
 | Svetlana Kushnariova (Cabbit), olonu, Fabzy, SoCay, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/imperial_elite_archer |
-| Svetlana Kushnariova (Cabbit), olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 578 | stendhal/elf_sacerdotist |
+| Svetlana Kushnariova (Cabbit), olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 578 | stendhal/pinkgirlnpc |
 | Svetlana Kushnariova (Cabbit), olonu, LordNeo, Andrew Kelley (superjoe), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/dark_elf_viceroy |
-| Svetlana Kushnariova (Cabbit), olonu, LordNeo, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/amazoness_vigilance |
+| Svetlana Kushnariova (Cabbit), olonu, LordNeo, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/dark_elf_general |
 | Svetlana Kushnariova (Cabbit), olonu, Muhammad Amiruddin (Amir027), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/dark_elf_captain |
 | Svetlana Kushnariova (Cabbit), olonu, SCay, Jordan Irwin (AntumDeluge) | CC-BY-3.0;CC-BY-4.0 | 12 | stendhal/archer_elf |
 | Svetlana Kushnariova (Cabbit), olonu, Shaun Williams, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 12 | stendhal/elf_bodyguard |
 | Svetlana Kushnariova (Cabbit), olonu, SoCay, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/imperial_archer |
 | Svetlana Kushnariova (Cabbit), olonu, Spring, LordNeo, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/amazoness_coastguard_mistress |
-| Svetlana Kushnariova (Cabbit), olonu, ZigWin, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 36 | stendhal/littlewizard |
+| Svetlana Kushnariova (Cabbit), olonu, ZigWin, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 36 | stendhal/baby_drow |
 | Svetlana Kushnariova (Cabbit), olonu, bearmetal, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/duergar_axe |
-| Svetlana Kushnariova (Cabbit), olonu, bleutailfly, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/estateagent2npc |
+| Svetlana Kushnariova (Cabbit), olonu, bleutailfly, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/executivenpc |
 | Svetlana Kushnariova (Cabbit), olonu, chasergaming, Jordan Irwin (AntumDeluge) | CC0-1.0 | 12 | stendhal/superogre |
 | Svetlana Kushnariova (Cabbit), olonu, dwtoch, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/amazoness_elite_coastguard |
 | Svetlana Kushnariova (Cabbit), olonu, jaschon, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/dark_elf_wizard |
@@ -4145,34 +4185,34 @@ Stendhal (arianne/stendhal @ 008c251d): licença e autoria POR ARQUIVO em doc/so
 | Svetlana Kushnariova (Cabbit), onu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/priestnpc |
 | Svetlana Kushnariova (Cabbit), user_share, olonu, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 12 | stendhal/man_004_npc |
 | Svetlana Kushnariova, yolkati, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 48 | stendhal/giant_kobold |
-| Svetlana Kushnariova, yolkati, Michael Williams (BizmasterStudios), Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 24 | stendhal/leader_kobold |
+| Svetlana Kushnariova, yolkati, Michael Williams (BizmasterStudios), Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 24 | stendhal/archer_kobold |
 | Svetlana Kushnariova, yolkati, diamonddmgirl, Jordan Irwin (AntumDeluge) | CC-BY-SA-3.0 | 12 | stendhal/koboldbarmaidnpc |
 | Svetlana kushnariova (Cabbit), Sollision, Andrew Kelley (superjoe), olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/highpriestnpc |
 | Tracy, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 9 | stendhal/googon |
 | Tuomo Untinen (Reemax), Angry Amish, & Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 12 | stendhal/orcsamannpc |
-| Tuomo Untinen (Reemax), Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 217 | stendhal/mouse |
+| Tuomo Untinen (Reemax), Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 217 | stendhal/orcbuyernpc |
 | ZaPaper | CC-BY-3.0 | 12 | stendhal/flying_golden_dragon |
 | ZaPaper, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 12 | stendhal/twin_head_dragon |
 | ZaPaper, bleutailfly | CC-BY-3.0 | 7 | stendhal/rysin_dragon |
 | artisticdude, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 33 | stendhal/gashadokuro |
 | artisticdude, LordNeo, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/warrior_skeleton |
 | artisticdude, Tuomo Untinen (Reemax), onu/olonu | CC0-1.0 | 12 | stendhal/imperial_experiment |
-| bagzie | OGA-BY-3.0 | 30 | stendhal/bat_giant_red |
-| bleutailfly | OGA-BY-3.0 | 144 | stendhal/beaver |
+| bagzie | OGA-BY-3.0 | 30 | stendhal/killer_bat |
+| bleutailfly | OGA-BY-3.0 | 144 | stendhal/high_naga |
 | bleutailfly, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 12 | stendhal/dodo_bird |
 | bleutailfly, Svetlana Kushnariova (Cabbit), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 24 | stendhal/beekeepernpc |
 | bluecarrot16 | CC-BY-3.0 | 12 | stendhal/goat |
-| bluecarrot16 | OGA-BY-3.0 | 23 | stendhal/white_horse |
-| bluecarrot16, Svetlana Kushnariova (Cabbit), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 41 | stendhal/centaur_king |
-| bluecarrot16, bleutailfly, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 108 | stendhal/pegasus_ebony |
+| bluecarrot16 | OGA-BY-3.0 | 23 | stendhal/horse |
+| bluecarrot16, Svetlana Kushnariova (Cabbit), Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 41 | stendhal/centaur_solar |
+| bluecarrot16, bleutailfly, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 108 | stendhal/unicorn |
 | danielmahon | CC-BY-SA-3.0 | 12 | stendhal/pandabear |
 | diamonddmgirl | CC0-1.0 | 12 | stendhal/timekeepernpc |
 | etcgood1 | CC-BY-4.0 | 8 | stendhal/zekiel |
-| isaiah658, Jordan Irwin (AntumDeluge) | CC0-1.0 | 46 | stendhal/woman_gnome |
-| johnnnny | GPL-2.0 | 19 | stendhal/leprechaun |
-| lawnjelly, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 14 | stendhal/elephant |
-| nudelchef (Dragon) | CC0-1.0 | 43 | stendhal/brown_slime |
-| onu/olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 45 | stendhal/armored_sheepman |
+| isaiah658, Jordan Irwin (AntumDeluge) | CC0-1.0 | 46 | stendhal/infantryman |
+| johnnnny | GPL-2.0 | 19 | stendhal/clurichaun |
+| lawnjelly, Jordan Irwin (AntumDeluge) | CC-BY-3.0 | 14 | stendhal/woolly_mammoth |
+| nudelchef (Dragon) | CC0-1.0 | 43 | stendhal/green_slime |
+| onu/olonu, Jordan Irwin (AntumDeluge) | OGA-BY-3.0 | 45 | stendhal/sheepman |
 | patvanmackelberg, bleutailfly | OGA-BY-3.0 | 12 | stendhal/fox |
 | triceratops | CC-BY-3.0 | 12 | stendhal/puppy |
 | yolkati, Sebastian Riedel (Baŝto) | CC-BY-SA-4.0 | 9 | stendhal/grass_snake |

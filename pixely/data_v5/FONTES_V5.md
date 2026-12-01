@@ -28,9 +28,29 @@ fora. Todas as fontes vêm de `fetch_sources_v5.sh` (sparse checkout, só PNG/XM
 | `remixed` | NYRDS/remixed-dungeon @ df68a8ab (2022-12-25) | GPL-3.0 (repositório) | mobs e NPCs com parado/andar/ataque/morte (`spritesDesc/*.json`); mapas Tiled |
 | `crossfire` | crossfire-projects/crossfire-arch @ a2e1728f (2022-12-17) | **só** arquivos com sidecar `<nome>.LICENSE` (CC BY, CC BY-SA, CC0, GPL) | monstros e raças jogáveis, um quadro por PNG |
 | `solarus` | solarus-games/children-of-solarus @ 4d495304 (2018) | dados CC BY-SA 4.0 (`license.txt`; créditos por arquivo no mesmo arquivo) | herói (túnicas), NPCs, inimigos, animais e insetos com animações em 4 direções (`.dat`); mapas do Solarus renderizados |
+| `commons` | Wikimedia Commons, páginas `/wiki/` (robots.txt bloqueia `/w/api.php`) | por arquivo (modelos de licença da página): CC0, CC BY, CC BY-SA, GPL | 380 itens de 222 arquivos (ícones de RPG de 7Soul1, itens, personagens, GIFs animados quadro a quadro) |
 
-Itens por fonte e por foco: tabela em `DATASHEET.md` (16.499 novos: 12.160 quadros de personagem, 1.114 de animal e
-3.212 cenas; 13.287 quadros com animação).
+Itens por fonte e por foco: tabela em `DATASHEET.md` (16.879 novos: 12.160 quadros de personagem das fontes de jogo +
+119 do Commons, 1.116 de animal, 3.212 cenas; 13.456 quadros com animação).
+
+### Wikimedia Commons
+`commons_fetch.py` lê só `/wiki/Category:` e `/wiki/File:` a 1 req/s, porque o robots.txt bloqueia `/w/` e `/api/`.
+A paginação das categorias (`/w/index.php`) também é bloqueada: 358 arquivos de categorias com mais de 200 itens não
+foram listados. Os originais vêm de `upload.wikimedia.org`, que responde 429 a robô sem contato. O User-Agent leva só o
+link público do repositório (aprovado pelo dono), e o crawler respeita 429 + Retry-After.
+- Das 1.017 imagens PNG/GIF de 50 categorias de pixel art, 557 passaram em licença, data (primeiro upload antes de
+  2023-01-01, sem categoria de IA) e categoria. Saíram 383 com upload em 2023 ou depois, 55 com licença fora da
+  política (domínio público, GFDL sozinha, "Attribution") e 22 em categorias excluídas (sprites de jogos comerciais,
+  "Pre-rendered sprites").
+- No gerador entram só arquivos listados a partir de categorias de sprite, ícone ou "X em pixel art" (`CM_ORIGEM`). As
+  categorias genéricas ("Art at pixel scale", por profundidade de cor) traziam fotos pontilhadas, capturas, diagramas
+  e glifos.
+- Também saem: arquivos com dithering, foto, captura, diagrama, mapa, fonte ou meme no nome ou nas categorias, e todo
+  item opaco (no Commons, quase sempre retrato de pessoa real, pintura ou tela de interface).
+- Pixel art ampliada por fator não inteiro é reduzida pela grade estimada (`desamplia_grade`, aceita se a reconstrução
+  bate em ≥ 97% dos pixels). Arte desenhada direto em alta resolução (> 256 px) sai pelo limite de tamanho do build
+  (938 quadros, sobretudo GIFs de personagem de 900 × 400).
+- Categoria por regra sobre título + categorias: rótulo fraco, sobretudo `ui` (210) e `personagem` (119).
 
 ### Como as cenas são feitas
 - Mapas Tiled ortogonais (`fontes_v5.mapa_janelas`): todas as camadas visíveis, exceto colisão/lógica/objetos e
@@ -62,7 +82,6 @@ no BrowserQuest a esquerda é a direita espelhada pelo jogo e não está na folh
 
 | fonte | motivo |
 |---|---|
-| Wikimedia Commons (`commons_fetch.py`) | O robots.txt do Commons bloqueia `/w/` (inclusive `/w/api.php`) e `/api/` para robôs genéricos, então o crawler lê só `/wiki/Category:` e `/wiki/File:`, a 1 req/s. Das 1.017 imagens PNG/GIF das 50 categorias de pixel art, **557 passam** em licença, data (primeiro upload < 2023) e categoria; 383 têm upload em 2023 ou depois, 55 têm licença fora da política (domínio público, GFDL sozinha, "Attribution") e 22 estão em categorias excluídas (sprites de jogos comerciais, "Pre-rendered sprites"). **Nenhuma foi baixada:** `upload.wikimedia.org` responde 429 a robô sem contato no User-Agent ("please contact noc@wikimedia.org") e oferece só miniaturas reamostradas, inúteis para pixel art. As fichas ficam em `raw_v5/commons/manifest.json` (motivo `aceito_sem_download`). Para baixar, falta um User-Agent com contato, a decidir pelo dono. A paginação das categorias (`/w/index.php`) também é bloqueada: 358 arquivos de categorias com mais de 200 itens não foram listados |
 | Pixel Wheels (agateau/pixelwheels) | Pistas em Tiled e assets CC BY-SA 4.0, mas os PNGs dos tilesets não estão no repositório: são gerados de `.ase` no build |
 | Crossfire sem sidecar | O repositório de arquétipos não tem arquivo de licença. Só a arte com `<nome>.LICENSE` entra (52 sidecars dizem "unknown", 12 "public domain": fora) |
 | Lix (SimonN/LixD, CC0) | Licença ok, mas o material é terreno (fora dos focos) e uma folha só de personagem; adiado |

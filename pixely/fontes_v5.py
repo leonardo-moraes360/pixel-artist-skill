@@ -648,6 +648,46 @@ _CM_REGRAS = [   # primeira que casar em "título + categorias" (minúsculo)
      r'warriors?|wizards?|soldiers?|players?|avatars?|elf|elves|dwarf\w*|orcs?|goblins?|ninjas?|princess\w*|kings?|queens?)(?![a-z])', 'personagem'),
 ]
 
+# categoria de origem (de onde o crawler listou o arquivo) que entra: sprites, ícones e "X em pixel art". As genéricas
+# (Art at pixel scale, por profundidade de cor, cubos, abstrata) trazem dithering de foto, capturas e diagramas.
+CM_ORIGEM = re.compile(r'RPG_icons|Video_game_sprites|Sprites_\(computer|Pixel_art_icons|8-Bit_icon_set|Animated_pixel_art|'
+                       r'(People|Objects|Animals|Buildings|Swords|Plants|Fruit|Apples|Fictional_animals|Wizards|Dragons)_in_pixel_art|'
+                       r'Pingus_sprites|Pixel_Dungeon_sprites|Wikipe-tan_in_pixel_art|Angband_sprites|Silmar_sprites|Lincity_sprites')
+CM_FORA = re.compile(r'dither|photo|screenshot|diagram|\bmaps?\b|font|typeface|text|letter|glyph|meme|grumpy|logo|flag|'
+                     r'user interface|mockup|wikimedia|wikipedia logo|qr code|test (image|pattern)', re.I)
+
+def _grade(n, f):
+    """Índices de amostragem (centro de célula) e de reampliação para um eixo de n pixels com período f."""
+    m = max(1, int(round(n / f)))
+    return np.clip(((np.arange(m) + 0.5) * n / m).astype(int), 0, n - 1), np.clip((np.arange(n) * m / n).astype(int), 0, m - 1)
+
+def desamplia_grade(a, min_p=1.5, max_p=40, tol=0.03):
+    """Pixel art ampliada por fator NÃO inteiro (nearest): estima o período da grade em cada eixo pelas corridas de cor
+    e refina em passos de 0,05 (cada eixo separado, medindo o erro de reconstrução só naquele eixo). Aceita se a
+    imagem reduzida, ampliada de volta, bater com a original em >= 97% dos pixels. Devolve (ys, xs) ou None."""
+    H, W = a.shape[:2]
+    if max(H, W) <= 256: return None
+    def eixo(b):     # b: linhas ao longo do eixo
+        n = b.shape[1]; d = (b[:, 1:] != b[:, :-1]).any(-1); runs = []
+        for row in d[:: max(1, d.shape[0] // 48)]:
+            idx = np.flatnonzero(row)
+            if len(idx) > 2: runs += list(np.diff(idx))
+        runs = [r for r in runs if r >= 2]
+        if len(runs) < 20: return None
+        p0 = float(np.median(runs)); best = None
+        sub = b[:: max(1, b.shape[0] // 96)]
+        for f in np.arange(max(min_p, p0 - 1), min(max_p, p0 + 1) + 1e-9, 0.05):
+            smp, back = _grade(n, f)
+            err = (sub[:, smp][:, back] != sub).any(-1).mean()
+            if best is None or err < best[0]: best = (err, smp, back)
+        return best
+    bx, by = eixo(a), eixo(a.transpose(1, 0, 2))
+    if not bx or not by: return None
+    ys, xs = by[1], bx[1]
+    red = a[ys][:, xs]
+    if (red[by[2]][:, bx[2]] != a).any(-1).mean() > tol: return None
+    return ys, xs
+
 def _cm_cat(texto):
     t = texto.lower().replace('_', ' ')
     return next((c for rx, c in _CM_REGRAS if re.search(rx, t)), 'prop')
@@ -660,6 +700,8 @@ def commons(raw, rng, max_quadros=24):
     man = json.load(open(mp))
     for f, m in sorted(man.items()):
         if not m.get('arquivo'): continue
+        if not any(CM_ORIGEM.search(c) for c in m.get('cats_origem', [])): continue
+        if CM_FORA.search(f + ' | ' + ' | '.join(m.get('categorias', []))): continue
         p = os.path.join(root, 'img', m['arquivo'])
         titulo = re.sub(r'^File:', '', m.get('pagina', f).rsplit('/', 1)[-1]).replace('_', ' ')
         import urllib.parse
@@ -673,7 +715,7 @@ def commons(raw, rng, max_quadros=24):
         except Exception: continue
         n = getattr(im, 'n_frames', 1)
         if n > 1:
-            vistos = set(); k = 0
+            vistos = set(); k = 0; g = None
             for i in range(n):
                 if k >= max_quadros: break
                 try: im.seek(i); a = np.array(im.convert('RGBA'))
@@ -681,12 +723,15 @@ def commons(raw, rng, max_quadros=24):
                 h = hash(a.tobytes())
                 if h in vistos: continue
                 vistos.add(h); k += 1
-                op = cover(a) > 0.98
-                yield dict(a=a, tipo='cena' if (op and cat == 'cenario') else 'sprite', extra=f'anim=gif;dir=unica;quadro={i};n_quadros={n};arquivo={titulo}', **base)
+                if i == 0 or g is None and k == 0: g = desamplia_grade(a)
+                if g is not None and a.shape[0] > g[0].max() and a.shape[1] > g[1].max(): a = a[g[0]][:, g[1]]
+                if cover(a) > 0.98: continue     # opaco: no Commons é quase sempre retrato/pintura/captura/interface
+                yield dict(a=a, tipo='sprite', extra=f'anim=gif;dir=unica;quadro={i};n_quadros={n};arquivo={titulo}', **base)
         else:
-            a = np.array(im.convert('RGBA'))
-            op = cover(a) > 0.98
-            yield dict(a=a, tipo='cena' if (op and cat == 'cenario') else 'sprite', extra=f'arquivo={titulo}', **base)
+            a = np.array(im.convert('RGBA')); g = desamplia_grade(a)
+            if g is not None: a = a[g[0]][:, g[1]]
+            if cover(a) > 0.98: continue
+            yield dict(a=a, tipo='sprite', extra=f'arquivo={titulo}', **base)
 
 # ============================================================== Children of Solarus (dados CC-BY-SA 4.0)
 SOL_URL, SOL_SHA = 'https://github.com/solarus-games/children-of-solarus', '4d495304f3960bfbfbe1c6f2b003773f6adbfd6e'
