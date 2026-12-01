@@ -23,7 +23,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fontes_v5 import lic_norm
 
 BASE = 'https://commons.wikimedia.org/wiki/'
-UA = 'pixely-dataset-crawler/0.5 (research crawler; low speed, 1 req/s; article pages only)'
+# contato aprovado pelo dono (2026-11-30): só o link público do repositório, nada pessoal. upload.wikimedia.org
+# devolve 429 a robô sem contato no User-Agent.
+UA = 'pixely-dataset-crawler/0.5 (+https://github.com/leonardo-moraes360/pixel-artist-skill; pesquisa local, 1 req/s)'
 RAIZES = ['Category:Art_at_pixel_scale', 'Category:Animated_pixel_art', 'Category:Pixel_art_by_subject', 'Category:Pixel_art_by_style',
           'Category:Pixel_art_by_color_depth', 'Category:Pixel_art_icons', 'Category:Video_game_sprites', 'Category:Sprites_(computer_graphics)',
           'Category:Isometric_pixel_art', 'Category:Pixel_art_characters', 'Category:Pixel_art_animals', 'Category:Pixel_art_landscapes',
@@ -61,7 +63,10 @@ def get(url, binario=False, tentativas=4):
                 return d if binario else d.decode('utf-8', 'replace')
         except urllib.error.HTTPError as e:
             if e.code in (403, 404, 410): return None
-            if e.code == 429 and 'upload.wikimedia.org' in url: return 429     # originais: ver SO_PAGINAS
+            if e.code == 429:
+                ra = e.headers.get('Retry-After') if e.headers else None
+                if 'upload.wikimedia.org' in url and t == tentativas - 1: return 429
+                time.sleep(min(int(ra) if ra and ra.isdigit() else 60 * (t + 1), 900)); continue
             time.sleep(30 * (t + 1) if e.code == 429 else 5 * (t + 1))
         except Exception:
             time.sleep(5 * (t + 1))
@@ -169,5 +174,23 @@ def baixa(out):
     import collections
     print('fim', len(man), collections.Counter(v.get('motivo') or 'ok' for v in man.values()))
 
+def originais(out):
+    """Baixa o arquivo ORIGINAL (não miniatura) das fichas aceitas que ficaram sem download ('aceito_sem_download' ou
+    'upload_429'), respeitando 429 + Retry-After, 1 req/s."""
+    mp = os.path.join(out, 'manifest.json'); man = json.load(open(mp))
+    os.makedirs(os.path.join(out, 'img'), exist_ok=True); n = 0
+    for f, m in sorted(man.items()):
+        if m.get('motivo') not in ('aceito_sem_download', 'upload_429'): continue
+        d = get(m['url_arquivo'], binario=True)
+        if d is None or d == 429: m['motivo'] = 'download' if d is None else 'upload_429'; continue
+        if not (d[:8] == b'\x89PNG\r\n\x1a\n' or d[:4] == b'GIF8'): m['motivo'] = 'nao_imagem'; continue
+        m['sha256'] = hashlib.sha256(d).hexdigest(); m['arquivo'] = m['sha256'][:16] + os.path.splitext(m['url_arquivo'])[1].lower()
+        with open(os.path.join(out, 'img', m['arquivo']), 'wb') as fh: fh.write(d)
+        m['motivo'] = None; n += 1
+        if n % 50 == 0: json.dump(man, open(mp, 'w'), indent=0); print(n, 'baixados', flush=True)
+    json.dump(man, open(mp, 'w'), indent=0)
+    import collections
+    print('fim', collections.Counter(v.get('motivo') or 'ok' for v in man.values()))
+
 if __name__ == '__main__':
-    {'categorias': categorias, 'arquivos': arquivos, 'baixa': baixa}[sys.argv[1]](sys.argv[2])
+    {'categorias': categorias, 'arquivos': arquivos, 'baixa': baixa, 'originais': originais}[sys.argv[1]](sys.argv[2])
