@@ -1,0 +1,72 @@
+"""Síntese 3D (proposta): sprites de `pixelizar.py` -> itens no esquema do dataset v6, com o aceite do crítico.
+
+Para cada (direção, quadro): recorta pela silhueta (como o build do v6), grava `images/<id>.png` e uma linha de
+`metadata.csv` com `sintetico=1`, `origem_sintetica=render3d`, `extra=anim=;dir=;quadro=;folha=` e a autoria/licença do
+modelo 3D de origem. O aceite roda `pixely revisar` em cada sprite: o item sai com `aceito=0` se o revisor levantar
+`grade`, `reamostrado`, `alfa_parcial` ou `rgb_float` (p >= 0,35), ou se a escala não for nativa (`escala_desfeita` != 1).
+Item recusado não entra no `metadata.csv`; vai para `recusados.csv` com o motivo.
+
+Uso: python treino/pixely/sintese3d/montar.py <pasta pixelizada> <saida> --personagem nome --licenca CC0-1.0
+       --autoria "..." --url https://... [--split treino] [--pixely bin/pixely] [--vista tres_quartos]
+"""
+import os, csv, json, hashlib, argparse, subprocess
+import numpy as np
+from PIL import Image
+
+COLS = ['id', 'fonte', 'categoria', 'resolucao', 'h', 'w', 'n_cores', 'escala_original', 'grupo', 'licenca', 'autoria', 'url',
+        'extra', 'modo', 'split', 'tipo', 'opaco', 'pixel_estrito', 'versao', 'id_v2', 'detalhe', 'vista', 'sintetico',
+        'origem_sintetica', 'permissao']
+PROIBIDOS = {'grade', 'reamostrado', 'reamostragem', 'alfa_parcial', 'rgb_float'}
+
+def resolucao(h): return 'baixa' if h <= 32 else ('media' if h <= 64 else 'alta')      # igual a build_dataset.py
+def detalhe(h, nc): return 'alto' if h >= 48 and nc >= 24 else ('medio' if h >= 32 and nc >= 16 else 'baixo')
+
+def revisar(pixely, png):
+    r = json.loads(subprocess.run([pixely, 'revisar', png], capture_output=True, text=True, check=True).stdout)
+    defeitos = [d['defeito'] for d in r.get('defeitos', [])]
+    return r, sorted(set(defeitos) & PROIBIDOS)
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('pix'); ap.add_argument('saida')
+    ap.add_argument('--personagem', required=True); ap.add_argument('--licenca', required=True); ap.add_argument('--autoria', required=True)
+    ap.add_argument('--url', required=True); ap.add_argument('--split', default='treino'); ap.add_argument('--vista', default='tres_quartos')
+    ap.add_argument('--categoria', default='personagem'); ap.add_argument('--modo', default='estilizado')
+    ap.add_argument('--pixely', default='bin/pixely')
+    a = ap.parse_args(); img_dir = os.path.join(a.saida, 'images'); os.makedirs(img_dir, exist_ok=True)
+    info = json.load(open(os.path.join(a.pix, 'pixelizar.json')))
+    linhas, recusas, limpos = [], [], []
+    for nome in sorted(os.listdir(a.pix)):
+        if not nome.endswith('.png') or nome.startswith('folha'): continue
+        d, q = nome[:-4].rsplit('_', 1); q = int(q)
+        im = np.array(Image.open(os.path.join(a.pix, nome)).convert('RGBA'))
+        ys, xs = np.nonzero(im[..., 3]); im = im[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        h, w = im.shape[:2]; nc = len(np.unique(im[im[..., 3] > 0][:, :3], axis=0))
+        iid = 's3d_' + hashlib.sha1(f'{a.personagem}/{info["anim"]}/{d}/{q}'.encode()).hexdigest()[:12]
+        caminho = os.path.join(img_dir, iid + '.png'); Image.fromarray(im).save(caminho)
+        r, ruins = revisar(a.pixely, caminho); limpos.append(r['limpo_antes'])
+        if ruins or r.get('escala_desfeita', 1) != 1:
+            recusas.append({'id': iid, 'dir': d, 'quadro': q, 'motivo': ';'.join(ruins) or f"escala {r.get('escala_desfeita')}"}); os.remove(caminho); continue
+        linhas.append({'id': iid, 'fonte': 'v6_render3d', 'categoria': a.categoria, 'resolucao': resolucao(h), 'h': h, 'w': w,
+                       'n_cores': nc, 'escala_original': 1, 'grupo': f'render3d/{a.personagem}', 'licenca': a.licenca,
+                       'autoria': a.autoria, 'url': a.url,
+                       'extra': f'anim={info["anim"]};dir={d};quadro={q};folha=render3d/{a.personagem}/{info["anim"]}',
+                       'modo': a.modo, 'split': a.split, 'tipo': 'sprite', 'opaco': 0, 'pixel_estrito': 1, 'versao': 'v6s',
+                       'id_v2': '', 'detalhe': detalhe(h, nc), 'vista': d if d in ('frente', 'costas') else 'lado',
+                       'sintetico': 1, 'origem_sintetica': 'render3d', 'permissao': 'licenca'})
+    novo = not os.path.exists(os.path.join(a.saida, 'metadata.csv'))
+    with open(os.path.join(a.saida, 'metadata.csv'), 'a', newline='') as fh:
+        wr = csv.DictWriter(fh, COLS)
+        if novo: wr.writeheader()
+        wr.writerows(linhas)
+    if recusas:
+        novo = not os.path.exists(os.path.join(a.saida, 'recusados.csv'))
+        with open(os.path.join(a.saida, 'recusados.csv'), 'a', newline='') as fh:
+            wr = csv.DictWriter(fh, ['personagem', 'id', 'dir', 'quadro', 'motivo'])
+            if novo: wr.writeheader()
+            wr.writerows([{'personagem': a.personagem} | r for r in recusas])
+    print(json.dumps({'personagem': a.personagem, 'aceitos': len(linhas), 'recusados': len(recusas),
+                      'limpo_medio': round(float(np.mean(limpos)), 3), 'h_max': max([l['h'] for l in linhas], default=0),
+                      'cores_max': max([l['n_cores'] for l in linhas], default=0)}, ensure_ascii=False))
+
+if __name__ == '__main__':
+    main()
