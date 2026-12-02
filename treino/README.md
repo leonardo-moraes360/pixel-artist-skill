@@ -125,7 +125,7 @@ A inferência (crítico, revisor e gerador) roda no binário `pixely`, em Go, co
 [README do repositório](../README.md#instalar). Para levar um modelo treinado aqui para o binário:
 
 ```bash
-python -m pixely.exportar --run runs/v05 --gerador runs_gerador/g02 --saida runs_gerador/pacote
+python -m pixely.exportar --run runs/v05 --gerador runs_gerador/g04 --saida runs_gerador/pacote
 ```
 
 O pacote (crítico fp16, categoria fp16, gerador int8, `meta.json`, licenças e atribuições) é publicado numa Release e

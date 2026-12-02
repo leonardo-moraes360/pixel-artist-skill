@@ -40,7 +40,8 @@ if [ "$BINARIO" = 1 ]; then
   [ "$(uname -s)/$(uname -m)" = "Linux/x86_64" ] || {
     echo "binário publicado só para linux/amd64; compile a partir do fonte: docs/desenvolvimento/compilar.md" >&2; exit 1; }
   if [ -z "$VERSAO" ]; then
-    VERSAO=$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" | python3 -c 'import sys,json; print(json.load(sys.stdin)["tag_name"])')
+    # última Release do binário (tag vX.Y.Z); a marca "Latest" pode estar numa Release de dataset ou de modelos
+    VERSAO=$(curl -fsSL "https://api.github.com/repos/$REPO/releases?per_page=50" | python3 -c 'import sys,json,re; print(next(r["tag_name"] for r in json.load(sys.stdin) if re.fullmatch(r"v\d+\.\d+\.\d+", r["tag_name"]) and not r["draft"] and not r["prerelease"]))')
   fi
   TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
   ARQ="pixely_${VERSAO}_linux_amd64.tar.gz"
