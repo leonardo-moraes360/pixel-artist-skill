@@ -9,7 +9,8 @@ canvas 64x64 (o mesmo que `amostrar.py` faz na inferência). Quadros maiores que
 dataset v5 (por grupo).
 
 Uso (de treino/): python -m pixely.gerador.pares_v5 data_v5 runs_gerador/dados [--f 8]
-Grava `v5_pares.npz` com `folhas` [N, 4, F, 64, 64, 4], `disp` [N, 4, F] bool, `nq`, `split`, `fonte`.
+Grava `<--nome>.npz` (padrão `v5_pares`) com `folhas` [N, 4, F, 64, 64, 4], `disp` [N, 4, F] bool, `nq`, `split`, `fonte`,
+`hmax` (altura máxima em células). `--fontes`/`--sem-fontes` filtram por regex da fonte (o g03 separa os compostos do v6).
 """
 import os, sys, re, csv, gzip, json, argparse, collections
 import numpy as np
@@ -28,20 +29,25 @@ def recolocar(a, lado=64):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('data_v5'); ap.add_argument('saida'); ap.add_argument('--f', type=int, default=8)
+    ap.add_argument('--nome', default='v5_pares', help='nome do .npz de saída (sem extensão)')
+    ap.add_argument('--fontes', help='regex: só fontes que casam (ex.: _compose$)')
+    ap.add_argument('--sem-fontes', help='regex: descarta fontes que casam')
     a = ap.parse_args(); F = a.f
+    so = re.compile(a.fontes) if a.fontes else None; sem = re.compile(a.sem_fontes) if a.sem_fontes else None
     mp = os.path.join(a.data_v5, 'metadata.csv')
     rows = list(csv.DictReader(open(mp) if os.path.exists(mp) else gzip.open(mp + '.gz', 'rt', encoding='utf-8')))
-    pers = collections.defaultdict(dict); meta = {}
+    pers = collections.defaultdict(dict); meta = {}; hmax = collections.defaultdict(int)
     for r in rows:
         ex = r.get('extra', '')
         if 'dir=' not in ex: continue
+        if (so and not so.search(r['fonte'])) or (sem and sem.search(r['fonte'])): continue
         kv = dict(p.split('=', 1) for p in ex.split(';') if '=' in p)
         d = kv.get('dir'); q = int(kv.get('quadro', 0))
         if d == 'unica': d = 'frente'
         if d not in DIRS or q >= F: continue
         chave = (r['grupo'], kv.get('anim', ''), kv.get('folha', ''))
-        pers[chave][(DIRS.index(d), q)] = r['id']; meta[chave] = (r['split'], r['fonte'])
-    fols, disps, nqs, splits, fontes = [], [], [], [], []
+        pers[chave][(DIRS.index(d), q)] = r['id']; meta[chave] = (r['split'], r['fonte']); hmax[chave] = max(hmax[chave], int(r['h']))
+    fols, disps, nqs, splits, fontes, alturas = [], [], [], [], [], []
     for chave, cel in pers.items():
         if len(cel) < 2: continue
         fol = np.zeros((4, F, 64, 64, 4), np.uint8); disp = np.zeros((4, F), bool)
@@ -50,12 +56,12 @@ def main():
             if img is not None: fol[d, q] = img; disp[d, q] = True
         if disp.sum() < 2: continue
         fols.append(fol); disps.append(disp); nqs.append(int(disp.any(0).sum()))
-        splits.append({'treino': 0, 'validacao': 1, 'teste': 2}[meta[chave][0]]); fontes.append(meta[chave][1])
+        splits.append({'treino': 0, 'validacao': 1, 'teste': 2}[meta[chave][0]]); fontes.append(meta[chave][1]); alturas.append(hmax[chave])
     os.makedirs(a.saida, exist_ok=True)
     disp = np.stack(disps)
     par_dir = int(sum(int(disp[i, :, q].sum() >= 2) for i in range(len(disps)) for q in range(F)))
-    np.savez_compressed(os.path.join(a.saida, 'v5_pares.npz'), folhas=np.stack(fols), disp=disp, nq=np.array(nqs, np.int8),
-                        split=np.array(splits, np.int8), fonte=np.array(fontes))
+    np.savez_compressed(os.path.join(a.saida, a.nome + '.npz'), folhas=np.stack(fols), disp=disp, nq=np.array(nqs, np.int8),
+                        split=np.array(splits, np.int8), fonte=np.array(fontes), hmax=np.array(alturas, np.int16))
     print(json.dumps({'personagens_animacoes': len(fols), 'quadros': int(disp.sum()), 'colunas_com_2+_direcoes': par_dir,
                       'split': dict(collections.Counter(splits)), 'fonte': dict(collections.Counter(fontes))}, ensure_ascii=False))
 
