@@ -24,6 +24,23 @@ from PIL import Image
 
 DIRS = ['costas', 'esquerda', 'frente', 'direita']          # mesma ordem do gerador
 
+def tirar_ilhas(m, n):
+    """Remove pedaços da silhueta com até `n` células, soltos do resto (ponta de cauda, fio de cabelo): viram pixel
+    isolado na pixel art. Componentes conexos em 8 vizinhos, sem scipy."""
+    H, W = m.shape; vis = np.zeros_like(m, bool); out = m.copy()
+    for y0, x0 in zip(*np.nonzero(m)):
+        if vis[y0, x0]: continue
+        pilha = [(y0, x0)]; vis[y0, x0] = True; comp = []
+        while pilha:
+            y, x = pilha.pop(); comp.append((y, x))
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    yy, xx = y + dy, x + dx
+                    if 0 <= yy < H and 0 <= xx < W and m[yy, xx] and not vis[yy, xx]: vis[yy, xx] = True; pilha.append((yy, xx))
+        if len(comp) <= n:
+            for y, x in comp: out[y, x] = False
+    return out
+
 def ler(exr):
     f = OpenEXR.File(exr); out = {}
     for p in f.parts:
@@ -64,6 +81,7 @@ def kmedias(x, k, semente=0, iters=25):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('render'); ap.add_argument('saida')
     ap.add_argument('--cores', type=int, default=24); ap.add_argument('--niveis', type=int, default=4)
+    ap.add_argument('--sem-ilhas', type=int, default=0, help='remove pedaços soltos da silhueta com até N células (0 = não remove)')
     ap.add_argument('--brilho', type=float, default=0.35, help='limiar do especular (luminância) para o brilho pontual')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
     for velho in os.listdir(a.saida):                      # quadros de uma passada anterior (outro nº de quadros) não podem sobrar
@@ -73,6 +91,7 @@ def main():
     for item in meta['arquivos']:
         e = ler(item['exr'])
         al = blocos(e['Combined'][..., 3], s); m = al >= 0.5
+        if a.sem_ilhas: m = tirar_ilhas(m, a.sem_ilhas)
         cov = np.maximum(blocos(e['Combined'][..., 3:4], s), 1e-6)
         alb = blocos(e['Diffuse Color'] * e['Combined'][..., 3:4], s) / cov           # média só da parte coberta
         luz = blocos(lum(e['Diffuse Direct'] + e['Diffuse Indirect']) * e['Combined'][..., 3], s) / cov[..., 0]

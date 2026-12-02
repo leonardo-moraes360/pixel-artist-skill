@@ -7775,6 +7775,2314 @@
   "categoria": "npc_monstro"
  },
  {
+  "grupo": "qt_pirate_anne",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Anne.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_anne",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Anne.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_anne",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Anne.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_anne",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Anne.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_captain_barbarossa",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Captain_Barbarossa.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_captain_barbarossa",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Captain_Barbarossa.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_captain_barbarossa",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Captain_Barbarossa.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_captain_barbarossa",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Captain_Barbarossa.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_henry",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Henry.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_henry",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Henry.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_henry",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Henry.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_henry",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Henry.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_pirate_mako",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Mako.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_pirate_mako",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Mako.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_pirate_mako",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Mako.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_pirate_mako",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Mako.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_pirate_sharky",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Sharky.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_pirate_sharky",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Sharky.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_pirate_sharky",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Sharky.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_pirate_sharky",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Sharky.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_pirate_skeleton",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Skeleton.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_pirate_skeleton",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Skeleton.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_pirate_skeleton",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Skeleton.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_pirate_skeleton",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Pirate kit/glTF/Characters_Skeleton.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Pirate Kit)",
+  "url": "https://quaternius.com/packs/piratekit.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_man2_clothedman",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Man Pack 2/Blend/ClothedMan.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Man Pack 2)",
+  "url": "https://quaternius.com/packs/animatedmen.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_man2_clothedman",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Man Pack 2/Blend/ClothedMan.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Man Pack 2)",
+  "url": "https://quaternius.com/packs/animatedmen.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_man2_clothedman",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Man Pack 2/Blend/ClothedMan.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Man Pack 2)",
+  "url": "https://quaternius.com/packs/animatedmen.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_man2_clothedman",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Man Pack 2/Blend/ClothedMan.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Man Pack 2)",
+  "url": "https://quaternius.com/packs/animatedmen.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_women2_animated_woman",
+  "variante": "",
+  "anim": "Walking",
+  "modelo": "quaternius/Women pack 2/Blends/Animated Woman.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Women pack 2)",
+  "url": "https://quaternius.com/packs/animatedwoman.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_women2_animated_woman",
+  "variante": "",
+  "anim": "Running",
+  "modelo": "quaternius/Women pack 2/Blends/Animated Woman.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Women pack 2)",
+  "url": "https://quaternius.com/packs/animatedwoman.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_women2_animated_woman",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Women pack 2/Blends/Animated Woman.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Women pack 2)",
+  "url": "https://quaternius.com/packs/animatedwoman.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_women2_animated_woman",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Women pack 2/Blends/Animated Woman.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Women pack 2)",
+  "url": "https://quaternius.com/packs/animatedwoman.html",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_zombie2_zombie",
+  "variante": "",
+  "anim": "ZombieWalk",
+  "modelo": "quaternius/Zombie Pack/Blends/Zombie.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombie Pack)",
+  "url": "https://quaternius.com/packs/animatedzombie.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_zombie2_zombie",
+  "variante": "",
+  "anim": "ZombieRun",
+  "modelo": "quaternius/Zombie Pack/Blends/Zombie.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombie Pack)",
+  "url": "https://quaternius.com/packs/animatedzombie.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_zombie2_zombie",
+  "variante": "",
+  "anim": "ZombieIdle",
+  "modelo": "quaternius/Zombie Pack/Blends/Zombie.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombie Pack)",
+  "url": "https://quaternius.com/packs/animatedzombie.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_zombie2_zombie",
+  "variante": "",
+  "anim": "ZombieAttack",
+  "modelo": "quaternius/Zombie Pack/Blends/Zombie.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombie Pack)",
+  "url": "https://quaternius.com/packs/animatedzombie.html",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "khronos_fox",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "khronos/Models/Fox/glTF-Binary/Fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0 (modelo) + CC-BY-4.0 (rig, animação, conversão)",
+  "autoria": "PixelMannen (modelo); tomkranis (rig e animação); AsoboStudio e scurest (conversão glTF)",
+  "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8/Models/Fox",
+  "modo": "realista",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "khronos_fox",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "khronos/Models/Fox/glTF-Binary/Fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0 (modelo) + CC-BY-4.0 (rig, animação, conversão)",
+  "autoria": "PixelMannen (modelo); tomkranis (rig e animação); AsoboStudio e scurest (conversão glTF)",
+  "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8/Models/Fox",
+  "modo": "realista",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "khronos_fox",
+  "variante": "",
+  "anim": "Survey",
+  "modelo": "khronos/Models/Fox/glTF-Binary/Fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0 (modelo) + CC-BY-4.0 (rig, animação, conversão)",
+  "autoria": "PixelMannen (modelo); tomkranis (rig e animação); AsoboStudio e scurest (conversão glTF)",
+  "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8/Models/Fox",
+  "modo": "realista",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_beaver",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-beaver.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_beaver",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-beaver.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_beaver",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-beaver.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_bee",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bee.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_bee",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bee.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_bee",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bee.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_bunny",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bunny.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_bunny",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bunny.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_bunny",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bunny.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_cat",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cat.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_cat",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cat.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_cat",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cat.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_caterpillar",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-caterpillar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_caterpillar",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-caterpillar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_caterpillar",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-caterpillar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_chick",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-chick.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_chick",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-chick.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_chick",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-chick.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_cow",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cow.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_cow",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cow.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_cow",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cow.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_crab",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-crab.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_crab",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-crab.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_crab",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-crab.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_deer",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-deer.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_deer",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-deer.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_deer",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-deer.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_dog",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-dog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_dog",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-dog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_dog",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-dog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_elephant",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-elephant.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_elephant",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-elephant.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_elephant",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-elephant.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_fox",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_fox",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_fox",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_giraffe",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-giraffe.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_giraffe",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-giraffe.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_giraffe",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-giraffe.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_hog",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-hog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_hog",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-hog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_hog",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-hog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_koala",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-koala.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_koala",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-koala.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_koala",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-koala.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_lion",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-lion.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_lion",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-lion.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_lion",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-lion.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_monkey",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-monkey.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_monkey",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-monkey.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_monkey",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-monkey.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_panda",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-panda.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_panda",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-panda.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_panda",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-panda.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_parrot",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-parrot.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_parrot",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-parrot.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_parrot",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-parrot.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_penguin",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-penguin.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_penguin",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-penguin.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_penguin",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-penguin.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_pig",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-pig.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_pig",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-pig.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_pig",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-pig.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_polar",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-polar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_polar",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-polar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_polar",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-polar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_tiger",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-tiger.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_tiger",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-tiger.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_tiger",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-tiger.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_uacp_cow",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Cow.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_uacp_cow",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Cow.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_uacp_cow",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Cow.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_uacp_cow",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Cow.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_uacp_pug",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_uacp_pug",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_uacp_pug",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_uacp_pug",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_zombies_germanshepherd",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_GermanShepherd.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_zombies_germanshepherd",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_GermanShepherd.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_zombies_germanshepherd",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_GermanShepherd.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_zombies_germanshepherd",
+  "variante": "",
+  "anim": "Attack",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_GermanShepherd.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_zombies_pug",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_zombies_pug",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_zombies_pug",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_zombies_pug",
+  "variante": "",
+  "anim": "Attack",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_monster_bat",
+  "variante": "",
+  "anim": "Bat_Attack",
+  "modelo": "quaternius/Monster Panck/Blend/Bat.blend",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Monster Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_monster_bat",
+  "variante": "",
+  "anim": "Bat_Flying",
+  "modelo": "quaternius/Monster Panck/Blend/Bat.blend",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Monster Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_monster_dragon",
+  "variante": "",
+  "anim": "Dragon_Attack",
+  "modelo": "quaternius/Monster Panck/Blend/Dragon.blend",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Monster Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "qt_monster_dragon",
+  "variante": "",
+  "anim": "Dragon_Flying",
+  "modelo": "quaternius/Monster Panck/Blend/Dragon.blend",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Monster Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "npc_monstro"
+ },
+ {
   "grupo": "qt_zombies_lis",
   "variante": "",
   "anim": "Walk",

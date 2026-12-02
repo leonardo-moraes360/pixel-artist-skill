@@ -25,13 +25,13 @@ def rodar(t, h, a):
     env = dict(os.environ, PIXELY_THREADS=str(a.threads)); py = sys.executable; t0 = time.time()
     try:
         r = subprocess.run([py, os.path.join(AQUI, 'render.py'), os.path.join(a.raiz, t['modelo']), os.path.join(tmp, 'exr'),
-                            '--altura', str(h), '--quadros', str(t['quadros']), '--anim', t['anim'],
+                            '--altura', str(h), '--quadros', str(t['quadros']), '--anim', t['anim'], *(['--gpu'] if a.gpu else []),
                             *[os.path.join(a.raiz, o) if i and t['opts'][i - 1] in ('--anim-arquivo', '--pele', '--extra-modelo') else o for i, o in enumerate(t['opts'])]],
                            capture_output=True, text=True, env=env, timeout=1800)
         if not os.path.exists(os.path.join(tmp, 'exr', 'render.json')):
             erro = [l for l in (r.stdout + r.stderr).splitlines() if re.search(r'Error|não existe|Traceback|SystemExit', l)][-2:]
             return k, 'erro render', ' | '.join(erro)[:300]
-        r = subprocess.run([py, os.path.join(AQUI, 'pixelizar.py'), os.path.join(tmp, 'exr'), os.path.join(tmp, 'pix')], capture_output=True, text=True)
+        r = subprocess.run([py, os.path.join(AQUI, 'pixelizar.py'), os.path.join(tmp, 'exr'), os.path.join(tmp, 'pix'), *t.get('pix_opts', [])], capture_output=True, text=True)
         if r.returncode: return k, 'erro pixelizar', r.stderr[-300:]
         r = subprocess.run([py, os.path.join(AQUI, 'montar.py'), os.path.join(tmp, 'pix'), parte, '--personagem', k, '--grupo', f"render3d/{t['grupo']}",
                             '--licenca', t['licenca'], '--autoria', t['autoria'], '--url', t['url'], '--modo', t['modo'], '--categoria', t['categoria'],
@@ -84,7 +84,7 @@ def juntar(a):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('catalogo'); ap.add_argument('trabalho'); ap.add_argument('--raiz', default='sintese3d_local')
     ap.add_argument('--alturas', type=int, nargs='+', default=[96, 112, 128]); ap.add_argument('--paralelo', type=int, default=4)
-    ap.add_argument('--threads', type=int, default=8); ap.add_argument('--limite', type=int); ap.add_argument('--pixely', default='bin/pixely')
+    ap.add_argument('--threads', type=int, default=8); ap.add_argument('--gpu', action='store_true'); ap.add_argument('--limite', type=int); ap.add_argument('--pixely', default='bin/pixely')
     ap.add_argument('--juntar', help='pasta do dataset final (ex.: datasets/v6s)')
     a = ap.parse_args()
     if a.juntar: return juntar(a)

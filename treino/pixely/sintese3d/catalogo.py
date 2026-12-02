@@ -32,6 +32,7 @@ TIPOS = [   # (tipo, regex de inclusão, regex de exclusão)
     ('correr', r'run|sprint|jog', r'back|strafe|left|right|melee|bow|staff|spear|sword|armed|turn|skid|stop|enter|weapon|flee'),
     ('parado', r'idle', r'combat|attack|weapon|melee|armed|bow|staff|crossbow|wand|submissive|sleep|2h|1h|flair|new'),
     ('ataque', r'attack|slash|chop|swing|punch|cast|shoot', r'idle|ranged|dual|two|left|2h|enter|loop|raise'),
+    ('voar', r'fly|flying', r'idle|attack|death|land|takeoff'),   # só criaturas voadoras têm
 ]
 
 def acoes_do_arquivo(py, raiz, modelo):
@@ -52,8 +53,8 @@ def escolher(nomes):
 
 def entradas(com_golem):
     E = []
-    def add(id, modelo, lic, aut, url, anims, opts=(), variantes=None, quadros=8, modo='estilizado', cat=None):
-        E.append({'id': id, 'modelo': modelo, 'licenca': lic, 'autoria': aut, 'url': url, 'anims': anims, 'opts': list(opts),
+    def add(id, modelo, lic, aut, url, anims, opts=(), variantes=None, quadros=8, modo='estilizado', cat=None, pix_opts=()):
+        E.append({'id': id, 'modelo': modelo, 'licenca': lic, 'autoria': aut, 'url': url, 'anims': anims, 'opts': list(opts), 'pix_opts': list(pix_opts),
                   'variantes': variantes or {'': []}, 'quadros': quadros, 'modo': modo,
                   'categoria': cat or ('npc_monstro' if id in MONSTROS else 'personagem')})
     # KayKit Adventurers (git, CC0): uma arma por classe
@@ -158,6 +159,48 @@ def entradas(com_golem):
                 id_ = f'{pre}_{f[:-6].lower()}'
                 if pre in ('qt_alien', 'qt_monster'): MONSTROS.add(id_)
                 add(id_, os.path.relpath(os.path.join(raiz_, f), RAIZ), 'CC0-1.0', f'Quaternius (quaternius.com, pack {pack})', 'https://quaternius.com', 'auto', modo='estilizado')
+    # Quaternius: packs cuja licença veio da página salva pelo dono (CC0); Animated Human do Men Pack = duplicata do OGA
+    PAG = {'Pirate kit': 'https://quaternius.com/packs/piratekit.html', 'Man Pack 2': 'https://quaternius.com/packs/animatedmen.html',
+           'Women pack 2': 'https://quaternius.com/packs/animatedwoman.html', 'Zombie Pack': 'https://quaternius.com/packs/animatedzombie.html'}
+    for pack, url in PAG.items():
+        base = os.path.join(QA, pack)
+        if not os.path.isdir(base): continue
+        if pack == 'Pirate kit':
+            d = os.path.join(base, 'glTF')
+            for f in sorted(os.listdir(d)):
+                if f.startswith('Characters_') and f.endswith('.gltf') and not re.search(r'Headless|Tentacle', f):
+                    id_ = f'qt_pirate_{f[11:-5].lower()}'
+                    if re.search(r'Skeleton|Shark|Mako', f): MONSTROS.add(id_)
+                    add(id_, f'quaternius/{pack}/glTF/{f}', 'CC0-1.0', 'Quaternius (quaternius.com, pack Pirate Kit)', url, 'auto')
+            continue
+        for raiz_, _, arqs in sorted(os.walk(base)):
+            for f in sorted(arqs):
+                if not f.endswith('.blend') or re.search(r'smooth|Animated Human', f, re.I): continue
+                id_ = f"qt_{pack.split()[0].lower()}2_{re.sub(r'[^a-z0-9]+', '_', f[:-6].lower())}"
+                if 'zombie' in f.lower(): MONSTROS.add(id_)
+                add(id_, os.path.relpath(os.path.join(raiz_, f), RAIZ), 'CC0-1.0', f'Quaternius (quaternius.com, pack {pack})', url, 'auto')
+    # Quadrúpedes e criaturas: uma escala só pelo lado maior (comprimento), sem pedaços soltos de até 4 células
+    QUAD = (['--encaixe', 'lado'], ['--sem-ilhas', '4'])
+    add('khronos_fox', 'khronos/Models/Fox/glTF-Binary/Fox.glb', 'CC0-1.0 (modelo) + CC-BY-4.0 (rig, animação, conversão)',
+        'PixelMannen (modelo); tomkranis (rig e animação); AsoboStudio e scurest (conversão glTF)',
+        'https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8/Models/Fox', ['Walk', 'Run', 'Survey'],
+        QUAD[0], cat='animal', pix_opts=QUAD[1], modo='realista')
+    cp = 'kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format'
+    if os.path.isdir(os.path.join(RAIZ, cp)):
+        for f in sorted(os.listdir(os.path.join(RAIZ, cp))):
+            if f.startswith('animal-') and f.endswith('.glb') and 'fish' not in f:
+                add(f'k_pet_{f[7:-4]}', f'{cp}/{f}', *KENNEY, 'https://kenney.nl/assets/cube-pets', ['walk', 'run', 'idle'], QUAD[0],
+                    cat='animal', pix_opts=QUAD[1], modo='chibi')
+    for arq, id_, cat in (('Ultimate Animated Character Pack/glTF/Cow.gltf', 'qt_uacp_cow', 'animal'), ('Ultimate Animated Character Pack/glTF/Pug.gltf', 'qt_uacp_pug', 'animal'),
+                          ('Zombies/Characters/glTF/Characters_GermanShepherd.gltf', 'qt_zombies_germanshepherd', 'animal'),
+                          ('Zombies/Characters/glTF/Characters_Pug.gltf', 'qt_zombies_pug', 'animal')):
+        if os.path.exists(os.path.join(QA, arq)):
+            add(id_, f'quaternius/{arq}', 'CC0-1.0', f"Quaternius (quaternius.com, pack {arq.split('/')[0]})", 'https://quaternius.com', 'auto', QUAD[0], cat=cat, pix_opts=QUAD[1])
+    for raiz_, _, arqs in sorted(os.walk(os.path.join(QA, 'Monster Panck'))):
+        for f in sorted(arqs):
+            if f in ('Dragon.blend', 'Bat.blend'):
+                add(f'qt_monster_{f[:-6].lower()}', os.path.relpath(os.path.join(raiz_, f), RAIZ), 'CC0-1.0', 'Quaternius (quaternius.com, pack Monster Pack)',
+                    'https://quaternius.com', 'auto', QUAD[0], cat='npc_monstro', pix_opts=QUAD[1])
     dz = os.path.join(RAIZ, 'quaternius', 'Zombies', 'Characters', 'glTF')
     if os.path.isdir(dz):
         for f in sorted(os.listdir(dz)):
@@ -199,6 +242,7 @@ def main():
                 nome, arq = (an if isinstance(an, (list, tuple)) else (an, None))
                 opts = e['opts'] + vopts + (['--anim-arquivo', arq] if arq else [])
                 trabalhos.append({'grupo': e['id'], 'variante': var, 'anim': nome, 'modelo': e['modelo'], 'opts': opts, 'quadros': e['quadros'],
+                                  **({'pix_opts': e['pix_opts']} if e['pix_opts'] else {}),
                                   'licenca': e['licenca'], 'autoria': e['autoria'], 'url': e['url'], 'modo': e['modo'], 'categoria': e['categoria']})
     json.dump(trabalhos, open(a.saida, 'w'), indent=1, ensure_ascii=False)
     grupos = {t['grupo'] for t in trabalhos}

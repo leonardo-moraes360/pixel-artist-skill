@@ -230,6 +230,8 @@ def main():
     ap.add_argument('--pele', help='imagem de textura a aplicar em todas as malhas (skins trocáveis)')
     ap.add_argument('--mostrar', help='regex de malhas escondidas a mostrar (roupas de packs modulares)')
     ap.add_argument('--sem-material', help='regex de materiais cujas faces são apagadas (arma colada na malha do corpo)')
+    ap.add_argument('--encaixe', choices=('altura', 'lado'), default='altura', help='altura: a altura vira --altura; lado: o maior lado (quadrúpedes)')
+    ap.add_argument('--gpu', action='store_true', help='Cycles em GPU (OptiX); padrão é só CPU')
     ap.add_argument('--com-cenario', action='store_true', help='mantém malhas que não seguem o esqueleto (padrão: remove)')
     ap.add_argument('--com-deslocamento', action='store_true', help='não cancela o deslocamento do osso raiz')
     a = ap.parse_args(argv); os.makedirs(a.saida, exist_ok=True)
@@ -304,6 +306,11 @@ def main():
                 for t in list(ad.nla_tracks): ad.nla_tracks.remove(t)
                 t = ad.nla_tracks.new(); st = t.strips.new(extra.name, int(extra.frame_range[0]), extra)
                 st.extrapolation = 'HOLD'; st.blend_type = 'COMBINE'; ad.use_nla = True
+        if not [x for x in arms if len(x.data.bones)]:      # sem esqueleto: animação por objeto (Kenney Cube Pets)
+            for o in bpy.data.objects:
+                slot = next((sl for sl in act.slots if sl.target_id_type == 'OBJECT' and sl.name_display == o.name), None)
+                if slot is None: continue
+                ad = o.animation_data_create(); ad.use_nla = False; ad.action = act; ad.action_slot = slot
         f0, f1 = round(act.frame_range[0]), round(act.frame_range[1])
         frames = [round(f0 + (f1 - f0) * i / a.quadros) for i in range(a.quadros)]   # ciclo: o último quadro não repete o 1º
     else: frames = [sc.frame_current]
@@ -319,8 +326,9 @@ def main():
     desl = deslocamentos(frames, piv) if not a.com_deslocamento else {f: Vector((0, 0, 0)) for f in frames}
     x0, x1, y0, y1 = caixa(frames, piv, desl)
     alt_mundo = y1 - y0                                       # altura do personagem na tela, em unidades do mundo
-    px = alt_mundo / a.altura                                 # tamanho de uma célula
-    W = int(math.ceil((x1 - x0) / px)) + 2 * a.margem; H = a.altura + 2 * a.margem
+    if a.encaixe == 'lado': alt_mundo = max(y1 - y0, x1 - x0)  # quadrúpede: o lado maior (comprimento) vira a medida-alvo
+    px = alt_mundo / a.altura                                 # tamanho de uma célula (uma escala só para as 4 direções)
+    W = int(math.ceil((x1 - x0) / px)) + 2 * a.margem; H = int(math.ceil((y1 - y0) / px)) + 2 * a.margem
     W += W % 2                                                # largura par: espelhar esquerda/direita fica alinhado
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     off =cam.matrix_world.to_3x3() @ Vector((cx, cy, 0)); cam.location = cam.location + off
@@ -334,7 +342,12 @@ def main():
     w = bpy.data.worlds.new('mundo'); w.use_nodes = True; sc.world = w
     w.node_tree.nodes['Background'].inputs[0].default_value = (0.18, 0.18, 0.2, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.6
 
-    sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = a.amostras; sc.cycles.use_denoising = False
+    sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
+    if a.gpu:                                              # OptiX na GPU (o dono libera a GPU quando não há treino rodando)
+        pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = 'OPTIX'; pr.get_devices()
+        for d in pr.devices: d.use = d.type == 'OPTIX'
+        sc.cycles.device = 'GPU'
+    sc.cycles.samples = a.amostras; sc.cycles.use_denoising = False
     sc.render.film_transparent = True; sc.cycles.pixel_filter_type = 'BOX'; sc.cycles.filter_width = 1.0
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
     vl = bpy.context.view_layer
