@@ -38,7 +38,26 @@ python -m pixely.gerador.pares_v5 ../datasets/v6 runs_gerador/dados --nome v6_co
 python -m pixely.gerador.pares_v5 ../datasets/v6 runs_gerador/dados --nome v6_pares --sem-fontes '_compose$'
 python -m pixely.gerador.treinar --paleta --ckpt --dados runs_gerador/dados/v6_compose_pares.npz runs_gerador/dados/v6_pares.npz \
     --saida runs_gerador/g04 --d 384 --camadas 12 --passos 40000 --lote 128 --carga 0.7 --p-extra 0.6
+# várias GPUs (DDP): mesmos argumentos via torchrun; --lote continua sendo o lote global (cada GPU sorteia --lote/N)
+torchrun --standalone --nproc_per_node=2 -m pixely.gerador.treinar --paleta --compilar --dados ... --saida runs_gerador/gXX \
+    --dim 384 --camadas 12 --passos 40000 --lote 128 --carga 1   # --dim, não --d: o torchrun lê --d como opção dele
 ```
+
+**Várias GPUs (DDP, 2026-12-02).** Sem `torchrun` o treino é o de antes: num config mínimo na CPU (d 64, 2 camadas, 1.000
+passos, lote 8), a perda a cada 500 passos e as métricas de validação saíram idênticas às da versão anterior. Com
+`torchrun`, cada processo fica com uma GPU (`LOCAL_RANK`) e sorteia `--lote/N` pares com a própria semente (o processo 0
+mantém a de sempre). O gradiente é a média entre GPUs, o que equivale ao lote global numa GPU só, então `--lr` não muda.
+A EMA, o log (perda média entre GPUs), o `ema.pt` e a avaliação ficam no processo 0. Os outros saem antes da avaliação,
+para não esbarrar no timeout do NCCL. No mesmo config com 2 processos (gloo na CPU): 135 s contra 256 s, perda final
+0,174 contra 0,182 e IoU do alfa 0,706 contra 0,705. Com 2 GPUs, o lote de 64 por GPU deve caber sem `--ckpt` no g04
+(estimativa: não medido em GPU). Duas GPUs de consumo (sem NVLink) trocam ~130 MB de gradiente por passo via PCIe, o
+que é pouco perto dos ~250 ms do passo.
+
+Primeiro teste na nuvem (Runpod Secure, 2× RTX 5090, CUDA 13.2, torch 2.15; 2026-12-02): numa GPU, a config do g04 com
+`--compilar --ckpt-cada 2 --carga 1` levou 116 s entre os passos 500 e 1.000 (~0,23 s/passo; 40 mil passos ≈ 2h35, contra
+~6h10 local com clock travado e `--carga 0.7`). O DDP com 2 GPUs **não foi medido**: a segunda GPU daquele host estava com
+defeito (até um `bmm` em fp32 dava `illegal memory access`, intermitente; a GPU 0 rodava o mesmo teste limpo). Antes de
+treinar num pod com várias GPUs, rodar um `bmm` curto em cada uma.
 
 ## g01 (LPC, 40 mil passos, ~2h40 a ~215 W com clock travado e `--carga 0.8`)
 
