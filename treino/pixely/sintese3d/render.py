@@ -274,6 +274,7 @@ def main():
             bm = bmesh.new(); bm.from_mesh(o.data)
             bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index in idx], context='FACES')
             bm.to_mesh(o.data); bm.free()
+    for o in malhas(): o.hide_render = False                # malha visível mas marcada para não renderizar (Quaternius Skeleton)
     piv = raiz()
     trecho = None                                          # --anim com o nome de um trecho NLA: avalia pelo NLA, como o autor
     if a.anim and not any(x.name == a.anim for x in bpy.data.actions):   # ação com o nome exato vale antes do trecho NLA
