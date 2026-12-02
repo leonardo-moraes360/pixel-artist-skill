@@ -5,11 +5,13 @@ package engine
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"runtime/debug"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/cache"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/gerador"
@@ -20,6 +22,16 @@ import (
 
 // Realismos aceitos pelo crítico.
 var Realismos = []string{"desconhecido", "chibi", "estilizado", "realista", "hiper_realista"}
+
+// RealismosAceitos: os de Realismos mais a grafia da skill (hiper-realista), que validarRealismo normaliza.
+var RealismosAceitos = []string{"desconhecido", "chibi", "estilizado", "realista", "hiper-realista", "hiper_realista"}
+
+// esquemaRelatorio entra na chave do cache do revisor: muda quando o JSON ganha campos, para não servir relatórios
+// antigos gravados por versões anteriores do binário.
+const esquemaRelatorio = "rel-v0.2.1"
+
+// AlturaMinimaTreino: o gerador foi treinado com personagens de altura nativa >= 48 (bloco A do dataset v6).
+const AlturaMinimaTreino = 48
 
 // Engine guarda os modelos carregados e o cache.
 type Engine struct {
@@ -92,7 +104,7 @@ func (e *Engine) Revisar(q PedidoRevisao) (*RespostaRevisao, error) {
 	if err != nil {
 		return nil, fmt.Errorf("ler %s: %w", q.PNG, err)
 	}
-	k := cache.Chave(img.Pix, img.H, img.W, "revisar", real, versao(models.Critico), versao(models.Categoria))
+	k := cache.Chave(img.Pix, img.H, img.W, "revisar", real, versao(models.Critico), versao(models.Categoria), esquemaRelatorio)
 	usaCache := e.Cache != nil && q.Corrigido == "" && q.Painel == ""
 	if usaCache {
 		if b, ok := e.Cache.Pegar(k); ok {
@@ -131,7 +143,7 @@ func (e *Engine) Revisar(q PedidoRevisao) (*RespostaRevisao, error) {
 	return out, nil
 }
 
-// PedidoGeracao: sprite de origem, direções, tarefa, sementes, passos e pasta de saída.
+// PedidoGeracao: sprite de origem, direções, tarefa, sementes, passos e saída.
 type PedidoGeracao struct {
 	PNG      string `json:"png"`
 	De       string `json:"de"`
@@ -139,19 +151,107 @@ type PedidoGeracao struct {
 	Tarefa   string `json:"tarefa,omitempty"`
 	Sementes int    `json:"sementes,omitempty"`
 	Passos   int    `json:"passos,omitempty"`
-	Saida    string `json:"saida,omitempty"`
+	// Saida: pasta (padrão: a do PNG) ou, com uma semente só, o caminho de um arquivo .png.
+	Saida string `json:"saida,omitempty"`
+	// Prefixo do nome dos arquivos gravados numa pasta (padrão: o nome do PNG de origem).
+	Prefixo string `json:"prefixo,omitempty"`
+	// Recortar grava a saída recortada pela caixa do alfa, em escala nativa (comportamento até a v0.2.0). O padrão
+	// devolve a saída no tamanho, na escala e na posição da entrada, com os pés na mesma linha.
+	Recortar bool `json:"recortar,omitempty"`
 }
 
-// RespostaGeracao lista os PNGs gerados.
+// SaidaGerada descreve um PNG gravado pelo gerador.
+type SaidaGerada struct {
+	Arquivo string `json:"arquivo"`
+	Semente int    `json:"semente"`
+	// Tamanho [W, H] do PNG e Caixa [x0, y0, x1, y1) da silhueta dentro dele.
+	Tamanho [2]int `json:"tamanho"`
+	Caixa   []int  `json:"caixa_xyxy"`
+	Cores   int    `json:"cores"`
+	// Altura da silhueta em escala nativa e a razão contra a altura da entrada.
+	Altura      int     `json:"altura"`
+	RazaoAltura float64 `json:"razao_altura"`
+	// ForaDoQuadro: pixels (escala nativa) gerados fora do quadro da entrada e descartados ao restaurar.
+	ForaDoQuadro int `json:"fora_do_quadro,omitempty"`
+}
+
+// RespostaGeracao lista os PNGs gerados e o que há em cada um.
 type RespostaGeracao struct {
-	Arquivos []string `json:"arquivos"`
-	Cache    bool     `json:"cache"`
+	Arquivos      []string      `json:"arquivos"`
+	Cache         bool          `json:"cache"`
+	Saidas        []SaidaGerada `json:"saidas"`
+	AlturaEntrada int           `json:"altura_entrada"`
+	Segundos      float64       `json:"segundos"`
+	Sobrescritos  []string      `json:"sobrescritos,omitempty"`
+	Avisos        []string      `json:"avisos,omitempty"`
 }
 
-// Gerar produz uma variante por semente: <saida>/<nome>_<para>_s<i>.png (ou _proximo_s<i>.png).
+func ehArquivoPNG(caminho string) bool { return strings.EqualFold(filepath.Ext(caminho), ".png") }
+
+// nomesGeracao decide os caminhos de saída: um arquivo .png (uma semente) ou <pasta>/<prefixo>_<sufixo>_s<i>.png.
+func nomesGeracao(q PedidoGeracao) ([]string, error) {
+	if ehArquivoPNG(q.Saida) {
+		if q.Sementes != 1 {
+			return nil, fmt.Errorf("saida %q é um arquivo .png: use uma semente só, ou passe uma pasta", q.Saida)
+		}
+		if q.Prefixo != "" {
+			return nil, fmt.Errorf("prefixo só vale com saida numa pasta")
+		}
+		return []string{q.Saida}, nil
+	}
+	pasta := q.Saida
+	if pasta == "" {
+		pasta = filepath.Dir(q.PNG)
+	}
+	base := q.Prefixo
+	if base == "" {
+		base = strings.TrimSuffix(filepath.Base(q.PNG), filepath.Ext(q.PNG))
+	}
+	sufixo := q.Para
+	if q.Tarefa == "proximo_quadro" {
+		sufixo = "proximo"
+	}
+	nomes := make([]string, q.Sementes)
+	for s := range nomes {
+		nomes[s] = filepath.Join(pasta, fmt.Sprintf("%s_%s_s%d.png", base, sufixo, s))
+	}
+	return nomes, nil
+}
+
+// descrever lê um PNG gerado e mede tamanho, caixa, cores e altura nativa (altura da caixa / escala).
+func descrever(caminho string, semente, escala, alturaEntrada int) (SaidaGerada, error) {
+	img, err := imagem.Ler(caminho)
+	if err != nil {
+		return SaidaGerada{}, err
+	}
+	s := SaidaGerada{Arquivo: caminho, Semente: semente, Tamanho: [2]int{img.W, img.H}, Caixa: []int{}}
+	cores := map[[3]uint8]bool{}
+	for p := 0; p < img.H*img.W; p++ {
+		if img.Pix[p*4+3] > 0 {
+			cores[[3]uint8{img.Pix[p*4], img.Pix[p*4+1], img.Pix[p*4+2]}] = true
+		}
+	}
+	s.Cores = len(cores)
+	if y0, x0, y1, x1, ok := img.CaixaAlfa(); ok {
+		s.Caixa = []int{x0, y0, x1, y1}
+		s.Altura = (y1 - y0) / max(escala, 1)
+	}
+	if alturaEntrada > 0 {
+		s.RazaoAltura = math.Round(float64(s.Altura)/float64(alturaEntrada)*1000) / 1000
+	}
+	return s, nil
+}
+
+// Gerar produz uma variante por semente. Por padrão cada saída volta no tamanho e na posição da entrada; com
+// Recortar, sai recortada em escala nativa.
 func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
+	inicio := time.Now()
 	if q.Tarefa == "" {
 		q.Tarefa = "direcao"
+	}
+	if q.Tarefa == "direcao" && q.De != "" && q.De == q.Para {
+		return nil, fmt.Errorf("de e para são iguais (%s): o gerador só foi treinado para trocar a direção, e pedir a "+
+			"mesma direção não devolve a entrada; para animar, use a tarefa proximo_quadro", q.De)
 	}
 	if q.Sementes <= 0 {
 		q.Sementes = 1
@@ -162,53 +262,86 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 	if q.Passos <= 0 {
 		q.Passos = gerador.PassosPadrao
 	}
-	if q.Saida == "" {
-		q.Saida = filepath.Dir(q.PNG)
+	nomes, err := nomesGeracao(q)
+	if err != nil {
+		return nil, err
 	}
 	img, err := imagem.Ler(q.PNG)
 	if err != nil {
 		return nil, fmt.Errorf("ler %s: %w", q.PNG, err)
 	}
-	base := strings.TrimSuffix(filepath.Base(q.PNG), filepath.Ext(q.PNG))
-	sufixo := q.Para
-	if q.Tarefa == "proximo_quadro" {
-		sufixo = "proximo"
+	src, pos, err := gerador.PrepararPosicao(img)
+	if err != nil {
+		return nil, err
 	}
-	nomes := make([]string, q.Sementes)
-	for s := range nomes {
-		nomes[s] = filepath.Join(q.Saida, fmt.Sprintf("%s_%s_s%d.png", base, sufixo, s))
+	escala := pos.Escala
+	if q.Recortar {
+		escala = 1
 	}
-	k := cache.Chave(img.Pix, img.H, img.W, "gerar", q.De, q.Para, q.Tarefa, q.Sementes, q.Passos, nomes, versao(models.Gerador))
+	resp := &RespostaGeracao{Arquivos: nomes, AlturaEntrada: pos.Altura}
+	if pos.Altura < AlturaMinimaTreino {
+		resp.Avisos = append(resp.Avisos, fmt.Sprintf("altura nativa de %d px, abaixo de %d: fora da faixa de treino "+
+			"do gerador (%d a %d px); a saída tende a sair mais ruidosa", pos.Altura, AlturaMinimaTreino,
+			AlturaMinimaTreino, gerador.Lado-2))
+	}
+	k := cache.Chave(img.Pix, img.H, img.W, "gerar", q.De, q.Para, q.Tarefa, q.Sementes, q.Passos, nomes, q.Recortar,
+		versao(models.Gerador))
+	fora := make([]int, len(nomes))
+	emCache := false
 	if e.Cache != nil {
-		if _, ok := e.Cache.Pegar(k); ok && todosExistem(nomes) {
-			return &RespostaGeracao{Arquivos: nomes, Cache: true}, nil
+		if b, ok := e.Cache.Pegar(k); ok && todosExistem(nomes) {
+			emCache = true
+			json.Unmarshal(b, &fora) // entradas antigas guardavam os nomes: aí fora fica zerado
+			if len(fora) != len(nomes) {
+				fora = make([]int, len(nomes))
+			}
 		}
 	}
-	g, err := e.gerador()
-	if err != nil {
-		return nil, err
-	}
-	src, err := gerador.Preparar(img)
-	if err != nil {
-		return nil, err
-	}
-	if err := os.MkdirAll(q.Saida, 0o755); err != nil {
-		return nil, err
-	}
-	for s, nome := range nomes {
-		out, err := g.Gerar(src, q.De, q.Para, q.Tarefa, q.Passos, gerador.Ruido(uint64(s)))
+	if !emCache {
+		for _, n := range nomes {
+			if _, err := os.Stat(n); err == nil {
+				resp.Sobrescritos = append(resp.Sobrescritos, n)
+			}
+		}
+		g, err := e.gerador()
 		if err != nil {
 			return nil, err
 		}
-		if err := out.Gravar(nome); err != nil {
+		if err := os.MkdirAll(filepath.Dir(nomes[0]), 0o755); err != nil {
 			return nil, err
 		}
+		for s, nome := range nomes {
+			out, err := g.GerarCanvas(src, q.De, q.Para, q.Tarefa, q.Passos, gerador.Ruido(uint64(s)))
+			if err != nil {
+				return nil, err
+			}
+			if q.Recortar {
+				if y0, x0, y1, x1, ok := out.CaixaAlfa(); ok {
+					out = out.Recorte(y0, x0, y1, x1)
+				}
+			} else {
+				out, fora[s] = gerador.Restaurar(out, pos)
+			}
+			if err := out.Gravar(nome); err != nil {
+				return nil, err
+			}
+		}
+		if e.Cache != nil {
+			b, _ := json.Marshal(fora)
+			e.Cache.Por(k, b)
+		}
 	}
-	if e.Cache != nil {
-		b, _ := json.Marshal(nomes)
-		e.Cache.Por(k, b)
+	resp.Cache = emCache
+	for s, nome := range nomes {
+		d, err := descrever(nome, s, escala, pos.Altura)
+		if err != nil {
+			return nil, err
+		}
+		d.ForaDoQuadro = fora[s]
+		resp.Saidas = append(resp.Saidas, d)
 	}
-	return &RespostaGeracao{Arquivos: nomes}, nil
+	resp.Segundos = math.Round(time.Since(inicio).Seconds()*1000) / 1000
+	return resp, nil
 }
 
 func todosExistem(ps []string) bool {

@@ -29,7 +29,7 @@ cd runs_gerador/pacote
 tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='AAAA-MM-DD 00:00Z' -cf ../pixely-v0.6-onnx.tar \
   critico.onnx categoria.onnx gerador.onnx meta.json LICENCAS.md MODEL_CARD.md ATRIBUICOES.md
 cd .. && sha256sum pixely-v0.6-onnx.tar
-gh release create pixely-v0.6 pixely-v0.6-onnx.tar --title "pixely v0.6 (modelos)" --latest=false
+gh release create pixely-v0.6 pixely-v0.6-onnx.tar --title "modelos pixely-v0.6" --latest=false
 ```
 
 Depois:

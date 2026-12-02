@@ -55,8 +55,9 @@ O `meta.json` traz:
   - `p = sigmoid(logits)` em float32, com média entre janelas arredondada para 4 casas.
   - `limpo = média_B(prod_K(1 − p))`.
   - `c` = índice do realismo, ou 0.
-- **Categoria:** `fit_canvas` seguido de softmax e argmax. A saída é o nome da categoria e o `modo`, sem
-  probabilidade.
+- **Categoria:** `fit_canvas` seguido de softmax e argmax. A saída é o nome da categoria e o `modo` (como no
+  Python) e, desde a v0.2.1, `confianca` com as 3 classes mais prováveis de cada cabeça. Sprite maior que 64 é
+  amostrado de k em k pixels (`k = ceil(lado/64)`), sem filtro: a categoria de sprites grandes é menos confiável.
 - **Camada 1:** cada defeito com `p ≥ 0,35` vira hipótese. A região é `mapa ≥ 0,5`; se ficar vazia, vale todo o
   opaco, com `do_mapa = false`.
 - **Camada 2:**
@@ -101,6 +102,11 @@ O `meta.json` traz:
   `voltas`, `retornos` e `defeitos[]`. Cada item de `defeitos` tem `defeito`, `estado`, `prob` (3 casas),
   `prob_apos_correcao`, `regiao` (`caixa_xyxy` | null, `pixels`, `do_mapa`), `evidencia[]` e `regra`. As coordenadas
   são da imagem preparada.
+- **Campos só do Go (v0.2.1):** `probabilidades` (P de cada defeito, 3 casas, da primeira avaliação),
+  `abaixo_do_limiar[]` (até 3 defeitos com 0 < P < 0,35, em ordem de P, com `mapa_max`, `criterio` e `regiao`: a
+  caixa do `mapa ≥ 0,5` ou, se vazia, do pico do mapa, `≥ 0,8 × máximo` nos pixels opacos) e `confianca`
+  (`categoria[]` e `modo[]` com `nome` e `p`). Não mudam a revisão; os testes de paridade comparam só as chaves do
+  Python. O cache do revisor leva a versão do esquema (`rel-v0.2.1`) na chave.
 - **Painel:** original | mapa (cor do argmax onde o máximo é ≥ 0,5) | corrigida, sobre xadrez 200/235 em células de
   2 px, com separadores brancos de 2 px e zoom ×4.
 
@@ -115,7 +121,11 @@ O `meta.json` traz:
   Referência Python: `treino/pixely/gerador/onnx_ref.py`.
 - `para_rgba` (g02, sem `gerador.paleta`): alfa é o canal > 0, e o RGB é encaixado na paleta única do sprite de
   origem (distância quadrática).
-- Depois, recorte pela caixa do alfa.
+- Depois, recorte pela caixa do alfa (`Gerar`, usado na paridade). Desde a v0.2.1 o `engine` usa `GerarCanvas` e
+  `Restaurar`: a saída volta no tamanho, na escala e na posição da entrada (o pixel em `(yb, xb)` do canvas volta para
+  a origem do recorte), e o que cair fora do quadro da entrada é descartado e contado em `fora_do_quadro`. Com
+  `recortar`, o engine grava a saída recortada, como antes.
+- `de == para` na tarefa `direcao` é recusado: o treino sorteia pares com `d != e`.
 - Direções: costas, esquerda, frente, direita. Tarefas: direcao, proximo_quadro.
 
 ## Paridade (testes Go contra `internal/testdata/goldens/`)
