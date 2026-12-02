@@ -3,9 +3,9 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões do binário seguem
 `vX.Y.Z`; a versão da skill fica no `plugin.json`.
 
-## [Não lançado]
+## [0.2.1] - 2026-12-02
 
-Triagem dos atritos do primeiro uso da v0.2.0 ([docs/propostas/2026-12-02-atritos-pixely-v0.2.0.md](docs/propostas/2026-12-02-atritos-pixely-v0.2.0.md)).
+Triagem dos atritos do primeiro uso da v0.2.0 ([docs/propostas/2026-12-02-atritos-pixely-v0.2.0.md](https://github.com/leonardo-moraes360/pixel-artist-skill/blob/main/docs/propostas/2026-12-02-atritos-pixely-v0.2.0.md)).
 Os modelos não mudam.
 
 ### Adicionado
