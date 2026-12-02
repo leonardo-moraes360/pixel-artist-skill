@@ -10,7 +10,7 @@ dataset v5 (por grupo).
 
 Uso (de treino/): python -m pixely.gerador.pares_v5 data_v5 runs_gerador/dados [--f 8]
 Grava `<--nome>.npz` (padrão `v5_pares`) com `folhas` [N, 4, F, 64, 64, 4], `disp` [N, 4, F] bool, `nq`, `split`, `fonte`,
-`hmax` (altura máxima em células). `--fontes`/`--sem-fontes` filtram por regex da fonte (o g03 separa os compostos do v6).
+`hmax` (altura máxima em células), `grupo` (personagem de origem, para sortear por grupo). `--fontes`/`--sem-fontes` filtram por regex da fonte (o g03 separa os compostos do v6).
 """
 import os, sys, re, csv, gzip, json, argparse, collections
 import numpy as np
@@ -46,8 +46,8 @@ def main():
         if d == 'unica': d = 'frente'
         if d not in DIRS or q >= F: continue
         chave = (r['grupo'], kv.get('anim', ''), kv.get('folha', ''))
-        pers[chave][(DIRS.index(d), q)] = r['id']; meta[chave] = (r['split'], r['fonte']); hmax[chave] = max(hmax[chave], int(r['h']))
-    fols, disps, nqs, splits, fontes, alturas = [], [], [], [], [], []
+        pers[chave][(DIRS.index(d), q)] = r['id']; meta[chave] = (r['split'], r['fonte'], r['grupo']); hmax[chave] = max(hmax[chave], int(r['h']))
+    fols, disps, nqs, splits, fontes, alturas, grupos = [], [], [], [], [], [], []
     for chave, cel in pers.items():
         if len(cel) < 2: continue
         fol = np.zeros((4, F, 64, 64, 4), np.uint8); disp = np.zeros((4, F), bool)
@@ -56,12 +56,12 @@ def main():
             if img is not None: fol[d, q] = img; disp[d, q] = True
         if disp.sum() < 2: continue
         fols.append(fol); disps.append(disp); nqs.append(int(disp.any(0).sum()))
-        splits.append({'treino': 0, 'validacao': 1, 'teste': 2}[meta[chave][0]]); fontes.append(meta[chave][1]); alturas.append(hmax[chave])
+        splits.append({'treino': 0, 'validacao': 1, 'teste': 2}[meta[chave][0]]); fontes.append(meta[chave][1]); alturas.append(hmax[chave]); grupos.append(meta[chave][2])
     os.makedirs(a.saida, exist_ok=True)
     disp = np.stack(disps)
     par_dir = int(sum(int(disp[i, :, q].sum() >= 2) for i in range(len(disps)) for q in range(F)))
     np.savez_compressed(os.path.join(a.saida, a.nome + '.npz'), folhas=np.stack(fols), disp=disp, nq=np.array(nqs, np.int8),
-                        split=np.array(splits, np.int8), fonte=np.array(fontes), hmax=np.array(alturas, np.int16))
+                        split=np.array(splits, np.int8), fonte=np.array(fontes), hmax=np.array(alturas, np.int16), grupo=np.array(grupos))
     print(json.dumps({'personagens_animacoes': len(fols), 'quadros': int(disp.sum()), 'colunas_com_2+_direcoes': par_dir,
                       'split': dict(collections.Counter(splits)), 'fonte': dict(collections.Counter(fontes))}, ensure_ascii=False))
 

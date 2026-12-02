@@ -93,12 +93,14 @@ class FluxoGPU:
 # ------------------------------------------------------------------ g02: vários conjuntos com máscara de quadros
 def carregar(caminhos):
     """Concatena conjuntos (LPC, v5...). Conjuntos sem `disp` (LPC) ganham a máscara pelos quadros válidos `nq`."""
-    fols, disps, splits, orig, hms = [], [], [], [], []
+    fols, disps, splits, orig, hms, grs = [], [], [], [], [], []
     for k, c in enumerate(caminhos):
         d = np.load(c); f = d['folhas']; hms.append(d['hmax'] if 'hmax' in d else np.zeros(len(f), np.int16))
+        grs.append(np.array([f'{k}:{g}' for g in d['grupo']]) if 'grupo' in d else np.array([f'{k}:#{i}' for i in range(len(f))]))
         if 'disp' in d: disp = d['disp']
         else: disp = np.arange(f.shape[2])[None, None, :] < d['nq'][:, None, None].astype(int); disp = np.repeat(disp, 4, 1)
         fols.append(f); disps.append(disp); splits.append(d['split']); orig.append(np.full(len(f), k))
+    carregar.grupos = np.concatenate(grs)      # personagem de origem de cada folha (para --por-grupo)
     return np.concatenate(fols), np.concatenate(disps), np.concatenate(splits), np.concatenate(orig), np.concatenate(hms)
 
 def tuplas(disp, idx):
@@ -114,11 +116,23 @@ def tuplas(disp, idx):
 class FluxoGPU2(FluxoGPU):
     """Como FluxoGPU, mas sorteia de listas de pares válidos (respeita quadros ausentes) e sobreamostra os conjuntos depois
     do primeiro (`p_extra`): são eles que trazem estilos e proporções além do LPC."""
-    def __init__(self, fol, disp, orig, idx, lote, semente, p_prox=0.3, p_extra=0.5):
+    def __init__(self, fol, disp, orig, idx, lote, semente, p_prox=0.3, p_extra=0.5, pesos_conj=None, grupos=None, por_grupo=()):
         self.fol = torch.from_numpy(fol).to(DEV); self.lote, self.p_prox = lote, p_prox
         self.g = torch.Generator(device=DEV).manual_seed(semente); self.troca = torch.tensor([0, 3, 2, 1], device=DEV)
         dr, px = tuplas(disp, idx)
         def pesos(i):
+            if pesos_conj is not None:
+                # g05: fração fixa por conjunto (ex.: sintético <= 30%); nos conjuntos de `por_grupo`, cada personagem
+                # de origem pesa igual (um pack grande não domina o conjunto)
+                w = np.zeros(len(i))
+                for k, pk in enumerate(pesos_conj):
+                    m = orig[i] == k
+                    if not m.any(): continue
+                    if k in por_grupo and grupos is not None:
+                        g = grupos[i[m]]; _, inv, cnt = np.unique(g, return_inverse=True, return_counts=True); wk = 1.0 / cnt[inv]
+                    else: wk = np.ones(m.sum())
+                    w[m] = pk * wk / wk.sum()
+                return torch.tensor(w, dtype=torch.float, device=DEV)
             extra = orig[i] > 0; n_ex = max(1, extra.sum()); n_lp = max(1, (~extra).sum())
             return torch.tensor(np.where(extra, p_extra / n_ex, (1 - p_extra) / n_lp) if extra.any() else np.ones(len(i)), dtype=torch.float, device=DEV)
         self.dr, self.px = torch.from_numpy(dr).to(DEV), torch.from_numpy(px).to(DEV)
@@ -210,6 +224,8 @@ def main():
     ap.add_argument('--dados', required=True, nargs='+', help='um ou mais .npz (o 1º é a base; os seguintes são sobreamostrados por --p-extra)')
     ap.add_argument('--saida', required=True)
     ap.add_argument('--p-extra', type=float, default=0.5, help='fração dos pares vinda dos conjuntos depois do primeiro')
+    ap.add_argument('--pesos-conjuntos', type=float, nargs='+', help='fração dos pares por arquivo de --dados (soma 1; substitui --p-extra)')
+    ap.add_argument('--por-grupo', type=int, nargs='*', default=[], help='índices de --dados sorteados por personagem de origem (grupo)')
     ap.add_argument('--init', help='checkpoint ema.pt para começar (ajuste fino)')
     ap.add_argument('--passos', type=int, default=40000); ap.add_argument('--lote', type=int, default=128); ap.add_argument('--lr', type=float, default=3e-4)
     # com torchrun use --dim: ele lê `--d` como abreviação de uma opção dele
@@ -250,7 +266,11 @@ def main():
     if not a.so_avaliar:
         opt = torch.optim.AdamW(rede.parameters(), lr=a.lr, weight_decay=0.01)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 1000) * 0.5 * (1 + np.cos(np.pi * min(s, a.passos) / a.passos)))
-        fg = FluxoGPU2(fol, disp, orig, tr, a.lote // MUNDO, 1 + RANK, p_extra=a.p_extra); fg.cru = a.paleta
+        if a.pesos_conjuntos: assert len(a.pesos_conjuntos) == len(a.dados) and abs(sum(a.pesos_conjuntos) - 1) < 1e-6, '--pesos-conjuntos: um por arquivo, soma 1'
+        fg = FluxoGPU2(fol, disp, orig, tr, a.lote // MUNDO, 1 + RANK, p_extra=a.p_extra, pesos_conj=a.pesos_conjuntos, grupos=carregar.grupos, por_grupo=set(a.por_grupo)); fg.cru = a.paleta
+        od = torch.from_numpy(orig).to(DEV)[fg.dr[:, 0]]
+        if RANK == 0:
+            print(json.dumps({'fracao_sorteio_por_conjunto': [round(float(fg.wdr[od == k].sum() / fg.wdr.sum()), 4) for k in range(len(a.dados))]}), flush=True)
         t0 = time.time(); acc = 0.0; acc_v = acc_ce = 0.0; hist = []
         for s in range(1, a.passos + 1):
             tp = time.time()
