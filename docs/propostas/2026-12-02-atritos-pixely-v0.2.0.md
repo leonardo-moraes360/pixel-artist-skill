@@ -4,10 +4,11 @@ Status: em triagem, aguardando o dono. Nada foi alterado na skill, no binário o
 
 ## Origem
 
-Três relatórios do mesmo uso, em 2026-12-02: um goblin de 96×144, de frente, desenhado a partir de referência, com
+Quatro relatórios do mesmo uso, em 2026-12-02: um goblin de 96×144, de frente, desenhado a partir de referência, com
 o plugin `pixel-artist@pixel-artist-skill` e o binário `pixely` v0.2.0 (linux/amd64, SHA256 conferido). O revisor
-deu `limpo_antes` 0.403, categoria `animal` e nenhum defeito. Os relatórios se sobrepõem; aqui eles viram uma lista
-única de 11 itens. A seção (b) do terceiro relatório trata do Paprika, que é outro projeto: ela só aparece listada no
+deu `limpo_antes` 0.403, categoria `animal` e nenhum defeito. Os três primeiros se sobrepõem e viram uma lista
+única de 11 itens. O quarto testa o `pixely gerar` nas outras vistas do goblin, reduzido a 54×64, e vira a seção
+"Gerador" (G1 a G11). A seção (b) do terceiro relatório trata do Paprika, que é outro projeto: ela só aparece listada no
 fim, sem triagem.
 
 Base conferida: `main` em `08baa250` e a tag `v0.2.0` (`59a207ff`). Não há diferença em `cmd/` e `internal/` entre as
@@ -159,13 +160,123 @@ Ação proposta (binário + documentação, sem mudar modelo):
   de valores absolutos. A §8 já manda ler o crítico de forma relativa à referência; hoje o agente faz isso à mão.
 - **Ação:** proposta à parte, depois do item 2, porque depende das probabilidades no JSON.
 
+## Gerador (quarto relatório)
+
+O teste: a frente do goblin reduzida de 88×104 para 54×64 por vizinho mais próximo, `gerar --sementes 4` para
+direita, costas e esquerda, com 8, 16 e 32 passos, uma entrada de 48 px e o caso de identidade (`--para frente`).
+Conclusão do relatório: as vistas saem inutilizáveis sem redesenho.
+
+Contexto que o código e os resultados confirmam: o g04 (gerador do binário) acerta 0,73 da cor ao trocar a direção
+nos compostos LPC/Eliza e só 0,397 nos personagens detalhados (`docs/resultados/gerador.md`, tabela do g03/g04). O
+canvas 64 foi decisão do dono: 93% dos personagens do bloco A do v6 cabem nele. O goblin é exatamente o caso
+"detalhado e fora do LPC", então a qualidade baixa é esperada. O que a triagem separa é o que dá para melhorar no
+binário sem treinar outro modelo.
+
+| # | atrito | procede? | classe | ação proposta |
+|---|---|---|---|---|
+| G1 | o limite de 64×64 obriga a reduzir o sprite | sim | modelo | igual ao item 1; documentar que reduzir pixel art para caber destrói contorno e olhos antes do gerador |
+| G2 | a saída sai recortada, com tamanho variável e sem o pivô | sim | binário (bug de UX) | devolver no canvas e na posição da entrada; `--recortar` opcional; caixa no JSON |
+| G3 | o personagem encolhe (64 px viram 58 a 61) | sim, causa não medida | modelo + binário | medir a razão de altura na validação; reportar a altura no JSON |
+| G4 | qualidade muito baixa fora do LPC | sim, esperado | modelo + documentação | README com os números do g04 nos detalhados; aviso no JSON quando a entrada está fora da faixa de treino |
+| G5 | mais passos não melhoram | sim, esperado | documentação | dizer na ajuda que 8 é o padrão medido e que 16 ou 32 não melhoram |
+| G6 | entrada menor fica pior | sim | documentação | documentar a faixa de altura de 48 a 62 px |
+| G7 | `--de frente --para frente` não devolve a frente | sim, por construção | binário | recusar `--de` igual a `--para` com erro claro |
+| G8 | esquerda não é espelho da direita | sim | binário + skill | `--espelhar`: gera uma lateral e espelha a outra |
+| G9 | não há como escolher a melhor semente | sim | binário | rodar o crítico em cada semente e ordenar no JSON |
+| G10 | o JSON só traz os arquivos | sim | binário | `tamanho`, `caixa`, `cores`, `segundos` por arquivo |
+| G11 | nome fixo e sobrescrita sem aviso | sim | binário | `--prefixo`; junto do item 8 (`--saida`) |
+
+### G1. Limite de 64×64
+
+- Mesmo achado do item 1. O dado novo é o custo: reduzir 88×104 para 54×64 perde o contorno, os olhos e os dentes
+  antes de o gerador entrar, e nenhum método de redução (vizinho mais próximo, moda por bloco) salvou isso.
+- O treino só usa personagens com altura de 48 ou mais (bloco A). A saída não volta para 96×144 sem redesenho.
+- **Ação:** documentar no README e na skill que o `gerar` não serve para sprites acima de 64 px, em vez de sugerir a
+  redução. O canvas maior depende do gerador treinado em 96 a 128 (síntese 3D).
+
+### G2. Saída recortada e sem pivô
+
+- **Procede.** `Gerador.Gerar` recorta a saída pela caixa do alfa (`internal/engine/gerador/gerador.go:277-279`).
+  Antes, `Preparar` já tinha posto o sprite num canvas de 64×64 com os pés em y = 62 e x centralizado
+  (`gerador.go:125-158`). Por isso cada semente sai com um tamanho e o `import_sprite` do Paprika recusou os quadros.
+- **Ação (binário):** desfazer o deslocamento de `Preparar` e devolver a saída no tamanho e na posição da entrada,
+  com os pés na mesma linha. Manter o recorte como opção `--recortar`. Informar no JSON a caixa de cada saída.
+  Acrescentar um teste: a saída tem o tamanho da entrada.
+
+### G3. O personagem encolhe
+
+- **Procede, causa não medida.** A validação do gerador mede IoU da silhueta (0,89 a 0,98) e acerto de cor, não a
+  razão de altura. Hipótese: o modelo aprende a altura média dos alvos do treino, e personagens de 64 px estão no
+  topo da faixa.
+- **Ação:** acrescentar a razão de altura (saída/entrada) à validação do gerador (`treinar.py`) e ao JSON do `gerar`.
+  Só depois decidir se vale corrigir no treino.
+
+### G4. Qualidade fora do LPC
+
+- **Procede e é esperado.** O README já diz "experimental, fraco fora do LPC", mas não dá números. Nos detalhados, o
+  g04 acerta 0,397 da cor ao trocar a direção, contra 0,157 de copiar a origem.
+- **Ação (documentação):** README e §10 da skill com esses números e a recomendação do relatório: no estilo
+  detalhado, usar o `gerar` só como esboço de volume da vista de costas e desenhar as vistas à mão.
+- **Ação (binário):** um campo `aviso` no JSON quando a entrada está fora da faixa de treino: altura abaixo de 48,
+  mais de 64 cores, ou categoria diferente de personagem. Uma métrica de confiança de verdade precisa de calibração e
+  fica para depois.
+
+### G5. Mais passos não melhoram
+
+- **Procede e já foi medido.** O padrão de 8 vem de `docs/resultados/integracao.md`: 8 passos dão o mesmo acerto que
+  32 e são 4× mais rápidos; abaixo de 4 a saída perde cor (`gerador.go:29`). A ajuda da CLI não diz isso.
+- **Ação (documentação):** ajuda e README: "8 é o padrão medido; mais passos não melhoram". Manter a opção, que serve
+  para medir.
+
+### G6. Entrada menor fica pior
+
+- **Procede.** O treino só tem personagens com altura de 48 ou mais, e o 48 px do relatório está na borda inferior.
+- **Ação (documentação):** faixa de uso de 48 a 62 px de altura em escala nativa.
+
+### G7. Identidade
+
+- **Procede, mas não mostra o que o relatório conclui.** O treino nunca sorteia a mesma direção: `rng.choice(4, 2,
+  replace=False)` e `d != e` em `treino/pixely/gerador/treinar.py:45` e `:112`. Pedir `frente → frente` está fora da
+  distribuição de treino, então o resultado não prova que o modelo não preserva a aparência; a falta de fidelidade
+  nos detalhados já aparece no G4.
+- **Ação (binário):** recusar `--de` igual a `--para` com uma mensagem clara. Não serve como teste de regressão.
+
+### G8. Esquerda e direita
+
+- **Procede.** O g04 ganha do espelho nos pares esquerda ↔ direita da validação (0,685 contra 0,578 nos detalhados),
+  porque os artistas não desenham as laterais como espelho exato. Num design quase simétrico, o espelho é melhor, e a
+  skill já diz que `left` pode ser espelho de `right` (§1, Tipo).
+- **Ação (binário):** `--espelhar`: com `--para esquerda` ou `direita`, devolve também a lateral oposta espelhada.
+
+### G9. Escolher a semente
+
+- **Procede.** O JSON traz só os arquivos. O binário já tem o crítico carregado.
+- **Ação (binário):** com mais de uma semente, rodar o crítico em cada saída e devolver as sementes ordenadas, com os
+  defeitos de cada uma, os pixels soltos fora do corpo e a razão de altura (G3). Escolher a semente continua sendo
+  decisão do agente.
+
+### G10. JSON do `gerar`
+
+- **Procede.** `RespostaGeracao` só tem `arquivos` e `cache` (`internal/engine/engine.go:149`).
+- **Ação (binário):** por arquivo, `tamanho`, `caixa` em relação ao canvas da entrada, `cores` e `semente`; no total,
+  `segundos`.
+
+### G11. Nome fixo e sobrescrita
+
+- **Procede.** O nome é `<entrada>_<para>_s<n>.png` (`engine.go:179`), e um novo run sobrescreve o anterior sem aviso.
+- **Ação (binário):** `--prefixo`, e aviso no JSON quando um arquivo já existia. Entra no mesmo PR do item 8.
+
 ## Ordem sugerida
 
 1. Um PR de binário e documentação, sem tocar na skill: itens 2 (JSON e README), 4, 7 (README e workflow), 8 e a parte
-   de documentação do 1. Sobe para `v0.2.1`.
+   de documentação do 1, mais G2, G5, G6, G7, G10 e G11. Sai como `v0.2.1`. O G2 é o mais urgente do gerador,
+   porque quebra a importação dos quadros em qualquer editor.
 2. Um PR de instalação: item 5 e o hook do item 6.
-3. Uma proposta de skill, para aprovação: itens 1 (linha da §10), 6, 9, 10 e a troca de "pixely v0.5" do item 7.
-4. `pixely checar` (item 3) como trabalho próprio, com a chamada na skill depois.
+3. Uma proposta de skill, para aprovação: itens 1 e G1 (linha da §10 sobre o limite), 6, 9, 10, G4 e a troca de
+   "pixely v0.5" do item 7.
+4. `pixely checar` (item 3) e a ordenação de sementes (G9) como trabalho próprio, porque os dois usam os mesmos checks.
+5. `--espelhar` (G8) e o aviso de fora da faixa (G4) num PR pequeno depois do 1.
+6. Treino: a razão de altura na validação (G3), junto com a próxima rodada do gerador.
 
 ## Fora desta triagem: seção (b), Paprika
 
