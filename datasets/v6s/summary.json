@@ -1,44 +1,50 @@
 {
- "itens": 53264,
- "grupos": 149,
- "grupos_multi_direcao": 149,
- "grupos_com_h_96_ou_mais": 149,
- "trabalhos": 1839,
- "recusados_quadros": 4904,
- "folhas_recusadas_inteiras": 16,
+ "itens": 120518,
+ "grupos": 189,
+ "grupos_multi_direcao": 189,
+ "grupos_com_h_96_ou_mais": 186,
+ "trabalhos": 4446,
+ "duplicatas_removidas": 6208,
+ "cor_corrigida": 4446,
+ "recusados_quadros": 14282,
+ "folhas_recusadas_inteiras": 29,
  "por_licenca": {
-  "CC0-1.0": 50169,
-  "CC-BY-3.0": 2309,
-  "CC-BY-SA-3.0": 786
+  "CC0-1.0": 114319,
+  "CC0-1.0 (modelo) + CC-BY-4.0 (rig, animação, conversão)": 542,
+  "CC-BY-3.0": 4294,
+  "CC-BY-SA-3.0": 1363
  },
  "por_categoria": {
-  "npc_monstro": 5956,
-  "personagem": 47308
+  "npc_monstro": 14912,
+  "personagem": 93243,
+  "animal": 12363
  },
  "por_modo": {
-  "chibi": 11333,
-  "estilizado": 38199,
-  "realista": 3732
+  "chibi": 30492,
+  "estilizado": 82723,
+  "realista": 7303
  },
  "por_resolucao": {
-  "alta": 52792,
-  "media": 472
+  "alta": 60746,
+  "media": 58284,
+  "baixa": 1488
  },
  "por_detalhe": {
-  "alto": 36036,
-  "medio": 16992,
-  "baixo": 236
+  "alto": 59650,
+  "medio": 58756,
+  "baixo": 2112
  },
  "fonte_modelos": {
-  "kenney": 12467,
-  "kaykit": 1916,
-  "oga": 7054,
-  "qt": 31827
+  "kenney": 32091,
+  "kaykit": 3461,
+  "khronos": 542,
+  "oga": 12962,
+  "qt": 71462
  },
  "sintetico": 1,
  "origem_sintetica": "render3d",
  "split": {
-  "treino": 53264
+  "treino": 120518
  },
- "segundos_cpu_render": 69813
+ "segundos_cpu_render": 130759
 }

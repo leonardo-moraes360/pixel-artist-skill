@@ -439,6 +439,7 @@ class Sessao:
                 if self.blend:
                     bpy.ops.file.make_paths_absolute()         # texturas relativas ao arquivo de origem continuam achadas
                     bpy.context.preferences.filepaths.save_version = 0   # sem .blend1 de segurança
+                    if bpy.data.use_autopack: bpy.ops.file.autopack_toggle()   # .blend com autopack tenta empacotar imagem que não existe (WarWolf)
                     bpy.ops.wm.save_as_mainfile(filepath=self.blend, copy=True, compress=False)
                 self.k_modelo = km; self.cena_limpa = True
             if ka != self.k_anim:
