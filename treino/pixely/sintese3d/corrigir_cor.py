@@ -7,7 +7,7 @@ se funde com os valores calibrados).
 
 Para cada parte sem `cor` no `feito.json`:
 1. aplica a curva às imagens de `images/` e atualiza `n_cores`/`detalhe` no `metadata.csv`;
-2. roda `pixely revisar` de novo em cada imagem e tira as que caírem em `grade`, `reamostrado`, `alfa_parcial` ou
+2. roda o revisor do `pixely` de novo em cada imagem (um `pixely mcp` por processo, ver `critico.py`) e tira as que caírem em `grade`, `reamostrado`, `alfa_parcial` ou
    `rgb_float` (vão para `recusados.csv` com o motivo e "após correção de cor");
 3. grava `cor` no `feito.json` (não corrige duas vezes).
 
@@ -19,6 +19,13 @@ import numpy as np
 from PIL import Image
 from pixelizar import ajustar_cor
 from montar import PROIBIDOS, detalhe
+from critico import Critico
+
+_critico = None                                            # um `pixely mcp` por processo do pool (modelos carregados uma vez)
+
+def _abrir_critico(pixely):
+    global _critico
+    _critico = Critico(pixely)
 
 def corrigir_parte(p, clarear, saturar, pixely):
     fj = os.path.join(p, 'feito.json'); feito = json.load(open(fj))
@@ -33,7 +40,7 @@ def corrigir_parte(p, clarear, saturar, pixely):
         arq = os.path.join(p, 'images', r['id'] + '.png'); a = np.array(Image.open(arq).convert('RGBA')); m = a[..., 3] > 0
         cs, inv = np.unique(a[m][:, :3], axis=0, return_inverse=True)
         a[m, :3] = ajustar_cor(cs, clarear, saturar)[inv.ravel()].astype(np.uint8); Image.fromarray(a).save(arq)
-        rev = json.loads(subprocess.run([pixely, 'revisar', arq], capture_output=True, text=True, check=True).stdout)
+        rev = _critico.revisar(arq) if _critico else json.loads(subprocess.run([pixely, 'revisar', arq], capture_output=True, text=True, check=True).stdout)
         ruins = sorted({d['defeito'] for d in rev.get('defeitos', [])} & PROIBIDOS)
         if ruins:
             saem.append({'personagem': os.path.basename(p), 'id': r['id'], 'dir': '', 'quadro': '', 'motivo': ';'.join(ruins) + ' (após correção de cor)'})
@@ -56,7 +63,7 @@ def main():
     a = ap.parse_args(); base = os.path.join(a.trabalho, 'partes')
     partes = [os.path.join(base, k) for k in sorted(os.listdir(base)) if os.path.exists(os.path.join(base, k, 'feito.json'))]
     tot = {'ok': 0, 'pulada': 0, 'vazia': 0}; ficam = saem = 0
-    with ProcessPoolExecutor(a.paralelo) as ex:
+    with ProcessPoolExecutor(a.paralelo, initializer=_abrir_critico, initargs=(a.pixely,)) as ex:
         for i, f in enumerate(as_completed([ex.submit(corrigir_parte, p, a.clarear, a.saturar, a.pixely) for p in partes]), 1):
             p, st, n_ok, n_fora = f.result(); tot[st] += 1; ficam += n_ok; saem += n_fora
             if i % 100 == 0: print(json.dumps({'partes': i, **tot, 'ficam': ficam, 'saem': saem}), flush=True)
