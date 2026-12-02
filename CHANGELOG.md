@@ -15,7 +15,8 @@ Gerador novo (g04) embutido no binário. Crítico e categoria seguem os do pixel
   - Acerto de cor por pixel na validação do v6, contra o g02 da v0.1.0:
     - personagens compostos: trocar direção de 0,21 para 0,73 e próximo quadro de 0,31 para 0,83;
     - personagens detalhados: trocar direção de 0,27 para 0,40 e próximo quadro de 0,43 para 0,50.
-  - O int8 não perde acerto em relação ao fp32. Detalhes em `docs/resultados/gerador.md`.
+  - O int8 usa `reduce_range` (pesos de 7 bits). Sem isso, em CPUs AVX2 sem VNNI, o kernel int8 satura e a saída
+    diverge. A qualidade fica igual à do fp32. Detalhes em `docs/resultados/gerador.md`.
 - `treino/pixely/gerador/onnx_ref.py`: referência Python da inferência ONNX, passo a passo igual ao Go. Ela gera os
   goldens do gerador: 100% dos pixels iguais ao Go nos 6 casos, em modo estrito.
 - Treino do gerador:

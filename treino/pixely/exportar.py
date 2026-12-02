@@ -126,7 +126,9 @@ def main():
     rede.load_state_dict(ck['state_dict']); rede.eval()
     exportar_gerador(rede, os.path.join(tmp, 'g.onnx'))
     nomes = [n.name for n in onnx.load(os.path.join(tmp, 'g.onnx')).graph.node]
-    quantize_dynamic(os.path.join(tmp, 'g.onnx'), os.path.join(a.saida, 'gerador.onnx'), weight_type=QuantType.QInt8, per_channel=True,
+    # reduce_range: pesos em 7 bits. Sem ele, em CPU AVX2 sem VNNI o kernel u8s8 satura e a saída diverge (CI da v0.2.0:
+    # ~50% dos pixels iguais aos goldens); no VNNI, a qualidade é a mesma (docs/resultados/quantizacao.md)
+    quantize_dynamic(os.path.join(tmp, 'g.onnx'), os.path.join(a.saida, 'gerador.onnx'), weight_type=QuantType.QInt8, per_channel=True, reduce_range=True,
                      op_types_to_quantize=['MatMul', 'Gemm'], nodes_to_exclude=[n for n in nomes if any(k in n for k in SENSIVEIS)])
     chaves_c = ('defeitos', 'condicoes', 'mapa', 'critic_canvas', 'multirrotulo', 'dependentes', 'versao')
     meta = {'critico': {k: mc[k] for k in chaves_c if k in mc}, 'categoria': {k: mk[k] for k in ('categorias', 'modos', 'cat_canvas') if k in mk},
