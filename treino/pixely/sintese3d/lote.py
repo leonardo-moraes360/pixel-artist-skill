@@ -118,7 +118,7 @@ def rodar_lote(tarefas, a, log):
     def anotar(k, st, res):
         with trava:
             feitos[0] += 1; cont[st] += 1
-            msg = f"{feitos[0]}/{n} {st} {k} " + (f"aceitos={res['aceitos']} {res.get('segundos')}s" if isinstance(res, dict) else (res or ''))
+            msg = f"{feitos[0]}/{n} {st} {k} " + (f"aceitos={res['aceitos']} {res.get('segundos')}s" if isinstance(res, dict) else ' | '.join(l.strip() for l in (res or '').splitlines() if l.strip()))
             print(msg, flush=True); log.write(msg + '\n'); log.flush()
     pendentes = []
     for t, h in tarefas:
@@ -144,7 +144,10 @@ def rodar_lote(tarefas, a, log):
                         k = chave(t, h); parte = os.path.join(a.trabalho, 'partes', k); tmp = os.path.join(a.tmp, k)
                         shutil.rmtree(tmp, ignore_errors=True); shutil.rmtree(parte, ignore_errors=True)
                         vaga.acquire()
-                        resp = r.pedir(argv_render(t, h, a, os.path.join(tmp, 'exr')) + ['--exr-codec', a.exr_codec])
+                        for tentativa in range(4):           # GPU dividida: falta de memória passageira tenta de novo
+                            resp = r.pedir(argv_render(t, h, a, os.path.join(tmp, 'exr')) + ['--exr-codec', a.exr_codec])
+                            if resp.get('ok') or 'out of memory' not in resp.get('erro', '').lower(): break
+                            time.sleep(30 * (tentativa + 1))
                         if not resp.get('ok'):
                             vaga.release(); shutil.rmtree(tmp, ignore_errors=True); anotar(k, 'erro render', resp.get('erro', '')[-300:]); continue
                         f = ex.submit(etapa_cpu, t, h, k, a, tmp, parte, resp['segundos']); futuros.append(f); f.add_done_callback(terminou)
