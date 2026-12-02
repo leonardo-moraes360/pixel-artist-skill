@@ -10,6 +10,7 @@ import os, sys, json, time, argparse, copy, colorsys
 import numpy as np
 import torch
 from pixely.gerador import modelo as M
+from pixely.gerador import modelo_paleta as MP
 torch.set_num_threads(int(os.environ.get('PIXELY_THREADS', '1')))
 
 DEV = torch.device('cuda' if torch.cuda.is_available() and os.environ.get('PIXELY_CPU') != '1' else 'cpu')
@@ -85,13 +86,13 @@ class FluxoGPU:
 # ------------------------------------------------------------------ g02: vários conjuntos com máscara de quadros
 def carregar(caminhos):
     """Concatena conjuntos (LPC, v5...). Conjuntos sem `disp` (LPC) ganham a máscara pelos quadros válidos `nq`."""
-    fols, disps, splits, orig = [], [], [], []
+    fols, disps, splits, orig, hms = [], [], [], [], []
     for k, c in enumerate(caminhos):
-        d = np.load(c); f = d['folhas']
+        d = np.load(c); f = d['folhas']; hms.append(d['hmax'] if 'hmax' in d else np.zeros(len(f), np.int16))
         if 'disp' in d: disp = d['disp']
         else: disp = np.arange(f.shape[2])[None, None, :] < d['nq'][:, None, None].astype(int); disp = np.repeat(disp, 4, 1)
         fols.append(f); disps.append(disp); splits.append(d['split']); orig.append(np.full(len(f), k))
-    return np.concatenate(fols), np.concatenate(disps), np.concatenate(splits), np.concatenate(orig)
+    return np.concatenate(fols), np.concatenate(disps), np.concatenate(splits), np.concatenate(orig), np.concatenate(hms)
 
 def tuplas(disp, idx):
     """Pares válidos: direção (i, q, d, e) com d != e nas duas direções disponíveis no quadro q; próximo quadro (i, d, q)."""
@@ -118,8 +119,8 @@ class FluxoGPU2(FluxoGPU):
     def lote_(self):
         B, g = self.lote, self.g
         n_px = int((torch.rand(B, device=DEV, generator=g) < self.p_prox).sum()); n_dr = B - n_px
-        a = self.dr[torch.multinomial(self.wdr, n_dr, replacement=True, generator=g)]
-        b = self.px[torch.multinomial(self.wpx, n_px, replacement=True, generator=g)]
+        sel = lambda w, n: torch.multinomial(w, n, replacement=True, generator=g) if n else torch.zeros(0, dtype=torch.long, device=DEV)
+        a = self.dr[sel(self.wdr, n_dr)]; b = self.px[sel(self.wpx, n_px)]
         i = torch.cat([a[:, 0], b[:, 0]]); q = torch.cat([a[:, 1], b[:, 2]]); qa = torch.cat([a[:, 1], b[:, 2] + 1])
         d = torch.cat([a[:, 2], b[:, 1]]); e = torch.cat([a[:, 3], b[:, 1]]); prox = torch.cat([torch.zeros(n_dr, dtype=torch.bool, device=DEV), torch.ones(n_px, dtype=torch.bool, device=DEV)])
         src, tgt = self.fol[i, d, q], self.fol[i, e, qa]
@@ -128,7 +129,9 @@ class FluxoGPU2(FluxoGPU):
         d = torch.where(esp, self.troca[d], d); e = torch.where(esp, self.troca[e], e)
         perm = self.PERMS.to(DEV)[torch.randint(6, (B,), device=DEV, generator=g)]
         idxc = torch.cat([perm, torch.full((B, 1), 3, device=DEV)], 1)[:, None, None, :].expand(-1, 64, 64, -1)
-        return self._t(tgt.gather(3, idxc)), self._t(src.gather(3, idxc)), d, e, prox.long()
+        tgt, src = tgt.gather(3, idxc), src.gather(3, idxc)
+        if getattr(self, 'cru', False): return self._t(tgt), self._t(src), d, e, prox.long(), tgt, src   # g04: uint8 para a paleta
+        return self._t(tgt), self._t(src), d, e, prox.long()
 
 def conjunto_fixo2(fol, disp, idx, n, semente, p_prox=0.3):
     dr, px = tuplas(disp, idx); rng = np.random.default_rng(semente); out = []
@@ -151,17 +154,29 @@ def metricas(pred, alvo):
     return {'iou_alfa': float(inter.sum() / max(1, uni.sum())), 'acerto_uniao': float((inter & igual).sum() / max(1, uni.sum())),
             'acerto_cor_inter': float((inter & igual).sum() / max(1, inter.sum()))}
 
+def pausador(carga):
+    """Ciclo de trabalho da GPU também na avaliação (sem ele, a avaliação roda a 100% e dá picos de consumo)."""
+    def pausa(tp):
+        if DEV.type == 'cuda': torch.cuda.synchronize()
+        if carga < 1: time.sleep((time.time() - tp) * (1 / carga - 1))
+    return pausa
+
 @torch.no_grad()
-def avaliar(rede, pares, passos=32, lote=64):
-    rede.eval(); res = {'gerador': [], 'copia': [], 'espelho': []}; exemplos = []
+def avaliar(rede, pares, passos=32, lote=64, carga=1.0):
+    rede.eval(); res = {'gerador': [], 'copia': [], 'espelho': []}; exemplos = []; pausa = pausador(carga)
+    pal = isinstance(rede, MP.GeradorPaleta)
     for k in range(0, len(pares), lote):
         bl = pares[k:k + lote]
         src = torch.stack([M.para_tensor(p[0]) for p in bl]).to(DEV)
         ds = torch.tensor([p[2] for p in bl], device=DEV); dt = torch.tensor([p[3] for p in bl], device=DEV); ta = torch.tensor([p[4] for p in bl], device=DEV)
-        with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
-            x = M.gerar(rede, src, ds, dt, ta, passos)
+        if pal:
+            su = torch.from_numpy(np.stack([np.ascontiguousarray(p[0]) for p in bl])).to(DEV)
+            x = MP.gerar(rede, src, su, ds, dt, ta, passos, pausa=pausa).cpu().numpy()
+        else:
+            with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
+                x = M.gerar(rede, src, ds, dt, ta, passos, pausa=pausa)
         for j, p in enumerate(bl):
-            out = M.para_rgba(x[j].float(), p[0])
+            out = x[j] if pal else M.para_rgba(x[j].float(), p[0])
             m = metricas(out, p[1]); m['tarefa'] = M.TAREFAS[p[4]]; res['gerador'].append(m)
             c = metricas(p[0], p[1]); c['tarefa'] = m['tarefa']; res['copia'].append(c)
             if {p[2], p[3]} == {1, 3}: e = metricas(p[0][:, ::-1], p[1]); e['tarefa'] = m['tarefa']; res['espelho'].append(e)
@@ -193,11 +208,15 @@ def main():
     ap.add_argument('--d', type=int, default=256); ap.add_argument('--camadas', type=int, default=8); ap.add_argument('--patch', type=int, default=2)
     ap.add_argument('--reforco', type=float, default=0.25, help='fração de timesteps em ruído alto U(0.8, 1)')
     ap.add_argument('--carga', type=float, default=0.5, help='fração do tempo com a GPU trabalhando (pausa entre passos; consumo médio menor)')
+    ap.add_argument('--paleta', action='store_true', help='g04: saída em índice da paleta da origem + origem espelhada na entrada')
+    ap.add_argument('--ckpt', action='store_true', help='gradient checkpointing por bloco (menos memória, ~30% mais lento)')
+    ap.add_argument('--peso-ce', type=float, default=1.0); ap.add_argument('--fdim', type=int, default=32)
     ap.add_argument('--n-aval', type=int, default=480); ap.add_argument('--teste', action='store_true'); ap.add_argument('--so-avaliar', action='store_true')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
-    torch.manual_seed(0); fol, disp, split, orig = carregar(a.dados)
+    torch.manual_seed(0); fol, disp, split, orig, hmax = carregar(a.dados)
     tr, va, te = np.nonzero(split == 0)[0], np.nonzero(split == 1)[0], np.nonzero(split == 2)[0]
-    rede = M.GeradorDiT(64, a.patch, a.d, a.camadas).to(DEV)
+    rede = (MP.GeradorPaleta(64, a.patch, a.d, a.camadas, fdim=a.fdim) if a.paleta else M.GeradorDiT(64, a.patch, a.d, a.camadas)).to(DEV)
+    rede.ckpt = a.ckpt
     if a.init: rede.load_state_dict(torch.load(a.init, map_location=DEV, weights_only=True)['state_dict'])
     ema = copy.deepcopy(rede).eval()
     nparams = sum(p.numel() for p in rede.parameters())
@@ -206,14 +225,21 @@ def main():
     if not a.so_avaliar:
         opt = torch.optim.AdamW(rede.parameters(), lr=a.lr, weight_decay=0.01)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 1000) * 0.5 * (1 + np.cos(np.pi * min(s, a.passos) / a.passos)))
-        fg = FluxoGPU2(fol, disp, orig, tr, a.lote, 1, p_extra=a.p_extra)
-        t0 = time.time(); acc = 0.0; hist = []
+        fg = FluxoGPU2(fol, disp, orig, tr, a.lote, 1, p_extra=a.p_extra); fg.cru = a.paleta
+        t0 = time.time(); acc = 0.0; acc_v = acc_ce = 0.0; hist = []
         for s in range(1, a.passos + 1):
             tp = time.time()
-            x0, src, ds, dt, ta = fg.lote_()
             rede.train()
-            with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
-                l = M.perda(rede, x0.to(DEV), src.to(DEV), ds.to(DEV), dt.to(DEV), ta.to(DEV), a.reforco)
+            if a.paleta:
+                x0, src, ds, dt, ta, tu, su = fg.lote_()
+                cod, prgb, pmask = MP.paleta(su); idx = MP.indices(cod, pmask, tu)
+                with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
+                    l, lv, lce = MP.perda(rede, x0, src, ds, dt, ta, prgb, pmask, idx, a.reforco, a.peso_ce)
+                acc_v += lv.item(); acc_ce += lce.item()
+            else:
+                x0, src, ds, dt, ta = fg.lote_()
+                with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
+                    l = M.perda(rede, x0.to(DEV), src.to(DEV), ds.to(DEV), dt.to(DEV), ta.to(DEV), a.reforco)
             opt.zero_grad(); l.backward(); torch.nn.utils.clip_grad_norm_(rede.parameters(), 1.0); opt.step(); sched.step()
             with torch.no_grad():
                 for pe, pr in zip(ema.parameters(), rede.parameters()): pe.mul_(0.999).add_(pr.detach(), alpha=0.001)
@@ -221,6 +247,7 @@ def main():
             if a.carga < 1: time.sleep((time.time() - tp) * (1 / a.carga - 1))   # ciclo de trabalho: GPU ociosa (1-carga) do tempo
             if s % 500 == 0:
                 h = {'passo': s, 'perda': round(acc / 500, 5), 'lr': sched.get_last_lr()[0], 't': round(time.time() - t0)}; acc = 0.0
+                if a.paleta: h |= {'perda_v': round(acc_v / 500, 5), 'perda_ce': round(acc_ce / 500, 5)}; acc_v = acc_ce = 0.0
                 hist.append(h); print(json.dumps(h), flush=True)
             if s % 10000 == 0 or s == a.passos:
                 torch.save({'cfg': vars(a), 'state_dict': ema.state_dict()}, ck)
@@ -228,11 +255,15 @@ def main():
     else:
         ema.load_state_dict(torch.load(ck, map_location=DEV, weights_only=True)['state_dict'])
     nome = 'teste' if a.teste else 'validacao'; base = te if a.teste else va; tudo = {}
-    for k, cam in enumerate(a.dados):        # avaliação separada por conjunto (LPC, v5...)
-        idx = base[orig[base] == k]
+    alvos = []                               # avaliação separada por conjunto (LPC, v5...) e, onde houver `hmax`, só o bloco A (>= 48)
+    for k, cam in enumerate(a.dados):
+        rot = os.path.splitext(os.path.basename(cam))[0]; idx = base[orig[base] == k]
+        alvos.append((rot, idx))
+        if (hmax[idx] > 0).any(): alvos.append((rot + '_a48', idx[hmax[idx] >= 48]))
+    for rot, idx in alvos:
         if not len(idx): continue
         pares = conjunto_fixo2(fol, disp, idx, a.n_aval, 303 if a.teste else 101)
-        resumo, ex = avaliar(ema, pares); rot = os.path.splitext(os.path.basename(cam))[0]; tudo[rot] = resumo
+        resumo, ex = avaliar(ema, pares, carga=a.carga); tudo[rot] = resumo | {'personagens': int(len(idx))}
         painel(ex, os.path.join(a.saida, f'painel_{nome}_{rot}.png')); print(rot, json.dumps(resumo, ensure_ascii=False), flush=True)
     json.dump({'params': nparams, 'cfg': vars(a), nome: tudo}, open(os.path.join(a.saida, f'resultado_{nome}.json'), 'w'), indent=1, ensure_ascii=False)
 

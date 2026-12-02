@@ -24,6 +24,7 @@ parâmetros) e roda em CPU na inferência.
 | `pares_lpc.py` | monta 2.400 personagens LPC (licença por camada em `creditos.json`) e guarda as folhas: 4 direções × até 8 quadros; split por personagem 90/5/5 |
 | `pares_v5.py` | converte os itens do dataset v5 com `dir=` em folhas no mesmo formato, com a máscara `disp` dos quadros existentes; split do v5 (por grupo) |
 | `modelo.py` | DiT (patch 2, d 256, 8 camadas, adaLN-Zero com timestep + direção de origem + direção-alvo + tarefa), perda, amostragem de Euler e encaixe na paleta |
+| `modelo_paleta.py` | g04: saída por classificação sobre a paleta da origem (até 256 cores) e origem espelhada na entrada |
 | `treinar.py` | treino com os pares sorteados **na GPU** (espelho troca esquerda ↔ direita; permutação de canais RGB), `--carga` com ciclo de trabalho para limitar o consumo, EMA, avaliação e painel |
 | `amostrar.py` | uso: `python3 -I gerador/amostrar.py sprite.png --de frente --para costas [--sementes 4]` |
 
@@ -32,6 +33,11 @@ python3 -I gerador/pares_lpc.py raw_v3 runs_gerador/dados --n 2400
 python3 -I gerador/treinar.py --dados runs_gerador/dados/lpc_pares.npz --saida runs_gerador/g01 --passos 40000 --lote 128 --carga 0.8
 python3 -I gerador/treinar.py --dados runs_gerador/dados/lpc_pares.npz --saida runs_gerador/g01 --so-avaliar --teste
 # --dados aceita vários arquivos; --p-extra dá a fração de pares sorteada dos arquivos depois do primeiro; --init parte de outro run
+# g03/g04 (de treino/, dataset v6 baixado em ../datasets/v6):
+python -m pixely.gerador.pares_v5 ../datasets/v6 runs_gerador/dados --nome v6_compose_pares --fontes '_compose$'
+python -m pixely.gerador.pares_v5 ../datasets/v6 runs_gerador/dados --nome v6_pares --sem-fontes '_compose$'
+python -m pixely.gerador.treinar --paleta --ckpt --dados runs_gerador/dados/v6_compose_pares.npz runs_gerador/dados/v6_pares.npz \
+    --saida runs_gerador/g04 --d 384 --camadas 12 --passos 40000 --lote 128 --carga 0.7 --p-extra 0.6
 ```
 
 ## g01 (LPC, 40 mil passos, ~2h40 a ~215 W com clock travado e `--carga 0.8`)
@@ -89,3 +95,62 @@ modelo não tem exemplos suficientes por estilo para aprender a girar um persona
    dono em 2026-12-01: `sintetico=1`, só no treino, no máximo 30% no sampler).
 2. Canvas 128 e modelo de 30M a 80M parâmetros só depois do dado.
 3. Avaliar com o revisor do pixely e no voto cego, não só por pixel.
+
+## g03 e g04 (dataset v6, canvas 64, ~33M parâmetros, 40 mil passos cada; 2026-12-01)
+
+**Canvas 64 mantido (decisão do dono):** no bloco A do v6 (2+ das 4 direções, altura ≥ 48), 93% dos personagens cabem em
+64 (1.532 de 1.642); 96 cobriria 96% e 128, 98,5%, com 2,25× a 4× o custo por passo e mudança no binário Go
+(`const Lado = 64`). O canvas maior volta quando a síntese 3D trouxer sprites de 96 a 128.
+
+**Dados:** `pares_v5.py` ganhou `--nome`, `--fontes`/`--sem-fontes` (regex da fonte) e grava `hmax`. Dois conjuntos do v6:
+`v6_compose_pares.npz` (1.720 personagens/animações dos compostos Eliza e LPC, base) e `v6_pares.npz` (786 de Stendhal,
+Mana, Tuxemon, Wesnoth etc., 60% dos pares com `--p-extra 0.6`). O `lpc_pares.npz` antigo ficou de fora: o
+`v6_lpc_compose` vem do mesmo LPC e o mesmo personagem cairia em splits diferentes. A avaliação reporta também o recorte
+do bloco A (`*_a48`, altura ≥ 48).
+
+- **g03:** o `GeradorDiT` do g02 com d=384 e 12 camadas (32,9M). `--carga 0.8`, ~0,40 s/passo, ~4h30.
+- **g04** (`modelo_paleta.py`, `--paleta`): mesma base, com duas mudanças.
+  - Saída por **classificação sobre a paleta da origem**: transparente + até 256 cores, embedding do RGB de cada cor;
+    o x0 do fluxo é a média das cores pelo softmax, e soma-se cross-entropy no índice da cor do alvo (pixels com cor fora
+    da paleta da origem ficam fora dela: 2,6% nos compostos, 10,6% nos detalhados). No último passo, argmax: a saída usa
+    só cores da origem, sem encaixe depois. Ideia do SBGames 2019 (Serpa e Rodrigues: sprite como índice de consulta) e
+    do VQGAN (saída discreta).
+  - **Origem espelhada** como 4 canais a mais na entrada.
+  - `--ckpt` (gradient checkpointing por bloco): o g03 ocupava ~30 GB de ativações com lote 128; com checkpointing,
+    ~10 GB. `--carga 0.7`, ~0,56 s/passo, ~6h10. A avaliação passou a respeitar `--carga` (antes rodava a 100% e dava
+    picos de ~410 W).
+
+**Validação** (480 pares por conjunto, sementes fixas; acerto de cor por pixel na união das silhuetas). O g02 foi
+avaliado nos mesmos pares (`treino/runs/gerador_g02_no_v6/`); parte desses personagens pode ter entrado no treino dele
+(LPC e v5 tinham splits próprios), então a vantagem do g03/g04 sobre o g02 é, no mínimo, a mostrada.
+
+| conjunto | tarefa | g02 | g03 | g04 | copiar a origem |
+|---|---|---:|---:|---:|---:|
+| compostos | trocar direção | 0,209 | 0,584 | **0,730** | 0,181 |
+| compostos | próximo quadro | 0,305 | 0,711 | **0,834** | 0,402 |
+| compostos, bloco A | trocar direção | 0,199 | 0,553 | **0,703** | 0,169 |
+| compostos, bloco A | próximo quadro | 0,305 | 0,723 | **0,839** | 0,396 |
+| detalhados | trocar direção | 0,272 | 0,360 | **0,397** | 0,157 |
+| detalhados | próximo quadro | 0,428 | **0,509** | 0,498 | 0,484 |
+| detalhados, bloco A | trocar direção | 0,277 | 0,361 | **0,385** | 0,160 |
+| detalhados, bloco A | próximo quadro | 0,442 | 0,533 | **0,567** | 0,457 |
+
+Só nos pares esquerda ↔ direita (200 por conjunto), contra espelhar a origem:
+
+| conjunto | espelhar | g03 | g04 |
+|---|---:|---:|---:|
+| compostos | 0,558 | 0,875 | **0,967** |
+| detalhados | 0,578 | 0,609 | **0,685** |
+
+- A coluna "espelho" das tabelas anteriores só cobre os pares esquerda ↔ direita e não se compara com "trocar direção"
+  (que inclui frente e costas). No mesmo recorte, o g03 já ganhava do espelho e o g04 ganha mais.
+- O g04 é o melhor em 7 de 8 linhas. Nos compostos, o ganho é grande (+0,12 a +0,15). Nos detalhados, é pequeno, e o
+  próximo quadro (todos os tamanhos) fica empatado com o g03 e pouco acima de copiar a origem. IoU da silhueta igual
+  (0,89 a 0,98).
+- Painel do bloco A detalhado (`treino/runs/gerador_g04/painel_validacao_v6_pares_a48.png`): pose e silhueta
+  plausíveis, cores só da paleta, menos chuvisco que o g03 em rosto e cabelo; armaduras e tecidos com padrão miúdo ainda
+  saem ruidosos.
+
+**Próximo passo:** o gargalo dos detalhados continua sendo dado (786 personagens/animações em dezenas de estilos). A
+síntese 3D (PR #49/#50, `dataset-v6s`) entra no g05 com no máximo 30% do sampler, só no treino. O g04 ainda não foi
+exportado: o ONNX e o binário Go precisam de uma entrada nova (a paleta da origem) antes de substituir o g02.

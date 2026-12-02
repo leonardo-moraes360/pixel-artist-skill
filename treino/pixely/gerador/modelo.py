@@ -11,6 +11,7 @@
 import math
 import numpy as np
 import torch, torch.nn as nn, torch.nn.functional as F
+import torch.utils.checkpoint
 
 DIRS = ['costas', 'esquerda', 'frente', 'direita']
 TAREFAS = ['direcao', 'proximo_quadro']
@@ -34,10 +35,18 @@ class Bloco(nn.Module):
         self.n2 = nn.LayerNorm(d, elementwise_affine=False)
         self.mlp = nn.Sequential(nn.Linear(d, 4 * d), nn.GELU(approximate='tanh'), nn.Linear(4 * d, d))
         self.ada = nn.Sequential(nn.SiLU(), nn.Linear(d, 6 * d)); nn.init.zeros_(self.ada[1].weight); nn.init.zeros_(self.ada[1].bias)
+    def _att_sdpa(self, h):
+        """Mesma conta do nn.MultiheadAttention (mesmos pesos), via scaled_dot_product_attention: no treino, não guarda a
+        matriz de atenção inteira (com lote 128 e 1.024 tokens, o caminho padrão ocupava ~30 GB). Inferência e export
+        seguem pelo nn.MultiheadAttention."""
+        B, N, D = h.shape; a = self.att; H = a.num_heads
+        qkv = F.linear(h, a.in_proj_weight, a.in_proj_bias).reshape(B, N, 3, H, D // H).permute(2, 0, 3, 1, 4)
+        o = F.scaled_dot_product_attention(qkv[0], qkv[1], qkv[2])
+        return a.out_proj(o.transpose(1, 2).reshape(B, N, D))
     def forward(self, x, c):
         s1, e1, g1, s2, e2, g2 = self.ada(c)[:, None].chunk(6, -1)
         h = self.n1(x) * (1 + e1) + s1
-        x = x + g1 * self.att(h, h, h, need_weights=False)[0]
+        x = x + g1 * (self._att_sdpa(h) if self.training and torch.is_grad_enabled() else self.att(h, h, h, need_weights=False)[0])
         h = self.n2(x) * (1 + e2) + s2
         return x + g2 * self.mlp(h)
 
@@ -62,11 +71,20 @@ class GeradorDiT(nn.Module):
         p, g = self.p, self.lado // self.p
         return t.reshape(B, g, g, 4, p, p).permute(0, 3, 1, 4, 2, 5).reshape(B, 4, self.lado, self.lado)
 
+    ckpt = False                     # gradient checkpointing por bloco no treino (g04: as ativações do lote 128 ocupavam ~28 GB)
+
+    def _blocos(self, h, c):
+        for b in self.blocos:
+            if self.ckpt and self.training and torch.is_grad_enabled():
+                h = torch.utils.checkpoint.checkpoint(b, h, c, use_reentrant=False)
+            else: h = b(h, c)
+        return h
+
     def forward(self, xt, src, t, d_src, d_tgt, tarefa):
         """Prevê o sprite limpo x0 (4, H, W) a partir do alvo ruidoso e da condição."""
         h = self.entrada(self._patches(torch.cat([xt, src], 1))) + self.pos
         c = self.t_mlp(emb_tempo(t, self.d)) + self.e_src(d_src) + self.e_tgt(d_tgt) + self.e_tar(tarefa)
-        for b in self.blocos: h = b(h, c)
+        h = self._blocos(h, c)
         s, e = self.ada_f(c)[:, None].chunk(2, -1)
         return self._imagem(self.saida(self.nf(h) * (1 + e) + s), xt.shape[0])
 
@@ -86,16 +104,18 @@ def perda(modelo, x0, src, d_src, d_tgt, tarefa, reforco=0.25):
     return F.mse_loss(vp.float(), v.float())
 
 @torch.no_grad()
-def gerar(modelo, src, d_src, d_tgt, tarefa, passos=32, semente=0):
+def gerar(modelo, src, d_src, d_tgt, tarefa, passos=32, semente=0, pausa=None):
+    import time
     g = torch.Generator(device=src.device).manual_seed(semente)
     x = torch.randn(src.shape, generator=g, device=src.device)
     ts = torch.linspace(1.0, 0.0, passos + 1, device=src.device)
     for i in range(passos):
         t, tn = ts[i], ts[i + 1]
-        x0 = modelo(x, src, t.expand(x.shape[0]), d_src, d_tgt, tarefa).float()
+        tp = time.time(); x0 = modelo(x, src, t.expand(x.shape[0]), d_src, d_tgt, tarefa).float()
         if tn <= 0: x = x0; break
         v = (x - x0) / t
         x = x + (tn - t) * v
+        if pausa: pausa(tp)
     return x
 
 def para_rgba(x, src_rgba, encaixar=True):

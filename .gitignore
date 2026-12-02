@@ -32,7 +32,7 @@ datasets/v6/metadata.csv
 datasets/v3/metadata.csv
 
 # Layout antigo (antes de treino/ e datasets/): dados locais que ainda estejam em pixely/
-pixely/
+/pixely/
 
 # Experimentos
 geracoes/
