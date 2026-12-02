@@ -11,10 +11,16 @@ não variar e os pés ficarem na mesma linha.
 
 Uso (venv com bpy, Python 3.11): python treino/pixely/sintese3d/render.py <modelo.glb|.gltf|.fbx|.blend> <saida> --altura 112 [--quadros 8] [--anim Walk]
        [--elevacao 30] [--super 6] [--amostras 16] [--ocultar 'regex'] [--mostrar 'regex']
-       [--anim-arquivo walk.glb] [--pele skin.png]
+       [--anim-arquivo walk.glb] [--pele skin.png] [--exr-codec ZIP]
+       python treino/pixely/sintese3d/render.py --servir <fd>     (usado pelo lote.py: um pedido por linha no stdin)
+
+No modo `--servir`, uma sessão do Blender atende vários trabalhos e só refaz o que mudou entre um pedido e o seguinte
+(`Sessao`): o modelo preparado fica num .blend em /dev/shm e é recarregado a cada animação; as alturas da mesma
+animação reusam a caixa, as luzes e o BVH. A saída de cada trabalho é a mesma de um processo novo (alfa idêntico).
 """
 import os, re, sys, json, math, difflib, argparse
 import bpy
+import numpy as np
 from mathutils import Vector, Matrix
 
 DIRS = {'frente': 0, 'direita': 90, 'costas': 180, 'esquerda': 270}   # yaw do personagem (glTF olha para -Y no Blender)
@@ -130,22 +136,41 @@ def consertar_materiais(pasta):
         sem.append(m.name)
     return ligados, sem
 
+def _vezes(M, P):
+    """`M @ p` para cada linha de P (n x 3, float32) com o arredondamento do mathutils (produto em float32, soma em
+    double na ordem das colunas, resultado em float32): o mesmo resultado, bit a bit, do laço `M @ v.co` em Python."""
+    A = np.array(M, np.float32); out = np.empty_like(P)
+    for r in range(3):
+        d = (A[r, 0] * P[:, 0]).astype(np.float64)
+        d += A[r, 1] * P[:, 1]; d += A[r, 2] * P[:, 2]; d += np.float64(A[r, 3])
+        out[:, r] = d.astype(np.float32)
+    return out
+
+def pontos(dg, inv=None):
+    """Vértices avaliados (com a deformação do quadro atual) de todas as malhas, no mundo ou, com `inv`, no espaço da
+    câmera; na ordem de `malhas()` e dos vértices."""
+    out = []
+    for o in malhas():
+        ev = o.evaluated_get(dg); me = ev.to_mesh(); P = np.empty((len(me.vertices), 3), np.float32)
+        me.vertices.foreach_get('co', P.ravel()); M = ev.matrix_world.copy(); ev.to_mesh_clear(); P = _vezes(M, P)
+        out.append(P if inv is None else _vezes(inv, P))
+    return np.concatenate(out) if out else np.zeros((0, 3), np.float32)
+
 def deslocamentos(frames, piv):
     """Deslocamento horizontal (no mundo, com o pivô sem giro) do centro da malha em cada quadro, relativo à média.
     O render subtrai esse valor: animação que anda pelo cenário (run, walk com raiz no quadril) fica no lugar.
-    Usa o centro dos vértices, não um osso: cada rig põe o deslocamento num osso diferente (raiz, quadril, COG)."""
-    piv.rotation_euler = (0, 0, 0); piv.location = (0, 0, 0); dg = bpy.context.evaluated_depsgraph_get(); cs = {}; zs = []
+    Usa o centro dos vértices, não um osso: cada rig põe o deslocamento num osso diferente (raiz, quadril, COG).
+    A soma é sequencial em float32 (cumsum), como o `soma += p` do mathutils."""
+    piv.rotation_euler = (0, 0, 0); piv.location = (0, 0, 0); dg = bpy.context.evaluated_depsgraph_get(); cs = {}; z0, z1 = math.inf, -math.inf
     for f in frames:
-        bpy.context.scene.frame_set(f); bpy.context.view_layer.update(); soma = Vector((0, 0, 0)); n = 0
-        for o in malhas():
-            ev = o.evaluated_get(dg); me = ev.to_mesh()
-            for v in me.vertices: p = ev.matrix_world @ v.co; soma += p; n += 1; zs.append(p.z)
-            ev.to_mesh_clear()
-        cs[f] = soma / max(n, 1)
+        bpy.context.scene.frame_set(f); bpy.context.view_layer.update(); P = pontos(dg)
+        soma = Vector(np.cumsum(P, 0, dtype=np.float32)[-1].tolist()) if len(P) else Vector((0, 0, 0))
+        if len(P): z0 = min(z0, float(P[:, 2].min())); z1 = max(z1, float(P[:, 2].max()))
+        cs[f] = soma / max(len(P), 1)
     media = sum(cs.values(), Vector((0, 0, 0))) / len(cs)
     out = {f: Vector((c.x - media.x, c.y - media.y, 0)) for f, c in cs.items()}
     # só cancela deslocamento de verdade (> 5% da altura): o balanço de uma caminhada no lugar fica como está
-    if max(v.length for v in out.values()) < 0.05 * (max(zs) - min(zs)): return {f: Vector((0, 0, 0)) for f in frames}
+    if max(v.length for v in out.values()) < 0.05 * (z1 - z0): return {f: Vector((0, 0, 0)) for f in frames}
     return out
 
 def posicionar(piv, yaw, f, desl):
@@ -198,17 +223,15 @@ def acoes(nome=None):
 def caixa(frames, piv, desl):
     """Caixa (no espaço da câmera, eixos x e y da tela) que cobre o personagem em todos os quadros e direções."""
     dg = bpy.context.evaluated_depsgraph_get(); cam = bpy.context.scene.camera
-    inv = cam.matrix_world.inverted(); xs, ys = [], []
+    inv = cam.matrix_world.inverted(); b = [math.inf, -math.inf, math.inf, -math.inf]
     for yaw in DIRS.values():
         for f in frames:
-            posicionar(piv, yaw, f, desl); bpy.context.view_layer.update()
-            for o in malhas():
-                ev = o.evaluated_get(dg); me = ev.to_mesh()
-                for v in me.vertices:
-                    p = inv @ (ev.matrix_world @ v.co); xs.append(p.x); ys.append(p.y)
-                ev.to_mesh_clear()
+            posicionar(piv, yaw, f, desl); bpy.context.view_layer.update(); P = pontos(dg, inv)
+            if not len(P): continue
+            b = [min(b[0], float(P[:, 0].min())), max(b[1], float(P[:, 0].max())), min(b[2], float(P[:, 1].min())), max(b[3], float(P[:, 1].max()))]
     piv.rotation_euler = (0, 0, 0); piv.location = (0, 0, 0)
-    return min(xs), max(xs), min(ys), max(ys)
+    if b[0] == math.inf: raise ValueError('nenhuma malha visível')     # o original falhava em min([]) aqui
+    return tuple(b)
 
 def luz(nome, energia, rot, cam):
     l = bpy.data.lights.new(nome, 'SUN'); l.energy = energia; l.angle = math.radians(2)
@@ -216,8 +239,7 @@ def luz(nome, energia, rot, cam):
     o.parent = cam; o.rotation_euler = tuple(math.radians(r) for r in rot)
     return o
 
-def main():
-    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+def parser():
     ap = argparse.ArgumentParser(); ap.add_argument('modelo'); ap.add_argument('saida')
     ap.add_argument('--altura', type=int, default=112, help='altura-alvo do personagem em células (pixels lógicos)')
     ap.add_argument('--quadros', type=int, default=8); ap.add_argument('--anim'); ap.add_argument('--elevacao', type=float, default=30)
@@ -234,9 +256,17 @@ def main():
     ap.add_argument('--gpu', action='store_true', help='Cycles em GPU (OptiX); padrão é só CPU')
     ap.add_argument('--com-cenario', action='store_true', help='mantém malhas que não seguem o esqueleto (padrão: remove)')
     ap.add_argument('--com-deslocamento', action='store_true', help='não cancela o deslocamento do osso raiz')
-    a = ap.parse_args(argv); os.makedirs(a.saida, exist_ok=True)
+    ap.add_argument('--exr-codec', default='ZIP', help='compressão do EXR (NONE é mais rápido em disco de RAM)')
+    return ap
 
-    limpar(); importar(a.modelo); sc = bpy.context.scene
+# O que cada nível da sessão reaproveita. Um pedido só refaz o nível que mudou (e os de baixo):
+# modelo (importar, limpar, pivô, materiais) -> animação (ação, quadros, câmera, luz, caixa) -> altura (escala, render).
+CHAVE_MODELO = ('modelo', 'ocultar', 'anim_arquivo', 'extra_modelo', 'pele', 'mostrar', 'sem_material', 'com_cenario')
+CHAVE_ANIM = ('anim', 'quadros', 'elevacao', 'anim_extra', 'gpu', 'com_deslocamento', 'amostras', 'exr_codec')
+
+def preparar_modelo(a):
+    """Cena do personagem sem animação escolhida: importa, limpa, cria o pivô e conserta os materiais."""
+    limpar(); importar(a.modelo)
     for extra in a.extra_modelo or []:                     # roupa ou acessório rigado no mesmo esqueleto (outro arquivo)
         importar(extra)
     mostrar = re.compile(a.mostrar) if a.mostrar else None
@@ -278,6 +308,14 @@ def main():
             bm.to_mesh(o.data); bm.free()
     for o in malhas(): o.hide_render = False                # malha visível mas marcada para não renderizar (Quaternius Skeleton)
     piv = raiz()
+    # pele e materiais não dependem da animação: feitos aqui, valem para todas as animações da sessão
+    if a.pele: aplicar_pele(a.pele)
+    mats = consertar_materiais(os.path.dirname(os.path.abspath(a.modelo)))
+    return piv.name, mats
+
+def preparar_anim(a, piv):
+    """Animação, quadros, câmera, luzes, Cycles e a caixa do personagem: tudo o que não depende da altura."""
+    sc = bpy.context.scene
     trecho = None                                          # --anim com o nome de um trecho NLA: avalia pelo NLA, como o autor
     if a.anim and not any(x.name == a.anim for x in bpy.data.actions):   # ação com o nome exato vale antes do trecho NLA
         for arm in (x for x in bpy.data.objects if x.type == 'ARMATURE' and x.animation_data):
@@ -321,21 +359,8 @@ def main():
     cam.location = (0, -dist * math.cos(el), dist * math.sin(el)); cam.rotation_euler = (math.pi / 2 - el, 0, 0)
     bpy.context.view_layer.update()
 
-    if a.pele: aplicar_pele(a.pele)
-    mats = consertar_materiais(os.path.dirname(os.path.abspath(a.modelo)))
     desl = deslocamentos(frames, piv) if not a.com_deslocamento else {f: Vector((0, 0, 0)) for f in frames}
-    x0, x1, y0, y1 = caixa(frames, piv, desl)
-    alt_mundo = y1 - y0                                       # altura do personagem na tela, em unidades do mundo
-    if a.encaixe == 'lado': alt_mundo = max(y1 - y0, x1 - x0)  # quadrúpede: o lado maior (comprimento) vira a medida-alvo
-    px = alt_mundo / a.altura                                 # tamanho de uma célula (uma escala só para as 4 direções)
-    W = int(math.ceil((x1 - x0) / px)) + 2 * a.margem; H = int(math.ceil((y1 - y0) / px)) + 2 * a.margem
-    W += W % 2                                                # largura par: espelhar esquerda/direita fica alinhado
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    off =cam.matrix_world.to_3x3() @ Vector((cx, cy, 0)); cam.location = cam.location + off
-    cam_d.ortho_scale = max(W, H) * px
-    sc.render.resolution_x, sc.render.resolution_y = W * a.super, H * a.super
-    sc.render.pixel_aspect_x = sc.render.pixel_aspect_y = 1
-    sc.render.resolution_percentage = 100; sc.render.use_border = False   # .blend antigos trazem 50% ou borda ligada
+    caixa_ = caixa(frames, piv, desl)
 
     # três pontos, presos à câmera (a luz não gira com o personagem: o lado iluminado é sempre o mesmo na tela)
     luz('chave', 3.0, (-35, -35, 0), cam); luz('preench', 0.8, (-10, 40, 0), cam); luz('recorte', 2.0, (160, 0, 0), cam)
@@ -344,11 +369,13 @@ def main():
 
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
     if a.gpu:                                              # OptiX na GPU (o dono libera a GPU quando não há treino rodando)
-        pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = 'OPTIX'; pr.get_devices()
-        for d in pr.devices: d.use = d.type == 'OPTIX'
+        pr = bpy.context.preferences.addons['cycles'].preferences
+        if pr.compute_device_type != 'OPTIX' or not any(d.use for d in pr.devices):   # preferências sobrevivem ao recarregar a cena
+            pr.compute_device_type = 'OPTIX'; pr.get_devices()
+            for d in pr.devices: d.use = d.type == 'OPTIX'
         sc.cycles.device = 'GPU'
     sc.cycles.samples = a.amostras; sc.cycles.use_denoising = False
-    sc.render.use_persistent_data = True                   # mantém BVH, kernels e texturas entre os 32 renders do trabalho
+    sc.render.use_persistent_data = True                   # mantém BVH, kernels e texturas entre os renders da animação
     sc.render.film_transparent = True; sc.cycles.pixel_filter_type = 'BOX'; sc.cycles.filter_width = 1.0
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
     vl = bpy.context.view_layer
@@ -357,10 +384,30 @@ def main():
     ims = sc.render.image_settings
     if hasattr(ims, 'media_type'): ims.media_type = 'MULTI_LAYER_IMAGE'; ims.file_format = 'OPEN_EXR_MULTILAYER'   # Blender >= 5
     else: ims.file_format = 'OPEN_EXR_MULTILAYER'
-    ims.color_depth = '32'
+    ims.color_depth = '32'; ims.exr_codec = a.exr_codec
     sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ.get('PIXELY_THREADS', '16'))
+    anim = f'nla:{trecho[1].name}' if trecho else (act.name if act else '')
+    return {'anim': anim, 'frames': frames, 'desl': desl, 'caixa': caixa_, 'cam': cam, 'base': cam.location.copy()}
 
-    meta = {'modelo': os.path.abspath(a.modelo), 'anim': (f'nla:{trecho[1].name}' if trecho else (act.name if act else '')), 'frames': frames, 'altura': a.altura,
+def renderizar(a, piv, ani, mats):
+    """Uma altura: escala da câmera e resolução, os 4 x N renders e o render.json."""
+    sc = bpy.context.scene; cam = ani['cam']; frames = ani['frames']; desl = ani['desl']
+    os.makedirs(a.saida, exist_ok=True)
+    x0, x1, y0, y1 = ani['caixa']
+    alt_mundo = y1 - y0                                       # altura do personagem na tela, em unidades do mundo
+    if a.encaixe == 'lado': alt_mundo = max(y1 - y0, x1 - x0)  # quadrúpede: o lado maior (comprimento) vira a medida-alvo
+    px = alt_mundo / a.altura                                 # tamanho de uma célula (uma escala só para as 4 direções)
+    W = int(math.ceil((x1 - x0) / px)) + 2 * a.margem; H = int(math.ceil((y1 - y0) / px)) + 2 * a.margem
+    W += W % 2                                                # largura par: espelhar esquerda/direita fica alinhado
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    cam.location = ani['base']; bpy.context.view_layer.update()   # a câmera volta ao ponto de partida antes do deslocamento
+    off = cam.matrix_world.to_3x3() @ Vector((cx, cy, 0)); cam.location = cam.location + off
+    cam.data.ortho_scale = max(W, H) * px
+    sc.render.resolution_x, sc.render.resolution_y = W * a.super, H * a.super
+    sc.render.pixel_aspect_x = sc.render.pixel_aspect_y = 1
+    sc.render.resolution_percentage = 100; sc.render.use_border = False   # .blend antigos trazem 50% ou borda ligada
+
+    meta = {'modelo': os.path.abspath(a.modelo), 'anim': ani['anim'], 'frames': frames, 'altura': a.altura,
             'W': W, 'H': H, 'super': a.super, 'elevacao': a.elevacao, 'texturas_ligadas': mats[0], 'materiais_sem_textura': mats[1],
             'deslocamento_cancelado': not a.com_deslocamento, 'arquivos': []}
     for nome, yaw in DIRS.items():
@@ -368,7 +415,75 @@ def main():
             posicionar(piv, yaw, f, desl); arq = os.path.join(a.saida, f'{nome}_{q:02d}.exr'); sc.render.filepath = arq
             bpy.ops.render.render(write_still=True); meta['arquivos'].append({'dir': nome, 'quadro': q, 'frame': f, 'exr': arq})
     json.dump(meta, open(os.path.join(a.saida, 'render.json'), 'w'), indent=1, ensure_ascii=False)
-    print(json.dumps({k: meta[k] for k in ('anim', 'W', 'H', 'frames', 'texturas_ligadas', 'materiais_sem_textura')}, ensure_ascii=False))
+    return meta
+
+class Sessao:
+    """Uma sessão do Blender que atende vários pedidos (mesmas opções do CLI) sem refazer o que não mudou.
+
+    A cena preparada do modelo é gravada num .blend em disco de RAM; cada animação nova recarrega essa cena (dezenas de
+    ms, contra segundos para importar glTF/FBX e consertar materiais), então nenhum estado de pose, trilha NLA ou quadro
+    de uma animação passa para a seguinte. As alturas da mesma animação reusam ação, caixa, luzes e o BVH do Cycles."""
+    def __init__(self, gravar=True):
+        d = '/dev/shm' if os.path.isdir('/dev/shm') else None
+        self.blend = os.path.join(d, f'sintese3d_sessao_{os.getpid()}.blend') if gravar and d else None
+        self.k_modelo = self.k_anim = None; self.cena_limpa = False
+
+    def _chave(self, a, campos): return json.dumps([getattr(a, c) for c in campos])
+
+    def pedido(self, a):
+        km, ka = self._chave(a, CHAVE_MODELO), self._chave(a, CHAVE_ANIM)
+        try:
+            if km != self.k_modelo:
+                self.k_modelo = self.k_anim = None
+                self.piv, self.mats = preparar_modelo(a)
+                if self.blend:
+                    bpy.ops.file.make_paths_absolute()         # texturas relativas ao arquivo de origem continuam achadas
+                    bpy.context.preferences.filepaths.save_version = 0   # sem .blend1 de segurança
+                    bpy.ops.wm.save_as_mainfile(filepath=self.blend, copy=True, compress=False)
+                self.k_modelo = km; self.cena_limpa = True
+            if ka != self.k_anim:
+                self.k_anim = None
+                if not self.cena_limpa:
+                    if not self.blend: raise RuntimeError('sem disco de RAM para a sessão')
+                    bpy.ops.wm.open_mainfile(filepath=self.blend)
+                self.cena_limpa = False
+                self.ani = preparar_anim(a, bpy.data.objects[self.piv]); self.k_anim = ka
+            return renderizar(a, bpy.data.objects[self.piv], self.ani, self.mats)
+        except BaseException:
+            self.k_modelo = self.k_anim = None                 # estado incerto: o próximo pedido reimporta
+            raise
+
+    def fechar(self):
+        for f in (self.blend, (self.blend or '') + '1'):
+            if f and os.path.exists(f): os.remove(f)
+
+def servir(fd):
+    """Modo servidor do `lote.py`: um pedido por linha no stdin (a lista de argumentos do CLI, em JSON); uma resposta
+    JSON por linha no descritor `fd` (o stdout fica com o log do Blender)."""
+    import time, traceback
+    saida = os.fdopen(fd, 'w', buffering=1); s = Sessao(); ap = parser()
+    try:
+        for linha in sys.stdin:
+            if not linha.strip(): continue
+            t0 = time.time()
+            try:
+                a = ap.parse_args(json.loads(linha)); meta = s.pedido(a)
+                r = {'ok': True, 'saida': a.saida, 'W': meta['W'], 'H': meta['H'], 'segundos': round(time.time() - t0, 2)}
+            except BaseException as e:
+                if isinstance(e, KeyboardInterrupt): raise
+                msg = str(e) if isinstance(e, SystemExit) else traceback.format_exc(limit=3)
+                r = {'ok': False, 'erro': msg[-600:], 'segundos': round(time.time() - t0, 2)}
+            saida.write(json.dumps(r, ensure_ascii=False) + '\n')
+    finally:
+        s.fechar()
+
+def main():
+    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    if argv[:1] == ['--servir']: return servir(int(argv[1]))
+    a = parser().parse_args(argv); s = Sessao(gravar=False)     # um pedido só: não precisa gravar a cena
+    meta = s.pedido(a)
+    print(json.dumps({k: meta[k] for k in ('anim', 'W', 'H', 'frames')} | {'texturas_ligadas': meta['texturas_ligadas'],
+                      'materiais_sem_textura': meta['materiais_sem_textura']}, ensure_ascii=False))
 
 if __name__ == '__main__':
     main()
