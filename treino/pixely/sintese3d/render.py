@@ -348,6 +348,7 @@ def main():
         for d in pr.devices: d.use = d.type == 'OPTIX'
         sc.cycles.device = 'GPU'
     sc.cycles.samples = a.amostras; sc.cycles.use_denoising = False
+    sc.render.use_persistent_data = True                   # mantém BVH, kernels e texturas entre os 32 renders do trabalho
     sc.render.film_transparent = True; sc.cycles.pixel_filter_type = 'BOX'; sc.cycles.filter_width = 1.0
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
     vl = bpy.context.view_layer
