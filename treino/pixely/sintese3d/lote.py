@@ -1,16 +1,23 @@
-"""Rodada em escala da síntese 3D: executa o catálogo (`catalogo.py`) em várias alturas, só em CPU.
+"""Rodada em escala da síntese 3D: executa o catálogo (`catalogo.py`) em várias alturas.
 
-Cada trabalho (personagem, variação, animação, altura) roda `render.py` -> `pixelizar.py` -> `montar.py` numa pasta própria
-`<trabalho>/partes/<chave>/` e apaga os EXR no fim. É retomável: parte com `feito.json` é pulada. `--juntar` reúne as
-partes em `<saida>/` (images/, metadata.csv.gz, recusados.csv, summary.json).
+Cada trabalho (personagem, variação, animação, altura) passa por `render.py` -> `pixelizar.py` -> `montar.py` e grava
+`<trabalho>/partes/<chave>/` (feito.json, metadata.csv, images/). É retomável: parte com `feito.json` é pulada.
+`--juntar` reúne as partes em `<saida>/` (images/, metadata.csv.gz, recusados.csv, summary.json).
+
+Execução em pipeline (2026-12-02):
+- `--paralelo` sessões do Blender (`render.py --servir`), cada uma com um grupo de trabalhos do mesmo modelo e opções:
+  importa o modelo uma vez, recarrega a cena preparada por animação e faz as alturas na mesma sessão;
+- os EXR vão para /dev/shm (`--tmp`), sem compressão (`--exr-codec NONE`);
+- `--cpu` processos fazem pixelizar + montar em processo, cada um com um `pixely mcp` aberto (`critico.py`), enquanto
+  as sessões já renderizam os próximos trabalhos; `--fila` limita os trabalhos renderizados à espera.
 
 Uso (venv com bpy):
   python treino/pixely/sintese3d/lote.py treino/pixely/sintese3d/catalogo_v6s.json sintese3d_local/lote --raiz sintese3d_local \
          [--alturas 96 112 128] [--paralelo 4] [--threads 8] [--limite N]
   python treino/pixely/sintese3d/lote.py ... --juntar datasets/v6s
 """
-import os, re, csv, sys, gzip, json, time, shutil, hashlib, argparse, subprocess, collections
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import os, re, csv, sys, gzip, json, time, queue, shutil, hashlib, argparse, threading, subprocess, collections, multiprocessing
+from concurrent.futures import ProcessPoolExecutor
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
@@ -27,32 +34,127 @@ def pix_cor(k, a):
         lo, hi = a.cores_sorteio; out += ['--cores', str(lo + int(hashlib.sha1(k.encode()).hexdigest(), 16) % (hi - lo + 1))]
     return out
 
-def rodar(t, h, a):
-    k = chave(t, h); parte = os.path.join(a.trabalho, 'partes', k)
-    if os.path.exists(os.path.join(parte, 'feito.json')): return k, 'pulado', None
-    tmp = os.path.join(a.trabalho, 'tmp', k); shutil.rmtree(tmp, ignore_errors=True); shutil.rmtree(parte, ignore_errors=True)
-    env = dict(os.environ, PIXELY_THREADS=str(a.threads)); py = sys.executable; t0 = time.time()
+def argv_render(t, h, a, saida):
+    return [os.path.join(a.raiz, t['modelo']), saida, '--altura', str(h), '--quadros', str(t['quadros']), '--anim', t['anim'],
+            *(['--gpu'] if a.gpu else []),
+            *[os.path.join(a.raiz, o) if i and t['opts'][i - 1] in ('--anim-arquivo', '--pele', '--extra-modelo') else o for i, o in enumerate(t['opts'])]]
+
+def argv_montar(t, k, a, pix, parte):
+    return [pix, parte, '--personagem', k, '--grupo', f"render3d/{t['grupo']}", '--licenca', t['licenca'], '--autoria', t['autoria'],
+            '--url', t['url'], '--modo', t['modo'], '--categoria', t['categoria'], '--pixely', a.pixely]
+
+class Renderizador:
+    """Um processo `render.py --servir` (sessão do Blender aberta entre trabalhos). Recomeça sozinho se o processo cair;
+    um pedido que passa de `timeout` mata o processo e volta como erro."""
+    def __init__(self, a, n):
+        self.a = a; self.log = os.path.join(a.trabalho, f'render_{n}.log'); self.p = None
+
+    def _abrir(self):
+        r, w = os.pipe(); env = dict(os.environ, PIXELY_THREADS=str(self.a.threads))
+        self.p = subprocess.Popen([sys.executable, os.path.join(AQUI, 'render.py'), '--servir', str(w)], stdin=subprocess.PIPE,
+                                  stdout=subprocess.DEVNULL, stderr=open(self.log, 'w'), pass_fds=(w,), text=True, env=env)
+        os.close(w); self.resp = os.fdopen(r)
+
+    def pedir(self, argv, timeout=1800):
+        if self.p is None or self.p.poll() is not None: self._abrir()
+        p = self.p; relogio = threading.Timer(timeout, p.kill); relogio.start()
+        try:
+            p.stdin.write(json.dumps(argv) + '\n'); p.stdin.flush(); linha = self.resp.readline()
+        except (BrokenPipeError, OSError): linha = ''
+        finally: relogio.cancel()
+        if linha: return json.loads(linha)
+        p.kill(); p.wait(); self.p = None; self.resp.close()
+        for f in (f'/dev/shm/sintese3d_sessao_{p.pid}.blend', f'/dev/shm/sintese3d_sessao_{p.pid}.blend1'):
+            if os.path.exists(f): os.remove(f)                     # cena da sessão que morreu
+        cauda = [l for l in open(self.log, errors='replace').read().splitlines() if re.search(r'Error|Traceback|Segmentation|Abort', l)][-2:]
+        return {'ok': False, 'erro': 'render.py encerrou: ' + ' | '.join(cauda)}
+
+    def fechar(self):
+        if self.p and self.p.poll() is None: self.p.stdin.close(); self.p.wait()
+
+_critico = None                                                      # um `pixely mcp` por processo do pool de CPU
+
+def _iniciar_cpu(pixely, threads):
+    global _critico
+    from critico import Critico
+    _critico = Critico(pixely, env=dict(os.environ, PIXELY_THREADS=str(threads)))
+
+def etapa_cpu(t, h, k, a, tmp, parte, seg_render):
+    """pixelizar + montar em processo (sem reimportar numpy, PIL e OpenEXR por trabalho), com o crítico já aberto."""
+    import io, contextlib, traceback
+    import pixelizar, montar
+    t0 = time.time()
     try:
-        r = subprocess.run([py, os.path.join(AQUI, 'render.py'), os.path.join(a.raiz, t['modelo']), os.path.join(tmp, 'exr'),
-                            '--altura', str(h), '--quadros', str(t['quadros']), '--anim', t['anim'], *(['--gpu'] if a.gpu else []),
-                            *[os.path.join(a.raiz, o) if i and t['opts'][i - 1] in ('--anim-arquivo', '--pele', '--extra-modelo') else o for i, o in enumerate(t['opts'])]],
-                           capture_output=True, text=True, env=env, timeout=1800)
-        if not os.path.exists(os.path.join(tmp, 'exr', 'render.json')):
-            erro = [l for l in (r.stdout + r.stderr).splitlines() if re.search(r'Error|não existe|Traceback|SystemExit', l)][-2:]
-            return k, 'erro render', ' | '.join(erro)[:300]
-        r = subprocess.run([py, os.path.join(AQUI, 'pixelizar.py'), os.path.join(tmp, 'exr'), os.path.join(tmp, 'pix'), *t.get('pix_opts', []), *pix_cor(k, a)], capture_output=True, text=True)
-        if r.returncode: return k, 'erro pixelizar', r.stderr[-300:]
-        r = subprocess.run([py, os.path.join(AQUI, 'montar.py'), os.path.join(tmp, 'pix'), parte, '--personagem', k, '--grupo', f"render3d/{t['grupo']}",
-                            '--licenca', t['licenca'], '--autoria', t['autoria'], '--url', t['url'], '--modo', t['modo'], '--categoria', t['categoria'],
-                            '--pixely', a.pixely], capture_output=True, text=True)
-        if r.returncode: return k, 'erro montar', r.stderr[-300:]
-        res = json.loads(r.stdout.strip().splitlines()[-1]); res |= {'segundos': round(time.time() - t0, 1), 'trabalho': t, 'altura': h}
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                pixelizar.main([os.path.join(tmp, 'exr'), os.path.join(tmp, 'pix'), *t.get('pix_opts', []), *pix_cor(k, a)])
+        except BaseException: return k, 'erro pixelizar', traceback.format_exc()[-300:]
+        t1 = time.time()
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                res = montar.main(argv_montar(t, k, a, os.path.join(tmp, 'pix'), parte), _critico)
+        except BaseException: return k, 'erro montar', traceback.format_exc()[-300:]
+        t2 = time.time()
+        res = dict(res); res |= {'segundos': round(seg_render + t2 - t0, 1), 'trabalho': t, 'altura': h,
+                                 'etapas': {'render': seg_render, 'pixelizar': round(t1 - t0, 2), 'montar': round(t2 - t1, 2)}}
         if a.clarear: res['cor'] = [a.clarear, a.saturar]
         os.makedirs(parte, exist_ok=True); shutil.copy(os.path.join(tmp, 'pix', 'folha.png'), os.path.join(parte, 'folha.png'))
         json.dump(res, open(os.path.join(parte, 'feito.json'), 'w'), ensure_ascii=False)
         return k, 'ok', res
     finally:
         shutil.rmtree(tmp, ignore_errors=True)                       # EXR são grandes e se refazem em segundos
+
+def sessoes(tarefas):
+    """Trabalhos agrupados pelo que a sessão do Blender reaproveita (modelo e opções); dentro do grupo, a ordem do
+    catálogo (as alturas de uma animação ficam juntas). Grupos maiores primeiro, para o fim do lote não ficar com um só."""
+    g = collections.OrderedDict()
+    for t, h in tarefas: g.setdefault((t['modelo'], json.dumps(t['opts'])), []).append((t, h))
+    return sorted(g.values(), key=len, reverse=True)
+
+def rodar_lote(tarefas, a, log):
+    """Pipeline: `--paralelo` sessões do Blender renderizam (GPU) enquanto `--cpu` processos pixelizam e revisam.
+    Um semáforo limita os trabalhos renderizados à espera da CPU (`--fila`; os EXR ficam em disco de RAM)."""
+    cont = collections.Counter(); t0 = time.time(); n = len(tarefas); feitos = [0]; trava = threading.Lock()
+    def anotar(k, st, res):
+        with trava:
+            feitos[0] += 1; cont[st] += 1
+            msg = f"{feitos[0]}/{n} {st} {k} " + (f"aceitos={res['aceitos']} {res.get('segundos')}s" if isinstance(res, dict) else (res or ''))
+            print(msg, flush=True); log.write(msg + '\n'); log.flush()
+    pendentes = []
+    for t, h in tarefas:
+        k = chave(t, h)
+        if os.path.exists(os.path.join(a.trabalho, 'partes', k, 'feito.json')): anotar(k, 'pulado', None)
+        else: pendentes.append((t, h))
+    fila = queue.Queue()
+    for grupo in sessoes(pendentes): fila.put(grupo)
+    vaga = threading.Semaphore(a.fila); futuros = []
+    ctx = multiprocessing.get_context('spawn')                       # o processo do lote tem threads: nada de fork
+    with ProcessPoolExecutor(a.cpu, mp_context=ctx, initializer=_iniciar_cpu, initargs=(a.pixely, a.threads_critico)) as ex:
+        def terminou(f):
+            vaga.release()
+            try: anotar(*f.result())
+            except Exception as e: anotar('?', 'erro cpu', str(e)[-300:])
+        def renderizar(i):
+            r = Renderizador(a, i)
+            try:
+                while True:
+                    try: grupo = fila.get_nowait()
+                    except queue.Empty: return
+                    for t, h in grupo:
+                        k = chave(t, h); parte = os.path.join(a.trabalho, 'partes', k); tmp = os.path.join(a.tmp, k)
+                        shutil.rmtree(tmp, ignore_errors=True); shutil.rmtree(parte, ignore_errors=True)
+                        vaga.acquire()
+                        resp = r.pedir(argv_render(t, h, a, os.path.join(tmp, 'exr')) + ['--exr-codec', a.exr_codec])
+                        if not resp.get('ok'):
+                            vaga.release(); shutil.rmtree(tmp, ignore_errors=True); anotar(k, 'erro render', resp.get('erro', '')[-300:]); continue
+                        f = ex.submit(etapa_cpu, t, h, k, a, tmp, parte, resp['segundos']); futuros.append(f); f.add_done_callback(terminou)
+            finally: r.fechar()
+        fios = [threading.Thread(target=renderizar, args=(i,)) for i in range(a.paralelo)]
+        for f in fios: f.start()
+        for f in fios: f.join()
+        for f in list(futuros): f.exception()
+    shutil.rmtree(a.tmp, ignore_errors=True)
+    print(json.dumps(dict(cont) | {'minutos': round((time.time() - t0) / 60, 1)}), flush=True)
 
 def juntar(a):
     dest = a.juntar; img = os.path.join(dest, 'images'); os.makedirs(img, exist_ok=True)
@@ -97,19 +199,20 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('catalogo'); ap.add_argument('trabalho'); ap.add_argument('--raiz', default='sintese3d_local')
     ap.add_argument('--alturas', type=int, nargs='+', default=[96, 112, 128]); ap.add_argument('--paralelo', type=int, default=4)
     ap.add_argument('--threads', type=int, default=8); ap.add_argument('--gpu', action='store_true'); ap.add_argument('--clarear', type=float, default=0.0); ap.add_argument('--saturar', type=float, default=1.0); ap.add_argument('--cores-sorteio', type=int, nargs=2); ap.add_argument('--limite', type=int); ap.add_argument('--pixely', default='bin/pixely')
+    ap.add_argument('--cpu', type=int, default=12, help='processos de pixelizar + revisar (cada um com um `pixely mcp`)')
+    ap.add_argument('--threads-critico', type=int, default=2, help='threads do ONNX Runtime por crítico')
+    ap.add_argument('--fila', type=int, default=24, help='trabalhos renderizados à espera da CPU, no máximo')
+    ap.add_argument('--tmp', help='pasta dos EXR temporários (padrão: /dev/shm)')
+    ap.add_argument('--exr-codec', default='NONE', help='compressão dos EXR temporários')
     ap.add_argument('--juntar', help='pasta do dataset final (ex.: datasets/v6s)')
     a = ap.parse_args()
     if a.juntar: return juntar(a)
     tarefas = [(t, h) for t in json.load(open(a.catalogo)) for h in a.alturas][:a.limite]
     os.makedirs(a.trabalho, exist_ok=True); log = open(os.path.join(a.trabalho, 'lote.log'), 'a')
-    cont = collections.Counter(); t0 = time.time()
-    with ThreadPoolExecutor(a.paralelo) as ex:
-        fut = [ex.submit(rodar, t, h, a) for t, h in tarefas]
-        for i, f in enumerate(as_completed(fut), 1):
-            k, st, res = f.result(); cont[st] += 1
-            msg = f"{i}/{len(tarefas)} {st} {k} " + (f"aceitos={res['aceitos']} {res.get('segundos')}s" if isinstance(res, dict) else (res or ''))
-            print(msg, flush=True); log.write(msg + '\n'); log.flush()
-    print(json.dumps(dict(cont) | {'minutos': round((time.time() - t0) / 60, 1)}), flush=True)
+    if not a.tmp:                                                    # EXR em disco de RAM (há RAM de sobra; o disco não precisa deles)
+        base = '/dev/shm' if os.path.isdir('/dev/shm') else a.trabalho
+        a.tmp = os.path.join(base, 'sintese3d_tmp_' + hashlib.sha1(os.path.abspath(a.trabalho).encode()).hexdigest()[:8])
+    rodar_lote(tarefas, a, log)
 
 if __name__ == '__main__':
     main()
