@@ -12,7 +12,7 @@ binário final embute os modelos e a biblioteca do ONNX Runtime da plataforma, e
 
 ```bash
 git clone https://github.com/leonardo-moraes360/pixel-artist-skill && cd pixel-artist-skill
-make modelos      # pacote ONNX da Release pixely-v0.5, sha256 conferido (internal/models/MANIFESTO)
+make modelos      # pacote ONNX da Release pixely-v0.6, sha256 conferido (internal/models/MANIFESTO)
 make ort          # ONNX Runtime da plataforma (wheel oficial do PyPI), sha256 conferido (internal/engine/ort/MANIFESTO)
 make test         # testes, inclusive a paridade com os goldens
 make build        # gera bin/pixely

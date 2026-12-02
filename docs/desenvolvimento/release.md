@@ -3,7 +3,7 @@
 | tag | o que publica | como |
 |---|---|---|
 | `vX.Y.Z` | binário `pixely` linux/amd64, `pixel-artist.zip` (skill para o claude.ai), `SHA256SUMS` e atestação de proveniência | push da tag; `.github/workflows/release.yml` |
-| `pixely-v0.x` | modelos: pacote ONNX (`pixely-v0.5-onnx.tar`) que o binário embute | manual (abaixo) |
+| `pixely-v0.x` | modelos: pacote ONNX (`pixely-v0.6-onnx.tar`) que o binário embute | manual (abaixo) |
 | `dataset-vN` | imagens, metadados e atribuições de cada dataset | manual |
 | `pesos-historicos` | checkpoints `.pt` do crítico v0.1 a v0.5 | manual |
 
@@ -24,17 +24,19 @@
 
 ```bash
 cd treino
-python -m pixely.exportar --run runs/v06 --gerador runs_gerador/g03 --saida runs_gerador/pacote
+python -m pixely.exportar --run runs/v05 --gerador runs_gerador/g04 --saida runs_gerador/pacote
 cd runs_gerador/pacote
 tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='AAAA-MM-DD 00:00Z' -cf ../pixely-v0.6-onnx.tar \
   critico.onnx categoria.onnx gerador.onnx meta.json LICENCAS.md MODEL_CARD.md ATRIBUICOES.md
 cd .. && sha256sum pixely-v0.6-onnx.tar
-gh release create pixely-v0.6 pixely-v0.6-onnx.tar --title "pixely v0.6 (modelos)"
+gh release create pixely-v0.6 pixely-v0.6-onnx.tar --title "pixely v0.6 (modelos)" --latest=false
 ```
 
 Depois:
 1. Atualize `MODELOS_TAG`/`MODELOS_ARQ` no `Makefile` e o sha256 em `internal/models/MANIFESTO`.
-2. Gere goldens novos se o comportamento mudar de propósito.
+2. Gere goldens novos se o comportamento mudar de propósito (gerador: `python -m pixely.gerador.onnx_ref`).
+   Se só o gerador mudou, mantenha `critico.onnx` e `categoria.onnx` do pacote anterior: a reexportação não sai
+   byte a byte igual (o hash muda) e não há o que ganhar.
 3. Rode `make modelos test`.
 4. Corte uma tag `vX.Y.Z` do binário.
 
@@ -44,5 +46,8 @@ Imagens e checkpoints não vão para o git. Para publicar um dataset novo:
 1. Gere o `.tar` com os documentos, o `metadata.csv.gz` e `images/`.
 2. Publique numa Release `dataset-vN`.
 3. Registre a URL e o sha256 em `datasets/MANIFESTO.json`.
+
+Releases de modelos, datasets e pesos saem com `--latest=false`: a marca "Latest" fica com o binário (`vX.Y.Z`).
+O `install.sh --binario` procura a última tag `v*`, então não quebra se a marca for parar em outra Release.
 
 O `python -m pixely.dataset.baixar vN` baixa e confere.

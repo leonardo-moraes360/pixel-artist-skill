@@ -32,6 +32,11 @@ type Meta struct {
 		Modos      []string `json:"modos"`
 		CatCanvas  int      `json:"cat_canvas"`
 	} `json:"categoria"`
+	// Gerador: Paleta = saída por índice da paleta da origem (g04 em diante), com as entradas `pal` e `pm`.
+	Gerador struct {
+		Paleta   bool     `json:"paleta"`
+		Entradas []string `json:"entradas"`
+	} `json:"gerador"`
 	Formatos map[string]string `json:"formatos"`
 	Versao   map[string]string `json:"versao"`
 }
