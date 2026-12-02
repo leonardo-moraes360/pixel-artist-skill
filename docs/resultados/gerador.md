@@ -173,3 +173,41 @@ Só nos pares esquerda ↔ direita (200 por conjunto), contra espelhar a origem:
 **Próximo passo:** o gargalo dos detalhados continua sendo dado (786 personagens/animações em dezenas de estilos). A
 síntese 3D (PR #49/#50, `dataset-v6s`) entra no g05 com no máximo 30% do sampler, só no treino. O g04 ainda não foi
 exportado: o ONNX e o binário Go precisam de uma entrada nova (a paleta da origem) antes de substituir o g02.
+
+## g05: g04 com 30% de síntese 3D no sampler (2026-12-02)
+
+Ablação do sintético: mesma arquitetura, passos, lote e avaliação do g04 (32 passos de Euler, mesmos 480 pares por
+conjunto). Única mudança de dados: `dataset-v6s` (render 3D pixelizado, só treino) entra com 30% do sampler, e os dois
+conjuntos reais mantêm a proporção do g04 (0,4 : 0,6), escalada para 0,28 : 0,42. Os pares sintéticos são sorteados
+equilibrados por grupo (`--por-grupo 2`).
+
+```bash
+python -m pixely.gerador.treinar --paleta --ckpt --ckpt-cada 2 --compilar \
+  --dados runs_gerador/dados/v6_compose_pares.npz runs_gerador/dados/v6_pares.npz runs_gerador/dados/v6s_pares.npz \
+  --pesos-conjuntos 0.28 0.42 0.30 --por-grupo 2 --saida runs_gerador/g05 \
+  --d 384 --camadas 12 --passos 40000 --lote 128 --carga 0.7
+```
+
+Treino em 4h05 (g04: 6h11), pelas otimizações de `docs/resultados/pipeline-treino.md`.
+
+Acerto de cor por pixel na união das silhuetas, na validação real do v6:
+
+| conjunto | tarefa | g04 (0%) | g05 (30%) |
+|---|---|---:|---:|
+| compostos | trocar direção | **0,730** | 0,635 |
+| compostos | próximo quadro | **0,834** | 0,766 |
+| compostos, bloco A | trocar direção | **0,703** | 0,597 |
+| compostos, bloco A | próximo quadro | **0,839** | 0,769 |
+| detalhados | trocar direção | **0,397** | 0,350 |
+| detalhados | próximo quadro | **0,498** | 0,473 |
+| detalhados, bloco A | trocar direção | **0,385** | 0,348 |
+| detalhados, bloco A | próximo quadro | **0,567** | 0,519 |
+
+- O g05 perde nas 8 linhas: −0,07 a −0,11 nos compostos e −0,03 a −0,05 nos detalhados. A IoU da silhueta cai pouco
+  (−0,01 a −0,02).
+- Nesta forma, o sintético não ajuda: com o mesmo orçamento de passos, tira 30% dos exemplos reais e não devolve
+  qualidade nos detalhados, que eram o alvo.
+- A perda de treino não se compara entre g04 e g05 (0,146 e 0,239 no fim), porque as misturas são diferentes.
+
+**Decisão pendente:** o g04 segue como gerador do binário. Variações possíveis do sintético: fração menor (10–15%),
+pré-treino no sintético e ajuste fino só no real, ou mais passos para manter o número de exemplos reais vistos.
