@@ -6,6 +6,9 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 ## [Não lançado]
 
 ### Adicionado
+- Skill 0.16.0: informações obrigatórias para rodar a skill (assunto, realismo, resolução, tipo e vista, paleta e,
+  conforme o asset, direções e enquadramento). Se faltarem, o agente pergunta por formulário ou numa lista numerada
+  com os padrões sugeridos (§1). Proposta em `docs/propostas/2026-12-02-parametros-obrigatorios.md`.
 - Skill 0.15.0: `tools/normalizar.py` recupera a grade de imagens com pixels falsos (difusão, upscale suave, JPEG)
   antes de medir a referência (§4). Proposta em `docs/propostas/2026-12-02-normalizar-pixels-falsos.md`.
 
