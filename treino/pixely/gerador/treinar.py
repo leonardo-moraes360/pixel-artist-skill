@@ -2,6 +2,7 @@
 
 Uso (de treino/): python -m pixely.gerador.treinar --dados runs_gerador/dados/lpc_pares.npz --saida runs_gerador/g01 \
                      [--passos 40000 --lote 128 --d 256 --camadas 8]
+Várias GPUs: torchrun --standalone --nproc_per_node=N -m pixely.gerador.treinar <mesmos argumentos> (--lote é o global).
 Avaliação no fim (validação; `--teste` para o teste, uma vez): para cada par, gera com 32 passos, encaixa na paleta da
 origem e mede IoU do alfa, acerto exato de cor por pixel na união das silhuetas e acerto de cor na interseção. Linhas de
 base: copiar a origem; espelhar (só esquerda <-> direita).
@@ -14,7 +15,12 @@ from pixely.gerador import modelo as M
 from pixely.gerador import modelo_paleta as MP
 torch.set_num_threads(int(os.environ.get('PIXELY_THREADS', '1')))
 
-DEV = torch.device('cuda' if torch.cuda.is_available() and os.environ.get('PIXELY_CPU') != '1' else 'cpu')
+# Várias GPUs: `torchrun --nproc_per_node=N -m pixely.gerador.treinar ...` (DDP). Cada processo fica com uma GPU
+# (LOCAL_RANK), sorteia o próprio lote de --lote/N pares e o gradiente é a média entre GPUs (= o lote global de 1 GPU).
+# Sem torchrun, RANK/WORLD_SIZE não existem e o treino é o de sempre.
+RANK, MUNDO, LOCAL = int(os.environ.get('RANK', 0)), int(os.environ.get('WORLD_SIZE', 1)), int(os.environ.get('LOCAL_RANK', 0))
+_GPU = torch.cuda.is_available() and os.environ.get('PIXELY_CPU') != '1'
+DEV = torch.device(('cuda' if MUNDO == 1 else f'cuda:{LOCAL}') if _GPU else 'cpu')
 TROCA_LR = {0: 0, 1: 3, 2: 2, 3: 1}          # espelhar troca esquerda <-> direita
 
 def matiz(a, dh, cache):
@@ -206,11 +212,12 @@ def main():
     ap.add_argument('--p-extra', type=float, default=0.5, help='fração dos pares vinda dos conjuntos depois do primeiro')
     ap.add_argument('--init', help='checkpoint ema.pt para começar (ajuste fino)')
     ap.add_argument('--passos', type=int, default=40000); ap.add_argument('--lote', type=int, default=128); ap.add_argument('--lr', type=float, default=3e-4)
-    ap.add_argument('--d', type=int, default=256); ap.add_argument('--camadas', type=int, default=8); ap.add_argument('--patch', type=int, default=2)
+    # com torchrun use --dim: ele lê `--d` como abreviação de uma opção dele
+    ap.add_argument('--d', '--dim', dest='d', type=int, default=256); ap.add_argument('--camadas', type=int, default=8); ap.add_argument('--patch', type=int, default=2)
     ap.add_argument('--reforco', type=float, default=0.25, help='fração de timesteps em ruído alto U(0.8, 1)')
     ap.add_argument('--carga', type=float, default=0.5, help='fração do tempo com a GPU trabalhando (pausa entre passos; consumo médio menor)')
     ap.add_argument('--paleta', action='store_true', help='g04: saída em índice da paleta da origem + origem espelhada na entrada')
-    ap.add_argument('--ckpt', action='store_true', help='gradient checkpointing por bloco (menos memória, ~30% mais lento)')
+    ap.add_argument('--ckpt', action='store_true', help='gradient checkpointing por bloco (menos memória, ~30%% mais lento)')
     ap.add_argument('--ckpt-cada', type=int, default=1, help='checkpointing a cada N blocos (2: metade; com --compilar, 15 GB no g04)')
     ap.add_argument('--compilar', action='store_true', help='torch.compile em cada bloco no treino (g04: 0,39 -> 0,25 s/passo com --ckpt-cada 2)')
     ap.add_argument('--lote-aval', type=int, default=64, help='pares por lote na avaliação (o ruído é semeado por lote: mude só junto com a linha de base)')
@@ -218,6 +225,12 @@ def main():
     ap.add_argument('--peso-ce', type=float, default=1.0); ap.add_argument('--fdim', type=int, default=32)
     ap.add_argument('--n-aval', type=int, default=480); ap.add_argument('--teste', action='store_true'); ap.add_argument('--so-avaliar', action='store_true')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
+    if MUNDO > 1:
+        import torch.distributed as dist
+        assert a.lote % MUNDO == 0, f'--lote ({a.lote}) precisa ser múltiplo do número de GPUs ({MUNDO})'
+        if DEV.type == 'cuda': torch.cuda.set_device(DEV)
+        dist.init_process_group('nccl' if DEV.type == 'cuda' else 'gloo')
+        if a.so_avaliar and RANK > 0: dist.destroy_process_group(); return     # avaliação: só o processo 0
     torch.manual_seed(0); fol, disp, split, orig, hmax = carregar(a.dados)
     tr, va, te = np.nonzero(split == 0)[0], np.nonzero(split == 1)[0], np.nonzero(split == 2)[0]
     rede = (MP.GeradorPaleta(64, a.patch, a.d, a.camadas, fdim=a.fdim) if a.paleta else M.GeradorDiT(64, a.patch, a.d, a.camadas)).to(DEV)
@@ -226,13 +239,18 @@ def main():
     ema = copy.deepcopy(rede).eval()
     if a.compilar:
         for b in rede.blocos: b.compile()        # in-place: o state_dict não ganha prefixo; a EMA (cópia anterior) fica sem compilar
+    if RANK > 0: torch.manual_seed(RANK)          # ruído e timesteps diferentes por GPU (o processo 0 segue a semente de sempre)
+    treino = rede                                  # o que roda o forward no treino; `rede` segue sendo o módulo (EMA, salvar)
+    if MUNDO > 1 and not a.so_avaliar:
+        treino = torch.nn.parallel.DistributedDataParallel(rede, device_ids=[DEV.index] if DEV.type == 'cuda' else None)
     nparams = sum(p.numel() for p in rede.parameters())
-    print(json.dumps({'device': str(DEV), 'params': nparams, 'treino': len(tr), 'val': len(va), 'teste': len(te)}), flush=True)
+    if RANK == 0:
+        print(json.dumps({'device': str(DEV), 'gpus': MUNDO, 'params': nparams, 'treino': len(tr), 'val': len(va), 'teste': len(te)}), flush=True)
     ck = os.path.join(a.saida, 'ema.pt')
     if not a.so_avaliar:
         opt = torch.optim.AdamW(rede.parameters(), lr=a.lr, weight_decay=0.01)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 1000) * 0.5 * (1 + np.cos(np.pi * min(s, a.passos) / a.passos)))
-        fg = FluxoGPU2(fol, disp, orig, tr, a.lote, 1, p_extra=a.p_extra); fg.cru = a.paleta
+        fg = FluxoGPU2(fol, disp, orig, tr, a.lote // MUNDO, 1 + RANK, p_extra=a.p_extra); fg.cru = a.paleta
         t0 = time.time(); acc = 0.0; acc_v = acc_ce = 0.0; hist = []
         for s in range(1, a.passos + 1):
             tp = time.time()
@@ -241,25 +259,35 @@ def main():
                 x0, src, ds, dt, ta, tu, su = fg.lote_()
                 cod, prgb, pmask = MP.paleta(su); idx = MP.indices(cod, pmask, tu)
                 with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
-                    l, lv, lce = MP.perda(rede, x0, src, ds, dt, ta, prgb, pmask, idx, a.reforco, a.peso_ce)
+                    l, lv, lce = MP.perda(treino, x0, src, ds, dt, ta, prgb, pmask, idx, a.reforco, a.peso_ce)
                 acc_v += lv.item(); acc_ce += lce.item()
             else:
                 x0, src, ds, dt, ta = fg.lote_()
                 with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
-                    l = M.perda(rede, x0.to(DEV), src.to(DEV), ds.to(DEV), dt.to(DEV), ta.to(DEV), a.reforco)
+                    l = M.perda(treino, x0.to(DEV), src.to(DEV), ds.to(DEV), dt.to(DEV), ta.to(DEV), a.reforco)
             opt.zero_grad(); l.backward(); torch.nn.utils.clip_grad_norm_(rede.parameters(), 1.0); opt.step(); sched.step()
-            with torch.no_grad():
-                for pe, pr in zip(ema.parameters(), rede.parameters()): pe.mul_(0.999).add_(pr.detach(), alpha=0.001)
+            if RANK == 0:                                     # com DDP os pesos são iguais em todas as GPUs: a EMA basta no 0
+                with torch.no_grad():
+                    for pe, pr in zip(ema.parameters(), rede.parameters()): pe.mul_(0.999).add_(pr.detach(), alpha=0.001)
             acc += l.item()                                   # .item() sincroniza: tp..agora = tempo real do passo
             if a.carga < 1: time.sleep((time.time() - tp) * (1 / a.carga - 1))   # ciclo de trabalho: GPU ociosa (1-carga) do tempo
             if s % 500 == 0:
+                if MUNDO > 1:                                 # perda média entre GPUs (cada uma viu --lote/N pares)
+                    v = torch.tensor([acc, acc_v, acc_ce], dtype=torch.float64, device=DEV); dist.all_reduce(v)
+                    acc, acc_v, acc_ce = (v / MUNDO).tolist()
                 h = {'passo': s, 'perda': round(acc / 500, 5), 'lr': sched.get_last_lr()[0], 't': round(time.time() - t0)}; acc = 0.0
                 if a.paleta: h |= {'perda_v': round(acc_v / 500, 5), 'perda_ce': round(acc_ce / 500, 5)}; acc_v = acc_ce = 0.0
-                hist.append(h); print(json.dumps(h), flush=True)
-            if s % 10000 == 0 or s == a.passos:
-                torch.save({'cfg': vars(a), 'state_dict': ema.state_dict()}, ck)
+                hist.append(h)
+                if RANK == 0: print(json.dumps(h), flush=True)
+            if RANK == 0 and (s % 10000 == 0 or s == a.passos):
+                torch.save({'cfg': vars(a) | {'gpus': MUNDO}, 'state_dict': ema.state_dict()}, ck)
+        if MUNDO > 1:
+            # a avaliação roda só no processo 0 e pode passar do timeout do NCCL: os outros saem antes dela
+            dist.barrier(); dist.destroy_process_group()
+            if RANK > 0: return
         json.dump(hist, open(os.path.join(a.saida, 'history.json'), 'w'))
     else:
+        if MUNDO > 1: dist.destroy_process_group()
         ema.load_state_dict(torch.load(ck, map_location=DEV, weights_only=True)['state_dict'])
     nome = 'teste' if a.teste else 'validacao'; base = te if a.teste else va; tudo = {}
     alvos = []                               # avaliação separada por conjunto (LPC, v5...) e, onde houver `hmax`, só o bloco A (>= 48)
