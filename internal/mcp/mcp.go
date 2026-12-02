@@ -224,36 +224,45 @@ func ferramentas() []map[string]any {
 			"name": "revisar_sprite",
 			"description": "Revisa um sprite com o crítico do pixely (12 defeitos, mapa por pixel) em 3 camadas: hipóteses, " +
 				"correção contrafactual na região e invariância. Devolve só defeitos confirmados ou estáveis, com região, " +
-				"evidência e a regra da skill. Corrija os 'confirmada'; trate 'apenas_modelo' como dica; ignore 'invalidada' e 'instavel'.",
+				"evidência e a regra da skill. Corrija os 'confirmada'; trate 'apenas_modelo' como dica; ignore 'invalidada' e 'instavel'. " +
+				"'limpo_antes' (0 a 1) mede higiene, não qualidade: não use como nota nem compare entre estilos. " +
+				"'probabilidades' e 'abaixo_do_limiar' mostram onde o crítico desconfia sem afirmar defeito; " +
+				"'categoria' e 'modo' são informativos (ver 'confianca') e não mudam a revisão.",
 			"inputSchema": map[string]any{"type": "object", "required": []string{"png"}, "properties": map[string]any{
 				"png":       str("caminho absoluto do PNG"),
-				"realismo":  enum("nível de realismo pedido à skill", engine.Realismos),
+				"realismo":  enum("nível de realismo pedido à skill (hiper-realista e hiper_realista são o mesmo)", engine.RealismosAceitos),
 				"corrigido": str("opcional: caminho para gravar a imagem com as correções confirmadas"),
 				"painel":    str("opcional: caminho para gravar o painel original | mapa | corrigida"),
 			}},
 		},
 		{
 			"name": "gerar_direcao",
-			"description": "Gera outra direção do mesmo sprite (até 64x64 em escala nativa), na paleta da entrada. " +
-				"Treinado em LPC + sprites de jogos abertos: fora desse estilo o resultado ainda é fraco; revise antes de usar.",
+			"description": "Gera outra direção do mesmo sprite, na paleta da entrada. Só aceita sprites de até 64x64 em escala " +
+				"nativa e funciona melhor com 48 a 62 px de altura; não reduza um sprite maior para caber. Treinado em LPC + " +
+				"sprites de jogos abertos: fora desse estilo o resultado ainda é fraco; revise antes de usar. A saída volta " +
+				"no tamanho e na posição da entrada (recortar=true para a saída recortada) e o JSON descreve cada arquivo.",
 			"inputSchema": map[string]any{"type": "object", "required": []string{"png", "de", "para"}, "properties": map[string]any{
 				"png":      str("caminho absoluto do PNG de origem"),
 				"de":       enum("direção do sprite de origem", dirs),
 				"para":     enum("direção a gerar", dirs),
 				"sementes": inteiro("variantes a gerar (uma por semente)", 1, 16),
-				"passos":   inteiro("passos de amostragem (padrão 8)", 1, 64),
-				"saida":    str("pasta de saída (padrão: a do PNG)"),
+				"passos":   inteiro("passos de amostragem (padrão 8, medido; mais passos não melhoram)", 1, 64),
+				"saida":    str("pasta de saída (padrão: a do PNG) ou, com uma semente, um arquivo .png"),
+				"prefixo":  str("opcional: prefixo dos nomes na pasta (padrão: o nome do PNG de origem)"),
+				"recortar": map[string]any{"type": "boolean", "description": "grava a saída recortada pela silhueta, em escala nativa"},
 			}},
 		},
 		{
 			"name":        "proximo_quadro",
-			"description": "Gera o próximo quadro de animação do sprite, na mesma direção e paleta.",
+			"description": "Gera o próximo quadro de animação do sprite, na mesma direção e paleta (mesmos limites de gerar_direcao: até 64x64 em escala nativa).",
 			"inputSchema": map[string]any{"type": "object", "required": []string{"png", "direcao"}, "properties": map[string]any{
 				"png":      str("caminho absoluto do PNG do quadro atual"),
 				"direcao":  enum("direção do sprite", dirs),
 				"sementes": inteiro("variantes a gerar", 1, 16),
-				"passos":   inteiro("passos de amostragem (padrão 8)", 1, 64),
-				"saida":    str("pasta de saída (padrão: a do PNG)"),
+				"passos":   inteiro("passos de amostragem (padrão 8, medido; mais passos não melhoram)", 1, 64),
+				"saida":    str("pasta de saída (padrão: a do PNG) ou, com uma semente, um arquivo .png"),
+				"prefixo":  str("opcional: prefixo dos nomes na pasta (padrão: o nome do PNG de origem)"),
+				"recortar": map[string]any{"type": "boolean", "description": "grava a saída recortada pela silhueta, em escala nativa"},
 			}},
 		},
 		{

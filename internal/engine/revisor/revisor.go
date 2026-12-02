@@ -65,7 +65,31 @@ type Relatorio struct {
 	Voltas         int       `json:"voltas"`
 	Retornos       int       `json:"retornos"`
 	Defeitos       []Defeito `json:"defeitos"`
+	// Campos acrescentados na v0.2.1 (fora do revisor.py): só informativos, não mudam a revisão.
+	Probabilidades map[string]float64 `json:"probabilidades,omitempty"`
+	AbaixoLimiar   []Sinal            `json:"abaixo_do_limiar,omitempty"`
+	Confianca      *Confianca         `json:"confianca,omitempty"`
 }
+
+// Sinal é um defeito abaixo do limiar de hipótese: não foi testado nem confirmado, só indica onde o crítico mais
+// desconfia. A região é a do mapa >= LimiarRegiao ou, se vazia, o pico do mapa (>= 0,8 do máximo nos pixels opacos).
+type Sinal struct {
+	Defeito  string  `json:"defeito"`
+	Prob     float64 `json:"prob"`
+	MapaMax  float64 `json:"mapa_max"`
+	Criterio string  `json:"criterio"`
+	Regiao   Regiao  `json:"regiao"`
+}
+
+// Confianca traz as 3 classes mais prováveis da categoria e do modo detectados (o modo tem só chibi, realista e
+// hiper_realista, e não é o realismo pedido).
+type Confianca struct {
+	Categoria []Classe `json:"categoria"`
+	Modo      []Classe `json:"modo,omitempty"`
+}
+
+// MaxSinais é quantos defeitos abaixo do limiar entram no relatório.
+const MaxSinais = 3
 
 // Resultado traz o relatório e as imagens (preparada e corrigida) e o mapa inicial, para o painel.
 type Resultado struct {
@@ -355,7 +379,7 @@ func (p *Pixely) Revisar(bruta *imagem.RGBA, realismo string) (*Resultado, error
 		}
 		return hs[i].prob > hs[j].prob
 	})
-	rel := &Relatorio{Realismo: realismo, Categoria: cat["categoria"], Modo: cat["modo"], EscalaDesfeita: k,
+	rel := &Relatorio{Realismo: realismo, Categoria: cat.Categoria, Modo: cat.Modo, EscalaDesfeita: k,
 		Tamanho: [2]int{a.W, a.H}, LimpoAntes: arred(av0.Limpo, 3), LimpoDepois: arred(avf.Limpo, 3), Voltas: voltas,
 		Retornos: retornos, Defeitos: []Defeito{}}
 	for _, h := range hs {
@@ -378,5 +402,68 @@ func (p *Pixely) Revisar(bruta *imagem.RGBA, realismo string) (*Resultado, error
 		rel.Defeitos = append(rel.Defeitos, Defeito{Defeito: h.defeito, Estado: h.estado, Prob: arred(h.prob, 3),
 			ProbAposCorrecao: h.probCorrigida, Regiao: reg, Evidencia: ev, Regra: Regra[h.defeito]})
 	}
+	rel.Probabilidades = map[string]float64{}
+	for _, d := range p.Defeitos {
+		rel.Probabilidades[d] = arred(av0.P[d], 3)
+	}
+	rel.AbaixoLimiar = sinais(a, av0, p.Defeitos)
+	rel.Confianca = &Confianca{Categoria: cat.Categorias, Modo: cat.Modos}
 	return &Resultado{Relatorio: rel, Preparada: a, Corrigida: atual, Mapa: av0.Mapa}, nil
+}
+
+// caixa devolve a caixa [x0, y0, x1, y1) e a contagem dos pixels marcados.
+func caixa(m []bool, w int) Regiao {
+	x0, y0, x1, y1, n := w, len(m), -1, -1, 0
+	for q, v := range m {
+		if v {
+			y, x := q/w, q%w
+			x0, y0, x1, y1 = min(x0, x), min(y0, y), max(x1, x), max(y1, y)
+			n++
+		}
+	}
+	r := Regiao{Pixels: n, DoMapa: true}
+	if n > 0 {
+		r.CaixaXYXY = []int{x0, y0, x1 + 1, y1 + 1}
+	}
+	return r
+}
+
+// sinais: os MaxSinais defeitos mais prováveis abaixo de LimiarHipotese (com P > 0), com a região do mapa.
+func sinais(a *imagem.RGBA, av *Avaliacao, defeitos []string) []Sinal {
+	K := len(defeitos)
+	op := opacos(a)
+	var out []Sinal
+	for i, d := range defeitos {
+		prob := av.P[d]
+		if prob >= LimiarHipotese || prob <= 0 {
+			continue
+		}
+		s := Sinal{Defeito: d, Prob: arred(prob, 3)}
+		if av.Mapa != nil && len(av.Mapa) == a.H*a.W*K {
+			mx := 0.0
+			for q := range op {
+				if op[q] {
+					mx = math.Max(mx, av.Mapa[q*K+i])
+				}
+			}
+			s.MapaMax = arred(mx, 3)
+			lim, crit := LimiarRegiao, "mapa>=0.5"
+			if mx < LimiarRegiao {
+				lim, crit = 0.8*mx, "pico do mapa (>=0.8 do máximo)"
+			}
+			m := make([]bool, len(op))
+			for q := range m {
+				m[q] = op[q] && mx > 0 && av.Mapa[q*K+i] >= lim
+			}
+			s.Criterio, s.Regiao = crit, caixa(m, a.W)
+		} else {
+			s.Criterio, s.Regiao = "sem mapa", Regiao{}
+		}
+		out = append(out, s)
+	}
+	sort.SliceStable(out, func(i, j int) bool { return out[i].Prob > out[j].Prob })
+	if len(out) > MaxSinais {
+		out = out[:MaxSinais]
+	}
+	return out
 }

@@ -167,3 +167,36 @@ func entradas(x []float32, b int) []ort.Entrada {
 	c := make([]int64, b)
 	return []ort.Entrada{{F32: x, Forma: []int64{int64(b), 4, 64, 64}}, {I64: c, Forma: []int64{int64(b)}}}
 }
+
+func TestSinaisAbaixoDoLimiar(t *testing.T) {
+	a := imagem.Nova(4, 4)
+	for p := 0; p < 16; p++ {
+		a.Pix[p*4+3] = 255
+	}
+	defs := []string{"flat", "pillow", "chuvisco", "grade", "bandas"}
+	K := len(defs)
+	av := &Avaliacao{P: map[string]float64{"flat": 0.5, "pillow": 0.3, "chuvisco": 0.1, "grade": 0.2, "bandas": 0},
+		Mapa: make([]float64, 16*K), H: 4, W: 4}
+	av.Mapa[5*K+1] = 0.7  // pillow: pixel (1,1) acima de 0,5
+	av.Mapa[10*K+3] = 0.2 // grade: só o pico em (2,2)
+	ss := sinais(a, av, defs)
+	if len(ss) != 3 || ss[0].Defeito != "pillow" || ss[1].Defeito != "grade" || ss[2].Defeito != "chuvisco" {
+		t.Fatalf("sinais %+v", ss)
+	}
+	if c := ss[0].Regiao.CaixaXYXY; ss[0].Criterio != "mapa>=0.5" || c[0] != 1 || c[1] != 1 || c[2] != 2 || c[3] != 2 {
+		t.Errorf("pillow %+v", ss[0])
+	}
+	if c := ss[1].Regiao.CaixaXYXY; ss[1].Regiao.Pixels != 1 || c[0] != 2 || c[1] != 2 {
+		t.Errorf("grade %+v", ss[1])
+	}
+	if ss[2].Regiao.Pixels != 0 {
+		t.Errorf("chuvisco sem mapa deveria ter região vazia: %+v", ss[2])
+	}
+}
+
+func TestTopClasses(t *testing.T) {
+	cs := topClasses([]string{"a", "b", "c", "d"}, []float64{0.1, 0.5, 0.15, 0.25}, 3)
+	if len(cs) != 3 || cs[0].Nome != "b" || cs[1].Nome != "d" || cs[2].Nome != "c" {
+		t.Fatalf("%+v", cs)
+	}
+}

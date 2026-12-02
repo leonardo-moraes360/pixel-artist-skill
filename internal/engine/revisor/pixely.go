@@ -229,16 +229,51 @@ func (p *Pixely) combinar(a *imagem.RGBA, js []janela, logits, mapaJ []float32) 
 	return av
 }
 
-// Categoria devolve a categoria e o modo (nomes) da imagem.
-func (p *Pixely) Categoria(a *imagem.RGBA) (map[string]string, error) {
+// Classe é um rótulo do modelo de categoria com a probabilidade (softmax).
+type Classe struct {
+	Nome string  `json:"nome"`
+	P    float64 `json:"p"`
+}
+
+// Classificacao: categoria e modo (nomes, o argmax) e as 3 classes mais prováveis de cada cabeça.
+type Classificacao struct {
+	Categoria  string
+	Modo       string
+	Categorias []Classe
+	Modos      []Classe
+}
+
+// topClasses devolve as n classes mais prováveis, com P arredondada a 3 casas.
+func topClasses(nomes []string, ps []float64, n int) []Classe {
+	cs := make([]Classe, 0, len(nomes))
+	for i, nome := range nomes {
+		if i < len(ps) {
+			cs = append(cs, Classe{Nome: nome, P: ps[i]})
+		}
+	}
+	sort.SliceStable(cs, func(i, j int) bool { return cs[i].P > cs[j].P })
+	if len(cs) > n {
+		cs = cs[:n]
+	}
+	for i := range cs {
+		cs[i].P = arred(cs[i].P, 3)
+	}
+	return cs
+}
+
+// Categoria devolve a categoria e o modo (nomes) da imagem, com as probabilidades.
+func (p *Pixely) Categoria(a *imagem.RGBA) (*Classificacao, error) {
 	x := imagem.ToArray(imagem.FitCanvas(a, 64))
 	out, err := p.categoria.Rodar(ort.Entrada{F32: x, Forma: []int64{1, 4, 64, 64}})
 	if err != nil {
 		return nil, err
 	}
-	r := map[string]string{"categoria": p.cats[imagem.Argmax(imagem.Softmax(out[0].Dados))]}
+	pc := imagem.Softmax(out[0].Dados)
+	r := &Classificacao{Categoria: p.cats[imagem.Argmax(pc)], Categorias: topClasses(p.cats, pc, 3)}
 	if len(out) > 1 && len(p.modos) > 0 {
-		r["modo"] = p.modos[imagem.Argmax(imagem.Softmax(out[1].Dados))]
+		pm := imagem.Softmax(out[1].Dados)
+		r.Modo = p.modos[imagem.Argmax(pm)]
+		r.Modos = topClasses(p.modos, pm, 3)
 	}
 	return r, nil
 }
