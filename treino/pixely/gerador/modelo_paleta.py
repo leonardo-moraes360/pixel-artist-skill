@@ -51,6 +51,7 @@ class GeradorPaleta(GeradorDiT):
         self.saida = nn.Linear(d, fdim * patch * patch); nn.init.normal_(self.saida.weight, std=0.02); nn.init.zeros_(self.saida.bias)
         self.cor = nn.Sequential(nn.Linear(3, 64), nn.SiLU(), nn.Linear(64, 64), nn.SiLU(), nn.Linear(64, fdim))
         self.transp = nn.Parameter(torch.randn(fdim) * 0.02)
+        self.register_buffer('cor_transp', torch.tensor([0., 0., 0., -1.]), persistent=False)   # sem criar tensor (e sincronizar) a cada passo
 
     def _mapa(self, t, B):
         p, g = self.p, self.lado // self.p
@@ -68,7 +69,7 @@ class GeradorPaleta(GeradorDiT):
         logits = torch.einsum('bfhw,bkf->bkhw', f, emb) / math.sqrt(self.fdim)
         valido = torch.cat([torch.ones(B, 1, dtype=torch.bool, device=xt.device), pal_mask], 1)
         logits = logits.masked_fill(~valido[:, :, None, None], -1e4)
-        cores = torch.cat([torch.tensor([0., 0., 0., -1.], device=xt.device).expand(B, 1, 4),
+        cores = torch.cat([self.cor_transp.expand(B, 1, 4),
                            torch.cat([pal_rgb.float(), torch.ones_like(pal_rgb[..., :1]).float()], -1)], 1)   # (B, 1+K, 4)
         x0 = torch.einsum('bkhw,bkc->bchw', logits.softmax(1), cores)
         return logits, x0

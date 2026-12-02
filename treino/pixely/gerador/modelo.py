@@ -10,6 +10,7 @@
 """
 import math
 import numpy as np
+from pixely.comum.imagem import unicas_rgb
 import torch, torch.nn as nn, torch.nn.functional as F
 import torch.utils.checkpoint
 
@@ -72,10 +73,11 @@ class GeradorDiT(nn.Module):
         return t.reshape(B, g, g, 4, p, p).permute(0, 3, 1, 4, 2, 5).reshape(B, 4, self.lado, self.lado)
 
     ckpt = False                     # gradient checkpointing por bloco no treino (g04: as ativações do lote 128 ocupavam ~28 GB)
+    ckpt_cada = 1                    # 1 = todos os blocos; 2 = um sim, um não (mais memória, menos recomputação)
 
     def _blocos(self, h, c):
-        for b in self.blocos:
-            if self.ckpt and self.training and torch.is_grad_enabled():
+        for i, b in enumerate(self.blocos):
+            if self.ckpt and i % self.ckpt_cada == 0 and self.training and torch.is_grad_enabled():
                 h = torch.utils.checkpoint.checkpoint(b, h, c, use_reentrant=False)
             else: h = b(h, c)
         return h
@@ -125,7 +127,7 @@ def para_rgba(x, src_rgba, encaixar=True):
     rgb = np.clip((a[..., :3] + 1) / 2, 0, 1) * 255
     out = np.zeros(a.shape[:2] + (4,), np.uint8); out[..., 3] = al * 255
     if encaixar:
-        pal = np.unique(src_rgba[src_rgba[..., 3] > 0][:, :3], axis=0).astype(float)
+        pal = unicas_rgb(src_rgba[src_rgba[..., 3] > 0][:, :3]).astype(float)
         if len(pal):
             v = rgb[al]; idx = np.argmin(((v[:, None] - pal[None]) ** 2).sum(-1), 1)
             out[al, :3] = pal[idx].astype(np.uint8)

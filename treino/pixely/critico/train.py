@@ -95,14 +95,41 @@ class TrainStream(torch.utils.data.IterableDataset):
                    torch.tensor([modo_idx(r) for r in batch]))
             yield out + ((mc,) if self.cfg.get('mapa') else ())
 
+CACHE = os.environ.get('PIXELY_CACHE', os.path.join(ROOT, '.cache'))     # cache em disco (treino/.cache, fora do git)
+
+def _chave(*partes):
+    import hashlib
+    return hashlib.sha1(json.dumps(partes, sort_keys=True, default=str).encode()).hexdigest()[:16]
+
+def carregar_imagens(data, ids):
+    """Imagens RGBA decodificadas, como views de um único buffer uint8 (compartilhado por fork com os workers do
+    DataLoader, sem cópia). O buffer fica em cache (treino/.cache, ~1,6 GB no v4): a decodificação serial dos PNGs
+    levava ~1 min; o cache carrega em segundos. A chave usa o caminho, os ids e o tamanho/mtime de cada pasta."""
+    pasta = os.path.join(data, 'images'); st = os.stat(pasta)
+    chave = _chave(os.path.abspath(data), len(ids), ids[:3], ids[-3:], st.st_mtime_ns, _chave(ids))
+    pb, pi = os.path.join(CACHE, f'imgs_{chave}.npy'), os.path.join(CACHE, f'imgs_{chave}_idx.npy')
+    if os.path.exists(pb) and os.path.exists(pi):
+        buf, idx = np.load(pb), np.load(pi)
+    else:
+        from concurrent.futures import ThreadPoolExecutor
+        def ler(i): return np.array(Image.open(os.path.join(pasta, i + '.png')).convert('RGBA'))
+        with ThreadPoolExecutor(min(16, os.cpu_count() or 4)) as ex: imgs = list(ex.map(ler, ids, chunksize=256))
+        idx = np.zeros((len(imgs), 3), np.int64); off = 0
+        for k, im in enumerate(imgs): idx[k] = (off, im.shape[0], im.shape[1]); off += im.size
+        buf = np.empty(off, np.uint8)
+        for k, im in enumerate(imgs): o, h, w = idx[k]; buf[o:o + h * w * 4] = im.ravel()
+        del imgs; os.makedirs(CACHE, exist_ok=True)
+        np.save(pb + '.tmp.npy', buf); np.save(pi + '.tmp.npy', idx); os.replace(pb + '.tmp.npy', pb); os.replace(pi + '.tmp.npy', pi)
+    return [buf[o:o + h * w * 4].reshape(h, w, 4) for o, h, w in idx]
+
 def load_meta(data=None):
     data = data or os.path.join(ROOT, 'data')
     mp = os.path.join(data, 'metadata.csv')
     if not os.path.exists(mp) and os.path.exists(mp + '.gz'):   # v4: o git versiona só o metadata.csv.gz (79 MB sem compressão)
         import gzip; rows = list(csv.DictReader(gzip.open(mp + '.gz', 'rt', encoding='utf-8')))
     else: rows = list(csv.DictReader(open(mp)))
-    for r in rows:
-        r['img'] = np.array(Image.open(os.path.join(data, 'images', r['id'] + '.png')).convert('RGBA'))
+    for r, im in zip(rows, carregar_imagens(data, [r['id'] for r in rows])):
+        r['img'] = im
         r['op'] = int(r['opaco']) if r.get('opaco', '') != '' else int((r['img'][..., 3] > 0).mean() > 0.98)
         r['estrito'] = int(r.get('pixel_estrito') or 1)
     return rows
@@ -244,7 +271,42 @@ class Net(nn.Module):
 
 LAST_OPAQUE = {}
 
+def de_tensor(x):
+    """Inverso de to_array em lote: float (N, 4, H, W) -> RGBA uint8 (N, H, W, 4). Onde o alfa é 0 o RGB se perde, mas
+    to_array dá 0 ali de qualquer jeito, então to_array(de_tensor(x)) == x bit a bit (conferido ao gravar o cache)."""
+    x = x.numpy() if isinstance(x, torch.Tensor) else x
+    al = np.round(x[:, 3] * 255).astype(np.uint8)
+    a = al.astype(np.float32) / 255.0
+    with np.errstate(divide='ignore', invalid='ignore'):
+        rgb = np.where(a[:, None] > 0, np.round((x[:, :3] / a[:, None] * 0.5 + 0.5) * 255), 0)
+    return np.concatenate([np.clip(rgb, 0, 255).astype(np.uint8), al[:, None]], 1).transpose(0, 2, 3, 1)
+
+def de_uint8(u):
+    """RGBA uint8 (N, H, W, 4) -> tensor float (N, 4, H, W), vetorizado (mesma conta de to_array)."""
+    x = u.astype(np.float32) / 255.0
+    x[..., :3] = (x[..., :3] - 0.5) / 0.5 * x[..., 3:4]
+    return torch.from_numpy(np.ascontiguousarray(x.transpose(0, 3, 1, 2)))
+
 def fixed_set(rows, seed, reps=3):
+    """Conjunto fixo, com cache em disco (treino/.cache): a chave é o conjunto de itens, a semente, reps, a configuração
+    do crítico e a lista de defeitos. Gerar o da validação do v4 levava 1 a 4 min por run."""
+    chave = _chave('fixo', seed, reps, CFG, C.DEFEITOS, CATS, N_MAPA, [(r['id'], r['img'].shape) for r in rows])
+    p = os.path.join(CACHE, f'fixo_{chave}.npz')
+    if os.path.exists(p):
+        z = np.load(p)
+        LAST_OPAQUE[seed] = torch.from_numpy(z['op']); LAST_COND[seed] = torch.from_numpy(z['cc'])
+        if 'mm' in z: LAST_MAPA[seed] = torch.from_numpy(z['mm'])
+        return de_uint8(z['Xc']), torch.from_numpy(z['yc']), de_uint8(z['Xk']), torch.from_numpy(z['yk']), torch.from_numpy(z['ym'])
+    out = _fixed_set(rows, seed, reps)
+    Xc, Xk = de_tensor(out[0]), de_tensor(out[2])
+    if torch.equal(de_uint8(Xc), out[0]) and torch.equal(de_uint8(Xk), out[2]):
+        os.makedirs(CACHE, exist_ok=True); extra = {'mm': LAST_MAPA[seed].numpy()} if seed in LAST_MAPA else {}
+        np.savez(p + '.tmp.npz', Xc=Xc, yc=out[1].numpy(), Xk=Xk, yk=out[3].numpy(), ym=out[4].numpy(),
+                 op=LAST_OPAQUE[seed].numpy(), cc=LAST_COND[seed].numpy(), **extra)
+        os.replace(p + '.tmp.npz', p)
+    return out
+
+def _fixed_set(rows, seed, reps=3):
     """Conjunto fixo. O crítico usa só itens pixel_estrito; a máscara de opacidade das amostras do crítico fica em
     LAST_OPAQUE[seed] (para as métricas transparente x opaco)."""
     rng = np.random.default_rng(seed)
@@ -278,6 +340,64 @@ def pesos_amostragem(rows, aa_min=0.0, fonte_pow=0.0):
         s = w[aa].sum()
         if 0 < s < aa_min: w[aa] *= aa_min / s; w[~aa] *= (1 - aa_min) / (1 - s)
     return w / w.sum()
+
+CL = torch.channels_last
+
+@torch.no_grad()
+def logits_critico(net, X, cond, M=None, y=None, bs=1024):
+    """Uma passada no conjunto do crítico: logits (N, K) na CPU e, se M (máscaras das primeiras len(M) amostras), as
+    somas do mapa (perda BCE, interseção e união por defeito), sem guardar os mapas."""
+    net.eval(); P = []; nm = len(M) if M is not None else 0; K = None
+    acc = {'loss': 0.0, 'inter': None, 'uni': None}
+    for i in range(0, len(X), bs):
+        xb = X[i:i + bs].to(DEV, non_blocking=True).contiguous(memory_format=CL); cb = cond[i:i + bs].to(DEV)
+        if i < nm:
+            o, mp = net.critic_e_mapa(xb, cb); j = min(bs, nm - i); mp = mp[:j].float()
+            t = M[i:i + j].to(DEV).float(); acc['loss'] += F.binary_cross_entropy_with_logits(mp, t, reduction='sum').item()
+            q = mp > 0; tb = t > 0.5; tem = y[i:i + j].to(DEV).bool()[:, :, None, None]
+            it, un = ((q & tb) & tem).sum((0, 2, 3)).float().cpu(), ((q | tb) & tem).sum((0, 2, 3)).float().cpu()
+            acc['inter'] = it if acc['inter'] is None else acc['inter'] + it; acc['uni'] = un if acc['uni'] is None else acc['uni'] + un
+        else: o = net(xb, 'critic', cb)
+        P.append(o.float().cpu())
+    mapa = None
+    if nm:
+        iou = (acc['inter'] / acc['uni'].clamp(min=1)).numpy()
+        mapa = {'loss': acc['loss'] / M.numel(), 'miou': float(iou[acc['uni'].numpy() > 0].mean()), 'iou': iou.round(3).tolist()}
+    return torch.cat(P), mapa
+
+def metricas_multi(O, y):
+    """Mesmas métricas de evaluate_multi, a partir dos logits já calculados."""
+    loss = F.binary_cross_entropy_with_logits(O, y.float(), reduction='sum').item()
+    P = torch.sigmoid(O); Y = y.bool(); Q = P >= 0.5
+    tp = (Q & Y).sum(0).float(); fp = (Q & ~Y).sum(0).float(); fn = (~Q & Y).sum(0).float()
+    f1 = (2 * tp / torch.clamp(2 * tp + fp + fn, min=1)).numpy()
+    limpo_t = ~Y.any(1); limpo_p = ~Q.any(1)
+    tpl = (limpo_p & limpo_t).sum().item(); f1l = 2 * tpl / max(1, limpo_p.sum().item() + limpo_t.sum().item())
+    pres = (Y.sum(0) > 0).numpy()
+    return {'loss': loss / max(1, Y.numel()), 'acc': float((Q == Y).all(1).float().mean()), 'macro_f1': float(f1[pres].mean()),
+            'acc_limpo': float((limpo_p == limpo_t).float().mean()), 'f1_limpo': round(f1l, 3), 'f1': f1.round(3).tolist(),
+            'suporte': Y.sum(0).tolist()}
+
+@torch.no_grad()
+def logits_categoria(net, X, bs=1024):
+    """Uma passada 'both' no conjunto de categoria: logits de categoria e de modo (ou None)."""
+    net.eval(); K, Mo = [], []
+    for i in range(0, len(X), bs):
+        ok, om = net(X[i:i + bs].to(DEV, non_blocking=True).contiguous(memory_format=CL), 'both')
+        K.append(ok.float().cpu()); Mo.append(om.float().cpu() if om is not None else None)
+    return torch.cat(K), (torch.cat(Mo) if Mo and Mo[0] is not None else None)
+
+def metricas_classes(O, y, head):
+    """Mesmas métricas de evaluate (cat ou modo) a partir dos logits; rótulo -1 fica de fora."""
+    keep = y >= 0; O, y = O[keep], y[keep]
+    if len(y) == 0: return None
+    p = O.argmax(1); n = {'critic': len(C.DEFEITOS), 'cat': len(CATS), 'modo': len(MODOS)}[head]
+    cm = np.zeros((n, n), int); np.add.at(cm, (y.numpy(), p.numpy()), 1)
+    rec = cm.diagonal() / np.maximum(cm.sum(1), 1); prec = cm.diagonal() / np.maximum(cm.sum(0), 1)
+    f1 = np.where(rec + prec > 0, 2 * rec * prec / np.maximum(rec + prec, 1e-9), 0)
+    present = cm.sum(1) > 0
+    return {'loss': F.cross_entropy(O, y, reduction='sum').item() / len(y), 'acc': float((p == y).float().mean()),
+            'macro_f1': float(f1[present].mean()), 'cm': cm.tolist(), 'f1': f1.round(3).tolist()}
 
 def evaluate_por_opacidade(net, X, y, opaque, cond=None):
     """Métricas do crítico separadas em transparente x opaco."""
@@ -389,6 +509,7 @@ def main():
         gs = sorted({r['grupo'] for r in tr}); rng.shuffle(gs); keep = set(gs[:max(1, int(len(gs) * a.frac))])
         tr = [r for r in tr if r['grupo'] in keep]
     t_fs = time.time(); Vc, vyc, Vk, vyk, vym = fixed_set(va, 101, a.val_reps); vop = LAST_OPAQUE[101]; vcc = LAST_COND[101]
+    if DEV.type == 'cuda': Vc, Vk = Vc.pin_memory(), Vk.pin_memory()     # cópia assíncrona para a GPU na avaliação
     ctr = critic_rows(tr); cop = [r for r in ctr if r['op']]
     print(json.dumps({'val_fixo_s': round(time.time() - t_fs), 'n_val_critico': len(vyc), 'val_opacas': int(vop.sum()),
                       'treino_critico': len(ctr), 'treino_critico_opacos': len(cop)})); sys.stdout.flush()
@@ -401,11 +522,13 @@ def main():
     if pesos[0] is not None:
         aa = np.array([r['categoria'] in ('animal', 'antropomorfico') for r in tr])
         print(json.dumps({'amostragem_aa': round(float(pesos[0][aa].sum()), 4), 'aa_no_treino': round(float(aa.mean()), 4)}))
-    workers = int(os.environ.get('PIXELY_WORKERS', '0'))
+    # processos que geram os lotes (corrupções na CPU); sem PIXELY_WORKERS, todos os núcleos menos 4 (antes: 0 = serial)
+    workers = int(os.environ.get('PIXELY_WORKERS', str(max(0, min(28, (os.cpu_count() or 4) - 4)))))
     print(json.dumps({'device': str(DEV), 'workers': workers, 'gpu': torch.cuda.get_device_name(0) if DEV.type == 'cuda' else None,
                       'categorias': CATS, 'modo': use_modo, 'n_treino': len(tr), 'n_val': len(va)}))
     net = Net(a.width, a.drop, len(CATS), a.depth, len(MODOS) if use_modo else 0, len(C.DEFEITOS) - (1 if a.multi else 0),
-              len(NIVEIS) if a.multi else 0, (len(C.DEFEITOS) - 1) if a.mapa else 0).to(DEV); nparams = sum(p.numel() for p in net.parameters())
+              len(NIVEIS) if a.multi else 0, (len(C.DEFEITOS) - 1) if a.mapa else 0).to(DEV).to(memory_format=CL)   # channels_last: ~1,5x no passo (bf16)
+    nparams = sum(p.numel() for p in net.parameters())
     meta = meta_of(a, nparams)
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=a.wd)
     steps_ep = math.ceil(a.per_epoch / a.batch); total = steps_ep * a.epochs; warm = steps_ep
@@ -413,12 +536,14 @@ def main():
     hist = []; best = {'critic': (1e9, 0), 'cat': (1e9, 0)}; bad = {'critic': 0, 'cat': 0}
     t0 = time.time()
     for ep in range(1, a.epochs + 1):
-        net.train(); tl_c = tl_k = n_c = n_k = 0; corr_c = corr_k = 0
+        net.train(); tl_c = tl_k = n_c = n_k = 0; corr_c = corr_k = 0; t_ep = time.time(); t_espera = 0.0; t_lote = time.time()
         loader = torch.utils.data.DataLoader(TrainStream(tr, steps_ep, a.seed * 100 + ep, a.batch, dict(CFG), CATS, ctr, cop, *pesos), batch_size=None,
-                                             num_workers=workers, persistent_workers=False, prefetch_factor=4 if workers else None)
+                                             num_workers=workers, persistent_workers=False, prefetch_factor=4 if workers else None, pin_memory=DEV.type == 'cuda')
         for lote in loader:
+            t_espera += time.time() - t_lote
             xc, yc, cc, xk, yk, ym = lote[:6]
-            xc, yc, cc, xk, yk, ym = xc.to(DEV, non_blocking=True), yc.to(DEV), cc.to(DEV), xk.to(DEV, non_blocking=True), yk.to(DEV), ym.to(DEV)
+            xc, yc, cc, xk, yk, ym = (xc.to(DEV, non_blocking=True).contiguous(memory_format=CL), yc.to(DEV, non_blocking=True), cc.to(DEV, non_blocking=True),
+                                      xk.to(DEV, non_blocking=True).contiguous(memory_format=CL), yk.to(DEV, non_blocking=True), ym.to(DEV, non_blocking=True))
             with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
                 if a.mapa:
                     oc, omp = net.critic_e_mapa(xc, cc); mt = lote[6].to(DEV, non_blocking=True).float()
@@ -435,19 +560,31 @@ def main():
                     loss = loss + a.modo_weight * F.cross_entropy(om.float(), ym, weight=mw, ignore_index=-1, label_smoothing=0.1)
             opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 2.0)
             opt.step(); sched.step()
-            tl_c += lc.item() * len(yc); tl_k += lk.item() * len(yk); n_c += len(yc); n_k += len(yk)
-            corr_c += (((oc > 0) == (yc > 0.5)).all(1) if a.multi else (oc.argmax(1) == yc)).sum().item(); corr_k += (ok.argmax(1) == yk).sum().item()
-        ec, ek = evaluate(net, Vc, vyc, 'critic', cond=vcc), evaluate(net, Vk, vyk, 'cat')
-        emap = evaluate_mapa(net, Vc[:len(LAST_MAPA[101])], vyc[:len(LAST_MAPA[101])], LAST_MAPA[101], vcc[:len(LAST_MAPA[101])]) if a.mapa else None
-        em = evaluate(net, Vk, vym, 'modo') if use_modo else None
+            # somas na GPU (sem .item() por passo: cada um sincronizava e travava a fila da GPU); viram float no fim da época
+            tl_c += lc.detach() * len(yc); tl_k += lk.detach() * len(yk); n_c += len(yc); n_k += len(yk)
+            corr_c += (((oc > 0) == (yc > 0.5)).all(1) if a.multi else (oc.argmax(1) == yc)).sum(); corr_k += (ok.argmax(1) == yk).sum()
+            t_lote = time.time()
+        tl_c, tl_k, corr_c, corr_k = float(tl_c), float(tl_k), int(corr_c), int(corr_k)
+        t_treino = time.time() - t_ep; t_av = time.time()
+        # avaliação numa passada por conjunto (antes: 3 passadas no crítico e 2 na categoria por época)
+        eo = None
+        if a.multi:
+            Oc, emap = logits_critico(net, Vc, vcc, LAST_MAPA[101] if a.mapa else None, vyc)
+            ec = metricas_multi(Oc, vyc)
+            if vop.any() and (~vop).any(): eo = {n: metricas_multi(Oc[m], vyc[m]) for n, m in (('transparente', ~vop), ('opaco', vop))}
+        else:
+            ec = evaluate(net, Vc, vyc, 'critic', cond=vcc); emap = None
+            if vop.any() and (~vop).any(): eo = evaluate_por_opacidade(net, Vc, vyc, vop, vcc)
+        Ok, Om = logits_categoria(net, Vk); ek = metricas_classes(Ok, vyk, 'cat')
+        em = metricas_classes(Om, vym, 'modo') if use_modo else None
         h = {'ep': ep, 'train_loss_critic': tl_c / n_c, 'train_acc_critic': corr_c / n_c, 'train_loss_cat': tl_k / n_k, 'train_acc_cat': corr_k / n_k,
              'val_loss_critic': ec['loss'], 'val_acc_critic': ec['acc'], 'val_f1_critic': ec['macro_f1'],
              'val_loss_cat': ek['loss'], 'val_acc_cat': ek['acc'], 'val_f1_cat': ek['macro_f1'], 'lr': sched.get_last_lr()[0], 't': round(time.time() - t0)}
         if em: h.update({'val_acc_modo': em['acc'], 'val_f1_modo': em['macro_f1']})
         if emap: h.update({'val_loss_mapa': emap['loss'], 'val_miou_mapa': emap['miou']})
-        if vop.any() and (~vop).any():
-            eo = evaluate_por_opacidade(net, Vc, vyc, vop, vcc)
+        if eo:
             h.update({'val_acc_critic_transp': eo['transparente']['acc'], 'val_acc_critic_opaco': eo['opaco']['acc']})
+        h.update({'t_treino': round(t_treino, 1), 't_espera_lotes': round(t_espera, 1), 't_aval': round(time.time() - t_av, 1)})
         hist.append(h); print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in h.items()})); sys.stdout.flush()
         for head, vl in (('critic', ec['loss']), ('cat', ek['loss'])):
             if vl < best[head][0] - 1e-4:

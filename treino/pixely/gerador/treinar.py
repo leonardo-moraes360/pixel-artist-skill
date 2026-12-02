@@ -9,6 +9,7 @@ base: copiar a origem; espelhar (só esquerda <-> direita).
 import os, sys, json, time, argparse, copy, colorsys
 import numpy as np
 import torch
+from pixely.comum.imagem import unicas_rgb
 from pixely.gerador import modelo as M
 from pixely.gerador import modelo_paleta as MP
 torch.set_num_threads(int(os.environ.get('PIXELY_THREADS', '1')))
@@ -21,7 +22,7 @@ def matiz(a, dh, cache):
     if dh == 0: return a
     m = a[..., 3] > 0
     if not m.any(): return a
-    b = a.copy(); cols, inv = np.unique(a[m][:, :3], axis=0, return_inverse=True); novas = []
+    b = a.copy(); cols, inv = unicas_rgb(a[m][:, :3], return_inverse=True); novas = []
     for c in cols:
         k = (tuple(c), dh)
         if k not in cache:
@@ -210,15 +211,21 @@ def main():
     ap.add_argument('--carga', type=float, default=0.5, help='fração do tempo com a GPU trabalhando (pausa entre passos; consumo médio menor)')
     ap.add_argument('--paleta', action='store_true', help='g04: saída em índice da paleta da origem + origem espelhada na entrada')
     ap.add_argument('--ckpt', action='store_true', help='gradient checkpointing por bloco (menos memória, ~30% mais lento)')
+    ap.add_argument('--ckpt-cada', type=int, default=1, help='checkpointing a cada N blocos (2: metade; com --compilar, 15 GB no g04)')
+    ap.add_argument('--compilar', action='store_true', help='torch.compile em cada bloco no treino (g04: 0,39 -> 0,25 s/passo com --ckpt-cada 2)')
+    ap.add_argument('--lote-aval', type=int, default=64, help='pares por lote na avaliação (o ruído é semeado por lote: mude só junto com a linha de base)')
+    ap.add_argument('--passos-aval', type=int, default=32, help='passos de Euler na avaliação (8 dá o mesmo acerto e é 4x mais rápido; 32 = rodadas antigas)')
     ap.add_argument('--peso-ce', type=float, default=1.0); ap.add_argument('--fdim', type=int, default=32)
     ap.add_argument('--n-aval', type=int, default=480); ap.add_argument('--teste', action='store_true'); ap.add_argument('--so-avaliar', action='store_true')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
     torch.manual_seed(0); fol, disp, split, orig, hmax = carregar(a.dados)
     tr, va, te = np.nonzero(split == 0)[0], np.nonzero(split == 1)[0], np.nonzero(split == 2)[0]
     rede = (MP.GeradorPaleta(64, a.patch, a.d, a.camadas, fdim=a.fdim) if a.paleta else M.GeradorDiT(64, a.patch, a.d, a.camadas)).to(DEV)
-    rede.ckpt = a.ckpt
+    rede.ckpt, rede.ckpt_cada = a.ckpt, a.ckpt_cada
     if a.init: rede.load_state_dict(torch.load(a.init, map_location=DEV, weights_only=True)['state_dict'])
     ema = copy.deepcopy(rede).eval()
+    if a.compilar:
+        for b in rede.blocos: b.compile()        # in-place: o state_dict não ganha prefixo; a EMA (cópia anterior) fica sem compilar
     nparams = sum(p.numel() for p in rede.parameters())
     print(json.dumps({'device': str(DEV), 'params': nparams, 'treino': len(tr), 'val': len(va), 'teste': len(te)}), flush=True)
     ck = os.path.join(a.saida, 'ema.pt')
@@ -263,7 +270,7 @@ def main():
     for rot, idx in alvos:
         if not len(idx): continue
         pares = conjunto_fixo2(fol, disp, idx, a.n_aval, 303 if a.teste else 101)
-        resumo, ex = avaliar(ema, pares, carga=a.carga); tudo[rot] = resumo | {'personagens': int(len(idx))}
+        resumo, ex = avaliar(ema, pares, passos=a.passos_aval, lote=a.lote_aval, carga=a.carga); tudo[rot] = resumo | {'personagens': int(len(idx))}
         painel(ex, os.path.join(a.saida, f'painel_{nome}_{rot}.png')); print(rot, json.dumps(resumo, ensure_ascii=False), flush=True)
     json.dump({'params': nparams, 'cfg': vars(a), nome: tudo}, open(os.path.join(a.saida, f'resultado_{nome}.json'), 'w'), indent=1, ensure_ascii=False)
 

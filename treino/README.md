@@ -104,6 +104,9 @@ python -m pixely.critico.eval_test runs/v02 --data ../datasets/v3 --saida runs/v
 python ../experiments/avaliacao/pixely_estudos/avaliar_higiene.py --runs runs/v02 runs/v03 --data ../datasets/v3 --saida runs/v03/higiene.json  # cenas e raposa
 ```
 
+Desempenho do pipeline (cache, avaliação numa passada, channels_last; gerador com `--compilar`): ver
+[docs/resultados/pipeline-treino.md](../docs/resultados/pipeline-treino.md).
+
 Opções principais de `train.py`: `--data`, `--width`, `--depth 3|4`, `--critic-input patch|whole`, `--critic-canvas`,
 `--frac` (curva de aprendizado por grupo), `--modo-weight` (0 desliga a cabeça de modo), `--merge-cats tile+cenario`,
 `--drop`, `--wd`, `--cat-smooth`, `--opaque-frac` (v0.3: fração das amostras do crítico vindas de itens opacos),
@@ -112,7 +115,8 @@ o run só para quando as duas esgotam a paciência.
 
 | Variável | Efeito |
 | --- | --- |
-| `PIXELY_WORKERS=N` | processos que geram os lotes de treino (na RTX 5090 + 16 núcleos, 28 deixou a GPU ocupada) |
+| `PIXELY_WORKERS=N` | processos que geram os lotes de treino do crítico (padrão: núcleos − 4, no máximo 28; antes era 0 = serial) |
+| `PIXELY_CACHE=dir` | cache em disco das imagens decodificadas e dos conjuntos fixos de avaliação do crítico (padrão `treino/.cache`, fora do git; ~1,6 GB por dataset v4 + ~1,5 GB por conjunto fixo). Apague a pasta para forçar a regeração |
 | `PIXELY_THREADS=N` | threads do PyTorch na CPU |
 | `PIXELY_CPU=1` | força CPU mesmo com GPU disponível |
 
