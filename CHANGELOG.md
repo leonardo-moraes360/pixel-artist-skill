@@ -9,6 +9,32 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 - Skill 0.15.0: `tools/normalizar.py` recupera a grade de imagens com pixels falsos (difusão, upscale suave, JPEG)
   antes de medir a referência (§4). Proposta em `docs/propostas/2026-12-02-normalizar-pixels-falsos.md`.
 
+## [0.2.1] - 2026-12-02
+
+Triagem dos atritos do primeiro uso da v0.2.0 ([docs/propostas/2026-12-02-atritos-pixely-v0.2.0.md](https://github.com/leonardo-moraes360/pixel-artist-skill/blob/main/docs/propostas/2026-12-02-atritos-pixely-v0.2.0.md)).
+Os modelos não mudam.
+
+### Adicionado
+- `revisar`: o JSON ganhou `probabilidades` (P de cada defeito), `abaixo_do_limiar` (os 3 defeitos mais prováveis
+  abaixo de 0,35, com a região do mapa) e `confianca` (as 3 categorias e os 3 modos mais prováveis). As chaves
+  antigas não mudam.
+- `gerar`: o JSON ganhou `saidas` (por arquivo: semente, tamanho, caixa, cores, altura nativa, razão de altura e
+  pixels descartados fora do quadro), `altura_entrada`, `segundos`, `sobrescritos` e `avisos` (altura nativa abaixo
+  de 48, fora da faixa de treino). `arquivos` continua igual.
+- `gerar --prefixo` e `--recortar` (CLI e MCP).
+
+### Mudado
+- `gerar` devolve a saída no tamanho, na escala e na posição da entrada, com os pés na mesma linha. Até a v0.2.0 a
+  saída saía recortada pela silhueta, em escala nativa, com tamanho diferente por semente; `--recortar` mantém esse
+  comportamento.
+- `gerar --saida` aceita um arquivo `.png` quando há uma semente. Antes, `--saida gen.png` criava uma pasta chamada
+  `gen.png`.
+- `gerar` recusa `--de` igual a `--para` na tarefa `direcao`: o modelo nunca foi treinado com a mesma direção.
+- Ajuda da CLI, descrições do MCP e README explicam o `limpo`, os limites do gerador (64×64, altura de 48 a 62 px, 8
+  passos) e aceitam `hiper-realista` na grafia da skill (o binário já normalizava o hífen).
+- O cache do revisor ganhou a versão do esquema do JSON na chave, para não servir relatórios gravados pela v0.2.0.
+- Release do binário sai com o título "pixely vX.Y.Z (binário)", para não se confundir com os pacotes de modelos.
+
 ## [0.2.0] - 2026-12-02
 
 Gerador novo (g04) embutido no binário. Crítico e categoria seguem os do pixely v0.5.

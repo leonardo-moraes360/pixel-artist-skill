@@ -12,6 +12,10 @@ acusar. O agente recebe só o que se confirmou, junto com a regra da skill que r
 
 ## Instalar
 
+O binário sai nas Releases com tag `vX.Y.Z` ([última versão do binário](https://github.com/leonardo-moraes360/pixel-artist-skill/releases/latest)).
+As Releases `pixely-v0.x` são pacotes de modelos, `dataset-vN` são imagens dos datasets e `pesos-historicos` são
+checkpoints de treino: nenhuma delas traz o binário.
+
 ### Pedindo ao seu agente
 
 Cole isto no Claude Code (ou em outro agente com terminal):
@@ -44,6 +48,8 @@ git clone --depth 1 https://github.com/leonardo-moraes360/pixel-artist-skill && 
 ./install.sh --binario
 ```
 
+Depois de instalar o binário, reinicie a sessão do agente: o MCP `pixely` só aparece numa sessão nova.
+
 O `install.sh` também copia a skill para `~/.claude/skills` sem o marketplace (`./install.sh`, ou `--project` para
 o projeto atual). Para o claude.ai, use o `pixel-artist.zip` da Release (ou `./scripts/package_skill.sh`) e envie em
 Configurações → Capacidades → Skills. Lá não há MCP, então a skill funciona sem o revisor.
@@ -64,9 +70,24 @@ você ──pede──▶ agente + skill pixel-artist ──desenha──▶ spr
 - **A skill** (`plugins/pixel-artist/skills/pixel-artist/SKILL.md`) traz as regras: proporções por nível de realismo,
   luz e volume, paleta, contorno, animação, checklist de entrega.
 - **O revisor** roda o crítico, monta hipóteses de defeito, aplica uma correção só na região suspeita e vê se o
-  defeito some. O que não se sustenta (ou não resiste a espelhar a imagem e girar o matiz) é descartado.
+  defeito some. O que não se sustenta (ou não resiste a espelhar a imagem e girar o matiz) é descartado. Como ler o
+  JSON:
+  - `limpo_antes` vai de 0 a 1 e mede higiene (a ausência dos 12 defeitos), **não qualidade**: arte rica e
+    texturizada costuma ficar mais baixa. Não use como nota nem compare sprites de estilos diferentes;
+  - `defeitos` só lista o que passou de P = 0,35 e foi testado. `probabilidades` traz a P de cada defeito, e
+    `abaixo_do_limiar` aponta a região dos três mais prováveis que não chegaram a ser testados;
+  - `categoria` e `modo` são informativos e não mudam a revisão; `confianca` traz as probabilidades. O `modo`
+    detectado só conhece chibi, realista e hiper_realista e não é o realismo pedido.
 - **O gerador** cria outras direções e o próximo quadro de animação, na paleta do sprite original. Ainda é
   experimental: funciona bem no estilo LPC e é fraco fora dele (ver [docs/resultados/gerador.md](docs/resultados/gerador.md)).
+  Na validação, acerta 0,73 da cor ao trocar a direção de personagens compostos e só 0,40 nos detalhados. Limites:
+  - só aceita sprites de **até 64×64 em escala nativa**, e funciona melhor com personagens de 48 a 62 px de altura;
+  - não reduza um sprite maior para caber: a redução perde contorno, olhos e dentes antes de o gerador entrar, e a
+    saída não volta ao tamanho original sem redesenho. Para personagens maiores, desenhe as vistas à mão (e espelhe
+    uma lateral quando o design for simétrico);
+  - o padrão de 8 passos foi medido: 16 ou 32 não melhoram;
+  - a saída volta no tamanho e na posição da entrada, com os pés na mesma linha (`--recortar` grava só a silhueta),
+    e o JSON descreve cada arquivo: tamanho, caixa, cores, altura e razão de altura contra a entrada.
 - **O binário** `pixely` é um executável em Go com os modelos ONNX embutidos. Não precisa de Python nem de GPU,
   responde em ~0,15 s por imagem e guarda em cache o que já revisou.
 
@@ -74,7 +95,8 @@ Na linha de comando, sem MCP:
 
 ```bash
 pixely revisar sprite.png --realismo estilizado --painel painel.png
-pixely gerar sprite.png --de frente --para costas --sementes 4
+pixely gerar sprite.png --de frente --para costas --sementes 4 --saida vistas/ --prefixo goblin
+pixely gerar sprite.png --de frente --para direita --saida direita.png
 pixely licencas
 ```
 

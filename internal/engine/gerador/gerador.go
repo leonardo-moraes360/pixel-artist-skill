@@ -122,9 +122,25 @@ func indice(lista []string, v string) (int64, error) {
 	return 0, fmt.Errorf("%q inválido (use %v)", v, lista)
 }
 
+// Posicao guarda como Preparar levou o sprite ao canvas, para Restaurar devolver a saída no lugar da entrada.
+type Posicao struct {
+	H, W   int // tamanho da entrada
+	Escala int // escala inteira desfeita (1 se não havia)
+	Y0, X0 int // origem do recorte pela caixa do alfa, em escala nativa
+	YB, XB int // onde o recorte entrou no canvas Lado x Lado
+	Altura int // altura da silhueta em escala nativa
+}
+
 // Preparar binariza o alfa em 128, desfaz a escala inteira ANTES do recorte e põe o sprite num canvas 64x64 com os
 // pés na base (y0 = 62 - H) e x centralizado.
 func Preparar(a *imagem.RGBA) (*imagem.RGBA, error) {
+	c, _, err := PrepararPosicao(a)
+	return c, err
+}
+
+// PrepararPosicao é o Preparar que também devolve a Posicao do sprite no canvas.
+func PrepararPosicao(a *imagem.RGBA) (*imagem.RGBA, Posicao, error) {
+	pos := Posicao{H: a.H, W: a.W, Escala: 1}
 	a = a.Copia()
 	for p := 0; p < a.H*a.W; p++ {
 		if a.Pix[p*4+3] < 128 {
@@ -135,14 +151,16 @@ func Preparar(a *imagem.RGBA) (*imagem.RGBA, error) {
 	}
 	if k := imagem.NativeScale(a); k > 1 {
 		a = a.Passo(k)
+		pos.Escala = k
 	}
 	y0, x0, y1, x1, ok := a.CaixaAlfa()
 	if !ok {
-		return nil, imagem.ErrVazia
+		return nil, pos, imagem.ErrVazia
 	}
 	a = a.Recorte(y0, x0, y1, x1)
 	if a.H > Lado || a.W > Lado {
-		return nil, fmt.Errorf("sprite %dx%d maior que %dx%d em escala nativa", a.W, a.H, Lado, Lado)
+		return nil, pos, fmt.Errorf("sprite %dx%d maior que %dx%d em escala nativa: o gerador só trabalha em %dx%d "+
+			"(reduzir pixel art para caber perde contorno e detalhe; veja o README)", a.W, a.H, Lado, Lado, Lado, Lado)
 	}
 	c := imagem.Nova(Lado, Lado)
 	yb := 0
@@ -153,7 +171,35 @@ func Preparar(a *imagem.RGBA) (*imagem.RGBA, error) {
 	for y := 0; y < a.H; y++ {
 		copy(c.Pix[c.I(yb+y, xb):c.I(yb+y, xb+a.W-1)+4], a.Pix[a.I(y, 0):a.I(y, a.W-1)+4])
 	}
-	return c, nil
+	pos.Y0, pos.X0, pos.YB, pos.XB, pos.Altura = y0, x0, yb, xb, a.H
+	return c, pos, nil
+}
+
+// Restaurar põe a saída (canvas Lado x Lado) no tamanho, na escala e na posição da entrada: o pixel que estava em
+// (YB, XB) no canvas volta para a origem do recorte da entrada, então os pés ficam na mesma linha. Devolve também
+// quantos pixels (em escala nativa) caíram fora do quadro da entrada e foram descartados.
+func Restaurar(c *imagem.RGBA, p Posicao) (*imagem.RGBA, int) {
+	k := max(p.Escala, 1)
+	out := imagem.Nova(p.H, p.W)
+	fora := 0
+	for y := 0; y < c.H; y++ {
+		for x := 0; x < c.W; x++ {
+			if c.Pix[c.I(y, x)+3] == 0 {
+				continue
+			}
+			ny, nx := y-p.YB+p.Y0, x-p.XB+p.X0
+			if ny < 0 || nx < 0 || (ny+1)*k > p.H || (nx+1)*k > p.W {
+				fora++
+				continue
+			}
+			for dy := 0; dy < k; dy++ {
+				for dx := 0; dx < k; dx++ {
+					copy(out.Pix[out.I(ny*k+dy, nx*k+dx):out.I(ny*k+dy, nx*k+dx)+4], c.Pix[c.I(y, x):c.I(y, x)+4])
+				}
+			}
+		}
+	}
+	return out, fora
 }
 
 // paraArray: RGB pré-multiplicado em [-1, 1], alfa como 2a - 1 (gerador/inferencia.py:para_array).
@@ -213,6 +259,18 @@ func Ruido(semente uint64) []float32 {
 
 // Gerar aplica o DiT por Euler a partir do ruído e devolve o sprite (recortado pela caixa do alfa).
 func (g *Gerador) Gerar(src *imagem.RGBA, de, para, tarefa string, passos int, ruido []float32) (*imagem.RGBA, error) {
+	res, err := g.GerarCanvas(src, de, para, tarefa, passos, ruido)
+	if err != nil {
+		return nil, err
+	}
+	if y0, x0, y1, x1, ok := res.CaixaAlfa(); ok {
+		res = res.Recorte(y0, x0, y1, x1)
+	}
+	return res, nil
+}
+
+// GerarCanvas é o Gerar sem o recorte: devolve o canvas Lado x Lado, na mesma posição da origem preparada.
+func (g *Gerador) GerarCanvas(src *imagem.RGBA, de, para, tarefa string, passos int, ruido []float32) (*imagem.RGBA, error) {
 	ds, err := indice(Direcoes, de)
 	if err != nil {
 		return nil, err
@@ -273,9 +331,6 @@ func (g *Gerador) Gerar(src *imagem.RGBA, de, para, tarefa string, passos int, r
 		res = DeLogits(logits, cod, Lado)
 	} else {
 		res = ParaRGBA(x, src)
-	}
-	if y0, x0, y1, x1, ok := res.CaixaAlfa(); ok {
-		res = res.Recorte(y0, x0, y1, x1)
 	}
 	return res, nil
 }

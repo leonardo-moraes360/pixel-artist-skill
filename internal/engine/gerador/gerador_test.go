@@ -110,3 +110,50 @@ func TestPrepararPes(t *testing.T) {
 		t.Fatalf("caixa (%d,%d,%d,%d)", y0, x0, y1, x1)
 	}
 }
+
+// TestRestaurarDevolvePosicao: Restaurar desfaz o Preparar (escala, recorte e deslocamento no canvas).
+func TestRestaurarDevolvePosicao(t *testing.T) {
+	const k = 3
+	a := imagem.Nova(40*k, 30*k) // quadro maior que a silhueta, em escala 3
+	for y := 5; y < 33; y++ {
+		for x := 7; x < 21; x++ {
+			for dy := 0; dy < k; dy++ {
+				for dx := 0; dx < k; dx++ {
+					i := a.I(y*k+dy, x*k+dx)
+					a.Pix[i], a.Pix[i+1], a.Pix[i+3] = uint8(y*7), uint8(x*11), 255
+				}
+			}
+		}
+	}
+	c, pos, err := PrepararPosicao(a)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if pos.Escala != k || pos.Altura != 28 {
+		t.Fatalf("posição %+v", pos)
+	}
+	r, fora := Restaurar(c, pos)
+	if fora != 0 || r.H != a.H || r.W != a.W {
+		t.Fatalf("restaurada %dx%d, fora %d", r.W, r.H, fora)
+	}
+	if string(r.Pix) != string(a.Pix) {
+		t.Fatal("restaurada difere da entrada")
+	}
+}
+
+// TestRestaurarDescartaFora: pixel gerado acima do quadro da entrada é descartado e contado.
+func TestRestaurarDescartaFora(t *testing.T) {
+	a := imagem.Nova(10, 6)
+	for p := 0; p < 60; p++ {
+		a.Pix[p*4], a.Pix[p*4+3] = uint8(p), 255
+	}
+	c, pos, err := PrepararPosicao(a)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.Pix[c.I(pos.YB-1, pos.XB)+3] = 255 // um pixel acima da cabeça
+	r, fora := Restaurar(c, pos)
+	if fora != 1 || r.H != 10 || r.W != 6 {
+		t.Fatalf("fora %d, %dx%d", fora, r.W, r.H)
+	}
+}

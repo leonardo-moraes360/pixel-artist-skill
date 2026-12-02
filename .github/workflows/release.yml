@@ -56,5 +56,5 @@ jobs:
           # notas: a seção da versão no CHANGELOG.md
           awk -v v="${VERSAO#v}" '$0 ~ "^## \\[?"v"\\]?" {p=1; next} /^## / && p {exit} p' CHANGELOG.md > notas.md
           test -s notas.md || echo "Binário pixely $VERSAO." > notas.md
-          gh release create "$VERSAO" --title "pixely $VERSAO" --notes-file notas.md --verify-tag --latest \
+          gh release create "$VERSAO" --title "pixely $VERSAO (binário)" --notes-file notas.md --verify-tag --latest \
             dist/*.tar.gz dist/pixel-artist.zip dist/SHA256SUMS

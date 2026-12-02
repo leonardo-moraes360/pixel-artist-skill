@@ -3,6 +3,7 @@
 //	pixely mcp                                   servidor MCP por stdio
 //	pixely revisar sprite.png [--realismo chibi] [--corrigido c.png] [--painel p.png]
 //	pixely gerar sprite.png --de frente --para costas [--tarefa direcao|proximo_quadro] [--sementes 1] [--passos 8]
+//	             [--saida pasta|arquivo.png] [--prefixo nome] [--recortar]
 //	pixely licencas | versao
 package main
 
@@ -32,6 +33,21 @@ Uso:
   pixely gerar <png> --de D --para D gera outra direção (ou --tarefa proximo_quadro)
   pixely licencas                    licenças, atribuições e model card dos modelos
   pixely versao                      versão do binário e dos modelos
+
+revisar:
+  --realismo chibi | estilizado | realista | hiper-realista | desconhecido (hiper_realista também vale)
+  limpo_antes vai de 0 a 1 e mede higiene (ausência dos 12 defeitos), não qualidade: arte rica e texturizada
+  costuma ficar mais baixa. Não use como nota nem compare sprites de estilos diferentes. "defeitos" só lista
+  hipóteses com P >= 0,35; "probabilidades" e "abaixo_do_limiar" mostram onde o crítico desconfia sem afirmar
+  defeito. "categoria" e "modo" são informativos ("confianca" traz as probabilidades) e não mudam a revisão; o
+  "modo" detectado só conhece chibi, realista e hiper_realista e não é o realismo pedido.
+
+gerar:
+  Só aceita sprites de até 64x64 em escala nativa e funciona melhor com 48 a 62 px de altura. Não reduza um
+  sprite maior para caber: a redução perde contorno e detalhe antes do gerador. Fora do estilo LPC o resultado
+  é fraco (docs/resultados/gerador.md). A saída volta no tamanho e na posição da entrada (--recortar grava a
+  silhueta recortada em escala nativa). --saida aceita uma pasta ou, com uma semente, um arquivo .png. O padrão
+  de 8 passos foi medido: 16 ou 32 não melhoram. --de e --para iguais é recusado (use --tarefa proximo_quadro).
 
 Variáveis: PIXELY_THREADS (threads por sessão, padrão 4), PIXELY_CACHE (pasta do cache; "off" desliga),
 PIXELY_ORT_LIB (biblioteca do ONNX Runtime fora da embutida).
@@ -64,7 +80,7 @@ func main() {
 		}
 	case "revisar":
 		fs := flag.NewFlagSet("revisar", flag.ExitOnError)
-		real := fs.String("realismo", "desconhecido", "chibi | estilizado | realista | hiper_realista | desconhecido")
+		real := fs.String("realismo", "desconhecido", "chibi | estilizado | realista | hiper-realista | desconhecido")
 		corr := fs.String("corrigido", "", "grava a imagem com as correções confirmadas")
 		painel := fs.String("painel", "", "grava o painel original | mapa | corrigida")
 		png := posicional(fs, os.Args[2:])
@@ -76,11 +92,13 @@ func main() {
 		para := fs.String("para", "costas", "direção a gerar")
 		tarefa := fs.String("tarefa", "direcao", "direcao | proximo_quadro")
 		sementes := fs.Int("sementes", 1, "variantes (uma por semente)")
-		passos := fs.Int("passos", 8, "passos de amostragem")
-		saida := fs.String("saida", "", "pasta de saída (padrão: a do PNG)")
+		passos := fs.Int("passos", 8, "passos de amostragem (8 é o padrão medido; mais passos não melhoram)")
+		saida := fs.String("saida", "", "pasta de saída (padrão: a do PNG) ou, com uma semente, um arquivo .png")
+		prefixo := fs.String("prefixo", "", "prefixo dos nomes na pasta (padrão: o nome do PNG)")
+		recortar := fs.Bool("recortar", false, "grava a saída recortada pela silhueta, em escala nativa")
 		png := posicional(fs, os.Args[2:])
 		r, err := e.Gerar(engine.PedidoGeracao{PNG: png, De: *de, Para: *para, Tarefa: *tarefa, Sementes: *sementes,
-			Passos: *passos, Saida: *saida})
+			Passos: *passos, Saida: *saida, Prefixo: *prefixo, Recortar: *recortar})
 		sair(r, err)
 	case "licencas":
 		for _, n := range []string{"LICENCAS.md", "MODEL_CARD.md", "ATRIBUICOES.md"} {
