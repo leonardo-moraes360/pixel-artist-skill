@@ -79,25 +79,75 @@ def rampa(base, k, niveis):
     s2 = np.clip(s * (1.15 - 0.3 * t), 0, 1) if k < niveis else s * 0.55
     return colorsys.hsv_to_rgb((h + dh) % 1, s2, np.clip(v2, 0, 1))
 
+def _rgb_hsv(c):
+    """`colorsys.rgb_to_hsv` para cada linha de c (n x 3), com os mesmos tipos intermediários da chamada escalar com
+    np.float32 (máximo, faixa, s e rc/gc/bc no tipo de c; matiz em float64): o mesmo resultado, bit a bit."""
+    r, g, b = c[:, 0], c[:, 1], c[:, 2]
+    maxc = np.maximum(np.maximum(r, g), b); minc = np.minimum(np.minimum(r, g), b); rangec = maxc - minc
+    cinza = minc == maxc
+    with np.errstate(divide='ignore', invalid='ignore'):
+        s = rangec / maxc; rc = (maxc - r) / rangec; gc = (maxc - g) / rangec; bc = (maxc - b) / rangec
+    f8 = np.float64
+    h = np.where(r == maxc, (bc - gc).astype(f8),
+                 np.where(g == maxc, (2.0 + rc.astype(f8)) - bc.astype(f8), (4.0 + gc.astype(f8)) - rc.astype(f8)))
+    h = np.remainder(h / 6.0, 1.0)
+    return np.where(cinza, 0.0, h), np.where(cinza, 0.0, s.astype(f8)), maxc.astype(f8)
+
+def _hsv_rgb(h, s, v):
+    """`colorsys.hsv_to_rgb` vetorizado (float64)."""
+    i = np.trunc(h * 6.0); f = (h * 6.0) - i
+    p = v * (1.0 - s); q = v * (1.0 - s * f); t = v * (1.0 - s * (1.0 - f)); i = i.astype(np.int64) % 6
+    out = np.select([i[:, None] == j for j in range(6)],
+                    [np.stack(x, 1) for x in ((v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q))])
+    return np.where((s == 0.0)[:, None], np.stack((v, v, v), 1), out)
+
+def rampas(base, k, niveis):
+    """`rampa` para n células de uma vez: base (n x 3) e faixa k (n,), com k = -1 para o contorno (o tom mais escuro
+    da rampa x 0,55). Mesmo resultado, bit a bit, de chamar `rampa` célula a célula."""
+    out = np.zeros((len(k), 3), np.float64)
+    if not len(k): return out
+    h, s, v = _rgb_hsv(base)
+    for kk in np.unique(k):
+        sel = k == kk; kr = 0 if kk < 0 else int(kk)
+        t = kr / max(1, niveis - 1); alvo = 0.66 if t < 0.5 else 0.11; forca = abs(t - 0.5) * 0.12
+        hh, ss, vv = h[sel], s[sel], v[sel]
+        dh = (np.remainder(alvo - hh + 0.5, 1) - 0.5) * forca
+        if kr < niveis: v2 = vv * (0.42 + 0.58 * t); s2 = np.clip(ss * (1.15 - 0.3 * t), 0, 1)
+        else: v2 = np.minimum(1, vv * 1.15 + 0.12); s2 = ss * 0.55
+        rgb = _hsv_rgb(np.remainder(hh + dh, 1), s2, np.clip(v2, 0, 1))
+        out[sel] = rgb * 0.55 if kk < 0 else rgb
+    return out
+
 def kmedias(x, k, semente=0, iters=25):
+    """k-médias de Lloyd com semente fixa. Distância e médias calculadas como antes (mesma ordem de soma, mesmas
+    linhas por grupo), então o resultado é o mesmo, bit a bit; para quando a atribuição não muda mais (as iterações
+    seguintes repetiriam os mesmos centros)."""
     rng = np.random.default_rng(semente); u = np.unique(x, axis=0)
     if len(u) <= k: return u
-    c = u[rng.choice(len(u), k, replace=False)].astype(np.float64)
+    c = u[rng.choice(len(u), k, replace=False)].astype(np.float64); antes = None
     for _ in range(iters):
-        idx = np.argmin(((x[:, None] - c[None]) ** 2).sum(-1), 1)
+        d = (x[:, None, 0] - c[None, :, 0]) ** 2; d += (x[:, None, 1] - c[None, :, 1]) ** 2; d += (x[:, None, 2] - c[None, :, 2]) ** 2
+        idx = np.argmin(d, 1)
+        if antes is not None and np.array_equal(idx, antes): break
+        antes = idx
+        ordem = np.argsort(idx, kind='stable'); xs = x[ordem]; fim = np.cumsum(np.bincount(idx, minlength=k)); ini = fim - np.bincount(idx, minlength=k)
         for j in range(k):
-            m = idx == j
-            if m.any(): c[j] = x[m].mean(0)
+            if fim[j] > ini[j]: c[j] = xs[ini[j]:fim[j]].mean(0)
     return c
 
-def main():
+def mais_proxima(v, pal):
+    """Índice da cor da paleta mais próxima de cada linha de v (mesma conta de `kmedias`)."""
+    d = (v[:, None, 0] - pal[None, :, 0]) ** 2; d += (v[:, None, 1] - pal[None, :, 1]) ** 2; d += (v[:, None, 2] - pal[None, :, 2]) ** 2
+    return np.argmin(d, 1)
+
+def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument('render'); ap.add_argument('saida')
     ap.add_argument('--cores', type=int, default=24); ap.add_argument('--niveis', type=int, default=4)
     ap.add_argument('--clarear', type=float, default=0.0, help='curva de valor 1-(1-V)^p (0 = desligado; calibrado 1.8)')
     ap.add_argument('--saturar', type=float, default=1.0, help='ganho de saturação (1 = desligado; calibrado 1.3)')
     ap.add_argument('--sem-ilhas', type=int, default=0, help='remove pedaços soltos da silhueta com até N células (0 = não remove)')
     ap.add_argument('--brilho', type=float, default=0.35, help='limiar do especular (luminância) para o brilho pontual')
-    a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
+    a = ap.parse_args(argv); os.makedirs(a.saida, exist_ok=True)
     for velho in os.listdir(a.saida):                      # quadros de uma passada anterior (outro nº de quadros) não podem sobrar
         if velho.endswith('.png'): os.remove(os.path.join(a.saida, velho))
     meta = json.load(open(os.path.join(a.render, 'render.json'))); s = meta['super']
@@ -120,10 +170,7 @@ def main():
         borda = m & ~(np.pad(m, 1)[:-2, 1:-1] & np.pad(m, 1)[2:, 1:-1] & np.pad(m, 1)[1:-1, :-2] & np.pad(m, 1)[1:-1, 2:])
         k = np.where(borda, -1, k)                                                   # contorno: abaixo da sombra mais escura
         rgb = np.zeros(m.shape + (3,), np.float64)
-        for y, x in zip(*np.nonzero(m)):
-            kk = int(k[y, x]); base = tuple(alb[y, x])
-            rgb[y, x] = rampa(base, 0, a.niveis) if kk < 0 else rampa(base, kk, a.niveis)
-            if kk < 0: rgb[y, x] = np.array(rgb[y, x]) * 0.55                        # contorno: o tom mais escuro da rampa
+        rgb[m] = rampas(alb[m], k[m], a.niveis)                                      # contorno (k = -1): o tom mais escuro da rampa
         imgs.append((item, m, rgb))
     tudo = np.concatenate([r[mm] for _, mm, r in imgs]) * 255
     pal = np.clip(np.round(kmedias(tudo, a.cores)), 0, 255)
@@ -132,7 +179,7 @@ def main():
     usadas = set(); por_dir = {}
     for item, m, rgb in imgs:
         out = np.zeros(m.shape + (4,), np.uint8)
-        v = rgb[m] * 255; idx = np.argmin(((v[:, None] - pal[None]) ** 2).sum(-1), 1); usadas |= set(idx.tolist())
+        v = rgb[m] * 255; idx = mais_proxima(v, pal); usadas |= set(idx.tolist())
         out[m, :3] = pal_saida[idx].astype(np.uint8); out[m, 3] = 255
         nome = f"{item['dir']}_{item['quadro']:02d}.png"; Image.fromarray(out).save(os.path.join(a.saida, nome))
         por_dir.setdefault(item['dir'], []).append(out)
@@ -141,6 +188,7 @@ def main():
     info = {'clarear': a.clarear, 'saturar': a.saturar, 'cores_paleta': len(pal), 'cores_usadas': len(usadas), 'niveis': a.niveis, 'W': meta['W'], 'H': meta['H'],
             'altura_alvo': meta['altura'], 'quadros': len(meta['frames']), 'anim': meta['anim'], 'modelo': meta['modelo']}
     json.dump(info, open(os.path.join(a.saida, 'pixelizar.json'), 'w'), indent=1, ensure_ascii=False); print(json.dumps(info))
+    return info
 
 if __name__ == '__main__':
     main()
