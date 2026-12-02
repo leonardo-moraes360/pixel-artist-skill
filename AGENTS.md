@@ -20,7 +20,7 @@ mostra `"modelos_embutidos": true` e a sessão lista as ferramentas `revisar_spr
 | `internal/testdata/goldens/` | saídas da antiga inferência Python, para provar paridade do Go (versionado) |
 | `treino/` | pacote Python `pixely`: treino do crítico e do gerador, montagem dos datasets e export para ONNX ([treino/README.md](treino/README.md)) |
 | `datasets/v1..v5/` | DATASHEET, FONTES, ATRIBUICOES, metadados e `MANIFESTO.json`; imagens nas Releases `dataset-vN` |
-| `experiments/` | `cavaleiro/`, `lotes/`, `replicacao/` (raposa, ruivo), `avaliacao/` (gosto, votos), `agentes/` (skillopt, inkling) |
+| `experiments/` | `cavaleiro/`, `lotes/`, `replicacao/` (raposa, ruivo), `avaliacao/` (gosto, votos), `agentes/` (skillopt, inkling), `sintese3d_desempenho/` |
 | `docs/` | `desenvolvimento/` (binário, compilar, release), `resultados/`, `propostas/` (índice com status), `handoffs/`, `avaliacoes/`, `notas/` |
 | `.github/` | CI de PR (com job `plano`), release por tag `v*`, gitleaks, CodeQL, Dependabot |
 

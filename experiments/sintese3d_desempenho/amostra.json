@@ -1,0 +1,214 @@
+[
+ {
+  "grupo": "kaykit_knight",
+  "variante": "",
+  "anim": "Walking_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Sword_Offhand|2H_Sword|Badge_Shield|Rectangle_Shield|Spike_Shield)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "k_mini_alien",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Mini Characters/_extraido/kenney_mini-characters/Models/GLB format/character-alien.glb",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/mini-characters",
+  "modo": "chibi",
+  "categoria": "npc_monstro"
+ },
+ {
+  "grupo": "k_mini_knight",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Mini Characters/_extraido/kenney_mini-characters/Models/GLB format/character-knight.glb",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/mini-characters",
+  "modo": "chibi",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "k_prot_medium",
+  "variante": "adventurer",
+  "anim": "Walk",
+  "modelo": "kenney/Animated Characters Protagonists/_extraido/kenney_animated-characters-protagonists/Models/GLB format/character-medium.glb",
+  "opts": [
+   "--pele",
+   "kenney/Animated Characters Protagonists/_extraido/kenney_animated-characters-protagonists/Skins/adventurer.png",
+   "--anim-arquivo",
+   "kenney/Animated Characters Protagonists/_extraido/kenney_animated-characters-protagonists/Animations/GLB format/walk.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/animated-characters-protagonists",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "oga_human_q",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Animated Human Low Poly/_extraido/Animated Human by @Quaternius/Animated Human by @Quaternius/Blend/Animated Human.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/animated-human-low-poly",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "oga_brigand",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Animated Defender AKA Brigand/_extraido/Defender/Defender.blend",
+  "opts": [
+   "--sem-material",
+   "Weapon"
+  ],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Danimal, You need to credit: Konstantin Maystrenko->Concept, AnthonyMyers->Modeller, Danimal->Retopo/Rigging/Animation",
+  "url": "https://opengameart.org/content/animated-defender-aka-brigand",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_base1_adventurer",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Base Characters/Individual Characters/glTF/Adventurer.gltf",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Base Characters)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "base",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "khronos_fox",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "khronos/Models/Fox/glTF-Binary/Fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0 (modelo) + CC-BY-4.0 (rig, animação, conversão)",
+  "autoria": "PixelMannen (modelo); tomkranis (rig e animação); AsoboStudio e scurest (conversão glTF)",
+  "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8/Models/Fox",
+  "modo": "realista",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "k_pet_beaver",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-beaver.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "qt_uacp_cow",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Cow.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal"
+ },
+ {
+  "grupo": "oga_modular_male",
+  "variante": "leve",
+  "anim": "human_male_run",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_male.blend",
+  "opts": [
+   "--mostrar",
+   "^human_male_(light_(armor|boots|gloves)|hair_1)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem"
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "peasant",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem"
+ }
+]
