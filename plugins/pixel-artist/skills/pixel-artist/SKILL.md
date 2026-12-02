@@ -7,7 +7,22 @@ description: "Use ao criar ou revisar pixel art de jogos (personagens, NPCs, til
 
 ## 1. Parâmetros do pedido
 
-Todo pedido é resolvido nos parâmetros abaixo. São eixos independentes: realismo (como a superfície é tratada), resolução (quantos pixels há), enquadramento (quanto do quadro o assunto ocupa) e complexidade (quantos elementos). Use o que o usuário disse; o que faltar vem do guia de estilo do projeto; se nem ele definir, use o padrão marcado (*) e declare a suposição — exceto o que a `criatividade` manda explorar.
+Todo pedido é resolvido nos parâmetros abaixo. São eixos independentes: realismo (como a superfície é tratada), resolução (quantos pixels há), enquadramento (quanto do quadro o assunto ocupa) e complexidade (quantos elementos).
+
+**Informações obrigatórias.** Nada é desenhado sem estas, vindas do pedido, das referências anexadas ou do guia de estilo do projeto:
+1. **assunto e tipo de asset** (personagem, NPC, criatura, tile, prop, efeito, UI, cena);
+2. **realismo**;
+3. **resolução**: pixels da cabeça ou altura em pé (sprite), tamanho do tile ou tamanho do quadro (cena);
+4. **tipo e vista**: `2D` side-view ou top-down, `2.5D` isométrico ou billboard, ou `cena`;
+5. **paleta**: a do projeto, um número de cores ou uma paleta nomeada;
+6. conforme o asset: **direções e animações** (personagem ou criatura animado) e **enquadramento** (cena).
+
+Se faltar alguma, **pergunte antes de desenhar**, de uma vez só e só pelo que falta:
+- com ferramenta de pergunta estruturada (formulário, como `AskUserQuestion`), uma questão por informação, com 2–4 opções e o padrão desta seção (*) como primeira opção, marcada "recomendado";
+- sem ela, uma mensagem com a lista numerada do que falta, cada item com o padrão sugerido, para o usuário responder só os números que quer mudar;
+- depois de responder, publique a linha de parâmetros resolvidos (abaixo). Não pergunte de novo o que já foi respondido, nem o que o guia de estilo ou as referências já definem.
+
+Se o usuário disser para seguir com os padrões ("tanto faz", "use o padrão"), use o padrão marcado (*) e declare cada suposição na linha de parâmetros. Quando não houver a quem perguntar (subagente, lote ou execução sem interação), faça o mesmo e marque os itens como `suposto`. Complexidade e criatividade não exigem pergunta: sem indicação, use o padrão e declare — exceto o que a `criatividade` manda explorar.
 
 | Parâmetro | Valores |
 | --- | --- |
@@ -287,7 +302,7 @@ O Aseprite não tem rig esquelético nativo; a "base de ossos" é uma estrutura 
 
 ## 8. Fluxo de cada rodada
 
-1. Publique os parâmetros resolvidos e, se houver referência, a ficha de referência.
+1. Confira as informações obrigatórias (§1) e pergunte o que faltar. Depois publique os parâmetros resolvidos e, se houver referência, a ficha de referência.
 2. Valide uma vista (frente, idle) com a camada `bones` visível antes do set inteiro; confira a pose pelo overlay dos ossos (§3 Pose). Em cena com `criatividade` `média` ou `alta`, mostre antes os roteiros e as miniaturas (§2, item 7).
 3. Verifique a proporção por código ou overlay: marque os marcos do cânone sobre o sprite e confira desvios de mais de 1 px. Ao replicar uma referência, com o mesmo extrator na referência e na versão (§4):
    - **Geometria antes de tom:** meça posição e forma de cada peça no mapa de material (IoU por peça e deslocamento do centro); para peça cujo material se confunde com o vizinho (orelha × cabeça, ambas pelo), ajuste a silhueta externa contra qualquer pixel opaco da referência. Peça deslocada mais de 2 px ou com IoU de peça abaixo de ~0,85 tem a geometria corrigida antes de qualquer ajuste de tom: em peça grande, erro de posição domina o erro da região e esconde o efeito do sombreamento (na raposa, posição e forma baixaram o tronco de 17,6 para 13,8; os ajustes de tom, mais 0,7).
