@@ -172,6 +172,7 @@ def aplicar_pele(img_caminho):
         tex = next((n for n in nt.nodes if n.type == 'TEX_IMAGE'), None) or nt.nodes.new('ShaderNodeTexImage')
         tex.image = img; nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
         if not bsdf.inputs['Metallic'].is_linked: bsdf.inputs['Metallic'].default_value = 0.0   # glTF sem metallic vem 1 e zera o difuso
+        if not bsdf.inputs['Alpha'].is_linked: bsdf.inputs['Alpha'].default_value = 1.0         # FBX do Kenney Retro/Survivors vem com alfa 0
         for out in [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'] or [nt.nodes.new('ShaderNodeOutputMaterial')]:
             nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
 
