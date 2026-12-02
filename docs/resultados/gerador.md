@@ -211,3 +211,23 @@ Acerto de cor por pixel na união das silhuetas, na validação real do v6:
 
 **Decisão pendente:** o g04 segue como gerador do binário. Variações possíveis do sintético: fração menor (10–15%),
 pré-treino no sintético e ajuste fino só no real, ou mais passos para manter o número de exemplos reais vistos.
+
+## g06: pré-treino só no sintético e ajuste fino só no real (em andamento, 2026-12-02)
+
+Segunda variação da decisão pendente do g05: em vez de misturar o sintético no sampler, o `dataset-v6s` vira uma etapa
+própria de pré-treino, e o ajuste fino volta à mistura real do g04. Roda na RTX 5090 local, em duas etapas encadeadas
+(o script `encadear.sh` fica em `treino/runs_gerador/g06b/`, fora do git, e dispara a segunda etapa quando a primeira
+termina).
+
+| etapa | dados | flags de dados | passos | fim previsto (BRT) |
+|---|---|---|---:|---|
+| g06a, pré-treino | só `v6s` (sintético) | `--pesos-conjuntos 0 0 1 --por-grupo 2` | 40.000 | ~19h55 |
+| g06b, ajuste fino | `v6_compose` + `v6` (real) | `--init runs_gerador/g06a/ema.pt --p-extra 0.6` | 40.000 | ~00h00 |
+
+As demais flags (arquitetura, lote, `--paleta`) seguem as do g05; o comando exato está no `encadear.sh` local. O g06b
+vê os mesmos 40 mil passos de pares reais que o g04, na mesma proporção (0,4 : 0,6), então a comparação isola o efeito
+do pré-treino.
+
+**Critério proposto (a confirmar pelo dono):** comparar o `resultado_validacao.json` do g06b com o do g04 nas 8 linhas da tabela do g05 (mesma
+validação real do v6). O g06b só substitui o g04 no binário se ganhar nos detalhados sem perder nos compostos; caso
+contrário, o g04 segue. Esta seção recebe a tabela e a decisão quando o g06b terminar.
