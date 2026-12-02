@@ -138,6 +138,26 @@ def entradas(com_golem):
             add(f'qt_universal_{sexo.lower()}', f'{UB}/Superhero_{sexo}_FullBody.gltf', 'CC0-1.0',
                 'Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)',
                 'https://quaternius.com', [(n, UAL) for n in ('Walk_Loop', 'Jog_Fwd_Loop', 'Idle_Loop', 'Sword_Attack')], variantes=vis, modo='realista')
+    # Quaternius, packs antigos com animação no próprio arquivo (License.txt CC0 em cada pack)
+    QA = os.path.join(RAIZ, 'quaternius')
+    uacp = os.path.join(QA, 'Ultimate Animated Character Pack', 'glTF')
+    if os.path.isdir(uacp):
+        fora = re.compile(r'^(Cow|Pug|Chef_Hat|Cowboy_Hair|Ninja_Male_Hair|VikingHelmet)\.gltf$')   # quadrúpedes e acessórios soltos
+        for f in sorted(os.listdir(uacp)):
+            if f.endswith('.gltf') and not fora.match(f):
+                id_ = f'qt_uacp_{f[:-5].lower()}'
+                if re.match(r'(goblin|zombie)', f, re.I): MONSTROS.add(id_)
+                add(id_, f'quaternius/Ultimate Animated Character Pack/glTF/{f}', 'CC0-1.0',
+                    'Quaternius (quaternius.com, Ultimate Animated Character Pack)', 'https://quaternius.com', 'auto', modo='estilizado')
+    for pack, pre in (('Man pack', 'qt_man'), ('Woman Pack', 'qt_woman'), ('Alien Pack', 'qt_alien'), ('Robot Pack', 'qt_robot'), ('Monster Panck', 'qt_monster')):
+        base = os.path.join(QA, pack)
+        if not os.path.isdir(base): continue
+        for raiz_, _, arqs in sorted(os.walk(base)):
+            for f in sorted(arqs):
+                if not f.endswith('.blend') or f.startswith('Smooth_') or re.search(r'Helmet|Bat|Dragon|Slime', f): continue   # suavizado = mesmo personagem
+                id_ = f'{pre}_{f[:-6].lower()}'
+                if pre in ('qt_alien', 'qt_monster'): MONSTROS.add(id_)
+                add(id_, os.path.relpath(os.path.join(raiz_, f), RAIZ), 'CC0-1.0', f'Quaternius (quaternius.com, pack {pack})', 'https://quaternius.com', 'auto', modo='estilizado')
     dz = os.path.join(RAIZ, 'quaternius', 'Zombies', 'Characters', 'glTF')
     if os.path.isdir(dz):
         for f in sorted(os.listdir(dz)):
