@@ -26,7 +26,9 @@ def corrigir_parte(p, clarear, saturar, pixely):
     mp = os.path.join(p, 'metadata.csv')
     if not os.path.exists(mp):                             # folha recusada inteira: só marca
         feito['cor'] = [clarear, saturar]; json.dump(feito, open(fj, 'w'), ensure_ascii=False); return p, 'vazia', 0, 0
-    linhas = list(csv.DictReader(open(mp))); cols = list(linhas[0].keys()); ficam, saem = [], []
+    rd = csv.DictReader(open(mp)); linhas = list(rd); cols = rd.fieldnames; ficam, saem = [], []
+    if not linhas:                                         # todos os quadros já tinham sido recusados no montar
+        feito['cor'] = [clarear, saturar]; json.dump(feito, open(fj, 'w'), ensure_ascii=False); return p, 'vazia', 0, 0
     for r in linhas:
         arq = os.path.join(p, 'images', r['id'] + '.png'); a = np.array(Image.open(arq).convert('RGBA')); m = a[..., 3] > 0
         cs, inv = np.unique(a[m][:, :3], axis=0, return_inverse=True)
