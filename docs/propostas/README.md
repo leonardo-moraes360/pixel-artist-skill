@@ -24,4 +24,4 @@ verificável. A skill só muda com aprovação do dono (seção 9 do `SKILL.md`)
 | [textura procedural com `tools/textura.py`](2026-11-30-textura-procedural.md) | aprovada pelo dono e aplicada em 2026-11-30 |
 | [binário único em Go (MCP) com crítico, revisor e gerador do pixely](2026-12-01-binario-go-mcp.md) | aprovada e aplicada em 2026-12-01 |
 | [como a skill passa a chamar o pixely (revisor e gerador)](2026-12-01-integracao-pixely-na-skill.md) | aprovada pelo dono em 2026-12-01 e aplicada |
-| [síntese 3D do bloco A em 96 a 128 células (render licenciado + pixelização)](2026-12-01-sintese-3d-96-128.md) | proposta, aguardando o dono |
+| [síntese 3D do bloco A em 96 a 128 células (render licenciado + pixelização)](2026-12-01-sintese-3d-96-128.md) | aprovada pelo dono em 2026-12-01 e executada (Release `dataset-v6s`) |
