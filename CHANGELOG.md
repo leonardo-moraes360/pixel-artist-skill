@@ -3,6 +3,12 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões do binário seguem
 `vX.Y.Z`; a versão da skill fica no `plugin.json`.
 
+## [Não lançado]
+
+### Adicionado
+- Skill 0.15.0: `tools/normalizar.py` recupera a grade de imagens com pixels falsos (difusão, upscale suave, JPEG)
+  antes de medir a referência (§4). Proposta em `docs/propostas/2026-12-02-normalizar-pixels-falsos.md`.
+
 ## [0.2.0] - 2026-12-02
 
 Gerador novo (g04) embutido no binário. Crítico e categoria seguem os do pixely v0.5.
