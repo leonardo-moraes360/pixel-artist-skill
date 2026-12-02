@@ -18,6 +18,15 @@ def chave(t, h):
     base = '_'.join(x for x in (t['grupo'], t['variante'], re.sub(r'[^A-Za-z0-9]+', '-', t['anim']).strip('-'), str(h)) if x)
     return base[:90] + '_' + hashlib.sha1(json.dumps([t, h], sort_keys=True).encode()).hexdigest()[:6]
 
+def pix_cor(k, a):
+    """Opções de cor do pixelizar: curva de valor e saturação, e teto de paleta sorteado por trabalho (determinístico pela
+    chave) para a distribuição de cores não ficar presa em 24."""
+    out = []
+    if a.clarear: out += ['--clarear', str(a.clarear), '--saturar', str(a.saturar)]
+    if a.cores_sorteio:
+        lo, hi = a.cores_sorteio; out += ['--cores', str(lo + int(hashlib.sha1(k.encode()).hexdigest(), 16) % (hi - lo + 1))]
+    return out
+
 def rodar(t, h, a):
     k = chave(t, h); parte = os.path.join(a.trabalho, 'partes', k)
     if os.path.exists(os.path.join(parte, 'feito.json')): return k, 'pulado', None
@@ -31,13 +40,14 @@ def rodar(t, h, a):
         if not os.path.exists(os.path.join(tmp, 'exr', 'render.json')):
             erro = [l for l in (r.stdout + r.stderr).splitlines() if re.search(r'Error|não existe|Traceback|SystemExit', l)][-2:]
             return k, 'erro render', ' | '.join(erro)[:300]
-        r = subprocess.run([py, os.path.join(AQUI, 'pixelizar.py'), os.path.join(tmp, 'exr'), os.path.join(tmp, 'pix'), *t.get('pix_opts', [])], capture_output=True, text=True)
+        r = subprocess.run([py, os.path.join(AQUI, 'pixelizar.py'), os.path.join(tmp, 'exr'), os.path.join(tmp, 'pix'), *t.get('pix_opts', []), *pix_cor(k, a)], capture_output=True, text=True)
         if r.returncode: return k, 'erro pixelizar', r.stderr[-300:]
         r = subprocess.run([py, os.path.join(AQUI, 'montar.py'), os.path.join(tmp, 'pix'), parte, '--personagem', k, '--grupo', f"render3d/{t['grupo']}",
                             '--licenca', t['licenca'], '--autoria', t['autoria'], '--url', t['url'], '--modo', t['modo'], '--categoria', t['categoria'],
                             '--pixely', a.pixely], capture_output=True, text=True)
         if r.returncode: return k, 'erro montar', r.stderr[-300:]
         res = json.loads(r.stdout.strip().splitlines()[-1]); res |= {'segundos': round(time.time() - t0, 1), 'trabalho': t, 'altura': h}
+        if a.clarear: res['cor'] = [a.clarear, a.saturar]
         os.makedirs(parte, exist_ok=True); shutil.copy(os.path.join(tmp, 'pix', 'folha.png'), os.path.join(parte, 'folha.png'))
         json.dump(res, open(os.path.join(parte, 'feito.json'), 'w'), ensure_ascii=False)
         return k, 'ok', res
@@ -46,14 +56,16 @@ def rodar(t, h, a):
 
 def juntar(a):
     dest = a.juntar; img = os.path.join(dest, 'images'); os.makedirs(img, exist_ok=True)
-    linhas, recusas, feitos = [], [], []
+    linhas, recusas, feitos = [], [], []; vistos = set(); duplicatas = 0
     for k in sorted(os.listdir(os.path.join(a.trabalho, 'partes'))):
         p = os.path.join(a.trabalho, 'partes', k)
         if not os.path.exists(os.path.join(p, 'feito.json')): continue
         feitos.append(json.load(open(os.path.join(p, 'feito.json'))))
         if os.path.exists(os.path.join(p, 'metadata.csv')):
             for r in csv.DictReader(open(os.path.join(p, 'metadata.csv'))):
-                shutil.copy(os.path.join(p, 'images', r['id'] + '.png'), os.path.join(img, r['id'] + '.png')); linhas.append(r)
+                orig = os.path.join(p, 'images', r['id'] + '.png'); hsh = (r['grupo'], hashlib.md5(open(orig, 'rb').read()).hexdigest())
+                if hsh in vistos: duplicatas += 1; continue          # imagem idêntica no mesmo personagem (parado sem movimento)
+                vistos.add(hsh); shutil.copy(orig, os.path.join(img, r['id'] + '.png')); linhas.append(r)
         if os.path.exists(os.path.join(p, 'recusados.csv')): recusas += list(csv.DictReader(open(os.path.join(p, 'recusados.csv'))))
         elif feitos[-1].get('recusados') == 'todos': recusas.append({'personagem': k, 'id': '', 'dir': '*', 'quadro': '*', 'motivo': feitos[-1].get('motivo', '')})
     cols = list(linhas[0].keys())
@@ -69,7 +81,7 @@ def juntar(a):
         alt[r['resolucao']] += 1
         if int(r['h']) >= 96: alt96.add(r['grupo'])
     resumo = {'itens': len(linhas), 'grupos': len(por_grupo), 'grupos_multi_direcao': len(multi), 'grupos_com_h_96_ou_mais': len(alt96),
-              'trabalhos': len(feitos), 'recusados_quadros': sum(1 for r in recusas if r['id']),
+              'trabalhos': len(feitos), 'duplicatas_removidas': duplicatas, 'cor_corrigida': sum(1 for f in feitos if f.get('cor')), 'recusados_quadros': sum(1 for r in recusas if r['id']),
               'folhas_recusadas_inteiras': sum(1 for r in recusas if not r['id']),
               'por_licenca': dict(collections.Counter(r['licenca'] for r in linhas)),
               'por_categoria': dict(collections.Counter(r['categoria'] for r in linhas)),
@@ -84,7 +96,7 @@ def juntar(a):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('catalogo'); ap.add_argument('trabalho'); ap.add_argument('--raiz', default='sintese3d_local')
     ap.add_argument('--alturas', type=int, nargs='+', default=[96, 112, 128]); ap.add_argument('--paralelo', type=int, default=4)
-    ap.add_argument('--threads', type=int, default=8); ap.add_argument('--gpu', action='store_true'); ap.add_argument('--limite', type=int); ap.add_argument('--pixely', default='bin/pixely')
+    ap.add_argument('--threads', type=int, default=8); ap.add_argument('--gpu', action='store_true'); ap.add_argument('--clarear', type=float, default=0.0); ap.add_argument('--saturar', type=float, default=1.0); ap.add_argument('--cores-sorteio', type=int, nargs=2); ap.add_argument('--limite', type=int); ap.add_argument('--pixely', default='bin/pixely')
     ap.add_argument('--juntar', help='pasta do dataset final (ex.: datasets/v6s)')
     a = ap.parse_args()
     if a.juntar: return juntar(a)

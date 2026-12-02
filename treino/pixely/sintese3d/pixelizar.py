@@ -24,6 +24,18 @@ from PIL import Image
 
 DIRS = ['costas', 'esquerda', 'frente', 'direita']          # mesma ordem do gerador
 
+def ajustar_cor(rgb255, clarear=0.0, saturar=1.0):
+    """Curva suave de valor V' = 1 - (1 - V)^clarear (levanta médios, preto e branco ficam; sem estouro) e ganho de
+    saturação. Calibrada contra o v6 real em 2026-12-02: clarear 1.8, saturar 1.3 leva luminância interna 71 -> 98
+    (real 104), borda 23 -> 35 (real 32) e saturação 0,34 -> 0,47 (real 0,47), sem fundir cores."""
+    if not clarear and saturar == 1.0: return rgb255
+    out = []
+    for c in np.asarray(rgb255, float):
+        h, s, v = colorsys.rgb_to_hsv(*(c / 255))
+        if clarear: v = 1 - (1 - v) ** clarear
+        out.append(np.array(colorsys.hsv_to_rgb(h, min(1.0, s * saturar), v)) * 255)
+    return np.round(np.array(out))
+
 def tirar_ilhas(m, n):
     """Remove pedaços da silhueta com até `n` células, soltos do resto (ponta de cauda, fio de cabelo): viram pixel
     isolado na pixel art. Componentes conexos em 8 vizinhos, sem scipy."""
@@ -81,6 +93,8 @@ def kmedias(x, k, semente=0, iters=25):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('render'); ap.add_argument('saida')
     ap.add_argument('--cores', type=int, default=24); ap.add_argument('--niveis', type=int, default=4)
+    ap.add_argument('--clarear', type=float, default=0.0, help='curva de valor 1-(1-V)^p (0 = desligado; calibrado 1.8)')
+    ap.add_argument('--saturar', type=float, default=1.0, help='ganho de saturação (1 = desligado; calibrado 1.3)')
     ap.add_argument('--sem-ilhas', type=int, default=0, help='remove pedaços soltos da silhueta com até N células (0 = não remove)')
     ap.add_argument('--brilho', type=float, default=0.35, help='limiar do especular (luminância) para o brilho pontual')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
@@ -114,16 +128,17 @@ def main():
     tudo = np.concatenate([r[mm] for _, mm, r in imgs]) * 255
     pal = np.clip(np.round(kmedias(tudo, a.cores)), 0, 255)
     pal = np.unique(pal, axis=0)
+    pal_saida = ajustar_cor(pal, a.clarear, a.saturar)          # a busca usa a paleta original; a saída, a corrigida
     usadas = set(); por_dir = {}
     for item, m, rgb in imgs:
         out = np.zeros(m.shape + (4,), np.uint8)
         v = rgb[m] * 255; idx = np.argmin(((v[:, None] - pal[None]) ** 2).sum(-1), 1); usadas |= set(idx.tolist())
-        out[m, :3] = pal[idx].astype(np.uint8); out[m, 3] = 255
+        out[m, :3] = pal_saida[idx].astype(np.uint8); out[m, 3] = 255
         nome = f"{item['dir']}_{item['quadro']:02d}.png"; Image.fromarray(out).save(os.path.join(a.saida, nome))
         por_dir.setdefault(item['dir'], []).append(out)
     linhas = [np.concatenate(por_dir[d], 1) for d in DIRS if d in por_dir]
     Image.fromarray(np.concatenate(linhas, 0)).save(os.path.join(a.saida, 'folha.png'))
-    info = {'cores_paleta': len(pal), 'cores_usadas': len(usadas), 'niveis': a.niveis, 'W': meta['W'], 'H': meta['H'],
+    info = {'clarear': a.clarear, 'saturar': a.saturar, 'cores_paleta': len(pal), 'cores_usadas': len(usadas), 'niveis': a.niveis, 'W': meta['W'], 'H': meta['H'],
             'altura_alvo': meta['altura'], 'quadros': len(meta['frames']), 'anim': meta['anim'], 'modelo': meta['modelo']}
     json.dump(info, open(os.path.join(a.saida, 'pixelizar.json'), 'w'), indent=1, ensure_ascii=False); print(json.dumps(info))
 
