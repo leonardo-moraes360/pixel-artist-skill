@@ -11,6 +11,7 @@ redução bicúbica.
 """
 import numpy as np
 from scipy import ndimage as ndi
+from pixely.comum.imagem import unicas_rgb
 
 DEFEITOS = ['limpo', 'flat', 'pillow', 'bandas', 'chuvisco', 'contorno_preto', 'reamostrado']
 # v0.4: regras da §6 da skill como defeitos sintéticos (o crítico passa a reforçar as regras de estilo)
@@ -29,7 +30,7 @@ def _lab(rgb):
 def materials(a, k=4, rng=None):
     """Rótulo de material por pixel (-1 transparente, -2 contorno muito escuro)."""
     m = a[..., 3] > 0
-    cols, inv = np.unique(a[m][:, :3], axis=0, return_inverse=True)
+    cols, inv = unicas_rgb(a[m][:, :3], return_inverse=True)
     lab = _lab(cols)
     dark = lab[:, 0] < 22
     ab = lab[:, 1:]
@@ -45,7 +46,7 @@ def materials(a, k=4, rng=None):
     return out, cols, lab, inv
 
 def _tones(a, msk):
-    cols, cnt = np.unique(a[msk][:, :3], axis=0, return_counts=True)
+    cols, cnt = unicas_rgb(a[msk][:, :3], return_counts=True)
     L = _lab(cols)[:, 0]; o = np.argsort(-L)
     return cols[o], cnt[o]
 
@@ -96,7 +97,7 @@ def chuvisco(a, rng, frac=0.05):
     ys, xs = np.nonzero(inner)
     if len(ys) == 0: return b
     n = max(1, int(frac * len(ys))); idx = rng.choice(len(ys), n, replace=False)
-    pal = np.unique(a[m][:, :3], axis=0)
+    pal = unicas_rgb(a[m][:, :3])
     b[ys[idx], xs[idx], :3] = pal[rng.integers(0, len(pal), n)]
     return b
 

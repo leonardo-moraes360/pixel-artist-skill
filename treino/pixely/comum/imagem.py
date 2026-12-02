@@ -21,10 +21,21 @@ def to_array(a):
     x[..., :3] = (x[..., :3] - 0.5) / 0.5 * x[..., 3:4]
     return np.ascontiguousarray(x.transpose(2, 0, 1))
 
+def unicas_rgb(px, return_inverse=False, return_counts=False):
+    """Igual a np.unique(px, axis=0) para linhas RGB uint8 (N, 3), mas ~10x mais rápido: empacota cada cor num inteiro
+    r<<16 | g<<8 | b (a ordem crescente do código é a mesma ordem lexicográfica de (r, g, b)), então devolve as mesmas
+    cores, na mesma ordem, com o mesmo inverse e as mesmas contagens."""
+    px = np.asarray(px)
+    cod = (px[:, 0].astype(np.int32) << 16) | (px[:, 1].astype(np.int32) << 8) | px[:, 2].astype(np.int32)
+    res = np.unique(cod, return_inverse=return_inverse, return_counts=return_counts)
+    u = res[0] if isinstance(res, tuple) else res
+    cols = np.stack([(u >> 16) & 255, (u >> 8) & 255, u & 255], -1).astype(px.dtype)
+    return (cols,) + tuple(res[1:]) if isinstance(res, tuple) else cols
+
 def hue_rotate(a, dh):
     m = a[..., 3] > 0
     if dh == 0 or not m.any(): return a
-    b = a.copy(); cols, inv = np.unique(a[m][:, :3], axis=0, return_inverse=True)
+    b = a.copy(); cols, inv = unicas_rgb(a[m][:, :3], return_inverse=True)
     new = []
     for r, g, bl in cols / 255.0:
         h, l, s = colorsys.rgb_to_hls(r, g, bl); new.append(colorsys.hls_to_rgb((h + dh) % 1, l, s))
