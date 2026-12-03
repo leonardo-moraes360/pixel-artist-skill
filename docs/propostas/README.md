@@ -28,3 +28,4 @@ verificável. A skill só muda com aprovação do dono (seção 9 do `SKILL.md`)
 | [triagem dos atritos do primeiro uso do pixely v0.2.0](2026-12-02-atritos-pixely-v0.2.0.md) | em triagem, aguardando o dono |
 | [normalizar imagens com pixels falsos antes de medir (`tools/normalizar.py`)](2026-12-02-normalizar-pixels-falsos.md) | aprovada pelo dono e aplicada em 2026-12-02 |
 | [informações obrigatórias e pergunta por formulário ou lista quando faltarem](2026-12-02-parametros-obrigatorios.md) | aprovada pelo dono e aplicada em 2026-12-02 |
+| [pixel art e pseudo pixel art sintéticas de IA nos datasets (v8 em diante; v7 é o baseline sem IA)](2026-12-03-sintetico-ia.md) | aprovada pelo dono em 2026-12-03 (salvaguardas propostas) |

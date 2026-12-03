@@ -43,24 +43,52 @@ def indices(cod, mask, tgt_u8):
     idx = torch.where(x[..., 3] > 0, idx, torch.zeros_like(idx))
     return idx.reshape(tgt_u8.shape[:3])
 
+def deslocar(a, dy, dx, fill=0):
+    """a[..., y + dy, x + dx] nos dois últimos eixos (B, C, H, W), com `fill` fora da imagem."""
+    if dy == 0 and dx == 0: return a
+    H, W = a.shape[-2:]; r = max(abs(dy), abs(dx))
+    p = F.pad(a, (r, r, r, r), value=fill)
+    return p[..., r + dy:r + dy + H, r + dx:r + dx + W]
+
+def deslocar_src(src, dy, dx):
+    """Origem em tensor (B, 4, H, W), RGB pré-multiplicado em [-1, 1]: fora da imagem é transparente (0, 0, 0, -1)."""
+    return torch.cat([deslocar(src[:, :3], dy, dx, 0.0), deslocar(src[:, 3:], dy, dx, -1.0)], 1)
+
+def desl_lista(r):
+    return [(0, 0)] + [(dy, dx) for dy in range(-r, r + 1) for dx in range(-r, r + 1) if (dy, dx) != (0, 0)]
+
 class GeradorPaleta(GeradorDiT):
-    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4, fdim=32):
+    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4, fdim=32, copia=False, desloc=0, vistas=False, st=False):
         super().__init__(lado, patch, d, camadas, cab)
-        self.fdim = fdim
-        self.entrada = nn.Linear(12 * patch * patch, d)
+        self.fdim, self.copia, self.desloc, self.vistas, self.st = fdim, copia, desloc, vistas, st
+        # g06e: classe extra "copiar o pixel da origem na mesma posição" (próximo quadro como diferença: a rede só
+        # precisa decidir onde algo muda; onde nada muda, a classe de cópia preserva o padrão miúdo da origem)
+        if copia: self.e_copia = nn.Parameter(torch.zeros(fdim))
+        # g06f: classes "copiar a origem deslocada" numa janela (2r+1)^2 (um fluxo discreto: o padrão miúdo vem da origem
+        # e só muda de lugar; ver docs/notas/2026-12-03-literatura-detalhe-pixel-art.md)
+        if desloc: self.e_desl = nn.Parameter(torch.zeros((2 * desloc + 1) ** 2, fdim)); self.b_desl = nn.Parameter(torch.full(((2 * desloc + 1) ** 2,), -6.0))   # começa quase igual ao init
+        # g06g: as 4 direções do mesmo quadro na entrada (16 canais; a direção pedida e as ausentes vêm transparentes)
+        self.entrada = nn.Linear((12 + (16 if vistas else 0)) * patch * patch, d)
         self.saida = nn.Linear(d, fdim * patch * patch); nn.init.normal_(self.saida.weight, std=0.02); nn.init.zeros_(self.saida.bias)
         self.cor = nn.Sequential(nn.Linear(3, 64), nn.SiLU(), nn.Linear(64, 64), nn.SiLU(), nn.Linear(64, fdim))
         self.transp = nn.Parameter(torch.randn(fdim) * 0.02)
         self.register_buffer('cor_transp', torch.tensor([0., 0., 0., -1.]), persistent=False)   # sem criar tensor (e sincronizar) a cada passo
 
+    def copias(self):
+        """(embeddings (n, fdim), deslocamentos) das classes de cópia, depois de transparente + paleta."""
+        if self.copia: return self.e_copia[None], [(0, 0)]
+        if self.desloc: return self.e_desl, desl_lista(self.desloc)
+        return None, []
+
     def _mapa(self, t, B):
         p, g = self.p, self.lado // self.p
         return t.reshape(B, g, g, self.fdim, p, p).permute(0, 3, 1, 4, 2, 5).reshape(B, self.fdim, self.lado, self.lado)
 
-    def forward(self, xt, src, t, d_src, d_tgt, tarefa, pal_rgb, pal_mask):
-        """Devolve (logits (B, 1+K, H, W), x0 previsto (B, 4, H, W) em [-1, 1], RGB pré-multiplicado)."""
+    def forward(self, xt, src, t, d_src, d_tgt, tarefa, pal_rgb, pal_mask, vis=None):
+        """Devolve (logits (B, 1+K[+n], H, W), x0 previsto (B, 4, H, W) em [-1, 1], RGB pré-multiplicado)."""
         B = xt.shape[0]
-        h = self.entrada(self._patches(torch.cat([xt, src, src.flip(3)], 1))) + self.pos
+        ent = [xt, src, src.flip(3)] + ([vis] if self.vistas else [])
+        h = self.entrada(self._patches(torch.cat(ent, 1))) + self.pos
         c = self.t_mlp(emb_tempo(t, self.d)) + self.e_src(d_src) + self.e_tgt(d_tgt) + self.e_tar(tarefa)
         h = self._blocos(h, c)
         s, e = self.ada_f(c)[:, None].chunk(2, -1)
@@ -71,39 +99,71 @@ class GeradorPaleta(GeradorDiT):
         logits = logits.masked_fill(~valido[:, :, None, None], -1e4)
         cores = torch.cat([self.cor_transp.expand(B, 1, 4),
                            torch.cat([pal_rgb.float(), torch.ones_like(pal_rgb[..., :1]).float()], -1)], 1)   # (B, 1+K, 4)
-        x0 = torch.einsum('bkhw,bkc->bchw', logits.softmax(1), cores)
+        E, offs = self.copias(); kp = logits.shape[1]
+        if E is not None:
+            lc = torch.einsum('bfhw,nf->bnhw', f, E.float()) / math.sqrt(self.fdim)
+            if self.desloc: lc = lc + self.b_desl.float()[None, :, None, None]
+            logits = torch.cat([logits, lc], 1)
+        p = logits.softmax(1)
+        if self.st and self.training:
+            # g06h: straight-through: o x0 do treino usa a cor do argmax (a da saída final); o gradiente passa pelo softmax
+            p = F.one_hot(p.argmax(1), p.shape[1]).permute(0, 3, 1, 2).to(p.dtype) + p - p.detach()
+        x0 = torch.einsum('bkhw,bkc->bchw', p[:, :kp], cores)
+        for n, (dy, dx) in enumerate(offs):
+            x0 = x0 + p[:, kp + n:kp + n + 1] * deslocar_src(src.float(), dy, dx)
         return logits, x0
 
-def perda(modelo, x0, src, d_src, d_tgt, tarefa, pal_rgb, pal_mask, idx, reforco=0.25, peso_ce=1.0):
+def _modulo(m): return getattr(m, 'module', m)
+
+def perda(modelo, x0, src, d_src, d_tgt, tarefa, pal_rgb, pal_mask, idx, reforco=0.25, peso_ce=1.0, idx_src=None, vis=None):
     from pixely.gerador.modelo import amostrar_t
     t = amostrar_t(x0.shape[0], x0.device, reforco); eps = torch.randn_like(x0)
     xt = (1 - t)[:, None, None, None] * x0 + t[:, None, None, None] * eps
-    logits, x0p = modelo(xt, src, t, d_src, d_tgt, tarefa, pal_rgb, pal_mask)
+    logits, x0p = modelo(xt, src, t, d_src, d_tgt, tarefa, pal_rgb, pal_mask, vis)
     tt = t.clamp(min=0.05)[:, None, None, None]
     lv = F.mse_loss(((xt - x0p) / tt).float(), ((xt - x0) / tt).float())
-    lce = F.cross_entropy(logits.float(), idx, ignore_index=-100)
+    _, offs = _modulo(modelo).copias()
+    if offs:
+        # várias classes certas onde o alvo repete a origem (deslocada): -log(p_idx + soma das p_copia certas)
+        lp = logits.float().log_softmax(1); ok = idx != -100; kp = lp.shape[1] - len(offs)
+        termos = [lp.gather(1, idx.clamp(min=0)[:, None])[:, 0]]
+        for n, (dy, dx) in enumerate(offs):
+            certo = idx == deslocar(idx_src[:, None], dy, dx, -7)[:, 0]
+            termos.append(torch.where(certo, lp[:, kp + n], torch.full_like(termos[0], -1e4)))
+        lce = -(torch.logsumexp(torch.stack(termos), 0)[ok]).mean()
+    else:
+        lce = F.cross_entropy(logits.float(), idx, ignore_index=-100)
     return lv + peso_ce * lce, lv.detach(), lce.detach()
 
 @torch.no_grad()
-def gerar(modelo, src, src_u8, d_src, d_tgt, tarefa, passos=32, semente=0, pausa=None):
+def gerar(modelo, src, src_u8, d_src, d_tgt, tarefa, passos=32, semente=0, pausa=None, vis=None, pal_u8=None):
     """Euler de t = 1 a 0 com o x0 da mistura de paleta; no fim, argmax por pixel. Devolve RGBA uint8 (B, H, W, 4).
-    `pausa(t_passo)`: chamada depois de cada passo (ciclo de trabalho da GPU na avaliação)."""
+    `pausa(t_passo)`: chamada depois de cada passo (ciclo de trabalho da GPU na avaliação). `pal_u8`: de onde sai a
+    paleta (g06g: origem + outras direções); sem ele, a origem."""
     import time
-    cod, rgb, mask = paleta(src_u8)
+    cod, rgb, mask = paleta(src_u8 if pal_u8 is None else pal_u8)
     g = torch.Generator(device=src.device).manual_seed(semente)
     x = torch.randn(src.shape, generator=g, device=src.device)
     ts = torch.linspace(1.0, 0.0, passos + 1, device=src.device)
     for i in range(passos):
         tp = time.time(); t, tn = ts[i], ts[i + 1]
         with torch.autocast(device_type=src.device.type, dtype=torch.bfloat16, enabled=src.device.type == 'cuda'):
-            logits, x0 = modelo(x, src, t.expand(x.shape[0]), d_src, d_tgt, tarefa, rgb, mask)
+            logits, x0 = modelo(x, src, t.expand(x.shape[0]), d_src, d_tgt, tarefa, rgb, mask, vis)
         x0 = x0.float()
         if tn > 0: x = x + (tn - t) * (x - x0) / t
         if pausa: pausa(tp)
     k = logits.float().argmax(1)                                                    # (B, H, W)
+    _, offs = modelo.copias(); kp = logits.shape[1] - len(offs)
+    copiar = k >= kp; n = (k - kp).clamp(min=0); k = torch.where(copiar, 0, k)
     B = k.shape[0]; out = torch.zeros(B, *k.shape[1:], 4, dtype=torch.uint8, device=src.device)
     c = cod.gather(1, (k - 1).clamp(min=0).reshape(B, -1)).reshape(k.shape)
     op = k > 0
     out[..., 0] = torch.where(op, (c >> 16) & 255, 0).to(torch.uint8); out[..., 1] = torch.where(op, (c >> 8) & 255, 0).to(torch.uint8)
     out[..., 2] = torch.where(op, c & 255, 0).to(torch.uint8); out[..., 3] = op.to(torch.uint8) * 255
+    if offs and copiar.any():
+        su = src_u8.to(out.device); su = torch.where(su[..., 3:] > 0, su, torch.zeros_like(su)); su[..., 3] = (su[..., 3] > 0).to(torch.uint8) * 255
+        sc = su.permute(0, 3, 1, 2)                                                 # (B, 4, H, W)
+        cand = torch.stack([deslocar(sc, dy, dx, 0) for dy, dx in offs], 1)         # (B, n, 4, H, W)
+        esc = cand.gather(1, n[:, None, None].expand(-1, 1, 4, -1, -1))[:, 0].permute(0, 2, 3, 1)
+        out = torch.where(copiar[..., None], esc, out)
     return out

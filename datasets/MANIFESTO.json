@@ -27,6 +27,10 @@
   "v6s": {
    "url": "https://github.com/leonardo-moraes360/pixel-artist-skill/releases/download/dataset-v6s/pixely-dataset-v6s.tar",
    "sha256": "b2a229d0a4e33e6880a3cba72fab193c53991b684b7f234864f14ba469e07233"
+  },
+  "v7": {
+   "url": "https://github.com/leonardo-moraes360/pixel-artist-skill/releases/download/dataset-v7/pixely-dataset-v7.tar",
+   "sha256": "4c8631507f574a3fcb1b8fff1b5d0f4669f8ae93ab0241d7c5ba87dadcfd9947"
   }
  },
  "pesos": {
