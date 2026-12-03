@@ -212,22 +212,123 @@ Acerto de cor por pixel na união das silhuetas, na validação real do v6:
 **Decisão pendente:** o g04 segue como gerador do binário. Variações possíveis do sintético: fração menor (10–15%),
 pré-treino no sintético e ajuste fino só no real, ou mais passos para manter o número de exemplos reais vistos.
 
-## g06: pré-treino só no sintético e ajuste fino só no real (em andamento, 2026-12-02)
+## g06: pré-treino só no sintético e ajuste fino só no real (2026-12-02)
 
 Segunda variação da decisão pendente do g05: em vez de misturar o sintético no sampler, o `dataset-v6s` vira uma etapa
 própria de pré-treino, e o ajuste fino volta à mistura real do g04. Roda na RTX 5090 local, em duas etapas encadeadas
 (o script `encadear.sh` fica em `treino/runs_gerador/g06b/`, fora do git, e dispara a segunda etapa quando a primeira
 termina).
 
-| etapa | dados | flags de dados | passos | fim previsto (BRT) |
+| etapa | dados | flags de dados | passos | duração (BRT) |
 |---|---|---|---:|---|
-| g06a, pré-treino | só `v6s` (sintético) | `--pesos-conjuntos 0 0 1 --por-grupo 2` | 40.000 | ~19h55 |
-| g06b, ajuste fino | `v6_compose` + `v6` (real) | `--init runs_gerador/g06a/ema.pt --p-extra 0.6` | 40.000 | ~00h00 |
+| g06a, pré-treino | só `v6s` (sintético) | `--pesos-conjuntos 0 0 1 --por-grupo 2` | 40.000 | 15h57 → 19h57 |
+| g06b, ajuste fino | `v6_compose` + `v6` (real) | `--init runs_gerador/g06a/ema.pt --p-extra 0.6` | 40.000 | 19h57 → 00h17 |
 
 As demais flags (arquitetura, lote, `--paleta`) seguem as do g05; o comando exato está no `encadear.sh` local. O g06b
 vê os mesmos 40 mil passos de pares reais que o g04, na mesma proporção (0,4 : 0,6), então a comparação isola o efeito
 do pré-treino.
 
-**Critério proposto (a confirmar pelo dono):** comparar o `resultado_validacao.json` do g06b com o do g04 nas 8 linhas da tabela do g05 (mesma
-validação real do v6). O g06b só substitui o g04 no binário se ganhar nos detalhados sem perder nos compostos; caso
-contrário, o g04 segue. Esta seção recebe a tabela e a decisão quando o g06b terminar.
+**Critério:** comparar o `resultado_validacao.json` do g06b com o do g04 nas 8 linhas da tabela do g05 (mesma validação
+real do v6). O g06b substitui o g04 se ganhar nos detalhados sem perder nos compostos.
+
+Acerto de cor por pixel na união das silhuetas, na validação real do v6:
+
+| conjunto | tarefa | g04 | g06b | Δ |
+|---|---|---:|---:|---:|
+| compostos | trocar direção | 0,730 | **0,808** | +0,078 |
+| compostos | próximo quadro | 0,834 | **0,873** | +0,039 |
+| compostos, bloco A | trocar direção | 0,703 | **0,795** | +0,092 |
+| compostos, bloco A | próximo quadro | 0,839 | **0,873** | +0,034 |
+| detalhados | trocar direção | 0,397 | **0,407** | +0,010 |
+| detalhados | próximo quadro | 0,498 | **0,512** | +0,014 |
+| detalhados, bloco A | trocar direção | 0,385 | **0,399** | +0,013 |
+| detalhados, bloco A | próximo quadro | **0,567** | 0,559 | −0,008 |
+
+- O g06b ganha em 7 de 8 linhas. Nos compostos, +0,03 a +0,09; nos detalhados, +0,01 em três linhas e −0,008 na
+  quarta (149 pares), na prática um empate. A IoU da silhueta sobe ou empata em todas (0,90 a 0,99).
+- O pré-treino sintético ajuda sobretudo onde o g04 já era forte (compostos, LPC); nos detalhados o ganho fica perto do
+  ruído da validação.
+- Sozinho, o g06a fica abaixo de copiar a origem na validação real (0,057 contra 0,181 em compostos/trocar direção): o
+  sintético não transfere sem o ajuste fino.
+- A perda de treino do g06b terminou em 0,099 (g04: 0,146), com a mesma mistura de dados.
+
+**Decisão (dono, 2026-12-03):** o g06b é o sucessor do g04. Os detalhados seguem como o gargalo do gerador.
+
+### g06c, g06d, g06e: ajustes finos curtos nos detalhados (2026-12-03)
+
+Três ajustes finos a partir do g06b, todos com `--init runs_gerador/g06b/ema.pt --lr 1e-4 --p-extra 0.9 --passos 15000`
+(90% dos pares nos detalhados), em sequência na RTX 5090 (1h32 cada). O script `encadear.sh` fica em
+`treino/runs_gerador/g06cde/`, fora do git.
+
+- **g06c:** só a mistura.
+- **g06d:** `--aum`, com rotação de matiz em metade das amostras e translação conjunta (origem e alvo) de até 4 px. Os
+  dois aumentos já existentes, espelho e permutação de canais RGB, seguem ligados em todas as rodadas.
+- **g06e:** `--copia`, uma classe extra na saída de paleta que copia o pixel da origem na mesma posição. A perda aceita as
+  duas classes certas onde o alvo repete a origem.
+
+Antes deles, o g06b foi avaliado com 64 passos de Euler (resultado idêntico ao de 32) e com tolerância de 1 px. Na
+tolerância, o pixel conta como certo se a cor do alvo aparece na predição num raio de 1 px. O script fica em
+`treino/runs_gerador/aval_tol.py`, fora do git.
+
+Acerto exato e, entre parênteses, com tolerância de 1 px, na validação real do v6:
+
+| conjunto | tarefa | g06b | g06c | g06d | g06e | copiar (tol.) |
+|---|---|---:|---:|---:|---:|---:|
+| compostos | trocar direção | **0,808** (0,938) | 0,792 (0,931) | 0,696 (0,910) | 0,795 (0,932) | 0,539 |
+| compostos | próximo quadro | **0,873** (0,960) | 0,868 (0,961) | 0,816 (0,948) | 0,867 (0,962) | 0,836 |
+| compostos, bloco A | trocar direção | **0,794** (0,934) | 0,781 (0,930) | 0,664 (0,900) | 0,780 (0,929) | 0,534 |
+| compostos, bloco A | próximo quadro | **0,873** (0,972) | 0,871 (0,969) | 0,796 (0,956) | **0,873** (0,969) | 0,846 |
+| detalhados | trocar direção | 0,407 (0,663) | **0,413** (0,672) | 0,377 (0,650) | 0,412 (0,668) | 0,437 |
+| detalhados | próximo quadro | 0,512 (0,757) | 0,524 (0,769) | 0,518 (0,756) | **0,537** (0,775) | 0,795 |
+| detalhados, bloco A | trocar direção | 0,399 (0,655) | **0,400** (0,659) | 0,366 (0,651) | 0,399 (0,655) | 0,436 |
+| detalhados, bloco A | próximo quadro | 0,559 (0,784) | 0,558 (0,786) | 0,547 (0,781) | **0,568** (0,794) | 0,807 |
+
+- Na tolerância de 1 px, os detalhados sobem de ~0,40 para ~0,66, e a distância para os compostos continua: não é
+  efeito da métrica.
+- No próximo quadro dos detalhados, copiar a origem ganha de todos os modelos na tolerância (0,795 contra 0,757 a 0,775).
+- O g06d piora em todas as linhas, mais nos compostos (−0,05 a −0,13). O `--aum` fica fora como está.
+- O g06e é o único ganho acima de 0,02, e só no próximo quadro (+0,025; no bloco A passa o g04, 0,568 contra 0,567).
+  Adotá-lo exige a classe nova no ONNX e no binário Go.
+- Os ganhos de g06c e g06e ficam entre 0,01 e 0,025: ajuste de treino não muda o patamar dos detalhados.
+
+O sintético explica o pré-treino ajudar só nos compostos: a mediana de cores por quadro é 27 no `v6s` (p90 32), 26 nos
+compostos (p90 31) e 33 nos detalhados (p90 85). Próximo passo: renderizar o `v6s` com `--cores-sorteio 24 96` para
+um novo pré-treino (precisa da pasta `sintese3d_local` com os modelos 3D) e mais detalhados reais.
+
+**Situação:** o g06b segue como gerador. O g06e fica como candidato, se o próximo quadro virar prioridade.
+
+### g06f, g06g, g06h: ideias da literatura (2026-12-03)
+
+Três ideias do levantamento em [docs/notas/2026-12-03-literatura-detalhe-pixel-art.md](../notas/2026-12-03-literatura-detalhe-pixel-art.md),
+com o mesmo ajuste fino do g06c/e (a partir do g06b, `--p-extra 0.9 --passos 15000 --lr 1e-4`; script em
+`treino/runs_gerador/g06fgh/`, fora do git):
+
+- **g06f:** `--desloc 2`, com 25 classes "copiar a origem deslocada" numa janela 5×5 (um fluxo discreto). O bias das
+  classes começa em −6, para a rede partir do comportamento do g06b.
+- **g06g:** `--vistas`, com as 4 direções do quadro na entrada (16 canais com pesos iniciais zero; a direção pedida e as
+  ausentes vêm transparentes). A paleta passa a ser a união das cores das vistas.
+- **g06h:** `--st`, com argmax straight-through no x0 do treino (o treino vê a cor que a inferência produz).
+
+Acerto exato e, entre parênteses, com tolerância de 1 px:
+
+| conjunto | tarefa | g06b | g06c | g06e | g06f | g06g | g06h |
+|---|---|---:|---:|---:|---:|---:|---:|
+| compostos | trocar direção | **0,808** (0,938) | 0,792 (0,931) | 0,795 (0,932) | 0,795 (0,933) | **0,808** (0,942) | 0,795 (0,933) |
+| compostos | próximo quadro | **0,873** (0,960) | 0,868 (0,961) | 0,867 (0,962) | 0,869 (0,962) | 0,863 (0,960) | 0,869 (0,962) |
+| compostos, bloco A | trocar direção | **0,794** (0,934) | 0,781 (0,930) | 0,780 (0,929) | 0,780 (0,930) | 0,792 (0,940) | 0,782 (0,931) |
+| compostos, bloco A | próximo quadro | **0,873** (0,972) | 0,871 (0,969) | **0,873** (0,969) | 0,868 (0,968) | 0,864 (0,967) | 0,870 (0,969) |
+| detalhados | trocar direção | 0,407 (0,663) | **0,413** (0,672) | 0,412 (0,668) | **0,413** (0,669) | 0,395 (0,653) | 0,409 (0,667) |
+| detalhados | próximo quadro | 0,512 (0,757) | 0,524 (0,769) | **0,537** (0,775) | 0,522 (0,764) | 0,493 (0,738) | 0,521 (0,765) |
+| detalhados, bloco A | trocar direção | 0,399 (0,655) | 0,400 (0,659) | 0,399 (0,655) | **0,402** (0,659) | 0,394 (0,650) | **0,402** (0,661) |
+| detalhados, bloco A | próximo quadro | 0,559 (0,784) | 0,558 (0,786) | **0,568** (0,794) | 0,555 (0,785) | 0,533 (0,764) | 0,559 (0,791) |
+
+- g06f e g06h ficam iguais ao g06c, a mistura sem nada novo (diferenças de até 0,005).
+- O g06g piora os detalhados (−0,02 a −0,03) e só recupera os compostos/trocar direção (0,808; melhor tolerância,
+  0,942). A suspeita é a paleta unida das 4 vistas, que dá mais cores erradas para escolher nos detalhados.
+- Com 15 mil passos de ajuste fino, nenhuma mudança de arquitetura ou de perda move o patamar dos detalhados. O único
+  ganho acima do ruído segue sendo o g06e no próximo quadro (+0,025).
+- Ressalva: g06f e g06g começam com as partes novas zeradas ou quase desligadas. Um treino longo do zero poderia usar
+  melhor essas entradas, mas o custo é de 6 h por rodada.
+
+**Situação:** o g06b segue como gerador. A alavanca para os detalhados é dado: o sintético com mais cores e mais
+personagens detalhados reais.

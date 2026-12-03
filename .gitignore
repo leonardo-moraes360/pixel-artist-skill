@@ -29,6 +29,8 @@ datasets/v6/contato/
 datasets/v4/metadata.csv
 datasets/v5/metadata.csv
 datasets/v6/metadata.csv
+datasets/v7/metadata.csv
+datasets/v7/contato/
 datasets/v3/metadata.csv
 
 # Layout antigo (antes de treino/ e datasets/): dados locais que ainda estejam em pixely/

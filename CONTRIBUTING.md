@@ -48,9 +48,12 @@ o **binário** `pixely` (`cmd/`, `internal/`), o **treino** dos modelos (`treino
 ## Datasets
 
 - Só licenças abertas e verificáveis por item: CC0, CC BY, CC BY-SA, OGA-BY, GPL 2/3, LGPL, AGPL, MIT, Unlicense,
-  0BSD, WTFPL, Apache-2.0, BSD, Zlib, ISC, EUPL, MPL. Nada NC ou ND, nada sem licença declarada (inclusive "Other"),
-  nada gerado por IA (fonte com commit ou upload anterior a 2023-01-01; síntese própria só por render 3D de modelo
-  com licença aberta, marcada `sintetico=1`).
+  0BSD, WTFPL, Apache-2.0, BSD, Zlib, ISC, EUPL, MPL. Nada NC ou ND, nada sem licença declarada (inclusive "Other").
+- Até o v7 (baseline): nada gerado por IA (fonte com commit ou upload anterior a 2023-01-01; síntese própria só por
+  render 3D de modelo com licença aberta, marcada `sintetico=1`).
+- A partir do v8: pixel art e pseudo pixel art sintéticas geradas por IA são aceitas, marcadas com `sintetico=1` e
+  `origem_sintetica=ia:<modelo>@<versão>`, normalizadas para a grade real, só no split de treino e com as
+  salvaguardas de [docs/propostas/2026-12-03-sintetico-ia.md](docs/propostas/2026-12-03-sintetico-ia.md).
 - Cada item com `licenca`, `autoria` e `url` em `metadata.csv`; regenere `ATRIBUICOES.md` com
   `python -m pixely.dataset.atribuicoes datasets/vN`. O CI confere as duas coisas
   (`treino/scripts/checar_licencas.py`).

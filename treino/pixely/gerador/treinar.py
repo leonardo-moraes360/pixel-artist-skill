@@ -90,6 +90,47 @@ class FluxoGPU:
         src, tgt = src.gather(3, idxc), tgt.gather(3, idxc)
         return self._t(tgt), self._t(src), d, e, prox.long()
 
+# ------------------------------------------------------------------ g06d: aumentos contra a decoreba (--aum)
+def _hsv(x):
+    mx, am = x.max(-1); mn = x.min(-1)[0]; d = mx - mn; r, g, b = x.unbind(-1); dd = d.clamp(min=1e-6)
+    h = torch.where(am == 0, ((g - b) / dd) % 6, torch.where(am == 1, (b - r) / dd + 2, (r - g) / dd + 4)) / 6
+    h = torch.where(d > 0, h, torch.zeros_like(h)); s = torch.where(mx > 0, d / mx.clamp(min=1e-6), torch.zeros_like(mx))
+    return h, s, mx
+
+def _rgb(h, s, v):
+    k = lambda n: (n + h * 6) % 6
+    f = lambda n: v - v * s * torch.clamp(torch.minimum(k(n), 4 - k(n)), 0, 1)
+    return torch.stack([f(5), f(3), f(1)], -1)
+
+def matiz_gpu(a, dh):
+    """Rotação de matiz por amostra em RGBA uint8 (B, H, W, 4); dh (B,) em voltas. A mesma dh em origem e alvo dá a
+    mesma troca de cor nos dois (a correspondência de paleta se mantém; cores que colidem no arredondamento colidem
+    igual nos dois)."""
+    x = a[..., :3].float() / 255.0; h, s, v = _hsv(x)
+    y = (_rgb((h + dh[:, None, None]) % 1, s, v) * 255).round().clamp(0, 255).to(torch.uint8)
+    return torch.cat([torch.where(a[..., 3:] > 0, y, torch.zeros_like(y)), a[..., 3:]], -1)
+
+def transladar(src, tgt, g, maxd=4):
+    """Translação conjunta (mesmo dy, dx em origem e alvo), sem cortar pixel opaco: o deslocamento fica dentro da folga
+    da caixa que envolve as duas silhuetas."""
+    B, H, W, _ = src.shape; dev = src.device
+    op = (src[..., 3] > 0) | (tgt[..., 3] > 0); lin, col = op.any(2), op.any(1)
+    ar = torch.arange(H, device=dev)
+    def folga(m):
+        tem = m.any(1); lo = torch.where(m, ar, H).min(1)[0]; hi = torch.where(m, ar, -1).max(1)[0]
+        return torch.where(tem, (-lo).clamp(min=-maxd), 0), torch.where(tem, (H - 1 - hi).clamp(max=maxd), 0)
+    (ylo, yhi), (xlo, xhi) = folga(lin), folga(col)
+    u = torch.rand(B, 2, device=dev, generator=g)
+    dy = torch.minimum(ylo + (u[:, 0] * (yhi - ylo + 1)).floor().long(), yhi)
+    dx = torch.minimum(xlo + (u[:, 1] * (xhi - xlo + 1)).floor().long(), xhi)
+    ys = ar[None] - dy[:, None]; xs = ar[None] - dx[:, None]
+    ok = ((ys >= 0) & (ys < H))[:, :, None] & ((xs >= 0) & (xs < W))[:, None, :]
+    bi = torch.arange(B, device=dev)[:, None, None]
+    def mover(a):
+        b = a[bi, ys.clamp(0, H - 1)[:, :, None], xs.clamp(0, W - 1)[:, None, :]]
+        return torch.where(ok[..., None], b, torch.zeros_like(b))
+    return mover(src), mover(tgt)
+
 # ------------------------------------------------------------------ g02: vários conjuntos com máscara de quadros
 def carregar(caminhos):
     """Concatena conjuntos (LPC, v5...). Conjuntos sem `disp` (LPC) ganham a máscara pelos quadros válidos `nq`."""
@@ -118,6 +159,7 @@ class FluxoGPU2(FluxoGPU):
     do primeiro (`p_extra`): são eles que trazem estilos e proporções além do LPC."""
     def __init__(self, fol, disp, orig, idx, lote, semente, p_prox=0.3, p_extra=0.5, pesos_conj=None, grupos=None, por_grupo=()):
         self.fol = torch.from_numpy(fol).to(DEV); self.lote, self.p_prox = lote, p_prox
+        self.disp = torch.from_numpy(disp).to(DEV)
         self.g = torch.Generator(device=DEV).manual_seed(semente); self.troca = torch.tensor([0, 3, 2, 1], device=DEV)
         dr, px = tuplas(disp, idx)
         def pesos(i):
@@ -145,23 +187,50 @@ class FluxoGPU2(FluxoGPU):
         i = torch.cat([a[:, 0], b[:, 0]]); q = torch.cat([a[:, 1], b[:, 2]]); qa = torch.cat([a[:, 1], b[:, 2] + 1])
         d = torch.cat([a[:, 2], b[:, 1]]); e = torch.cat([a[:, 3], b[:, 1]]); prox = torch.cat([torch.zeros(n_dr, dtype=torch.bool, device=DEV), torch.ones(n_px, dtype=torch.bool, device=DEV)])
         src, tgt = self.fol[i, d, q], self.fol[i, e, qa]
+        vis = None
+        if getattr(self, 'vistas', False):
+            # g06g: as 4 direções do quadro q da origem; somem a pedida (na troca de direção) e as ausentes
+            vis = self.fol[i, :, q]                                                          # (B, 4, H, W, 4)
+            ok = self.disp[i, :, q] & ~((torch.arange(4, device=DEV)[None] == e[:, None]) & ~prox[:, None])
+            vis = torch.where(ok[:, :, None, None, None], vis, torch.zeros_like(vis))
         esp = torch.rand(B, device=DEV, generator=g) < 0.5
         src = torch.where(esp[:, None, None, None], src.flip(2), src); tgt = torch.where(esp[:, None, None, None], tgt.flip(2), tgt)
+        if vis is not None: vis = torch.where(esp[:, None, None, None, None], vis.flip(3)[:, self.troca], vis)
         d = torch.where(esp, self.troca[d], d); e = torch.where(esp, self.troca[e], e)
         perm = self.PERMS.to(DEV)[torch.randint(6, (B,), device=DEV, generator=g)]
         idxc = torch.cat([perm, torch.full((B, 1), 3, device=DEV)], 1)[:, None, None, :].expand(-1, 64, 64, -1)
         tgt, src = tgt.gather(3, idxc), src.gather(3, idxc)
+        if vis is not None: vis = vis.gather(4, idxc[:, None].expand(-1, 4, -1, -1, -1)); self.vis_u8 = vis
+        if getattr(self, 'aum', False):
+            # g06d: rotação de matiz em metade das amostras e translação conjunta de até 4 px
+            rod = torch.rand(B, device=DEV, generator=g) < 0.5
+            dh = torch.where(rod, torch.rand(B, device=DEV, generator=g), torch.zeros(B, device=DEV))
+            src, tgt = matiz_gpu(src, dh), matiz_gpu(tgt, dh)
+            src, tgt = transladar(src, tgt, g)
         if getattr(self, 'cru', False): return self._t(tgt), self._t(src), d, e, prox.long(), tgt, src   # g04: uint8 para a paleta
         return self._t(tgt), self._t(src), d, e, prox.long()
+
+def vistas_np(fol, disp, i, q, e=None):
+    """As 4 direções do quadro q (g06g), com a direção pedida `e` (troca de direção) e as ausentes transparentes."""
+    v = fol[i, :, q].copy(); ok = disp[i, :, q].copy()
+    if e is not None: ok[e] = False
+    v[~ok] = 0
+    return v
 
 def conjunto_fixo2(fol, disp, idx, n, semente, p_prox=0.3):
     dr, px = tuplas(disp, idx); rng = np.random.default_rng(semente); out = []
     for _ in range(n):
         if len(px) and rng.random() < p_prox:
-            i, d, q = px[rng.integers(len(px))]; out.append((fol[i, d, q], fol[i, d, q + 1], int(d), int(d), 1))
+            i, d, q = px[rng.integers(len(px))]; out.append((fol[i, d, q], fol[i, d, q + 1], int(d), int(d), 1, vistas_np(fol, disp, i, q)))
         elif len(dr):
-            i, q, d, e = dr[rng.integers(len(dr))]; out.append((fol[i, d, q], fol[i, e, q], int(d), int(e), 0))
+            i, q, d, e = dr[rng.integers(len(dr))]; out.append((fol[i, d, q], fol[i, e, q], int(d), int(e), 0, vistas_np(fol, disp, i, q, e)))
     return out
+
+def entrada_vistas(vis_u8):
+    """(B, 4, H, W, 4) uint8 -> tensor (B, 16, H, W) e a imagem para a paleta (as 4 lado a lado)."""
+    B = vis_u8.shape[0]; fg = FluxoGPU.__new__(FluxoGPU)
+    t = fg._t(vis_u8.reshape(B * 4, *vis_u8.shape[2:])).reshape(B, 16, *vis_u8.shape[2:4])
+    return t, vis_u8.permute(0, 2, 1, 3, 4).reshape(B, vis_u8.shape[2], -1, 4)
 
 def conjunto_fixo(fol, nq, idx, n, semente):
     rng = np.random.default_rng(semente); out = []
@@ -192,7 +261,10 @@ def avaliar(rede, pares, passos=32, lote=64, carga=1.0):
         ds = torch.tensor([p[2] for p in bl], device=DEV); dt = torch.tensor([p[3] for p in bl], device=DEV); ta = torch.tensor([p[4] for p in bl], device=DEV)
         if pal:
             su = torch.from_numpy(np.stack([np.ascontiguousarray(p[0]) for p in bl])).to(DEV)
-            x = MP.gerar(rede, src, su, ds, dt, ta, passos, pausa=pausa).cpu().numpy()
+            vis = palu = None
+            if getattr(rede, 'vistas', False):
+                vis, pv = entrada_vistas(torch.from_numpy(np.stack([p[5] for p in bl])).to(DEV)); palu = torch.cat([su, pv], 2)
+            x = MP.gerar(rede, src, su, ds, dt, ta, passos, pausa=pausa, vis=vis, pal_u8=palu).cpu().numpy()
         else:
             with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
                 x = M.gerar(rede, src, ds, dt, ta, passos, pausa=pausa)
@@ -239,6 +311,11 @@ def main():
     ap.add_argument('--lote-aval', type=int, default=64, help='pares por lote na avaliação (o ruído é semeado por lote: mude só junto com a linha de base)')
     ap.add_argument('--passos-aval', type=int, default=32, help='passos de Euler na avaliação (8 dá o mesmo acerto e é 4x mais rápido; 32 = rodadas antigas)')
     ap.add_argument('--peso-ce', type=float, default=1.0); ap.add_argument('--fdim', type=int, default=32)
+    ap.add_argument('--aum', action='store_true', help='g06d: rotação de matiz e translação conjunta de até 4 px no sorteio')
+    ap.add_argument('--copia', action='store_true', help='g06e: classe extra "copiar o pixel da origem" na saída de paleta')
+    ap.add_argument('--desloc', type=int, default=0, help='g06f: classes "copiar a origem deslocada" numa janela (2r+1)^2')
+    ap.add_argument('--vistas', action='store_true', help='g06g: as 4 direções do quadro na entrada e na paleta')
+    ap.add_argument('--st', action='store_true', help='g06h: argmax straight-through no x0 do treino')
     ap.add_argument('--n-aval', type=int, default=480); ap.add_argument('--teste', action='store_true'); ap.add_argument('--so-avaliar', action='store_true')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
     if MUNDO > 1:
@@ -249,9 +326,15 @@ def main():
         if a.so_avaliar and RANK > 0: dist.destroy_process_group(); return     # avaliação: só o processo 0
     torch.manual_seed(0); fol, disp, split, orig, hmax = carregar(a.dados)
     tr, va, te = np.nonzero(split == 0)[0], np.nonzero(split == 1)[0], np.nonzero(split == 2)[0]
-    rede = (MP.GeradorPaleta(64, a.patch, a.d, a.camadas, fdim=a.fdim) if a.paleta else M.GeradorDiT(64, a.patch, a.d, a.camadas)).to(DEV)
+    rede = (MP.GeradorPaleta(64, a.patch, a.d, a.camadas, fdim=a.fdim, copia=a.copia, desloc=a.desloc, vistas=a.vistas, st=a.st) if a.paleta else M.GeradorDiT(64, a.patch, a.d, a.camadas)).to(DEV)
     rede.ckpt, rede.ckpt_cada = a.ckpt, a.ckpt_cada
-    if a.init: rede.load_state_dict(torch.load(a.init, map_location=DEV, weights_only=True)['state_dict'])
+    if a.init:
+        sd = torch.load(a.init, map_location=DEV, weights_only=True)['state_dict']
+        w = sd['entrada.weight']
+        if w.shape != rede.entrada.weight.shape:         # --vistas: canais novos começam com peso zero (mesma saída do init)
+            sd['entrada.weight'] = torch.cat([w, torch.zeros(w.shape[0], rede.entrada.weight.shape[1] - w.shape[1], device=w.device, dtype=w.dtype)], 1)
+        faltam, _ = rede.load_state_dict(sd, strict=not (a.copia or a.desloc))
+        if RANK == 0 and faltam: print(json.dumps({'init_sem': faltam}), flush=True)     # --copia: e_copia começa do zero
     ema = copy.deepcopy(rede).eval()
     if a.compilar:
         for b in rede.blocos: b.compile()        # in-place: o state_dict não ganha prefixo; a EMA (cópia anterior) fica sem compilar
@@ -267,7 +350,7 @@ def main():
         opt = torch.optim.AdamW(rede.parameters(), lr=a.lr, weight_decay=0.01)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 1000) * 0.5 * (1 + np.cos(np.pi * min(s, a.passos) / a.passos)))
         if a.pesos_conjuntos: assert len(a.pesos_conjuntos) == len(a.dados) and abs(sum(a.pesos_conjuntos) - 1) < 1e-6, '--pesos-conjuntos: um por arquivo, soma 1'
-        fg = FluxoGPU2(fol, disp, orig, tr, a.lote // MUNDO, 1 + RANK, p_extra=a.p_extra, pesos_conj=a.pesos_conjuntos, grupos=carregar.grupos, por_grupo=set(a.por_grupo)); fg.cru = a.paleta
+        fg = FluxoGPU2(fol, disp, orig, tr, a.lote // MUNDO, 1 + RANK, p_extra=a.p_extra, pesos_conj=a.pesos_conjuntos, grupos=carregar.grupos, por_grupo=set(a.por_grupo)); fg.cru = a.paleta; fg.aum = a.aum; fg.vistas = a.vistas
         od = torch.from_numpy(orig).to(DEV)[fg.dr[:, 0]]
         if RANK == 0:
             print(json.dumps({'fracao_sorteio_por_conjunto': [round(float(fg.wdr[od == k].sum() / fg.wdr.sum()), 4) for k in range(len(a.dados))]}), flush=True)
@@ -277,9 +360,12 @@ def main():
             rede.train()
             if a.paleta:
                 x0, src, ds, dt, ta, tu, su = fg.lote_()
-                cod, prgb, pmask = MP.paleta(su); idx = MP.indices(cod, pmask, tu)
+                vis = None; pal = su
+                if a.vistas: vis, pv = entrada_vistas(fg.vis_u8); pal = torch.cat([su, pv], 2)
+                cod, prgb, pmask = MP.paleta(pal); idx = MP.indices(cod, pmask, tu)
+                idx_src = MP.indices(cod, pmask, su) if (a.copia or a.desloc) else None
                 with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
-                    l, lv, lce = MP.perda(treino, x0, src, ds, dt, ta, prgb, pmask, idx, a.reforco, a.peso_ce)
+                    l, lv, lce = MP.perda(treino, x0, src, ds, dt, ta, prgb, pmask, idx, a.reforco, a.peso_ce, idx_src, vis)
                 acc_v += lv.item(); acc_ce += lce.item()
             else:
                 x0, src, ds, dt, ta = fg.lote_()
