@@ -6,6 +6,7 @@ import (
 	"errors"
 	"image"
 	"image/color"
+	_ "image/jpeg"
 	"image/png"
 	"io"
 	"math"
@@ -90,7 +91,7 @@ func (a *RGBA) CaixaAlfa() (y0, x0, y1, x1 int, ok bool) {
 // ErrVazia indica imagem sem nenhum pixel opaco.
 var ErrVazia = errors.New("imagem sem pixels opacos")
 
-// Ler decodifica um PNG como RGBA não pré-multiplicado, como `Image.open(p).convert('RGBA')` do PIL.
+// Ler decodifica uma imagem (PNG ou JPEG) como RGBA não pré-multiplicado, como `Image.open(p).convert('RGBA')` do PIL.
 func Ler(caminho string) (*RGBA, error) {
 	f, err := os.Open(caminho)
 	if err != nil {
@@ -100,9 +101,9 @@ func Ler(caminho string) (*RGBA, error) {
 	return Decodificar(f)
 }
 
-// Decodificar lê um PNG de r.
+// Decodificar lê uma imagem (PNG ou JPEG) de r.
 func Decodificar(r io.Reader) (*RGBA, error) {
-	im, err := png.Decode(r)
+	im, _, err := image.Decode(r)
 	if err != nil {
 		return nil, err
 	}

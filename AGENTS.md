@@ -19,9 +19,9 @@ mostra `"modelos_embutidos": true` e a sessão lista as ferramentas `revisar_spr
 | `cmd/pixely/`, `internal/` | binário `pixely`: `mcp`, `engine` (`ort`, `imagem`, `revisor`, `gerador`), `models`, `cache`. Arquitetura: [docs/desenvolvimento/binario.md](docs/desenvolvimento/binario.md) |
 | `internal/testdata/goldens/` | saídas da antiga inferência Python, para provar paridade do Go (versionado) |
 | `treino/` | pacote Python `pixely`: treino do crítico e do gerador, montagem dos datasets e export para ONNX ([treino/README.md](treino/README.md)) |
-| `datasets/v1..v5/` | DATASHEET, FONTES, ATRIBUICOES, metadados e `MANIFESTO.json`; imagens nas Releases `dataset-vN` |
+| `datasets/v1..v7/`, `v6s/` | DATASHEET, FONTES, ATRIBUICOES, metadados e `MANIFESTO.json`; imagens nas Releases `dataset-vN` |
 | `experiments/` | `cavaleiro/`, `lotes/`, `replicacao/` (raposa, ruivo), `avaliacao/` (gosto, votos), `agentes/` (skillopt, inkling), `sintese3d_desempenho/` |
-| `docs/` | `desenvolvimento/` (binário, compilar, release), `resultados/`, `propostas/` (índice com status), `handoffs/`, `avaliacoes/`, `notas/` |
+| `docs/` | `desenvolvimento/` (binário, compilar, release), `resultados/`, `propostas/` (índice com status), `handoffs/`, `notas/` |
 | `.github/` | CI de PR (com job `plano`), release por tag `v*`, gitleaks, CodeQL, Dependabot |
 
 Releases: `vX.Y.Z` (binário e zip da skill), `pixely-v0.x` (modelos: o pacote ONNX fica em `pixely-v0.6`),

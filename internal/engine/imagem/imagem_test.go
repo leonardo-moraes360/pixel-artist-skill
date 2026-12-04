@@ -1,8 +1,12 @@
 package imagem
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
+	"image"
+	"image/color"
+	"image/jpeg"
 	"os"
 	"path/filepath"
 	"testing"
@@ -138,5 +142,28 @@ func TestToArray(t *testing.T) {
 				t.Fatalf("%s: to_array difere no índice %d (%v x %v)", c.ID, i, v, g["janelas_x"].F[i])
 			}
 		}
+	}
+}
+
+func TestDecodificarJPEG(t *testing.T) {
+	src := image.NewNRGBA(image.Rect(0, 0, 8, 6))
+	for y := 0; y < 6; y++ {
+		for x := 0; x < 8; x++ {
+			src.SetNRGBA(x, y, color.NRGBA{R: 200, G: 80, B: 40, A: 255})
+		}
+	}
+	var buf bytes.Buffer
+	if err := jpeg.Encode(&buf, src, &jpeg.Options{Quality: 95}); err != nil {
+		t.Fatal(err)
+	}
+	got, err := Decodificar(&buf)
+	if err != nil {
+		t.Fatalf("Decodificar JPEG: %v", err)
+	}
+	if got.W != 8 || got.H != 6 {
+		t.Fatalf("dimensões %dx%d, esperado 8x6", got.W, got.H)
+	}
+	if got.Alfa(0, 0) != 255 {
+		t.Fatalf("alfa=%d, esperado 255", got.Alfa(0, 0))
 	}
 }

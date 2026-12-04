@@ -27,6 +27,8 @@ MODELOS_ARQ ?= pixely-v0.6-onnx.tar
 MODELOS_URL  = https://github.com/leonardo-moraes360/pixel-artist-skill/releases/download/$(MODELOS_TAG)/$(MODELOS_ARQ)
 PACOTE      ?=
 
+SHA256      ?= $(shell command -v sha256sum >/dev/null 2>&1 && echo "sha256sum -c -" || echo "shasum -a 256 -c -")
+
 DADOS = internal/models/dados
 SKILL = plugins/pixel-artist/skills/pixel-artist/SKILL.md
 TMP   = .cache/build
@@ -38,14 +40,14 @@ build:
 	CGO_ENABLED=1 go build -trimpath -ldflags "-s -w -X main.versao=$(VERSAO)" -o $(BIN) ./cmd/pixely
 
 test:
-	go test -race ./...
+	go test -race ./cmd/... ./internal/...
 
 modelos:
 	@mkdir -p $(TMP)/pacote $(DADOS)
 ifeq ($(PACOTE),)
 	curl -fsSL -o $(TMP)/$(MODELOS_ARQ) $(MODELOS_URL)
 	@sha=$$(grep -v '^#' internal/models/MANIFESTO | grep " $(MODELOS_ARQ)$$" | cut -d' ' -f1); \
-	  echo "$$sha  $(TMP)/$(MODELOS_ARQ)" | sha256sum -c -
+	  echo "$$sha  $(TMP)/$(MODELOS_ARQ)" | $(SHA256)
 	tar -xf $(TMP)/$(MODELOS_ARQ) -C $(TMP)/pacote
 	$(MAKE) modelos PACOTE=$(TMP)/pacote
 else
@@ -62,7 +64,7 @@ ort:
 	@mkdir -p $(TMP)
 	@linha=$$(grep -v '^#' $(ORT_MANIF) | grep "onnxruntime-$(ORT_VERSAO)-.*-$(ORT_WHEEL).whl"); \
 	  sha=$$(echo "$$linha" | cut -d' ' -f1); arq=$$(echo "$$linha" | cut -d' ' -f2); url=$$(echo "$$linha" | cut -d' ' -f3); \
-	  curl -fsSL -o $(TMP)/$$arq $$url && echo "$$sha  $(TMP)/$$arq" | sha256sum -c - && \
+	  curl -fsSL -o $(TMP)/$$arq $$url && echo "$$sha  $(TMP)/$$arq" | $(SHA256) && \
 	  lib=$$(unzip -Z1 $(TMP)/$$arq | grep -E '^onnxruntime/capi/(libonnxruntime\.so\.[0-9.]+|libonnxruntime\.[0-9.]+\.dylib|onnxruntime\.dll)$$' | head -1); \
 	  case "$$lib" in *.dylib) nome=libonnxruntime.dylib;; *.dll) nome=onnxruntime.dll;; *) nome=libonnxruntime.so;; esac; \
 	  unzip -p $(TMP)/$$arq "$$lib" | zstd -q -19 -f -o internal/engine/ort/lib/$$nome.zst && echo "ORT $(ORT_VERSAO) embutido: $$lib"
