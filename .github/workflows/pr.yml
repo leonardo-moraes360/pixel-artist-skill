@@ -52,6 +52,7 @@ jobs:
               - 'plugins/**'
               - '.claude-plugin/**'
               - 'scripts/package_skill.sh'
+              - 'scripts/package_antigravity.sh'
             dados:
               - 'datasets/**'
               - 'treino/pixely/dataset/atribuicoes.py'
@@ -95,9 +96,9 @@ jobs:
       - name: Formatação e vet
         run: |
           test -z "$(gofmt -l cmd internal)" || { gofmt -l cmd internal; exit 1; }
-          go vet ./...
+          go vet ./cmd/... ./internal/...
       - name: staticcheck
-        run: go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...
+        run: go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./cmd/... ./internal/...
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -109,7 +110,7 @@ jobs:
           test -f internal/models/dados/meta.json || make modelos
           test -f internal/engine/ort/lib/libonnxruntime.so.zst || make ort
       - name: Testes (inclui paridade com os goldens)
-        run: go test -race ./...
+        run: go test -race ./cmd/... ./internal/...
 
   python:
     needs: plano
@@ -148,6 +149,7 @@ jobs:
           python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
           python3 -m json.tool plugins/pixel-artist/.claude-plugin/plugin.json > /dev/null
           python3 -m json.tool plugins/pixel-artist/.mcp.json > /dev/null
+          python3 -m json.tool plugins/pixel-artist/hooks/hooks.json > /dev/null
           head -5 plugins/pixel-artist/skills/pixel-artist/SKILL.md | grep -q '^name: "pixel-artist"'
       - name: SKILL.md mudou exige versão nova
         env:
@@ -163,8 +165,10 @@ jobs:
           npm install -g @anthropic-ai/claude-code
           claude plugin validate .
           claude plugin validate ./plugins/pixel-artist
-      - name: Pacote para claude.ai
-        run: ./scripts/package_skill.sh && test -s dist/pixel-artist.zip
+      - name: Pacotes para claude.ai e Antigravity
+        run: |
+          ./scripts/package_skill.sh && test -s dist/pixel-artist.zip
+          ./scripts/package_antigravity.sh && test -s dist/pixel-artist-antigravity.tar.gz
 
   dados:
     needs: plano
@@ -178,8 +182,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -e treino
-      - name: Licenças por item (lista permitida, sem NC/ND, autoria e URL preenchidas)
-        run: python treino/scripts/checar_licencas.py datasets/v1 datasets/v2 datasets/v3 datasets/v4 datasets/v5
+      - name: Licenças por item (lista permitida, sem NC/ND, autoria, URL e salvaguardas sintéticas)
+        run: python treino/scripts/checar_licencas.py datasets/v1 datasets/v2 datasets/v3 datasets/v4 datasets/v5 datasets/v6 datasets/v6s datasets/v7
       - name: ATRIBUICOES.md regenerado igual (v2 a v5; o v1 é escrito à mão)
         run: |
           for v in v2 v3 v4 v5; do python -m pixely.dataset.atribuicoes "datasets/$v"; done

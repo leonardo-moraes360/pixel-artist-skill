@@ -1,6 +1,7 @@
-# Build e release do binário pixely, disparado por push de tag v* (ex.: v0.1.0). Só linux/amd64 por enquanto; outros
-# sistemas e arquiteturas: docs/desenvolvimento/compilar.md. As tags pixely-v*, dataset-v* e pesos-historicos são de
-# modelos e dados e não disparam este workflow.
+# Build e release multiplataforma do binário pixely, disparado por push de tag v* (ex.: v0.3.0).
+# Compila nativamente para linux/amd64, linux/arm64 e darwin/arm64, além dos pacotes da skill (claude.ai e Antigravity).
+# Windows e outras arquiteturas: docs/desenvolvimento/compilar.md.
+# As tags pixely-v*, dataset-v* e pesos-historicos são de modelos e dados e não disparam este workflow.
 name: Release
 
 on:
@@ -11,12 +12,44 @@ permissions:
   contents: read
 
 jobs:
-  linux-amd64:
+  rascunho:
     runs-on: ubuntu-latest
     permissions:
-      contents: write       # criar a Release
-      id-token: write       # atestação de proveniência
-      attestations: write
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Criar rascunho da Release e pacotes da skill
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ github.ref_name }}
+        run: |
+          ./scripts/package_skill.sh
+          ./scripts/package_antigravity.sh
+          awk -v v="${VERSAO#v}" '$0 ~ "^## \\[?"v"\\]?" {p=1; next} /^## / && p {exit} p' CHANGELOG.md > notas.md
+          test -s notas.md || echo "Binário pixely $VERSAO." > notas.md
+          gh release create "$VERSAO" --draft --title "pixely $VERSAO (binário)" --notes-file notas.md --verify-tag \
+            dist/pixel-artist.zip dist/pixel-artist-antigravity.tar.gz
+
+  compilar:
+    needs: rascunho
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            goos: linux
+            goarch: amd64
+          - runner: ubuntu-24.04-arm
+            goos: linux
+            goarch: arm64
+          - runner: macos-14
+            goos: darwin
+            goarch: arm64
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -24,37 +57,55 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
+      - if: matrix.goos == 'darwin'
+        name: Instalar zstd (macOS)
+        run: brew install zstd
       - name: Modelos e ONNX Runtime (sha256 conferido)
         run: make modelos ort
       - name: Testes
-        run: go test ./...
+        run: go test ./cmd/... ./internal/...
       - name: Build
         env:
           VERSAO: ${{ github.ref_name }}
         run: make build VERSAO="$VERSAO" BIN=dist/pixely && ./dist/pixely versao
-      - name: Empacotar
+      - name: Empacotar e subir para o rascunho
         env:
+          GH_TOKEN: ${{ github.token }}
           VERSAO: ${{ github.ref_name }}
+          PLAT: ${{ matrix.goos }}_${{ matrix.goarch }}
         run: |
-          nome="pixely_${VERSAO}_linux_amd64"
+          nome="pixely_${VERSAO}_${PLAT}"
           mkdir -p "dist/$nome"
           cp dist/pixely LICENSE "dist/$nome/"
           cp .cache/build/pacote/LICENCAS.md .cache/build/pacote/MODEL_CARD.md .cache/build/pacote/ATRIBUICOES.md "dist/$nome/"
           tar -C dist -czf "dist/$nome.tar.gz" "$nome"
-          ./scripts/package_skill.sh
-          cd dist && sha256sum "$nome.tar.gz" pixel-artist.zip > SHA256SUMS && cat SHA256SUMS
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
-        with:
-          subject-path: |
-            dist/*.tar.gz
-            dist/pixel-artist.zip
-      - name: Publicar
+          gh release upload "$VERSAO" "dist/$nome.tar.gz" --clobber
+
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Baixar artefatos do rascunho e gerar SHA256SUMS
         env:
           GH_TOKEN: ${{ github.token }}
           VERSAO: ${{ github.ref_name }}
         run: |
-          # notas: a seção da versão no CHANGELOG.md
-          awk -v v="${VERSAO#v}" '$0 ~ "^## \\[?"v"\\]?" {p=1; next} /^## / && p {exit} p' CHANGELOG.md > notas.md
-          test -s notas.md || echo "Binário pixely $VERSAO." > notas.md
-          gh release create "$VERSAO" --title "pixely $VERSAO (binário)" --notes-file notas.md --verify-tag --latest \
-            dist/*.tar.gz dist/pixel-artist.zip dist/SHA256SUMS
+          mkdir -p dist
+          gh release download "$VERSAO" --dir dist --pattern '*.tar.gz' --pattern '*.zip'
+          (cd dist && sha256sum *.tar.gz *.zip > SHA256SUMS && cat SHA256SUMS)
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.tar.gz
+            dist/*.zip
+      - name: Publicar Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ github.ref_name }}
+        run: |
+          gh release upload "$VERSAO" dist/SHA256SUMS --clobber
+          gh release edit "$VERSAO" --draft=false --latest
