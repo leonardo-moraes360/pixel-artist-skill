@@ -6,6 +6,10 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 ## [Não lançado]
 
 ### Adicionado
+- Skill 0.17.0: binário `pixely` como caminho padrão de normalização (`normalizar_sprite` / `pixely normalizar`) e checks da §8 (`checar_sprite` / `pixely checar`, incluindo cena e spritesheet); precedência de paleta mestre HD definida no guia de estilo do projeto (§2.5); exemplos de referência protegida (§4); separação entre prancha de conceito (`bones` opcional, `status: "pendente"` no log) e asset de produção (§8–§9); limite de 64×64 do gerador e checagem de `pixely versao` documentados. Proposta em `docs/propostas/2026-12-04-rodada3-e-fluxo-binario.md`.
+- `pixely`: leitura nativa de JPEG (`image/jpeg`), parser universal de paleta (`.gpl`, `.hex`, `.txt`, `.json`, `.png`, inline) com quantização CIELAB, subcomandos/ferramentas MCP `checar` (`checar_sprite`: §8, modo cena e `--sheet`/`--quadros`) e `normalizar` (`normalizar_sprite`: grade automática ou `--tamanho WxH`, `--chroma-key`, mediana do miolo, paleta CIELAB, limpeza opcional e contorno seletivo), além de `--paleta` opcional no `revisar`.
+- Empacotamento e instalação para Antigravity (`scripts/package_antigravity.sh`, `install.sh --antigravity`), hook `SessionStart` avisando se `pixely` faltar no `PATH`, proteção contra cópia duplicada e venv em `install.sh --with-deps`, e matriz de release multiplataforma (`linux/amd64`, `linux/arm64`, `darwin/arm64`).
+- CI: job `dados` cobrindo `datasets/v1..v7` + `v6s`, salvaguardas de `sintetico=1` em `checar_licencas.py` e escopo Go `./cmd/... ./internal/...`.
 - Skill 0.16.0: informações obrigatórias para rodar a skill (assunto, realismo, resolução, tipo e vista, paleta e,
   conforme o asset, direções e enquadramento). Se faltarem, o agente pergunta por formulário ou numa lista numerada
   com os padrões sugeridos (§1). Proposta em `docs/propostas/2026-12-02-parametros-obrigatorios.md`.

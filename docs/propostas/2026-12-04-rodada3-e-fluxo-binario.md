@@ -1,6 +1,6 @@
 # Proposta: alinhar a skill ao binário sem Python (`checar`/`normalizar`) e às lições da Rodada 3
 
-**Status:** proposta, aguardando aprovação do dono. Nenhuma alteração foi aplicada ao `SKILL.md` nem ao `plugin.json`.
+**Status:** itens 1–4 aprovados pelo dono e aplicados em 2026-12-04 (skill `0.17.0`); item 5 opcional (modularização em `references/`) adiado para preservar o recurso MCP `skill://pixel-artist/SKILL.md` completo em arquivo único.
 
 ## Origem e evidência
 
