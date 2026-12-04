@@ -24,7 +24,7 @@ mostra `"modelos_embutidos": true` e a sessão lista as ferramentas `revisar_spr
 | `docs/` | `desenvolvimento/` (binário, compilar, release), `resultados/`, `propostas/` (índice com status), `handoffs/`, `notas/` |
 | `.github/` | CI de PR (com job `plano`), release por tag `v*`, gitleaks, CodeQL, Dependabot |
 
-Releases: `vX.Y.Z` (binário e zip da skill), `pixely-v0.x` (modelos: o pacote ONNX fica em `pixely-v0.6`),
+Releases: `vX.Y.Z` (binário e zip da skill), `pixely-v0.x` (modelos: o pacote ONNX fica em `pixely-v0.7`),
 `dataset-vN` (imagens dos datasets) e `pesos-historicos` (checkpoints `.pt`).
 
 ## Regras
