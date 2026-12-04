@@ -3,10 +3,13 @@ package mcp
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/imagem"
 )
 
 func conversa(t *testing.T, msgs ...string) []map[string]any {
@@ -43,8 +46,8 @@ func TestProtocolo(t *testing.T) {
 	if v := r[0]["result"].(map[string]any)["protocolVersion"]; v != "2025-03-26" {
 		t.Errorf("não ecoou a versão do cliente: %v", v)
 	}
-	if n := len(r[1]["result"].(map[string]any)["tools"].([]any)); n != 4 {
-		t.Errorf("%d ferramentas", n)
+	if n := len(r[1]["result"].(map[string]any)["tools"].([]any)); n != 6 {
+		t.Errorf("esperava 6 ferramentas, veio %d", n)
 	}
 	if c := r[2]["error"].(map[string]any)["code"].(float64); c != -32601 {
 		t.Errorf("método desconhecido: código %v", c)
@@ -54,5 +57,35 @@ func TestProtocolo(t *testing.T) {
 	}
 	if e := r[4]["result"].(map[string]any)["isError"]; e != true {
 		t.Errorf("arquivo inexistente deveria dar isError")
+	}
+}
+
+func TestFerramentasChecarENormalizar(t *testing.T) {
+	dir := t.TempDir()
+	img := imagem.Nova(16, 16)
+	for y := 4; y < 12; y++ {
+		for x := 4; x < 12; x++ {
+			p := img.I(y, x)
+			img.Pix[p], img.Pix[p+1], img.Pix[p+2], img.Pix[p+3] = 200, 140, 90, 255
+		}
+	}
+	inPath := filepath.Join(dir, "in.png")
+	outPath := filepath.Join(dir, "out.png")
+	if err := img.Gravar(inPath); err != nil {
+		t.Fatal(err)
+	}
+	inJSON, _ := json.Marshal(inPath)
+	outJSON, _ := json.Marshal(outPath)
+	r := conversa(t,
+		fmt.Sprintf(`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"checar_sprite","arguments":{"png":%s,"paleta":"#c88c5a"}}}`, inJSON),
+		fmt.Sprintf(`{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"normalizar_sprite","arguments":{"entrada":%s,"saida":%s,"tamanho":"8x8","paleta":"#c88c5a"}}}`, inJSON, outJSON),
+	)
+	if len(r) != 2 {
+		t.Fatalf("esperava 2 respostas, veio %d", len(r))
+	}
+	for i, resp := range r {
+		if resp["result"].(map[string]any)["isError"] == true {
+			t.Fatalf("chamada %d retornou erro: %v", i, resp)
+		}
 	}
 }

@@ -1,7 +1,11 @@
-// pixely: MCP e CLI do pixel-artist (crítico, revisor e gerador de pixel art, com os modelos embutidos).
+// pixely: MCP e CLI do pixel-artist (crítico, revisor, checagem, normalização e gerador de pixel art, com modelos embutidos).
 //
 //	pixely mcp                                   servidor MCP por stdio
-//	pixely revisar sprite.png [--realismo chibi] [--corrigido c.png] [--painel p.png]
+//	pixely revisar sprite.png [--realismo chibi] [--paleta pal.gpl] [--corrigido c.png] [--painel p.png]
+//	pixely checar sprite.png [--tipo sprite|cena] [--realismo realista] [--paleta pal.gpl] [--painel p.png]
+//	              [--sheet WxH | --quadros pasta/]
+//	pixely normalizar entrada.jpg saida.png [--paleta pal.gpl] [--tamanho WxH] [--chroma-key #ff00ff]
+//	                  [--limpar-furos] [--contorno-seletivo #17100f] [--previa prev.png]
 //	pixely gerar sprite.png --de frente --para costas [--tarefa direcao|proximo_quadro] [--sementes 1] [--passos 8]
 //	             [--saida pasta|arquivo.png] [--prefixo nome] [--recortar]
 //	pixely licencas | versao
@@ -17,6 +21,8 @@ import (
 
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/cache"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/checar"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/normalizar"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/ort"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/mcp"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/models"
@@ -28,11 +34,13 @@ var versao = "dev"
 const uso = `pixely %s: crítico, revisor e gerador de pixel art (MCP da skill pixel-artist)
 
 Uso:
-  pixely mcp                         servidor MCP por stdio (registre com: claude mcp add pixely -- pixely mcp)
-  pixely revisar <png> [opções]      revisa um sprite e imprime o relatório JSON
-  pixely gerar <png> --de D --para D gera outra direção (ou --tarefa proximo_quadro)
-  pixely licencas                    licenças, atribuições e model card dos modelos
-  pixely versao                      versão do binário e dos modelos
+  pixely mcp                              servidor MCP por stdio (registre com: claude mcp add pixely -- pixely mcp)
+  pixely revisar <img> [opções]           revisa um sprite (PNG/JPEG) e imprime o relatório JSON
+  pixely checar [<img>] [opções]          roda os checks determinísticos da §8 (sprite, cena, paleta, spritesheet)
+  pixely normalizar <in> <out.png> [op.]  recupera grade (ou encaixa WxH), binariza alfa e quantiza em CIELAB
+  pixely gerar <png> --de D --para D      gera outra direção (ou --tarefa proximo_quadro)
+  pixely licencas                         licenças, atribuições e model card dos modelos
+  pixely versao                           versão do binário e dos modelos
 
 revisar:
   --realismo chibi | estilizado | realista | hiper-realista | desconhecido (hiper_realista também vale)
@@ -81,10 +89,55 @@ func main() {
 	case "revisar":
 		fs := flag.NewFlagSet("revisar", flag.ExitOnError)
 		real := fs.String("realismo", "desconhecido", "chibi | estilizado | realista | hiper-realista | desconhecido")
+		paleta := fs.String("paleta", "", "paleta mestre (.gpl, .hex, .txt, .json, .png ou hex) para medir conformidade")
+		ref := fs.String("ref", "", "imagem ou pasta de referências aprovadas para leitura relativa (§8)")
 		corr := fs.String("corrigido", "", "grava a imagem com as correções confirmadas")
 		painel := fs.String("painel", "", "grava o painel original | mapa | corrigida")
 		png := posicional(fs, os.Args[2:])
-		r, err := e.Revisar(engine.PedidoRevisao{PNG: png, Realismo: *real, Corrigido: *corr, Painel: *painel})
+		r, err := e.Revisar(engine.PedidoRevisao{PNG: png, Realismo: *real, Paleta: *paleta, Ref: *ref, Corrigido: *corr, Painel: *painel})
+		sair(r, err)
+	case "checar":
+		fs := flag.NewFlagSet("checar", flag.ExitOnError)
+		tipo := fs.String("tipo", "sprite", "sprite | cena | tile | prop | efeito")
+		real := fs.String("realismo", "estilizado", "chibi | estilizado | realista | hiper-realista")
+		paleta := fs.String("paleta", "", "paleta mestre (.gpl, .hex, .txt, .json, .png ou hex)")
+		painel := fs.String("painel", "", "grava o painel cor | silhueta | cinza")
+		zoom := fs.Int("zoom", 4, "ampliação nearest neighbor do painel")
+		frente := fs.String("frente", "", "cena: faixa vertical y0,y1 do primeiro plano")
+		fundo := fs.String("fundo", "", "cena: caixa x0,y0,x1,y1 do plano distante")
+		foco := fs.String("foco", "", "cena: caixa x0,y0,x1,y1 do ponto focal")
+		perfil := fs.Bool("perfil", false, "cena: detalhe por faixa horizontal")
+		faixas := fs.Int("faixas", 12, "cena: número de faixas do perfil")
+		sheet := fs.String("sheet", "", "spritesheet: tamanho do quadro WxH (ex.: 128x128)")
+		quadros := fs.String("quadros", "", "pasta com quadros PNG/JPEG ordenados")
+		png := posicionalOpcional(fs, os.Args[2:])
+		if png == "" && *quadros == "" {
+			log.Fatal("informe a imagem ou --quadros <pasta>")
+		}
+		r, err := e.Checar(checar.Pedido{
+			PNG: png, Tipo: *tipo, Realismo: *real, Paleta: *paleta, Painel: *painel, Zoom: *zoom,
+			Frente: *frente, Fundo: *fundo, Foco: *foco, Perfil: *perfil, Faixas: *faixas,
+			Sheet: *sheet, Quadros: *quadros,
+		})
+		sair(r, err)
+	case "normalizar":
+		fs := flag.NewFlagSet("normalizar", flag.ExitOnError)
+		paleta := fs.String("paleta", "", "paleta mestre (.gpl, .hex, .txt, .json, .png ou hex)")
+		cores := fs.Int("cores", 0, "limite máximo de cores sem --paleta")
+		limiar := fs.Float64("limiar", 6.0, "limiar ΔE76 de agrupamento sem --paleta")
+		periodo := fs.String("periodo", "", "período explícito px ou px,py")
+		tamanho := fs.String("tamanho", "", "tamanho alvo explícito WxH (pula detecção de período)")
+		chromaKey := fs.String("chroma-key", "", "cor hex de fundo a remover a partir das bordas (ex.: #ff00ff)")
+		chromaTol := fs.Float64("chroma-tol", 28.0, "tolerância ΔE76 do chroma-key")
+		limpar := fs.Bool("limpar-furos", false, "fecha buracos internos de 1 px e remove órfãos")
+		contorno := fs.String("contorno-seletivo", "", "cor hex do contorno seletivo nas bordas de sombra")
+		previa := fs.String("previa", "", "grava prévia ampliada nearest neighbor")
+		in, out := doisPosicionais(fs, os.Args[2:])
+		r, err := e.Normalizar(normalizar.Pedido{
+			Entrada: in, Saida: out, Paleta: *paleta, Cores: *cores, Limiar: *limiar,
+			Periodo: *periodo, Tamanho: *tamanho, ChromaKey: *chromaKey, ChromaTol: *chromaTol,
+			LimparFuros: *limpar, ContornoSeletivo: *contorno, Previa: *previa,
+		})
 		sair(r, err)
 	case "gerar":
 		fs := flag.NewFlagSet("gerar", flag.ExitOnError)
@@ -96,9 +149,10 @@ func main() {
 		saida := fs.String("saida", "", "pasta de saída (padrão: a do PNG) ou, com uma semente, um arquivo .png")
 		prefixo := fs.String("prefixo", "", "prefixo dos nomes na pasta (padrão: o nome do PNG)")
 		recortar := fs.Bool("recortar", false, "grava a saída recortada pela silhueta, em escala nativa")
+		espelhar := fs.Bool("espelhar", false, "com --para esquerda ou direita, grava também a lateral oposta espelhada")
 		png := posicional(fs, os.Args[2:])
 		r, err := e.Gerar(engine.PedidoGeracao{PNG: png, De: *de, Para: *para, Tarefa: *tarefa, Sementes: *sementes,
-			Passos: *passos, Saida: *saida, Prefixo: *prefixo, Recortar: *recortar})
+			Passos: *passos, Saida: *saida, Prefixo: *prefixo, Recortar: *recortar, Espelhar: *espelhar})
 		sair(r, err)
 	case "licencas":
 		for _, n := range []string{"LICENCAS.md", "MODEL_CARD.md", "ATRIBUICOES.md"} {
@@ -124,6 +178,14 @@ func main() {
 
 // posicional aceita o PNG antes ou depois das opções.
 func posicional(fs *flag.FlagSet, args []string) string {
+	png := posicionalOpcional(fs, args)
+	if png == "" {
+		log.Fatal("informe o PNG")
+	}
+	return png
+}
+
+func posicionalOpcional(fs *flag.FlagSet, args []string) string {
 	var png string
 	if len(args) > 0 && len(args[0]) > 0 && args[0][0] != '-' {
 		png, args = args[0], args[1:]
@@ -132,10 +194,23 @@ func posicional(fs *flag.FlagSet, args []string) string {
 	if png == "" && fs.NArg() > 0 {
 		png = fs.Arg(0)
 	}
-	if png == "" {
-		log.Fatal("informe o PNG")
-	}
 	return png
+}
+
+func doisPosicionais(fs *flag.FlagSet, args []string) (string, string) {
+	var pos []string
+	for len(args) > 0 && len(args[0]) > 0 && args[0][0] != '-' && len(pos) < 2 {
+		pos = append(pos, args[0])
+		args = args[1:]
+	}
+	fs.Parse(args)
+	for i := 0; i < fs.NArg() && len(pos) < 2; i++ {
+		pos = append(pos, fs.Arg(i))
+	}
+	if len(pos) < 2 {
+		log.Fatal("informe entrada e saída (ex.: pixely normalizar entrada.jpg saida.png)")
+	}
+	return pos[0], pos[1]
 }
 
 func sair(v any, err error) {

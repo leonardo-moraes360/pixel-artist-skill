@@ -36,25 +36,38 @@ Se a máquina não for linux/amd64, pare e me avise: nesse caso é preciso compi
 
 ### Na mão
 
+Escolha **um** caminho de instalação da skill (não misture plugin do marketplace com cópia manual em `~/.claude/skills`, senão o agente carrega duas cópias):
+
+**Claude Code (plugin pelo marketplace):**
+
 ```bash
 claude plugin marketplace add leonardo-moraes360/pixel-artist-skill
 claude plugin install pixel-artist@pixel-artist-skill
+# para atualizar depois: claude plugin update pixel-artist@pixel-artist-skill
 ```
 
-E o binário (linux/amd64), com o SHA256 conferido:
+E o binário (com SHA256 conferido; `linux/amd64`, `linux/arm64` e `darwin/arm64`):
 
 ```bash
 git clone --depth 1 https://github.com/leonardo-moraes360/pixel-artist-skill && cd pixel-artist-skill
-./install.sh --binario
+./install.sh --so-binario
 ```
 
-Depois de instalar o binário, reinicie a sessão do agente: o MCP `pixely` só aparece numa sessão nova.
+**Antigravity (plugin + binário):**
 
-O `install.sh` também copia a skill para `~/.claude/skills` sem o marketplace (`./install.sh`, ou `--project` para
-o projeto atual). Para o claude.ai, use o `pixel-artist.zip` da Release (ou `./scripts/package_skill.sh`) e envie em
-Configurações → Capacidades → Skills. Lá não há MCP, então a skill funciona sem o revisor.
+```bash
+git clone --depth 1 https://github.com/leonardo-moraes360/pixel-artist-skill && cd pixel-artist-skill
+./install.sh --antigravity --binario
+```
 
-Em outro sistema ou arquitetura, compile a partir do fonte: [docs/desenvolvimento/compilar.md](docs/desenvolvimento/compilar.md).
+(O pacote pronto `pixel-artist-antigravity.tar.gz` também sai em cada Release para extrair em `~/.gemini/config/plugins/pixel-artist`.)
+
+**Cópia manual (sem marketplace) e claude.ai:**
+
+- `./install.sh` copia para `~/.claude/skills` (ou `--project` para o projeto atual; avisa e para se o plugin já estiver instalado). Use `./install.sh --with-deps` se quiser instalar `numpy`, `scipy` e `Pillow` num venv dedicado (`~/.local/share/pixel-artist/venv`) para os scripts Python opcionais.
+- Para o claude.ai, use o `pixel-artist.zip` da Release (ou `./scripts/package_skill.sh`) e envie em Configurações → Capacidades → Skills. Lá não há MCP, então a skill funciona sem o revisor.
+
+Depois de instalar o binário, **reinicie a sessão do agente**: o MCP `pixely` só aparece numa sessão nova. Em Windows ou outra arquitetura, compile a partir do fonte: [docs/desenvolvimento/compilar.md](docs/desenvolvimento/compilar.md).
 
 ## Como funciona
 
@@ -62,9 +75,11 @@ Em outro sistema ou arquitetura, compile a partir do fonte: [docs/desenvolviment
 você ──pede──▶ agente + skill pixel-artist ──desenha──▶ sprite.png
                          │                                  │
                          └──── MCP pixely (binário) ◀───────┘
-                               ├─ revisar_sprite   crítico + revisor em 3 camadas
-                               ├─ gerar_direcao    outra direção do mesmo sprite
-                               └─ proximo_quadro   próximo quadro da animação
+                               ├─ revisar_sprite    crítico + revisor em 3 camadas
+                               ├─ checar_sprite     checks da §8 (buracos, L, paleta, cena, sheet)
+                               ├─ normalizar_sprite recupera grade / encaixa WxH / CIELAB (PNG/JPG)
+                               ├─ gerar_direcao     outra direção do mesmo sprite
+                               └─ proximo_quadro    próximo quadro da animação
 ```
 
 - **A skill** (`plugins/pixel-artist/skills/pixel-artist/SKILL.md`) traz as regras: proporções por nível de realismo,
@@ -94,7 +109,11 @@ você ──pede──▶ agente + skill pixel-artist ──desenha──▶ spr
 Na linha de comando, sem MCP:
 
 ```bash
-pixely revisar sprite.png --realismo estilizado --painel painel.png
+pixely revisar sprite.png --realismo estilizado --paleta paleta.gpl --painel painel.png
+pixely checar sprite.png --paleta paleta.gpl --painel painel_checks.png
+pixely checar cena.png --tipo cena --realismo realista --perfil
+pixely checar walk.png --sheet 128x128 --paleta paleta.gpl
+pixely normalizar rascunho.jpg nativo.png --tamanho 88x128 --chroma-key '#ff00ff' --paleta paleta.gpl
 pixely gerar sprite.png --de frente --para costas --sementes 4 --saida vistas/ --prefixo goblin
 pixely gerar sprite.png --de frente --para direita --saida direita.png
 pixely licencas

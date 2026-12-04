@@ -10,3 +10,5 @@ ATRIBUICOES.md
 graphify-out/
 dist/
 sintese3d_local/
+treino/terceiros/
+treino/*.log

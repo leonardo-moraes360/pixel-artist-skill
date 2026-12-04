@@ -27,7 +27,8 @@
     "dist/",
     "graphify-out/cache/",
     "pixely/data_v6/worktrees/",
-    "sintese3d_local/"
+    "sintese3d_local/",
+    "treino/terceiros/"
   ],
   "newFileLocation": "folder",
   "newFileFolderPath": "docs/notas",

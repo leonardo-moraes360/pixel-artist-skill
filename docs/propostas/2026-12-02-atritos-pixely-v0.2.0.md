@@ -1,6 +1,6 @@
 # Triagem dos atritos do primeiro uso do pixely v0.2.0
 
-Status: em triagem, aguardando o dono. Nada foi alterado na skill, no binário ou nas Releases.
+Status: aplicada (`v0.2.1`: itens 1 doc, 2, 4, 7, 8, G2, G5, G6, G7, G10, G11; `v0.3.0` + skill `0.17.0`: itens 3, 5, 6, 9, 10, 11, G8 e G9; só G3 no treino fica para a próxima rodada do gerador).
 
 ## Origem
 

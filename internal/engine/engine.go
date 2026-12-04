@@ -9,13 +9,16 @@ import (
 	"os"
 	"path/filepath"
 	"runtime/debug"
+	"sort"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/cache"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/checar"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/gerador"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/imagem"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/normalizar"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/revisor"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/models"
 )
@@ -66,19 +69,33 @@ func versao(nome string) string {
 	return m.Versao[nome]
 }
 
-// PedidoRevisao: caminho do PNG, realismo e saídas opcionais (imagem corrigida e painel).
+// PedidoRevisao: caminho da imagem (PNG ou JPEG), realismo, paleta mestre opcional, referência(s) para calibração
+// relativa (item 11) e saídas opcionais.
 type PedidoRevisao struct {
 	PNG       string `json:"png"`
 	Realismo  string `json:"realismo,omitempty"`
+	Paleta    string `json:"paleta,omitempty"`
+	Ref       string `json:"ref,omitempty"`
 	Corrigido string `json:"corrigido,omitempty"`
 	Painel    string `json:"painel,omitempty"`
 }
 
-// RespostaRevisao: o relatório do revisor e se veio do cache.
+// ComparacaoRef compara as probabilidades do sprite contra uma ou mais referências aprovadas do projeto (§8).
+type ComparacaoRef struct {
+	Referencias     []string           `json:"referencias"`
+	LimpoRefMediana float64            `json:"limpo_ref_mediana"`
+	RefMax          map[string]float64 `json:"ref_max"`
+	Deltas          map[string]float64 `json:"deltas"`
+	AcimaDaRef      []string           `json:"acima_da_ref,omitempty"`
+}
+
+// RespostaRevisao: o relatório do revisor, conformidade opcional de paleta, comparação relativa e se veio do cache.
 type RespostaRevisao struct {
 	*revisor.Relatorio
-	Cache    bool     `json:"cache"`
-	Arquivos []string `json:"arquivos,omitempty"`
+	Paleta        *checar.RelatorioPaleta `json:"paleta,omitempty"`
+	ComparacaoRef *ComparacaoRef          `json:"comparacao_ref,omitempty"`
+	Cache         bool                    `json:"cache"`
+	Arquivos      []string                `json:"arquivos,omitempty"`
 }
 
 func validarRealismo(r string) (string, error) {
@@ -104,13 +121,29 @@ func (e *Engine) Revisar(q PedidoRevisao) (*RespostaRevisao, error) {
 	if err != nil {
 		return nil, fmt.Errorf("ler %s: %w", q.PNG, err)
 	}
+	var relPal *checar.RelatorioPaleta
+	if q.Paleta != "" {
+		cs, err := imagem.LerPaleta(q.Paleta)
+		if err != nil {
+			return nil, err
+		}
+		relPal = conferirPaleta(img, imagem.NovaPaletaLab(cs))
+	}
 	k := cache.Chave(img.Pix, img.H, img.W, "revisar", real, versao(models.Critico), versao(models.Categoria), esquemaRelatorio)
 	usaCache := e.Cache != nil && q.Corrigido == "" && q.Painel == ""
 	if usaCache {
 		if b, ok := e.Cache.Pegar(k); ok {
 			var rel revisor.Relatorio
 			if json.Unmarshal(b, &rel) == nil {
-				return &RespostaRevisao{Relatorio: &rel, Cache: true}, nil
+				out := &RespostaRevisao{Relatorio: &rel, Paleta: relPal, Cache: true}
+				if q.Ref != "" {
+					cmp, err := e.compararComReferencias(&rel, q.Ref, real)
+					if err != nil {
+						return nil, err
+					}
+					out.ComparacaoRef = cmp
+				}
+				return out, nil
 			}
 		}
 	}
@@ -122,7 +155,14 @@ func (e *Engine) Revisar(q PedidoRevisao) (*RespostaRevisao, error) {
 	if err != nil {
 		return nil, err
 	}
-	out := &RespostaRevisao{Relatorio: res.Relatorio}
+	out := &RespostaRevisao{Relatorio: res.Relatorio, Paleta: relPal}
+	if q.Ref != "" {
+		cmp, err := e.compararComReferencias(res.Relatorio, q.Ref, real)
+		if err != nil {
+			return nil, err
+		}
+		out.ComparacaoRef = cmp
+	}
 	if q.Corrigido != "" {
 		if err := res.Corrigida.Gravar(q.Corrigido); err != nil {
 			return nil, err
@@ -158,12 +198,15 @@ type PedidoGeracao struct {
 	// Recortar grava a saída recortada pela caixa do alfa, em escala nativa (comportamento até a v0.2.0). O padrão
 	// devolve a saída no tamanho, na escala e na posição da entrada, com os pés na mesma linha.
 	Recortar bool `json:"recortar,omitempty"`
+	// Espelhar (G8): com --para esquerda ou direita, grava também a lateral oposta espelhada horizontalmente.
+	Espelhar bool `json:"espelhar,omitempty"`
 }
 
 // SaidaGerada descreve um PNG gravado pelo gerador.
 type SaidaGerada struct {
 	Arquivo string `json:"arquivo"`
 	Semente int    `json:"semente"`
+	Espelho bool   `json:"espelho,omitempty"`
 	// Tamanho [W, H] do PNG e Caixa [x0, y0, x1, y1) da silhueta dentro dele.
 	Tamanho [2]int `json:"tamanho"`
 	Caixa   []int  `json:"caixa_xyxy"`
@@ -173,6 +216,11 @@ type SaidaGerada struct {
 	RazaoAltura float64 `json:"razao_altura"`
 	// ForaDoQuadro: pixels (escala nativa) gerados fora do quadro da entrada e descartados ao restaurar.
 	ForaDoQuadro int `json:"fora_do_quadro,omitempty"`
+	// Campos de ordenação de sementes (G9, preenchidos quando Sementes > 1 e o crítico está disponível):
+	Rank                int      `json:"rank,omitempty"`
+	Limpo               *float64 `json:"limpo,omitempty"`
+	DefeitosConfirmados int      `json:"defeitos_confirmados,omitempty"`
+	Isolados            int      `json:"isolados,omitempty"`
 }
 
 // RespostaGeracao lista os PNGs gerados e o que há em cada um.
@@ -253,6 +301,9 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 		return nil, fmt.Errorf("de e para são iguais (%s): o gerador só foi treinado para trocar a direção, e pedir a "+
 			"mesma direção não devolve a entrada; para animar, use a tarefa proximo_quadro", q.De)
 	}
+	if q.Espelhar && (q.Tarefa != "direcao" || (q.Para != "esquerda" && q.Para != "direita")) {
+		return nil, fmt.Errorf("espelhar só vale na tarefa direcao com --para esquerda ou direita")
+	}
 	if q.Sementes <= 0 {
 		q.Sementes = 1
 	}
@@ -266,6 +317,14 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 	if err != nil {
 		return nil, err
 	}
+	var nomesEsp []string
+	if q.Espelhar {
+		nomesEsp = make([]string, len(nomes))
+		for i, n := range nomes {
+			nomesEsp[i] = nomeEspelho(n, q.Para)
+		}
+	}
+	todosNomes := append(append([]string(nil), nomes...), nomesEsp...)
 	img, err := imagem.Ler(q.PNG)
 	if err != nil {
 		return nil, fmt.Errorf("ler %s: %w", q.PNG, err)
@@ -278,18 +337,18 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 	if q.Recortar {
 		escala = 1
 	}
-	resp := &RespostaGeracao{Arquivos: nomes, AlturaEntrada: pos.Altura}
+	resp := &RespostaGeracao{Arquivos: todosNomes, AlturaEntrada: pos.Altura}
 	if pos.Altura < AlturaMinimaTreino {
 		resp.Avisos = append(resp.Avisos, fmt.Sprintf("altura nativa de %d px, abaixo de %d: fora da faixa de treino "+
 			"do gerador (%d a %d px); a saída tende a sair mais ruidosa", pos.Altura, AlturaMinimaTreino,
 			AlturaMinimaTreino, gerador.Lado-2))
 	}
-	k := cache.Chave(img.Pix, img.H, img.W, "gerar", q.De, q.Para, q.Tarefa, q.Sementes, q.Passos, nomes, q.Recortar,
-		versao(models.Gerador))
+	k := cache.Chave(img.Pix, img.H, img.W, "gerar", q.De, q.Para, q.Tarefa, q.Sementes, q.Passos, todosNomes, q.Recortar,
+		q.Espelhar, versao(models.Gerador))
 	fora := make([]int, len(nomes))
 	emCache := false
 	if e.Cache != nil {
-		if b, ok := e.Cache.Pegar(k); ok && todosExistem(nomes) {
+		if b, ok := e.Cache.Pegar(k); ok && todosExistem(todosNomes) {
 			emCache = true
 			json.Unmarshal(b, &fora) // entradas antigas guardavam os nomes: aí fora fica zerado
 			if len(fora) != len(nomes) {
@@ -298,7 +357,7 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 		}
 	}
 	if !emCache {
-		for _, n := range nomes {
+		for _, n := range todosNomes {
 			if _, err := os.Stat(n); err == nil {
 				resp.Sobrescritos = append(resp.Sobrescritos, n)
 			}
@@ -325,6 +384,11 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 			if err := out.Gravar(nome); err != nil {
 				return nil, err
 			}
+			if q.Espelhar {
+				if err := out.Espelho().Gravar(nomesEsp[s]); err != nil {
+					return nil, err
+				}
+			}
 		}
 		if e.Cache != nil {
 			b, _ := json.Marshal(fora)
@@ -340,6 +404,32 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 		d.ForaDoQuadro = fora[s]
 		resp.Saidas = append(resp.Saidas, d)
 	}
+	// G9: com mais de uma semente, pontua e ordena pelo crítico e pelos pixels isolados.
+	if q.Sementes > 1 {
+		e.ordenarSementes(resp.Saidas)
+	}
+	if q.Espelhar {
+		// Anexa cada lateral espelhada seguindo a ordem (já ranqueada) das sementes.
+		porSemente := map[int]string{}
+		for s, n := range nomesEsp {
+			porSemente[s] = n
+		}
+		primarias := append([]SaidaGerada(nil), resp.Saidas...)
+		for _, p := range primarias {
+			ne := porSemente[p.Semente]
+			d, err := descrever(ne, p.Semente, escala, pos.Altura)
+			if err != nil {
+				return nil, err
+			}
+			d.Espelho = true
+			d.ForaDoQuadro = p.ForaDoQuadro
+			resp.Saidas = append(resp.Saidas, d)
+		}
+	}
+	resp.Arquivos = make([]string, len(resp.Saidas))
+	for i, s := range resp.Saidas {
+		resp.Arquivos[i] = s.Arquivo
+	}
 	resp.Segundos = math.Round(time.Since(inicio).Seconds()*1000) / 1000
 	return resp, nil
 }
@@ -351,4 +441,168 @@ func todosExistem(ps []string) bool {
 		}
 	}
 	return true
+}
+
+func conferirPaleta(img *imagem.RGBA, pal *imagem.PaletaLab) *checar.RelatorioPaleta {
+	cores, _, cont := imagem.Unicas(img, func(p int) bool { return img.Pix[p*4+3] > 0 })
+	nOp := 0
+	for _, n := range cont {
+		nOp += n
+	}
+	rp := &checar.RelatorioPaleta{TotalPaleta: len(pal.Cores)}
+	for i, c := range cores {
+		if !pal.Conj[c] {
+			rp.ForaCores++
+			rp.ForaPixels += cont[i]
+			if len(rp.ExemplosFora) < 10 {
+				rp.ExemplosFora = append(rp.ExemplosFora, imagem.Hex(c))
+			}
+		}
+	}
+	if nOp > 0 {
+		rp.ForaFrac = math.Round(float64(rp.ForaPixels)/float64(nOp)*10000) / 10000
+	}
+	rp.Conforme = rp.ForaPixels == 0
+	return rp
+}
+
+// Checar roda os checks determinísticos da §8 (sprite, cena ou spritesheet), sem ONNX nem Python.
+func (e *Engine) Checar(q checar.Pedido) (*checar.Relatorio, error) {
+	return checar.Checar(q)
+}
+
+// Normalizar recupera a grade (ou encaixa em WxH), binariza o alfa e quantiza em CIELAB sem Python.
+func (e *Engine) Normalizar(q normalizar.Pedido) (*normalizar.Relatorio, error) {
+	return normalizar.Normalizar(q)
+}
+
+func nomeEspelho(caminho, para string) string {
+	oposta := "esquerda"
+	if para == "esquerda" {
+		oposta = "direita"
+	}
+	dir := filepath.Dir(caminho)
+	ext := filepath.Ext(caminho)
+	base := strings.TrimSuffix(filepath.Base(caminho), ext)
+	alvo := "_" + para + "_"
+	if strings.Contains(base, alvo) {
+		base = strings.Replace(base, alvo, "_"+oposta+"_espelho_", 1)
+	} else {
+		base = base + "_" + oposta
+	}
+	return filepath.Join(dir, base+ext)
+}
+
+func (e *Engine) ordenarSementes(saidas []SaidaGerada) {
+	for i := range saidas {
+		if r, err := e.Revisar(PedidoRevisao{PNG: saidas[i].Arquivo}); err == nil {
+			v := r.LimpoAntes
+			saidas[i].Limpo = &v
+			conf := 0
+			for _, d := range r.Defeitos {
+				if d.Estado == "confirmada" {
+					conf++
+				}
+			}
+			saidas[i].DefeitosConfirmados = conf
+		}
+		if ch, err := checar.Checar(checar.Pedido{PNG: saidas[i].Arquivo}); err == nil {
+			saidas[i].Isolados = ch.Isolados
+		}
+	}
+	sort.SliceStable(saidas, func(i, j int) bool {
+		a, b := saidas[i], saidas[j]
+		if a.DefeitosConfirmados != b.DefeitosConfirmados {
+			return a.DefeitosConfirmados < b.DefeitosConfirmados
+		}
+		la, lb := 0.0, 0.0
+		if a.Limpo != nil {
+			la = *a.Limpo
+		}
+		if b.Limpo != nil {
+			lb = *b.Limpo
+		}
+		if math.Abs(la-lb) > 0.01 {
+			return la > lb
+		}
+		if a.Isolados != b.Isolados {
+			return a.Isolados < b.Isolados
+		}
+		return math.Abs(a.RazaoAltura-1.0) < math.Abs(b.RazaoAltura-1.0)
+	})
+	for i := range saidas {
+		saidas[i].Rank = i + 1
+	}
+}
+
+func listarImagensRef(caminho string) ([]string, error) {
+	st, err := os.Stat(caminho)
+	if err != nil {
+		return nil, fmt.Errorf("ref %s: %w", caminho, err)
+	}
+	if !st.IsDir() {
+		return []string{caminho}, nil
+	}
+	ents, err := os.ReadDir(caminho)
+	if err != nil {
+		return nil, err
+	}
+	var out []string
+	for _, ent := range ents {
+		if ent.IsDir() {
+			continue
+		}
+		ext := strings.ToLower(filepath.Ext(ent.Name()))
+		if ext == ".png" || ext == ".jpg" || ext == ".jpeg" {
+			out = append(out, filepath.Join(caminho, ent.Name()))
+		}
+	}
+	sort.Strings(out)
+	if len(out) == 0 {
+		return nil, fmt.Errorf("nenhuma imagem em ref %s", caminho)
+	}
+	return out, nil
+}
+
+func (e *Engine) compararComReferencias(alvo *revisor.Relatorio, refPath, real string) (*ComparacaoRef, error) {
+	arqs, err := listarImagensRef(refPath)
+	if err != nil {
+		return nil, err
+	}
+	refMax := map[string]float64{}
+	var limpos []float64
+	for _, a := range arqs {
+		r, err := e.Revisar(PedidoRevisao{PNG: a, Realismo: real})
+		if err != nil {
+			return nil, fmt.Errorf("revisar ref %s: %w", a, err)
+		}
+		limpos = append(limpos, r.LimpoAntes)
+		for def, p := range r.Probabilidades {
+			if p > refMax[def] {
+				refMax[def] = p
+			}
+		}
+	}
+	sort.Float64s(limpos)
+	med := limpos[len(limpos)/2]
+	if len(limpos)%2 == 0 {
+		med = 0.5 * (limpos[len(limpos)/2-1] + limpos[len(limpos)/2])
+	}
+	deltas := map[string]float64{}
+	var acima []string
+	for def, p := range alvo.Probabilidades {
+		rm := refMax[def]
+		deltas[def] = math.Round((p-rm)*1000) / 1000
+		if p >= 0.15 && p > math.Max(rm*1.10, rm+0.05) {
+			acima = append(acima, def)
+		}
+	}
+	sort.Strings(acima)
+	return &ComparacaoRef{
+		Referencias:     arqs,
+		LimpoRefMediana: math.Round(med*1000) / 1000,
+		RefMax:          refMax,
+		Deltas:          deltas,
+		AcimaDaRef:      acima,
+	}, nil
 }
