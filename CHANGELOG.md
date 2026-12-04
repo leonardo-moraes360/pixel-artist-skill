@@ -5,6 +5,10 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ## [Não lançado]
 
+## [0.3.0] - 2026-12-04
+
+Zero Python no fluxo padrão (`checar`, `normalizar`, leitura nativa de JPEG), gerador `g06b` (`pixely-v0.7`), fechamento da triagem `v0.2.0` (G8/G9/item 11), suporte ao Antigravity, release multiplataforma e skill `0.17.0`.
+
 ### Adicionado
 - Gerador **g06b** (pacote de modelos `pixely-v0.7`, pré-treino no `v6s` + ajuste fino no `v6`): acerto de cor nos compostos sobe de 0,730 para 0,808 (trocar direção) e de 0,834 para 0,873 (próximo quadro), mantendo `critico.onnx` e `categoria.onnx` idênticos ao `pixely-v0.6` e 100% de paridade Go × Python nos 6 goldens.
 - `pixely`: `--espelhar` no `gerar` / `gerar_direcao` (G8, grava a lateral oposta espelhada), ordenação automática de sementes pelo crítico quando `--sementes > 1` (G9, com `rank`, `limpo`, `defeitos_confirmados` e `isolados`) e `--ref` no `revisar` / `revisar_sprite` (item 11, calibração relativa contra referências aprovadas do projeto).
