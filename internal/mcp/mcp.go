@@ -11,6 +11,8 @@ import (
 	"sync"
 
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/checar"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/normalizar"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/models"
 )
 
@@ -90,7 +92,11 @@ func (s *Servidor) tratar(m mensagem) (any, *erroRPC) {
 		var p struct {
 			ProtocolVersion string `json:"protocolVersion"`
 		}
-		json.Unmarshal(m.Params, &p)
+		if len(m.Params) > 0 {
+			if err := json.Unmarshal(m.Params, &p); err != nil {
+				return nil, &erroRPC{-32602, "parâmetros inválidos"}
+			}
+		}
 		v := p.ProtocolVersion
 		if v == "" {
 			v = VersaoProtocolo
@@ -122,7 +128,9 @@ func (s *Servidor) tratar(m mensagem) (any, *erroRPC) {
 		var p struct {
 			URI string `json:"uri"`
 		}
-		json.Unmarshal(m.Params, &p)
+		if err := json.Unmarshal(m.Params, &p); err != nil {
+			return nil, &erroRPC{-32602, "parâmetros inválidos"}
+		}
 		if p.URI != uriSkill {
 			return nil, &erroRPC{-32002, "recurso não encontrado: " + p.URI}
 		}
@@ -180,13 +188,35 @@ func (s *Servidor) chamar(nome string, args json.RawMessage) map[string]any {
 		if err := json.Unmarshal(args, &q); err != nil {
 			return falha(err)
 		}
-		json.Unmarshal(args, &extra)
+		if err := json.Unmarshal(args, &extra); err != nil {
+			return falha(err)
+		}
 		if nome == "proximo_quadro" {
 			q.Tarefa, q.De, q.Para = "proximo_quadro", extra.Direcao, extra.Direcao
 		} else {
 			q.Tarefa = "direcao"
 		}
 		r, err := s.Engine.Gerar(q)
+		if err != nil {
+			return falha(err)
+		}
+		return texto(r, false)
+	case "checar_sprite":
+		var q checar.Pedido
+		if err := json.Unmarshal(args, &q); err != nil {
+			return falha(err)
+		}
+		r, err := s.Engine.Checar(q)
+		if err != nil {
+			return falha(err)
+		}
+		return texto(r, false)
+	case "normalizar_sprite":
+		var q normalizar.Pedido
+		if err := json.Unmarshal(args, &q); err != nil {
+			return falha(err)
+		}
+		r, err := s.Engine.Normalizar(q)
 		if err != nil {
 			return falha(err)
 		}
@@ -229,10 +259,53 @@ func ferramentas() []map[string]any {
 				"'probabilidades' e 'abaixo_do_limiar' mostram onde o crítico desconfia sem afirmar defeito; " +
 				"'categoria' e 'modo' são informativos (ver 'confianca') e não mudam a revisão.",
 			"inputSchema": map[string]any{"type": "object", "required": []string{"png"}, "properties": map[string]any{
-				"png":       str("caminho absoluto do PNG"),
+				"png":       str("caminho absoluto da imagem (PNG ou JPEG)"),
 				"realismo":  enum("nível de realismo pedido à skill (hiper-realista e hiper_realista são o mesmo)", engine.RealismosAceitos),
+				"paleta":    str("opcional: paleta mestre (.gpl, .hex, .txt, .json, .png ou hex separados por vírgula) para medir conformidade de cores"),
 				"corrigido": str("opcional: caminho para gravar a imagem com as correções confirmadas"),
 				"painel":    str("opcional: caminho para gravar o painel original | mapa | corrigida"),
+			}},
+		},
+		{
+			"name": "checar_sprite",
+			"description": "Roda os checks determinísticos da §8 da skill pixel-artist sem precisar de Python: alfa binário, " +
+				"buracos internos (e fechamento raio 2), cantos em L, isolados, aderência à paleta mestre (.gpl/.hex/.json/.png), " +
+				"painel cor | silhueta | cinza, checks de cena (tipo='cena', port de planos.py) e checagem de spritesheet/quadros " +
+				"(sheet='WxH' ou quadros='pasta/').",
+			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{
+				"png":      str("caminho absoluto da imagem (PNG ou JPEG); opcional se quadros for informado"),
+				"tipo":     enum("tipo de asset", []string{"sprite", "cena", "tile", "prop", "efeito"}),
+				"realismo": enum("nível de realismo (usado nas faixas de detalhe de cena)", engine.RealismosAceitos),
+				"paleta":   str("opcional: paleta mestre (.gpl, .hex, .txt, .json, .png ou hex separados por vírgula)"),
+				"painel":   str("opcional: caminho para gravar o painel cor | silhueta | cinza"),
+				"zoom":     inteiro("fator de ampliação nearest neighbor do painel (padrão 4)", 1, 16),
+				"frente":   str("cena: faixa vertical 'y0,y1' do primeiro plano"),
+				"fundo":    str("cena: caixa 'x0,y0,x1,y1' do plano distante"),
+				"foco":     str("cena: caixa 'x0,y0,x1,y1' do ponto focal"),
+				"perfil":   map[string]any{"type": "boolean", "description": "cena: mede detalhe por faixa horizontal e maior salto em log2"},
+				"faixas":   inteiro("cena: número de faixas do perfil (padrão 12)", 2, 64),
+				"sheet":    str("spritesheet: tamanho de cada quadro na grade, 'WxH' (ex.: 128x128)"),
+				"quadros":  str("animação: pasta com quadros PNG/JPEG ordenados para checar pivô e paleta"),
+			}},
+		},
+		{
+			"name": "normalizar_sprite",
+			"description": "Recupera a grade de pixel de uma imagem (PNG ou JPEG) com pixels falsos (difusão, upscale, JPEG) " +
+				"ou encaixa no tamanho alvo (WxH), com mediana do miolo, alfa binário, chroma-key opcional, quantização " +
+				"perceptual CIELAB em paleta (.gpl/.hex/.json/.png) ou agrupamento por ΔE, sem depender de Python.",
+			"inputSchema": map[string]any{"type": "object", "required": []string{"entrada", "saida"}, "properties": map[string]any{
+				"entrada":           str("caminho absoluto da imagem de entrada (PNG ou JPEG)"),
+				"saida":             str("caminho absoluto do PNG nativo de saída"),
+				"paleta":            str("opcional: paleta mestre (.gpl, .hex, .txt, .json, .png ou hex separados por vírgula)"),
+				"cores":             inteiro("limite máximo de cores quando não houver paleta", 2, 256),
+				"limiar":            map[string]any{"type": "number", "description": "limiar ΔE76 de agrupamento sem paleta (padrão 6.0)"},
+				"periodo":           str("opcional: período explícito 'px' ou 'px,py'"),
+				"tamanho":           str("opcional: tamanho alvo explícito 'WxH' (pula detecção de período)"),
+				"chroma_key":        str("opcional: cor hex de fundo a remover a partir das bordas (ex.: '#ff00ff')"),
+				"chroma_tol":        map[string]any{"type": "number", "description": "tolerância ΔE76 do chroma-key (padrão 28.0)"},
+				"limpar_furos":      map[string]any{"type": "boolean", "description": "fecha buracos internos de 1 px e remove órfãos isolados"},
+				"contorno_seletivo": str("opcional: cor hex para aplicar contorno seletivo nas bordas de sombra (baixo/direita)"),
+				"previa":            str("opcional: caminho para gravar prévia ampliada nearest neighbor"),
 			}},
 		},
 		{

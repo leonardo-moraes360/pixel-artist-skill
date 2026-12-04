@@ -14,8 +14,10 @@ import (
 	"time"
 
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/cache"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/checar"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/gerador"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/imagem"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/normalizar"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/revisor"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/models"
 )
@@ -66,19 +68,21 @@ func versao(nome string) string {
 	return m.Versao[nome]
 }
 
-// PedidoRevisao: caminho do PNG, realismo e saídas opcionais (imagem corrigida e painel).
+// PedidoRevisao: caminho da imagem (PNG ou JPEG), realismo, paleta mestre opcional e saídas opcionais.
 type PedidoRevisao struct {
 	PNG       string `json:"png"`
 	Realismo  string `json:"realismo,omitempty"`
+	Paleta    string `json:"paleta,omitempty"`
 	Corrigido string `json:"corrigido,omitempty"`
 	Painel    string `json:"painel,omitempty"`
 }
 
-// RespostaRevisao: o relatório do revisor e se veio do cache.
+// RespostaRevisao: o relatório do revisor, conformidade opcional de paleta e se veio do cache.
 type RespostaRevisao struct {
 	*revisor.Relatorio
-	Cache    bool     `json:"cache"`
-	Arquivos []string `json:"arquivos,omitempty"`
+	Paleta   *checar.RelatorioPaleta `json:"paleta,omitempty"`
+	Cache    bool                    `json:"cache"`
+	Arquivos []string                `json:"arquivos,omitempty"`
 }
 
 func validarRealismo(r string) (string, error) {
@@ -104,13 +108,21 @@ func (e *Engine) Revisar(q PedidoRevisao) (*RespostaRevisao, error) {
 	if err != nil {
 		return nil, fmt.Errorf("ler %s: %w", q.PNG, err)
 	}
+	var relPal *checar.RelatorioPaleta
+	if q.Paleta != "" {
+		cs, err := imagem.LerPaleta(q.Paleta)
+		if err != nil {
+			return nil, err
+		}
+		relPal = conferirPaleta(img, imagem.NovaPaletaLab(cs))
+	}
 	k := cache.Chave(img.Pix, img.H, img.W, "revisar", real, versao(models.Critico), versao(models.Categoria), esquemaRelatorio)
 	usaCache := e.Cache != nil && q.Corrigido == "" && q.Painel == ""
 	if usaCache {
 		if b, ok := e.Cache.Pegar(k); ok {
 			var rel revisor.Relatorio
 			if json.Unmarshal(b, &rel) == nil {
-				return &RespostaRevisao{Relatorio: &rel, Cache: true}, nil
+				return &RespostaRevisao{Relatorio: &rel, Paleta: relPal, Cache: true}, nil
 			}
 		}
 	}
@@ -122,7 +134,7 @@ func (e *Engine) Revisar(q PedidoRevisao) (*RespostaRevisao, error) {
 	if err != nil {
 		return nil, err
 	}
-	out := &RespostaRevisao{Relatorio: res.Relatorio}
+	out := &RespostaRevisao{Relatorio: res.Relatorio, Paleta: relPal}
 	if q.Corrigido != "" {
 		if err := res.Corrigida.Gravar(q.Corrigido); err != nil {
 			return nil, err
@@ -351,4 +363,37 @@ func todosExistem(ps []string) bool {
 		}
 	}
 	return true
+}
+
+func conferirPaleta(img *imagem.RGBA, pal *imagem.PaletaLab) *checar.RelatorioPaleta {
+	cores, _, cont := imagem.Unicas(img, func(p int) bool { return img.Pix[p*4+3] > 0 })
+	nOp := 0
+	for _, n := range cont {
+		nOp += n
+	}
+	rp := &checar.RelatorioPaleta{TotalPaleta: len(pal.Cores)}
+	for i, c := range cores {
+		if !pal.Conj[c] {
+			rp.ForaCores++
+			rp.ForaPixels += cont[i]
+			if len(rp.ExemplosFora) < 10 {
+				rp.ExemplosFora = append(rp.ExemplosFora, imagem.Hex(c))
+			}
+		}
+	}
+	if nOp > 0 {
+		rp.ForaFrac = math.Round(float64(rp.ForaPixels)/float64(nOp)*10000) / 10000
+	}
+	rp.Conforme = rp.ForaPixels == 0
+	return rp
+}
+
+// Checar roda os checks determinísticos da §8 (sprite, cena ou spritesheet), sem ONNX nem Python.
+func (e *Engine) Checar(q checar.Pedido) (*checar.Relatorio, error) {
+	return checar.Checar(q)
+}
+
+// Normalizar recupera a grade (ou encaixa em WxH), binariza o alfa e quantiza em CIELAB sem Python.
+func (e *Engine) Normalizar(q normalizar.Pedido) (*normalizar.Relatorio, error) {
+	return normalizar.Normalizar(q)
 }

@@ -122,3 +122,16 @@ func TestGerarMesmoQuadro(t *testing.T) {
 		t.Fatalf("sobrescrita sem aviso: %+v %v", r, err)
 	}
 }
+
+func TestConferirPaleta(t *testing.T) {
+	img := imagem.Nova(4, 4)
+	for p := 0; p < 16; p++ {
+		img.Pix[p*4], img.Pix[p*4+1], img.Pix[p*4+2], img.Pix[p*4+3] = 23, 16, 15, 255
+	}
+	img.Pix[0], img.Pix[1], img.Pix[2] = 250, 10, 10
+	pal := imagem.NovaPaletaLab([]imagem.Cor{{23, 16, 15}})
+	rp := conferirPaleta(img, pal)
+	if rp.Conforme || rp.ForaCores != 1 || rp.ForaPixels != 1 {
+		t.Fatalf("paleta inesperada: %+v", rp)
+	}
+}

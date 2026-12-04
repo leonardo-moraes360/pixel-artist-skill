@@ -7,12 +7,14 @@ Substitui a inferência em Python, que era `revisor.py`, `predict.py`, `gerador/
 ## Pacotes
 | pacote | responsabilidade |
 |---|---|
-| `cmd/pixely` | CLI. Só liga os pacotes. Subcomandos: `mcp`, `revisar`, `gerar`, `licencas`, `versao` (versão via `-ldflags -X main.versao`) |
-| `internal/mcp` | JSON-RPC 2.0 por stdio, no protocolo `2025-06-18`, ecoando a versão do cliente. Métodos: `initialize`, `ping`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `prompts/list`, `prompts/get`. Notificações não têm resposta. Erros: -32700, -32600, -32601, -32603. Ferramentas: `revisar_sprite`, `gerar_direcao`, `proximo_quadro`, `licencas`. Recurso: `skill://pixel-artist/SKILL.md`. Prompt: `pixel-artist` |
-| `internal/engine` | inferência, em subpacotes |
+| `cmd/pixely` | CLI. Só liga os pacotes. Subcomandos: `mcp`, `revisar`, `checar`, `normalizar`, `gerar`, `licencas`, `versao` (versão via `-ldflags -X main.versao`) |
+| `internal/mcp` | JSON-RPC 2.0 por stdio, no protocolo `2025-06-18`, ecoando a versão do cliente. Métodos: `initialize`, `ping`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `prompts/list`, `prompts/get`. Notificações não têm resposta. Erros: -32700, -32600, -32601, -32602, -32603. Ferramentas: `revisar_sprite`, `checar_sprite`, `normalizar_sprite`, `gerar_direcao`, `proximo_quadro`, `licencas`. Recurso: `skill://pixel-artist/SKILL.md`. Prompt: `pixel-artist` |
+| `internal/engine` | inferência e checks determinísticos, em subpacotes |
 | `internal/engine/ort` | inicializa o ONNX Runtime. A biblioteca nativa embutida (zstd) é carregada por `memfd_create` no Linux; nos outros sistemas, vai para o cache do usuário com o sha256 conferido. Cria sessões a partir de bytes |
-| `internal/engine/imagem` | PNG para NRGBA (equivalente a `convert('RGBA')` do PIL), `native_scale`, `to_array`, `place_native`, `fit_canvas`, `hue_rotate` (HLS, half-even), Lab D65, `binary_erosion` (cruz, borda 0), EDT exato com índices, `unique` RGB lexicográfico |
+| `internal/engine/imagem` | PNG e JPEG para NRGBA (equivalente a `convert('RGBA')` do PIL), `native_scale`, `to_array`, `place_native`, `fit_canvas`, `hue_rotate` (HLS, half-even), Lab D65, `binary_erosion` (cruz, borda 0), EDT exato com índices, `unique` RGB lexicográfico, parser universal de paleta (`.gpl`, `.hex`, `.txt`, `.json`, `.png`, inline) e quantização CIELAB |
 | `internal/engine/revisor` | port 1:1 do revisor em 3 camadas (spec abaixo) |
+| `internal/engine/checar` | checks determinísticos da §8 sem Python: alfa binário, buracos internos + fechamento morfológico de raio 2, cantos em L, isolados, aderência à paleta mestre, painel cor \| silhueta \| cinza, checks de cena (port de `tools/planos.py`) e checagem de spritesheet/quadros |
+| `internal/engine/normalizar` | port de `tools/normalizar.py` em Go (detecção de período/fase ou tamanho alvo `WxH`, chroma-key, mediana do miolo, alfa binário, quantização CIELAB, limpeza opcional de furos/órfãos e contorno seletivo) |
 | `internal/engine/gerador` | `preparar`, Euler (8 passos por padrão) e saída por índice da paleta da origem (g04) |
 | `internal/models` | `go:embed` dos `.onnx` (zstd), `meta.json`, `ATRIBUICOES.md`, `MODEL_CARD.md` e `SKILL.md`. `make modelos` baixa o pacote da Release `pixely-v0.6` (sha256 fixado em `internal/models/MANIFESTO`). Sem os dados, o build usa a tag `semmodelos` e os testes que dependem deles são pulados |
 | `internal/cache` | LRU em memória + disco (`os.UserCacheDir()/pixely`). Chave: sha256 dos pixels RGBA + forma + operação + parâmetros + hash dos modelos |
