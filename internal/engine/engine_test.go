@@ -135,3 +135,46 @@ func TestConferirPaleta(t *testing.T) {
 		t.Fatalf("paleta inesperada: %+v", rp)
 	}
 }
+
+func TestNomeEspelhoEValidacao(t *testing.T) {
+	if got := nomeEspelho("/a/gob_direita_s0.png", "direita"); got != "/a/gob_esquerda_espelho_s0.png" {
+		t.Errorf("nomeEspelho pasta = %q", got)
+	}
+	if got := nomeEspelho("/a/lado.png", "esquerda"); got != "/a/lado_direita.png" {
+		t.Errorf("nomeEspelho arquivo = %q", got)
+	}
+	if _, err := Novo(nil).Gerar(PedidoGeracao{PNG: "x.png", De: "frente", Para: "costas", Espelhar: true}); err == nil {
+		t.Fatalf("espelhar com para=costas deveria falhar")
+	}
+}
+
+func TestGerarEspelharERankingERef(t *testing.T) {
+	if !models.Disponivel() {
+		t.Skip("sem modelos embutidos")
+	}
+	dir := t.TempDir()
+	png := spriteTeste(t, dir)
+	e := Novo(nil)
+	// G8 + G9: 2 sementes com espelho lateral -> 4 arquivos (2 ranqueados + 2 espelhados)
+	r, err := e.Gerar(PedidoGeracao{PNG: png, De: "frente", Para: "direita", Sementes: 2, Espelhar: true, Saida: filepath.Join(dir, "out")})
+	if err != nil {
+		if strings.Contains(err.Error(), "ONNX Runtime") {
+			t.Skip(err)
+		}
+		t.Fatal(err)
+	}
+	if len(r.Saidas) != 4 || r.Saidas[0].Rank != 1 || r.Saidas[1].Rank != 2 || !r.Saidas[2].Espelho || !r.Saidas[3].Espelho {
+		t.Fatalf("esperava 2 sementes ranqueadas + 2 espelhadas: %+v", r.Saidas)
+	}
+	if r.Saidas[0].Limpo == nil {
+		t.Fatalf("ranking G9 não preencheu Limpo")
+	}
+	// Item 11: revisar com --ref (a própria imagem dá delta 0 em todos os defeitos)
+	rev, err := e.Revisar(PedidoRevisao{PNG: png, Realismo: "estilizado", Ref: png})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rev.ComparacaoRef == nil || len(rev.ComparacaoRef.Referencias) != 1 || len(rev.ComparacaoRef.AcimaDaRef) != 0 {
+		t.Fatalf("comparacao_ref inesperada contra si mesma: %+v", rev.ComparacaoRef)
+	}
+}

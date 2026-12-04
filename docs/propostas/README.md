@@ -25,7 +25,7 @@ verificável. A skill só muda com aprovação do dono (seção 9 do `SKILL.md`)
 | [binário único em Go (MCP) com crítico, revisor e gerador do pixely](2026-12-01-binario-go-mcp.md) | aprovada e aplicada em 2026-12-01 |
 | [como a skill passa a chamar o pixely (revisor e gerador)](2026-12-01-integracao-pixely-na-skill.md) | aprovada pelo dono em 2026-12-01 e aplicada |
 | [síntese 3D do bloco A em 96 a 128 células (render licenciado + pixelização)](2026-12-01-sintese-3d-96-128.md) | aprovada pelo dono em 2026-12-01 e executada (Release `dataset-v6s`) |
-| [triagem dos atritos do primeiro uso do pixely v0.2.0](2026-12-02-atritos-pixely-v0.2.0.md) | parcialmente aplicada na v0.2.1; demais itens em andamento |
+| [triagem dos atritos do primeiro uso do pixely v0.2.0](2026-12-02-atritos-pixely-v0.2.0.md) | aplicada na v0.2.1 e na v0.3.0 / skill 0.17.0 (pendente só G3 no treino) |
 | [normalizar imagens com pixels falsos antes de medir (`tools/normalizar.py`)](2026-12-02-normalizar-pixels-falsos.md) | aprovada pelo dono e aplicada em 2026-12-02 |
 | [informações obrigatórias e pergunta por formulário ou lista quando faltarem](2026-12-02-parametros-obrigatorios.md) | aprovada pelo dono e aplicada em 2026-12-02 |
 | [pixel art e pseudo pixel art sintéticas de IA nos datasets (v8 em diante; v7 é o baseline sem IA)](2026-12-03-sintetico-ia.md) | aprovada pelo dono em 2026-12-03 (salvaguardas propostas) |

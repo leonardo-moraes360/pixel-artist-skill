@@ -262,6 +262,7 @@ func ferramentas() []map[string]any {
 				"png":       str("caminho absoluto da imagem (PNG ou JPEG)"),
 				"realismo":  enum("nível de realismo pedido à skill (hiper-realista e hiper_realista são o mesmo)", engine.RealismosAceitos),
 				"paleta":    str("opcional: paleta mestre (.gpl, .hex, .txt, .json, .png ou hex separados por vírgula) para medir conformidade de cores"),
+				"ref":       str("opcional: imagem ou pasta de referências aprovadas para leitura relativa (§8, devolve comparacao_ref)"),
 				"corrigido": str("opcional: caminho para gravar a imagem com as correções confirmadas"),
 				"painel":    str("opcional: caminho para gravar o painel original | mapa | corrigida"),
 			}},
@@ -323,6 +324,7 @@ func ferramentas() []map[string]any {
 				"saida":    str("pasta de saída (padrão: a do PNG) ou, com uma semente, um arquivo .png"),
 				"prefixo":  str("opcional: prefixo dos nomes na pasta (padrão: o nome do PNG de origem)"),
 				"recortar": map[string]any{"type": "boolean", "description": "grava a saída recortada pela silhueta, em escala nativa"},
+				"espelhar": map[string]any{"type": "boolean", "description": "com para='esquerda' ou 'direita', grava também a lateral oposta espelhada"},
 			}},
 		},
 		{

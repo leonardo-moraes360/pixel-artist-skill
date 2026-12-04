@@ -16,6 +16,8 @@ internal/engine/ort/lib/*
 # Treino: dados brutos, runs locais e pesos (os pesos publicados ficam nas Releases)
 treino/raw*/
 treino/runs_*/
+treino/terceiros/
+treino/*.log
 treino/runs/**/*.pt
 treino/runs/**/*.tmp
 treino/runs/**/pixely_weights.json

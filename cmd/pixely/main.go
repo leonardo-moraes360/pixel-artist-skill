@@ -90,10 +90,11 @@ func main() {
 		fs := flag.NewFlagSet("revisar", flag.ExitOnError)
 		real := fs.String("realismo", "desconhecido", "chibi | estilizado | realista | hiper-realista | desconhecido")
 		paleta := fs.String("paleta", "", "paleta mestre (.gpl, .hex, .txt, .json, .png ou hex) para medir conformidade")
+		ref := fs.String("ref", "", "imagem ou pasta de referências aprovadas para leitura relativa (§8)")
 		corr := fs.String("corrigido", "", "grava a imagem com as correções confirmadas")
 		painel := fs.String("painel", "", "grava o painel original | mapa | corrigida")
 		png := posicional(fs, os.Args[2:])
-		r, err := e.Revisar(engine.PedidoRevisao{PNG: png, Realismo: *real, Paleta: *paleta, Corrigido: *corr, Painel: *painel})
+		r, err := e.Revisar(engine.PedidoRevisao{PNG: png, Realismo: *real, Paleta: *paleta, Ref: *ref, Corrigido: *corr, Painel: *painel})
 		sair(r, err)
 	case "checar":
 		fs := flag.NewFlagSet("checar", flag.ExitOnError)
@@ -148,9 +149,10 @@ func main() {
 		saida := fs.String("saida", "", "pasta de saída (padrão: a do PNG) ou, com uma semente, um arquivo .png")
 		prefixo := fs.String("prefixo", "", "prefixo dos nomes na pasta (padrão: o nome do PNG)")
 		recortar := fs.Bool("recortar", false, "grava a saída recortada pela silhueta, em escala nativa")
+		espelhar := fs.Bool("espelhar", false, "com --para esquerda ou direita, grava também a lateral oposta espelhada")
 		png := posicional(fs, os.Args[2:])
 		r, err := e.Gerar(engine.PedidoGeracao{PNG: png, De: *de, Para: *para, Tarefa: *tarefa, Sementes: *sementes,
-			Passos: *passos, Saida: *saida, Prefixo: *prefixo, Recortar: *recortar})
+			Passos: *passos, Saida: *saida, Prefixo: *prefixo, Recortar: *recortar, Espelhar: *espelhar})
 		sair(r, err)
 	case "licencas":
 		for _, n := range []string{"LICENCAS.md", "MODEL_CARD.md", "ATRIBUICOES.md"} {
