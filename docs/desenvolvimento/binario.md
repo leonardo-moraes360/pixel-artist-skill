@@ -136,6 +136,6 @@ O `meta.json` traz:
 | imagem | vetores intermediários iguais (preparada, `hue_006`, materiais) |
 | crítico | logits e mapa com diferença < 1e-3 |
 | revisor | (defeito, estado) iguais em ≥ 95% dos casos (45 sprites × 3 realismos), com relatório das diferenças |
-| gerador | com o ruído injetado, ≥ 99% dos pixels iguais ao PNG esperado na mesma classe de CPU dos goldens (`PIXELY_PARIDADE_ESTRITA=1`); o int8 dinâmico do ONNX Runtime escolhe o kernel pela CPU (AVX-512 VNNI, AVX2), e os 8 passos ampliam a diferença, então em outra CPU o teste exige só paleta, tamanho ±2 px e média ≥ 60% |
+| gerador | com o ruído injetado, ≥ 99% dos pixels iguais ao PNG esperado na mesma classe de CPU dos goldens (`PIXELY_PARIDADE_ESTRITA=1`); o int8 dinâmico do ONNX Runtime escolhe o kernel pela CPU (AVX-512 VNNI, AVX2), e os 8 passos ampliam a diferença, então em outra CPU o teste exige só paleta, tamanho ±4 px e média ≥ 60% |
 
 Os goldens do crítico e do revisor vieram de `pixely/scripts/gerar_goldens.py` (commit `b19f2ef4`), rodado uma vez antes de a inferência Python sair do repositório; regenerá-los exige esse commit. Os PNGs esperados do gerador (g04) saem de `python -m pixely.gerador.onnx_ref --pacote <pacote> --goldens ../internal/testdata/goldens/gerador`, com os mesmos `*_src.png` e `*_ruido.npy`.

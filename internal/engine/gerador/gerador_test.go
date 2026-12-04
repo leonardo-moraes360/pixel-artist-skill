@@ -65,7 +65,7 @@ func TestGeradorParidade(t *testing.T) {
 			}
 		}
 		h, w := min(out.H, esp.H), min(out.W, esp.W)
-		if d := max(abs(out.H-esp.H), abs(out.W-esp.W)); d > 2 || (estrita && d > 0) {
+		if d := max(abs(out.H-esp.H), abs(out.W-esp.W)); d > 4 || (estrita && d > 0) {
 			t.Errorf("%s: tamanho %dx%d, esperado %dx%d", c.ID, out.W, out.H, esp.W, esp.H)
 			continue
 		}

@@ -96,7 +96,7 @@ jobs:
         run: |
           mkdir -p dist
           gh release download "$VERSAO" --dir dist --pattern '*.tar.gz' --pattern '*.zip'
-          (cd dist && sha256sum *.tar.gz *.zip > SHA256SUMS && cat SHA256SUMS)
+          (cd dist && sha256sum -- *.tar.gz *.zip > SHA256SUMS && cat SHA256SUMS)
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
