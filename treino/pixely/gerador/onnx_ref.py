@@ -37,20 +37,41 @@ def recortar(out):
     ys, xs = np.nonzero(out[..., 3] > 0)
     return out[ys.min():ys.max() + 1, xs.min():xs.max() + 1] if len(ys) else out
 
-def gerar(sessao, src, de, para, tarefa, passos, ruido, usa_paleta, recorte=True):
+def gerar(sessao, src, de, para, tarefa, passos, ruido, usa_paleta, recorte=True, usa_cfg=False, cfg=1.0):
     ds, dt, ta = (np.array([v], np.int64) for v in (DIRS.index(de), DIRS.index(para), TAREFAS.index(tarefa)))
     s = para_array(src); x = ruido.astype(np.float32).copy()
     ts = np.linspace(1, 0, passos + 1, dtype=np.float32)
+    usar_cfg = usa_cfg and cfg != 1.0
     ent = {'src': s, 'ds': ds, 'dt': dt, 'ta': ta}
     if usa_paleta:
         cod = paleta(src)
         ent['pal'] = (rgb_de(cod).astype(np.float32) / 255.0 * 2 - 1)[None]; ent['pm'] = np.ones((1, len(cod)), np.float32)
+        if usa_cfg and not usar_cfg:
+            ent['dc'] = np.array([0.0], np.float32)
+    if usar_cfg:
+        ent2 = {
+            'src': np.concatenate([s, s], 0),
+            'ds': np.array([ds[0], ds[0]], np.int64),
+            'dt': np.array([dt[0], dt[0]], np.int64),
+            'ta': np.array([ta[0], ta[0]], np.int64),
+            'pal': np.concatenate([ent['pal'], ent['pal']], 0),
+            'pm': np.concatenate([ent['pm'], ent['pm']], 0),
+            'dc': np.array([0.0, 1.0], np.float32),
+        }
     logits = None
     for i in range(passos):
         t, tn = ts[i], ts[i + 1]
-        res = sessao.run(None, ent | {'xt': x, 't': np.array([t], np.float32)})
-        x0 = res[0]
-        if usa_paleta: logits = res[1]
+        if usar_cfg:
+            res = sessao.run(None, ent2 | {'xt': np.concatenate([x, x], 0), 't': np.array([t, t], np.float32)})
+            x0c, x0u = res[0][:1], res[0][1:]
+            x0 = np.clip(x0u + np.float32(cfg) * (x0c - x0u), -1.0, 1.0).astype(np.float32)
+            if tn <= 0:
+                lc, lu = res[1][:1], res[1][1:]
+                logits = lu + np.float32(cfg) * (lc - lu)
+        else:
+            res = sessao.run(None, ent | {'xt': x, 't': np.array([t], np.float32)})
+            x0 = res[0]
+            if usa_paleta: logits = res[1]
         if tn <= 0: x = x0; break
         x = x + (tn - t) * (x - x0) / t
     out = np.zeros((LADO, LADO, 4), np.uint8)
@@ -70,16 +91,17 @@ def sessao(pacote):
     op = ort.SessionOptions(); op.intra_op_num_threads = 4; op.inter_op_num_threads = 1
     s = ort.InferenceSession(os.path.join(pacote, 'gerador.onnx'), op, providers=['CPUExecutionProvider'])
     meta = json.load(open(os.path.join(pacote, 'meta.json')))
-    return s, bool(meta.get('gerador', {}).get('paleta'))
+    g = meta.get('gerador', {})
+    return s, bool(g.get('paleta')), bool(g.get('cfg')), float(g.get('cfg_padrao', 1.0))
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--pacote', required=True); ap.add_argument('--goldens', required=True)
-    a = ap.parse_args(); s, pal = sessao(a.pacote)
+    a = ap.parse_args(); s, pal, usa_cfg, cfg_padrao = sessao(a.pacote)
     casos = json.load(open(os.path.join(a.goldens, 'indice.json')))
     for c in casos:
         src = np.array(Image.open(os.path.join(a.goldens, c['id'] + '_src.png')).convert('RGBA'))
         ruido = np.load(os.path.join(a.goldens, c['id'] + '_ruido.npy'))
-        out = gerar(s, src, c['de'], c['para'], c['tarefa'], c['passos'], ruido, pal)
+        out = gerar(s, src, c['de'], c['para'], c['tarefa'], c['passos'], ruido, pal, usa_cfg=usa_cfg, cfg=cfg_padrao)
         Image.fromarray(out).save(os.path.join(a.goldens, c['id'] + '_esperado.png'))
         print(c['id'], out.shape)
 

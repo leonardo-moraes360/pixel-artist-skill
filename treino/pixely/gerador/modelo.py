@@ -30,11 +30,12 @@ def emb_tempo(t, dim):
     return torch.cat([a.sin(), a.cos()], -1)
 
 class Bloco(nn.Module):
-    def __init__(self, d, cab):
+    def __init__(self, d, cab, drop=0.0):
         super().__init__()
         self.n1 = nn.LayerNorm(d, elementwise_affine=False); self.att = nn.MultiheadAttention(d, cab, batch_first=True)
         self.n2 = nn.LayerNorm(d, elementwise_affine=False)
         self.mlp = nn.Sequential(nn.Linear(d, 4 * d), nn.GELU(approximate='tanh'), nn.Linear(4 * d, d))
+        self.drop = nn.Dropout(drop)
         self.ada = nn.Sequential(nn.SiLU(), nn.Linear(d, 6 * d)); nn.init.zeros_(self.ada[1].weight); nn.init.zeros_(self.ada[1].bias)
     def _att_sdpa(self, h):
         """Mesma conta do nn.MultiheadAttention (mesmos pesos), via scaled_dot_product_attention: no treino, não guarda a
@@ -47,19 +48,19 @@ class Bloco(nn.Module):
     def forward(self, x, c):
         s1, e1, g1, s2, e2, g2 = self.ada(c)[:, None].chunk(6, -1)
         h = self.n1(x) * (1 + e1) + s1
-        x = x + g1 * (self._att_sdpa(h) if self.training and torch.is_grad_enabled() else self.att(h, h, h, need_weights=False)[0])
+        x = x + g1 * self.drop(self._att_sdpa(h) if self.training and torch.is_grad_enabled() else self.att(h, h, h, need_weights=False)[0])
         h = self.n2(x) * (1 + e2) + s2
-        return x + g2 * self.mlp(h)
+        return x + g2 * self.drop(self.mlp(h))
 
 class GeradorDiT(nn.Module):
-    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4):
+    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4, drop=0.0):
         super().__init__()
         self.lado, self.p, self.d = lado, patch, d; n = (lado // patch) ** 2
         self.entrada = nn.Linear(8 * patch * patch, d)
         self.pos = nn.Parameter(torch.zeros(1, n, d)); nn.init.normal_(self.pos, std=0.02)
         self.t_mlp = nn.Sequential(nn.Linear(d, d), nn.SiLU(), nn.Linear(d, d))
         self.e_src = nn.Embedding(len(DIRS), d); self.e_tgt = nn.Embedding(len(DIRS), d); self.e_tar = nn.Embedding(len(TAREFAS), d)
-        self.blocos = nn.ModuleList([Bloco(d, cab) for _ in range(camadas)])
+        self.blocos = nn.ModuleList([Bloco(d, cab, drop) for _ in range(camadas)])
         self.nf = nn.LayerNorm(d, elementwise_affine=False)
         self.ada_f = nn.Sequential(nn.SiLU(), nn.Linear(d, 2 * d)); nn.init.zeros_(self.ada_f[1].weight); nn.init.zeros_(self.ada_f[1].bias)
         self.saida = nn.Linear(d, 4 * patch * patch); nn.init.zeros_(self.saida.weight); nn.init.zeros_(self.saida.bias)
