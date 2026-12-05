@@ -110,6 +110,34 @@ def matiz_gpu(a, dh):
     y = (_rgb((h + dh[:, None, None]) % 1, s, v) * 255).round().clamp(0, 255).to(torch.uint8)
     return torch.cat([torch.where(a[..., 3:] > 0, y, torch.zeros_like(y)), a[..., 3:]], -1)
 
+def matiz_oklab_gpu(a, ang):
+    """Rotação de matiz em OKLab (preserva luminância perceptual L, sem distorcer rampas de sombra/luz) em RGBA uint8
+    (B, H, W, 4); `ang` (B,) em radianos. Amostras com ang == 0 saem bit a bit iguais."""
+    if not (ang != 0).any(): return a
+    x = a[..., :3].float() / 255.0
+    lin = torch.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055).clamp(min=0.0) ** 2.4)
+    r, g, b = lin.unbind(-1)
+    l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b).clamp(min=0.0) ** (1.0 / 3.0)
+    m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b).clamp(min=0.0) ** (1.0 / 3.0)
+    s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b).clamp(min=0.0) ** (1.0 / 3.0)
+    L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s
+    aa = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s
+    bb = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+    ca, sa = torch.cos(ang)[:, None, None], torch.sin(ang)[:, None, None]
+    a2, b2 = aa * ca - bb * sa, aa * sa + bb * ca
+    l2 = (L + 0.3963377774 * a2 + 0.2158037573 * b2) ** 3
+    m2 = (L - 0.1055613458 * a2 - 0.0638541728 * b2) ** 3
+    s2 = (L - 0.0894841775 * a2 - 1.2914855480 * b2) ** 3
+    ro = 4.0767416621 * l2 - 3.3077115913 * m2 + 0.2309699292 * s2
+    go = -1.2684380046 * l2 + 2.6097574011 * m2 - 0.3413193965 * s2
+    bo = -0.0041960863 * l2 - 0.7034186147 * m2 + 1.7076147010 * s2
+    rgb_lin = torch.stack([ro, go, bo], -1).clamp(0.0, 1.0)
+    srgb = torch.where(rgb_lin <= 0.0031308, 12.92 * rgb_lin, 1.055 * (rgb_lin.clamp(min=1e-12) ** (1.0 / 2.4)) - 0.055)
+    y = (srgb * 255.0).round().clamp(0, 255).to(torch.uint8)
+    y = torch.where(a[..., 3:] > 0, y, torch.zeros_like(y))
+    ativ = (ang != 0)[:, None, None, None]
+    return torch.where(ativ, torch.cat([y, a[..., 3:]], -1), a)
+
 def transladar(src, tgt, g, maxd=4):
     """Translação conjunta (mesmo dy, dx em origem e alvo), sem cortar pixel opaco: o deslocamento fica dentro da folga
     da caixa que envolve as duas silhuetas."""
@@ -182,6 +210,8 @@ class FluxoGPU2(FluxoGPU):
     def lote_(self):
         B, g = self.lote, self.g
         n_px = int((torch.rand(B, device=DEV, generator=g) < self.p_prox).sum()); n_dr = B - n_px
+        if not hasattr(self, 'tem_px'): self.tem_px = bool(len(self.wpx)) and float(self.wpx.sum()) > 0
+        if not self.tem_px: n_px, n_dr = 0, B          # conjunto sem animação (ex.: só a IA de quadro único): só troca de direção
         sel = lambda w, n: torch.multinomial(w, n, replacement=True, generator=g) if n else torch.zeros(0, dtype=torch.long, device=DEV)
         a = self.dr[sel(self.wdr, n_dr)]; b = self.px[sel(self.wpx, n_px)]
         i = torch.cat([a[:, 0], b[:, 0]]); q = torch.cat([a[:, 1], b[:, 2]]); qa = torch.cat([a[:, 1], b[:, 2] + 1])
@@ -207,6 +237,11 @@ class FluxoGPU2(FluxoGPU):
             dh = torch.where(rod, torch.rand(B, device=DEV, generator=g), torch.zeros(B, device=DEV))
             src, tgt = matiz_gpu(src, dh), matiz_gpu(tgt, dh)
             src, tgt = transladar(src, tgt, g)
+        elif getattr(self, 'aum_cor', False):
+            # g08: rotação de matiz em OKLab (preserva luminância L, sem translação que quebra o pivô dos pés)
+            rod = torch.rand(B, device=DEV, generator=g) < 0.5
+            ang = torch.where(rod, torch.rand(B, device=DEV, generator=g) * (2.0 * np.pi), torch.zeros(B, device=DEV))
+            src, tgt = matiz_oklab_gpu(src, ang), matiz_oklab_gpu(tgt, ang)
         if getattr(self, 'cru', False): return self._t(tgt), self._t(src), d, e, prox.long(), tgt, src   # g04: uint8 para a paleta
         return self._t(tgt), self._t(src), d, e, prox.long()
 
@@ -252,7 +287,7 @@ def pausador(carga):
     return pausa
 
 @torch.no_grad()
-def avaliar(rede, pares, passos=32, lote=64, carga=1.0):
+def avaliar(rede, pares, passos=32, lote=64, carga=1.0, cfg=1.0):
     rede.eval(); res = {'gerador': [], 'copia': [], 'espelho': []}; exemplos = []; pausa = pausador(carga)
     pal = isinstance(rede, MP.GeradorPaleta)
     for k in range(0, len(pares), lote):
@@ -264,7 +299,7 @@ def avaliar(rede, pares, passos=32, lote=64, carga=1.0):
             vis = palu = None
             if getattr(rede, 'vistas', False):
                 vis, pv = entrada_vistas(torch.from_numpy(np.stack([p[5] for p in bl])).to(DEV)); palu = torch.cat([su, pv], 2)
-            x = MP.gerar(rede, src, su, ds, dt, ta, passos, pausa=pausa, vis=vis, pal_u8=palu).cpu().numpy()
+            x = MP.gerar(rede, src, su, ds, dt, ta, passos, pausa=pausa, vis=vis, pal_u8=palu, cfg=cfg).cpu().numpy()
         else:
             with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
                 x = M.gerar(rede, src, ds, dt, ta, passos, pausa=pausa)
@@ -311,6 +346,15 @@ def main():
     ap.add_argument('--lote-aval', type=int, default=64, help='pares por lote na avaliação (o ruído é semeado por lote: mude só junto com a linha de base)')
     ap.add_argument('--passos-aval', type=int, default=32, help='passos de Euler na avaliação (8 dá o mesmo acerto e é 4x mais rápido; 32 = rodadas antigas)')
     ap.add_argument('--peso-ce', type=float, default=1.0); ap.add_argument('--fdim', type=int, default=32)
+    ap.add_argument('--ce-pow', type=float, default=0.0, help='pondera CE por (1-t)^ce_pow (0 = peso igual em todo t)')
+    ap.add_argument('--p-cfg', type=float, default=0.0, help='probabilidade de soltar condição no treino (Classifier-Free Guidance)')
+    ap.add_argument('--cfg', type=float, default=1.0, help='escala de CFG na avaliação (1.0 = desligado)')
+    ap.add_argument('--drop', type=float, default=0.0, help='dropout nos blocos DiT')
+    ap.add_argument('--wd', type=float, default=0.01, help='weight decay do AdamW')
+    ap.add_argument('--aum-cor', action='store_true', help='rotação de matiz em OKLab (preserva luminância, sem translação)')
+    ap.add_argument('--salvar-marcos', action='store_true', help='também grava ema_<passo>.pt a cada --salvar-cada passos')
+    ap.add_argument('--salvar-cada', type=int, default=10000, help='frequência (em passos) de gravação de ema.pt e ultimo.pt')
+    ap.add_argument('--retomar', action='store_true', help='retoma de <saida>/ultimo.pt se existir (rede, EMA, otimizador, scheduler e passo)')
     ap.add_argument('--aum', action='store_true', help='g06d: rotação de matiz e translação conjunta de até 4 px no sorteio')
     ap.add_argument('--copia', action='store_true', help='g06e: classe extra "copiar o pixel da origem" na saída de paleta')
     ap.add_argument('--desloc', type=int, default=0, help='g06f: classes "copiar a origem deslocada" numa janela (2r+1)^2')
@@ -326,7 +370,7 @@ def main():
         if a.so_avaliar and RANK > 0: dist.destroy_process_group(); return     # avaliação: só o processo 0
     torch.manual_seed(0); fol, disp, split, orig, hmax = carregar(a.dados)
     tr, va, te = np.nonzero(split == 0)[0], np.nonzero(split == 1)[0], np.nonzero(split == 2)[0]
-    rede = (MP.GeradorPaleta(64, a.patch, a.d, a.camadas, fdim=a.fdim, copia=a.copia, desloc=a.desloc, vistas=a.vistas, st=a.st) if a.paleta else M.GeradorDiT(64, a.patch, a.d, a.camadas)).to(DEV)
+    rede = (MP.GeradorPaleta(64, a.patch, a.d, a.camadas, fdim=a.fdim, copia=a.copia, desloc=a.desloc, vistas=a.vistas, st=a.st, drop=a.drop) if a.paleta else M.GeradorDiT(64, a.patch, a.d, a.camadas, drop=a.drop)).to(DEV)
     rede.ckpt, rede.ckpt_cada = a.ckpt, a.ckpt_cada
     if a.init:
         sd = torch.load(a.init, map_location=DEV, weights_only=True)['state_dict']
@@ -346,16 +390,24 @@ def main():
     if RANK == 0:
         print(json.dumps({'device': str(DEV), 'gpus': MUNDO, 'params': nparams, 'treino': len(tr), 'val': len(va), 'teste': len(te)}), flush=True)
     ck = os.path.join(a.saida, 'ema.pt')
+    ck_ult = os.path.join(a.saida, 'ultimo.pt')
     if not a.so_avaliar:
-        opt = torch.optim.AdamW(rede.parameters(), lr=a.lr, weight_decay=0.01)
+        opt = torch.optim.AdamW(rede.parameters(), lr=a.lr, weight_decay=a.wd)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 1000) * 0.5 * (1 + np.cos(np.pi * min(s, a.passos) / a.passos)))
+        passo_ini = 0; hist = []
+        if a.retomar and os.path.exists(ck_ult):
+            u = torch.load(ck_ult, map_location=DEV, weights_only=False)
+            rede.load_state_dict(u['rede']); ema.load_state_dict(u['ema'])
+            opt.load_state_dict(u['opt']); sched.load_state_dict(u['sched'])
+            passo_ini = int(u['passo']); hist = list(u.get('hist', []))
+            if RANK == 0: print(json.dumps({'retomado_de': ck_ult, 'passo': passo_ini}), flush=True)
         if a.pesos_conjuntos: assert len(a.pesos_conjuntos) == len(a.dados) and abs(sum(a.pesos_conjuntos) - 1) < 1e-6, '--pesos-conjuntos: um por arquivo, soma 1'
-        fg = FluxoGPU2(fol, disp, orig, tr, a.lote // MUNDO, 1 + RANK, p_extra=a.p_extra, pesos_conj=a.pesos_conjuntos, grupos=carregar.grupos, por_grupo=set(a.por_grupo)); fg.cru = a.paleta; fg.aum = a.aum; fg.vistas = a.vistas
+        fg = FluxoGPU2(fol, disp, orig, tr, a.lote // MUNDO, 1 + RANK + passo_ini, p_extra=a.p_extra, pesos_conj=a.pesos_conjuntos, grupos=carregar.grupos, por_grupo=set(a.por_grupo)); fg.cru = a.paleta; fg.aum = a.aum; fg.aum_cor = a.aum_cor; fg.vistas = a.vistas
         od = torch.from_numpy(orig).to(DEV)[fg.dr[:, 0]]
         if RANK == 0:
             print(json.dumps({'fracao_sorteio_por_conjunto': [round(float(fg.wdr[od == k].sum() / fg.wdr.sum()), 4) for k in range(len(a.dados))]}), flush=True)
-        t0 = time.time(); acc = 0.0; acc_v = acc_ce = 0.0; hist = []
-        for s in range(1, a.passos + 1):
+        t0 = time.time(); acc = 0.0; acc_v = acc_ce = 0.0
+        for s in range(passo_ini + 1, a.passos + 1):
             tp = time.time()
             rede.train()
             if a.paleta:
@@ -365,7 +417,7 @@ def main():
                 cod, prgb, pmask = MP.paleta(pal); idx = MP.indices(cod, pmask, tu)
                 idx_src = MP.indices(cod, pmask, su) if (a.copia or a.desloc) else None
                 with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
-                    l, lv, lce = MP.perda(treino, x0, src, ds, dt, ta, prgb, pmask, idx, a.reforco, a.peso_ce, idx_src, vis)
+                    l, lv, lce = MP.perda(treino, x0, src, ds, dt, ta, prgb, pmask, idx, a.reforco, a.peso_ce, idx_src, vis, ce_pow=a.ce_pow, p_cfg=a.p_cfg)
                 acc_v += lv.item(); acc_ce += lce.item()
             else:
                 x0, src, ds, dt, ta = fg.lote_()
@@ -385,8 +437,16 @@ def main():
                 if a.paleta: h |= {'perda_v': round(acc_v / 500, 5), 'perda_ce': round(acc_ce / 500, 5)}; acc_v = acc_ce = 0.0
                 hist.append(h)
                 if RANK == 0: print(json.dumps(h), flush=True)
-            if RANK == 0 and (s % 10000 == 0 or s == a.passos):
-                torch.save({'cfg': vars(a) | {'gpus': MUNDO}, 'state_dict': ema.state_dict()}, ck)
+            if RANK == 0 and (s % a.salvar_cada == 0 or s == a.passos):
+                blob = {'cfg': vars(a) | {'gpus': MUNDO}, 'state_dict': ema.state_dict()}
+                torch.save(blob, ck + '.tmp'); os.replace(ck + '.tmp', ck)
+                if a.salvar_marcos and s < a.passos:
+                    torch.save(blob, os.path.join(a.saida, f'ema_{s}.pt'))
+                if s < a.passos:
+                    torch.save({'passo': s, 'rede': rede.state_dict(), 'ema': ema.state_dict(), 'opt': opt.state_dict(), 'sched': sched.state_dict(), 'hist': hist}, ck_ult + '.tmp')
+                    os.replace(ck_ult + '.tmp', ck_ult)
+                elif os.path.exists(ck_ult):
+                    os.remove(ck_ult)
         if MUNDO > 1:
             # a avaliação roda só no processo 0 e pode passar do timeout do NCCL: os outros saem antes dela
             dist.barrier(); dist.destroy_process_group()
@@ -404,7 +464,7 @@ def main():
     for rot, idx in alvos:
         if not len(idx): continue
         pares = conjunto_fixo2(fol, disp, idx, a.n_aval, 303 if a.teste else 101)
-        resumo, ex = avaliar(ema, pares, passos=a.passos_aval, lote=a.lote_aval, carga=a.carga); tudo[rot] = resumo | {'personagens': int(len(idx))}
+        resumo, ex = avaliar(ema, pares, passos=a.passos_aval, lote=a.lote_aval, carga=a.carga, cfg=a.cfg); tudo[rot] = resumo | {'personagens': int(len(idx))}
         painel(ex, os.path.join(a.saida, f'painel_{nome}_{rot}.png')); print(rot, json.dumps(resumo, ensure_ascii=False), flush=True)
     json.dump({'params': nparams, 'cfg': vars(a), nome: tudo}, open(os.path.join(a.saida, f'resultado_{nome}.json'), 'w'), indent=1, ensure_ascii=False)
 

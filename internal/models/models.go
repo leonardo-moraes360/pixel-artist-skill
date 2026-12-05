@@ -33,9 +33,12 @@ type Meta struct {
 		CatCanvas  int      `json:"cat_canvas"`
 	} `json:"categoria"`
 	// Gerador: Paleta = saída por índice da paleta da origem (g04 em diante), com as entradas `pal` e `pm`.
+	// CFG = modelo treinado com dropout de condição (g08 em diante), com a entrada `dc`.
 	Gerador struct {
-		Paleta   bool     `json:"paleta"`
-		Entradas []string `json:"entradas"`
+		Paleta    bool     `json:"paleta"`
+		CFG       bool     `json:"cfg"`
+		CFGPadrao float32  `json:"cfg_padrao"`
+		Entradas  []string `json:"entradas"`
 	} `json:"gerador"`
 	Formatos map[string]string `json:"formatos"`
 	Versao   map[string]string `json:"versao"`

@@ -51,22 +51,30 @@ def main(argv=None, critico=None):
         return {'personagem': a.personagem, 'aceitos': 0, 'recusados': 'todos', 'motivo': f"sem textura: paleta de {info['cores_usadas']} cores (< {a.min_cores})"}
     linhas, recusas, limpos = [], [], []
     for nome in sorted(os.listdir(a.pix)):
-        if not nome.endswith('.png') or nome.startswith('folha'): continue
+        if not nome.endswith('.png') or nome.startswith('folha') or nome.endswith('_n.png'): continue
         d, q = nome[:-4].rsplit('_', 1); q = int(q)
-        im = np.array(Image.open(os.path.join(a.pix, nome)).convert('RGBA'))
-        ys, xs = np.nonzero(im[..., 3]); im = im[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        im_full = np.array(Image.open(os.path.join(a.pix, nome)).convert('RGBA'))
+        ys, xs = np.nonzero(im_full[..., 3]); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        im = im_full[y0:y1, x0:x1]
         h, w = im.shape[:2]; nc = len(np.unique(im[im[..., 3] > 0][:, :3], axis=0))
         iid = 's3d_' + hashlib.sha1(f'{a.personagem}/{info["anim"]}/{d}/{q}'.encode()).hexdigest()[:12]
         caminho = os.path.join(img_dir, iid + '.png'); Image.fromarray(im).save(caminho)
         r, ruins = revisar(a.pixely, caminho, critico); limpos.append(r['limpo_antes'])
         if ruins or r.get('escala_desfeita', 1) != 1:
             recusas.append({'id': iid, 'dir': d, 'quadro': q, 'motivo': ';'.join(ruins) or f"escala {r.get('escala_desfeita')}"}); os.remove(caminho); continue
+        extra_str = f'anim={info["anim"]};dir={d};quadro={q};folha=render3d/{a.personagem}/{info["anim"]}'
+        nm_src = os.path.join(a.pix, f'{d}_{q:02d}_n.png')
+        if os.path.exists(nm_src):
+            nm_im = np.array(Image.open(nm_src).convert('RGBA'))[y0:y1, x0:x1]
+            Image.fromarray(nm_im).save(os.path.join(img_dir, iid + '_n.png'))
+            extra_str += f';normal={iid}_n.png'
+        vista = 'frente' if d in ('frente', 's') else ('costas' if d in ('costas', 'n') else ('diagonal' if d in ('sl', 'so', 'nl', 'no') else 'lado'))
         linhas.append({'id': iid, 'fonte': a.fonte, 'categoria': a.categoria, 'resolucao': resolucao(h), 'h': h, 'w': w,
                        'n_cores': nc, 'escala_original': 1, 'grupo': a.grupo or f'render3d/{a.personagem}', 'licenca': a.licenca,
                        'autoria': a.autoria, 'url': a.url,
-                       'extra': f'anim={info["anim"]};dir={d};quadro={q};folha=render3d/{a.personagem}/{info["anim"]}',
+                       'extra': extra_str,
                        'modo': a.modo, 'split': a.split, 'tipo': 'sprite', 'opaco': 0, 'pixel_estrito': 1, 'versao': 'v6s',
-                       'id_v2': '', 'detalhe': detalhe(h, nc), 'vista': d if d in ('frente', 'costas') else 'lado',
+                       'id_v2': '', 'detalhe': detalhe(h, nc), 'vista': vista,
                        'sintetico': 1, 'origem_sintetica': 'render3d', 'permissao': 'licenca'})
     novo = not os.path.exists(os.path.join(a.saida, 'metadata.csv'))
     with open(os.path.join(a.saida, 'metadata.csv'), 'a', newline='') as fh:

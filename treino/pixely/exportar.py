@@ -54,11 +54,24 @@ class PassoPaleta(torch.nn.Module):
     def forward(self, xt, src, t, ds, dt, ta, pal, pm):
         logits, x0 = self.rede(xt, src, t, ds, dt, ta, pal, pm > 0.5); return x0, logits
 
-def exportar_gerador(rede, caminho):
+class PassoPaletaCFG(torch.nn.Module):
+    """g08: como PassoPaleta, com `dc` (B,) float32 (1 = soltar condição para Classifier-Free Guidance)."""
+    def __init__(self, rede): super().__init__(); self.rede = rede
+    def forward(self, xt, src, t, ds, dt, ta, pal, pm, dc):
+        logits, x0 = self.rede(xt, src, t, ds, dt, ta, pal, pm > 0.5, drop_cond=dc > 0.5); return x0, logits
+
+def exportar_gerador(rede, caminho, com_cfg=False):
     M.Bloco.forward = _bloco_sdpa
     B = 2; x = torch.randn(B, 4, 64, 64); i = torch.zeros(B, dtype=torch.long)
     if isinstance(rede, MP.GeradorPaleta):
         K = 5; pal = torch.rand(B, K, 3) * 2 - 1; pm = torch.ones(B, K)
+        if com_cfg:
+            dc = torch.tensor([0.0, 1.0])
+            nomes = ['xt', 'src', 't', 'ds', 'dt', 'ta', 'pal', 'pm', 'dc']
+            eixos = {n: {0: 'B'} for n in nomes[:6] + ['dc', 'x0']} | {'pal': {0: 'B', 1: 'K'}, 'pm': {0: 'B', 1: 'K'}, 'logits': {0: 'B', 1: 'K1'}}
+            torch.onnx.export(PassoPaletaCFG(rede).eval(), (x, x, torch.rand(B), i, i, i, pal, pm, dc), caminho, dynamo=False, opset_version=17,
+                              input_names=nomes, output_names=['x0', 'logits'], dynamic_axes=eixos)
+            return
         nomes = ['xt', 'src', 't', 'ds', 'dt', 'ta', 'pal', 'pm']
         eixos = {n: {0: 'B'} for n in nomes[:6] + ['x0']} | {'pal': {0: 'B', 1: 'K'}, 'pm': {0: 'B', 1: 'K'}, 'logits': {0: 'B', 1: 'K1'}}
         torch.onnx.export(PassoPaleta(rede).eval(), (x, x, torch.rand(B), i, i, i, pal, pm), caminho, dynamo=False, opset_version=17,
@@ -110,6 +123,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--run', default=os.path.join(RAIZ, 'runs', 'v05'))
     ap.add_argument('--gerador', default=os.path.join(RAIZ, 'runs_gerador', 'g04')); ap.add_argument('--saida', default=os.path.join(RAIZ, 'runs_gerador', 'pacote'))
     ap.add_argument('--dados-critico', default='v4'); ap.add_argument('--dados-gerador', default='v6')
+    ap.add_argument('--cfg-padrao', type=float, default=1.6, help='escala CFG padrão gravada no meta.json quando o modelo tem p_cfg > 0')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True); tmp = tempfile.mkdtemp()
     mc, nc, mk, nk = carregar_critico(a.run); S = mc['critic_canvas']; B = 2
     x = torch.zeros(B, 4, S, S); c = torch.zeros(B, dtype=torch.long)
@@ -120,21 +134,25 @@ def main():
     torch.onnx.export(CK(nk), (xk,), os.path.join(tmp, 'k.onnx'), dynamo=False, opset_version=17, input_names=['x'],
                       output_names=saidas, dynamic_axes={n: {0: 'B'} for n in ['x'] + saidas})
     fp16(os.path.join(tmp, 'k.onnx'), os.path.join(a.saida, 'categoria.onnx'))
-    ck = torch.load(os.path.join(a.gerador, 'ema.pt'), map_location='cpu', weights_only=True); cfg = ck['cfg']
+    ck = torch.load(os.path.join(a.gerador, 'ema.pt'), map_location='cpu', weights_only=False); cfg = ck['cfg']
+    com_cfg = bool(cfg.get('paleta')) and float(cfg.get('p_cfg', 0.0)) > 0.0
     if cfg.get('paleta'): rede = MP.GeradorPaleta(64, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8), fdim=cfg.get('fdim', 32))
     else: rede = M.GeradorDiT(64, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8))
     rede.load_state_dict(ck['state_dict']); rede.eval()
-    exportar_gerador(rede, os.path.join(tmp, 'g.onnx'))
+    exportar_gerador(rede, os.path.join(tmp, 'g.onnx'), com_cfg=com_cfg)
     nomes = [n.name for n in onnx.load(os.path.join(tmp, 'g.onnx')).graph.node]
     # reduce_range: pesos em 7 bits. Sem ele, em CPU AVX2 sem VNNI o kernel u8s8 satura e a saída diverge (CI da v0.2.0:
     # ~50% dos pixels iguais aos goldens); no VNNI, a qualidade é a mesma (docs/resultados/quantizacao.md)
     quantize_dynamic(os.path.join(tmp, 'g.onnx'), os.path.join(a.saida, 'gerador.onnx'), weight_type=QuantType.QInt8, per_channel=True, reduce_range=True,
                      op_types_to_quantize=['MatMul', 'Gemm'], nodes_to_exclude=[n for n in nomes if any(k in n for k in SENSIVEIS)])
     chaves_c = ('defeitos', 'condicoes', 'mapa', 'critic_canvas', 'multirrotulo', 'dependentes', 'versao')
+    meta_ger = {'paleta': bool(cfg.get('paleta')), 'entradas': [i.name for i in onnx.load(os.path.join(tmp, 'g.onnx')).graph.input]}
+    if com_cfg:
+        meta_ger |= {'cfg': True, 'cfg_padrao': float(a.cfg_padrao)}
     meta = {'critico': {k: mc[k] for k in chaves_c if k in mc}, 'categoria': {k: mk[k] for k in ('categorias', 'modos', 'cat_canvas') if k in mk},
             'origem': {'critico': os.path.relpath(a.run, RAIZ), 'gerador': os.path.relpath(a.gerador, RAIZ)},
             'formatos': {'critico': 'fp16', 'categoria': 'fp16', 'gerador': 'int8 dinâmico parcial'},
-            'gerador': {'paleta': bool(cfg.get('paleta')), 'entradas': [i.name for i in onnx.load(os.path.join(tmp, 'g.onnx')).graph.input]},
+            'gerador': meta_ger,
             'versao': {n: hash_arquivo(os.path.join(a.saida, f'{n}.onnx')) for n in ('critico', 'categoria', 'gerador')}}
     json.dump(meta, open(os.path.join(a.saida, 'meta.json'), 'w'), indent=1, ensure_ascii=False)
     documentos(a.saida, a.dados_critico, a.dados_gerador, os.path.basename(os.path.normpath(a.gerador)))

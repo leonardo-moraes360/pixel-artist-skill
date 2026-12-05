@@ -95,3 +95,59 @@ func TestNormalizarJPEGChromaKeyETamanho(t *testing.T) {
 		t.Fatalf("cores=%d, esperado 2 (azul + contorno seletivo)", rel.Cores)
 	}
 }
+
+func TestNormalizarComporContornoPosComposicao(t *testing.T) {
+	dir := t.TempDir()
+	// Base: quadrado azul x=2..8, y=4..12; overlay encostado à direita: quadrado vermelho x=8..13, y=4..12.
+	// O contorno seletivo pós-composição NÃO deve pintar costura escura em x=7 (fronteira interna), só em x=12 e y=11.
+	base := imagem.Nova(16, 16)
+	for y := 4; y < 12; y++ {
+		for x := 2; x < 8; x++ {
+			p := base.I(y, x)
+			base.Pix[p], base.Pix[p+1], base.Pix[p+2], base.Pix[p+3] = 70, 130, 200, 255
+		}
+	}
+	over := imagem.Nova(16, 16)
+	for y := 4; y < 12; y++ {
+		for x := 8; x < 13; x++ {
+			p := over.I(y, x)
+			over.Pix[p], over.Pix[p+1], over.Pix[p+2], over.Pix[p+3] = 200, 70, 60, 255
+		}
+	}
+	pBase := filepath.Join(dir, "base.png")
+	pOver := filepath.Join(dir, "over.png")
+	pOut := filepath.Join(dir, "out.png")
+	if err := base.Gravar(pBase); err != nil {
+		t.Fatal(err)
+	}
+	if err := over.Gravar(pOver); err != nil {
+		t.Fatal(err)
+	}
+
+	rel, err := Normalizar(Pedido{
+		Entrada:          pBase,
+		Saida:            pOut,
+		Compor:           []string{pOver},
+		ContornoSeletivo: "#17100f",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rel.CamadasCompostas != 1 || rel.Nativo != [2]int{16, 16} {
+		t.Fatalf("relatório inesperado: %+v", rel)
+	}
+	out, err := imagem.Ler(pOut)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Fronteira interna (y=7, x=7) deve continuar azul (sem costura escura)
+	pInt := out.I(7, 7)
+	if out.Pix[pInt] != 70 || out.Pix[pInt+1] != 130 || out.Pix[pInt+2] != 200 {
+		t.Errorf("costura interna indevida em (7,7): rgb=%v", out.Pix[pInt:pInt+3])
+	}
+	// Borda externa direita (y=7, x=12) deve receber contorno seletivo #17100f
+	pExt := out.I(7, 12)
+	if out.Pix[pExt] != 0x17 || out.Pix[pExt+1] != 0x10 || out.Pix[pExt+2] != 0x0f {
+		t.Errorf("esperava contorno seletivo na borda externa (7,12): rgb=%v", out.Pix[pExt:pExt+3])
+	}
+}

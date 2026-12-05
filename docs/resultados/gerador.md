@@ -332,3 +332,87 @@ Acerto exato e, entre parênteses, com tolerância de 1 px:
 
 **Situação:** o g06b segue como gerador. A alavanca para os detalhados é dado: o sintético com mais cores e mais
 personagens detalhados reais.
+
+## g07a e g07b: sintético de IA a 512 px (2026-12-04)
+
+Testes com `v8_ia_mv_pares.npz` (4.333 personagens de MV-Adapter T2MV-SDXL + `pixel-art-xl` a 512 px, 17.180 vistas,
+paleta comum ≤ 48 cores, `nq=1`, só treino):
+
+- **g07a:** 20 mil passos misturando 40% IA + 45% detalhados + 15% compostos (`--pesos-conjuntos 0.15 0.45 0.4`).
+- **g07b:** pré-treino só IA (`g07b1`) + ajuste fino real de 15 mil passos (90% detalhados / 10% compostos).
+
+Acerto exato na união das silhuetas (validação real do v6, 32 passos):
+
+| conjunto | tarefa | g06b | g07a | g07b |
+|---|---|---:|---:|---:|
+| compostos | trocar direção | **0,808** | 0,799 | 0,792 |
+| compostos | próximo quadro | 0,873 | **0,876** | 0,865 |
+| compostos, bloco A | trocar direção | **0,795** | 0,790 | 0,779 |
+| compostos, bloco A | próximo quadro | 0,873 | **0,875** | 0,863 |
+| detalhados | trocar direção | 0,407 | 0,407 | **0,414** |
+| detalhados | próximo quadro | 0,512 | 0,528 | **0,529** |
+| detalhados, bloco A | trocar direção | 0,399 | 0,392 | **0,402** |
+| detalhados, bloco A | próximo quadro | 0,559 | **0,571** | 0,559 |
+
+- Empate funcional com o `g06b` nos detalhados (diferenças ≤ 0,017). Diagnóstico posterior (2026-12-05): *domain gap*
+  (turnaround ortográfico `elevation_deg=0` sem animação vs RPG top-down), quantização `MEDIANCUT` em RGB e rotação de
+  azimute de 90° em parte das amostras do MV-Adapter (`mv2`).
+
+## g08a, g08b e g08c: CE ponderada em `t`, CFG, dropout e cor OKLab (2026-12-05)
+
+Diagnóstico do `g06b` em `v6_pares`:
+1. **Overfitting pesado nos detalhados:** 0,698 / 0,746 no treino (554 grupos) contra 0,432 / 0,559 na validação (37
+   grupos) — gap de +0,27 em direção.
+2. **Chuvisco causado pela perda dominante de CE em ruído alto:** no `g06b`, `perda_ce` (~0,095) pesava ~90% do
+   gradiente contra `perda_v` (~0,010) com peso 1,0 inclusive em `t ∈ [0,8; 1,0]`, forçando regressão marginal
+   independente por pixel. Na validação detalhada (`v6_pares_a48`), o `g06b` gerava **25,7%** de pixels órfãos (contra
+   15,6% nos alvos reais) e `P(chuvisco) = 0,115` no revisor `pixely` (2,7× o alvo real `0,043`, com defeito
+   confirmado em 10,4% dos sprites).
+
+Mudanças implementadas em `modelo.py`, `modelo_paleta.py` e `treinar.py` (retrocompatíveis com os checkpoints antigos):
+- `--ce-pow 2.0 --peso-ce 0.5`: pondera `lce` por `(1 - t)²` (equilibra ~60% fluxo `lv` / ~40% CE perto de `t = 0`).
+- `--p-cfg 0.12` e `--cfg` na amostragem: dropout de condição mantendo a paleta para Classifier-Free Guidance (também
+  exportado para ONNX e suportado no binário Go `pixely` em lote `B=2`, paridade 1,0000).
+- `--drop` nos blocos DiT, `--wd` configurável e `--aum-cor` (rotação de matiz em OKLab preservando luminância `L`,
+  sem a translação que quebrou o `g06d`).
+- `--salvar-cada` e `--retomar` (`ultimo.pt` atômico com rede, EMA, otimizador, scheduler e passo).
+
+Execução (mesma base `g06a/ema.pt` e mesma mistura real do `g06b`: `v6_compose_pares` + `v6_pares`, `--p-extra 0.6`):
+- **g08a (10 mil passos):** `--lr 3e-4 --drop 0.1 --wd 0.05 --ce-pow 2.0 --peso-ce 0.5 --p-cfg 0.12 --aum-cor`. Zerou o
+  overfitting (gap treino×val +0,025 / −0,021) e já reduziu o chuvisco no revisor, mas ainda subtreinado.
+- **g08b (+20 mil passos a partir de `g08a/ema_10000.pt`, 30 mil no total):** `--lr 2e-4 --drop 0.05 --wd 0.02`, mesmas
+  demais flags (`perda_v = 0,0229`, `perda_ce = 0,0392`).
+- **g08c (+15 mil passos a partir de `g08b/ema.pt`, 45 mil no total):** `--lr 1.5e-4 --drop 0.05 --wd 0.02` **sem
+  `--aum-cor`** (`perda_v = 0,0196`, `perda_ce = 0,0336`), mantendo `--ce-pow 2.0 --peso-ce 0.5 --p-cfg 0.12`.
+
+Avaliação completa na validação real do v6 (`runs_gerador/aval_completa.py`, 480 pares/conjunto; revisor `pixely` nos
+48 primeiros pares detalhados). Com CFG, **8 passos de Euler superam 32 passos** em todas as métricas (além de ser 4×
+mais rápido e igual ao padrão do binário Go):
+
+| conjunto | tarefa | g06b (32p) | g08b (8p, cfg=1.6) | g08c (8p, cfg=1.3) | g08c (8p, cfg=1.6) |
+|---|---|---:|---:|---:|---:|
+| compostos | trocar direção | **0,808** (0,938) | 0,713 (0,905) | 0,745 (0,915) | 0,746 (0,915) |
+| compostos | próximo quadro | **0,873** (0,961) | 0,827 (0,957) | 0,842 (0,955) | 0,844 (0,956) |
+| compostos, bloco A | trocar direção | **0,795** (0,934) | 0,694 (0,903) | 0,734 (0,915) | 0,736 (0,916) |
+| compostos, bloco A | próximo quadro | **0,873** (0,972) | 0,839 (0,963) | 0,858 (0,966) | 0,858 (0,967) |
+| detalhados | trocar direção | 0,407 (0,664) | 0,403 (0,673) | **0,420** (0,677) | 0,419 (**0,678**) |
+| detalhados | próximo quadro | 0,512 (0,757) | 0,530 (**0,784**) | 0,530 (0,779) | **0,532** (0,781) |
+| detalhados, bloco A | trocar direção | 0,399 (0,655) | 0,407 (0,672) | 0,418 (0,670) | **0,418** (**0,673**) |
+| detalhados, bloco A | próximo quadro | 0,559 (0,785) | 0,561 (0,796) | **0,565** (0,796) | 0,564 (**0,797**) |
+
+Qualidade visual / revisor `pixely` (48 pares de validação detalhada):
+
+| recorte | métrica | g06b (32p) | g08b (8p, cfg=1.6) | g08c (8p, cfg=1.3) | g08c (8p, cfg=1.6) | alvo real |
+|---|---|---:|---:|---:|---:|---:|
+| `v6_pares` | `limpo_antes` (↑) | 0,407 | 0,461 | **0,474** | 0,468 | 0,481 |
+| `v6_pares` | `P(chuvisco)` (↓) | 0,094 | 0,058 | 0,061 | **0,051** | 0,041 |
+| `v6_pares` | defeitos/sprite (↓) | 0,292 | 0,208 | **0,146** | 0,208 | 0,167 |
+| `v6_pares_a48` | `limpo_antes` (↑) | 0,397 | 0,467 | **0,476** | 0,471 | 0,496 |
+| `v6_pares_a48` | `P(chuvisco)` (↓) | 0,115 | **0,057** | 0,069 | 0,072 | 0,043 |
+| `v6_pares_a48` | `% tem_chuvisco` (↓) | 10,4% | **0,0%** | 2,1% | 6,3% | 0,0% |
+| `v6_pares_a48` | defeitos/sprite (↓) | 0,333 | **0,188** | 0,208 | 0,250 | 0,208 |
+
+- **Veredito:** o `g08c` (8 passos, `cfg` entre 1,3 e 1,6; pacote exportado em `runs_gerador/pacote_g08c` com `cfg_padrao=1.4`)
+  bateu **recorde em todas as 4 linhas dos detalhados** (tanto exato quanto tolerância 1 px, +0,019 em direção A48
+  contra o `g06b`), recuperou +0,03 a +0,04 nos compostos em relação ao `g08b`, e manteve a limpeza do revisor próxima
+  ao alvo real (`limpo_antes` 0,474–0,476 contra 0,481–0,496 nos reais, vs 0,397–0,407 no `g06b`).

@@ -24,6 +24,11 @@ import numpy as np
 from mathutils import Vector, Matrix
 
 DIRS = {'frente': 0, 'direita': 90, 'costas': 180, 'esquerda': 270}   # yaw do personagem (glTF olha para -Y no Blender)
+DIRS_5 = {'s': 0, 'sl': 45, 'l': 90, 'nl': 135, 'n': 180}            # 5 canônicas (espelha sl->so, l->o, nl->no invertendo R no normal map)
+DIRS_8 = {'s': 0, 'sl': 45, 'l': 90, 'nl': 135, 'n': 180, 'no': 225, 'o': 270, 'so': 315}
+
+def mapa_dirs(modo='4'):
+    return {'4': DIRS, '5': DIRS_5, '8': DIRS_8}[str(modo)]
 
 def limpar():
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -220,11 +225,11 @@ def acoes(nome=None):
         acts = achadas
     return arms, acts
 
-def caixa(frames, piv, desl):
+def caixa(frames, piv, desl, dirs=DIRS):
     """Caixa (no espaço da câmera, eixos x e y da tela) que cobre o personagem em todos os quadros e direções."""
     dg = bpy.context.evaluated_depsgraph_get(); cam = bpy.context.scene.camera
     inv = cam.matrix_world.inverted(); b = [math.inf, -math.inf, math.inf, -math.inf]
-    for yaw in DIRS.values():
+    for yaw in dirs.values():
         for f in frames:
             posicionar(piv, yaw, f, desl); bpy.context.view_layer.update(); P = pontos(dg, inv)
             if not len(P): continue
@@ -257,12 +262,14 @@ def parser():
     ap.add_argument('--com-cenario', action='store_true', help='mantém malhas que não seguem o esqueleto (padrão: remove)')
     ap.add_argument('--com-deslocamento', action='store_true', help='não cancela o deslocamento do osso raiz')
     ap.add_argument('--exr-codec', default='ZIP', help='compressão do EXR (NONE é mais rápido em disco de RAM)')
+    ap.add_argument('--direcoes', choices=('4', '5', '8'), default='4', help='4 ortogonais (padrão), 5 canônicas (s/sl/l/nl/n) ou 8 completas')
+    ap.add_argument('--normal-map', action='store_true', help='habilita passagem Normal no EXR e grava matriz cam_rot para normal map OpenGL')
     return ap
 
 # O que cada nível da sessão reaproveita. Um pedido só refaz o nível que mudou (e os de baixo):
 # modelo (importar, limpar, pivô, materiais) -> animação (ação, quadros, câmera, luz, caixa) -> altura (escala, render).
 CHAVE_MODELO = ('modelo', 'ocultar', 'anim_arquivo', 'extra_modelo', 'pele', 'mostrar', 'sem_material', 'com_cenario')
-CHAVE_ANIM = ('anim', 'quadros', 'elevacao', 'anim_extra', 'gpu', 'com_deslocamento', 'amostras', 'exr_codec')
+CHAVE_ANIM = ('anim', 'quadros', 'elevacao', 'anim_extra', 'gpu', 'com_deslocamento', 'amostras', 'exr_codec', 'direcoes', 'normal_map')
 
 def preparar_modelo(a):
     """Cena do personagem sem animação escolhida: importa, limpa, cria o pivô e conserta os materiais."""
@@ -359,8 +366,9 @@ def preparar_anim(a, piv):
     cam.location = (0, -dist * math.cos(el), dist * math.sin(el)); cam.rotation_euler = (math.pi / 2 - el, 0, 0)
     bpy.context.view_layer.update()
 
+    dirs = mapa_dirs(a.direcoes)
     desl = deslocamentos(frames, piv) if not a.com_deslocamento else {f: Vector((0, 0, 0)) for f in frames}
-    caixa_ = caixa(frames, piv, desl)
+    caixa_ = caixa(frames, piv, desl, dirs)
 
     # três pontos, presos à câmera (a luz não gira com o personagem: o lado iluminado é sempre o mesmo na tela)
     luz('chave', 3.0, (-35, -35, 0), cam); luz('preench', 0.8, (-10, 40, 0), cam); luz('recorte', 2.0, (160, 0, 0), cam)
@@ -381,6 +389,7 @@ def preparar_anim(a, piv):
     vl = bpy.context.view_layer
     vl.use_pass_diffuse_color = vl.use_pass_diffuse_direct = vl.use_pass_diffuse_indirect = True
     vl.use_pass_glossy_direct = vl.use_pass_glossy_color = True
+    vl.use_pass_normal = bool(a.normal_map)
     ims = sc.render.image_settings
     if hasattr(ims, 'media_type'): ims.media_type = 'MULTI_LAYER_IMAGE'; ims.file_format = 'OPEN_EXR_MULTILAYER'   # Blender >= 5
     else: ims.file_format = 'OPEN_EXR_MULTILAYER'
@@ -407,10 +416,13 @@ def renderizar(a, piv, ani, mats):
     sc.render.pixel_aspect_x = sc.render.pixel_aspect_y = 1
     sc.render.resolution_percentage = 100; sc.render.use_border = False   # .blend antigos trazem 50% ou borda ligada
 
+    dirs = mapa_dirs(a.direcoes)
+    cam_rot = [list(row) for row in cam.matrix_world.to_3x3().transposed()]   # mundo -> câmera (+X dir, +Y cima, +Z câmera = OpenGL)
     meta = {'modelo': os.path.abspath(a.modelo), 'anim': ani['anim'], 'frames': frames, 'altura': a.altura,
-            'W': W, 'H': H, 'super': a.super, 'elevacao': a.elevacao, 'texturas_ligadas': mats[0], 'materiais_sem_textura': mats[1],
+            'W': W, 'H': H, 'super': a.super, 'elevacao': a.elevacao, 'direcoes': a.direcoes, 'normal_map': bool(a.normal_map),
+            'cam_rot': cam_rot, 'texturas_ligadas': mats[0], 'materiais_sem_textura': mats[1],
             'deslocamento_cancelado': not a.com_deslocamento, 'arquivos': []}
-    for nome, yaw in DIRS.items():
+    for nome, yaw in dirs.items():
         for q, f in enumerate(frames):
             posicionar(piv, yaw, f, desl); arq = os.path.join(a.saida, f'{nome}_{q:02d}.exr'); sc.render.filepath = arq
             bpy.ops.render.render(write_still=True); meta['arquivos'].append({'dir': nome, 'quadro': q, 'frame': f, 'exr': arq})

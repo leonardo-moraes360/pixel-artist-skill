@@ -36,6 +36,7 @@ def pix_cor(k, a):
 
 def argv_render(t, h, a, saida):
     return [os.path.join(a.raiz, t['modelo']), saida, '--altura', str(h), '--quadros', str(t['quadros']), '--anim', t['anim'],
+            '--direcoes', str(a.direcoes), *(['--normal-map'] if a.normal_map else []),
             *(['--gpu'] if a.gpu else []),
             *[os.path.join(a.raiz, o) if i and t['opts'][i - 1] in ('--anim-arquivo', '--pele', '--extra-modelo') else o for i, o in enumerate(t['opts'])]]
 
@@ -87,7 +88,8 @@ def etapa_cpu(t, h, k, a, tmp, parte, seg_render):
     try:
         try:
             with contextlib.redirect_stdout(io.StringIO()):
-                pixelizar.main([os.path.join(tmp, 'exr'), os.path.join(tmp, 'pix'), *t.get('pix_opts', []), *pix_cor(k, a)])
+                pix_extra = ['--espelhar-diagonais'] if getattr(a, 'espelhar_diagonais', False) else []
+                pixelizar.main([os.path.join(tmp, 'exr'), os.path.join(tmp, 'pix'), *t.get('pix_opts', []), *pix_cor(k, a), *pix_extra])
         except BaseException: return k, 'erro pixelizar', traceback.format_exc()[-300:]
         t1 = time.time()
         try:
@@ -171,6 +173,8 @@ def juntar(a):
                 orig = os.path.join(p, 'images', r['id'] + '.png'); hsh = (r['grupo'], hashlib.md5(open(orig, 'rb').read()).hexdigest())
                 if hsh in vistos: duplicatas += 1; continue          # imagem idêntica no mesmo personagem (parado sem movimento)
                 vistos.add(hsh); shutil.copy(orig, os.path.join(img, r['id'] + '.png')); linhas.append(r)
+                nm_orig = os.path.join(p, 'images', r['id'] + '_n.png')
+                if os.path.exists(nm_orig): shutil.copy(nm_orig, os.path.join(img, r['id'] + '_n.png'))
         if os.path.exists(os.path.join(p, 'recusados.csv')): recusas += list(csv.DictReader(open(os.path.join(p, 'recusados.csv'))))
         elif feitos[-1].get('recusados') == 'todos': recusas.append({'personagem': k, 'id': '', 'dir': '*', 'quadro': '*', 'motivo': feitos[-1].get('motivo', '')})
     cols = list(linhas[0].keys())
@@ -180,7 +184,8 @@ def juntar(a):
         w = csv.DictWriter(fh, ['personagem', 'id', 'dir', 'quadro', 'motivo']); w.writeheader(); w.writerows(recusas)
     por_grupo = collections.defaultdict(set)
     for r in linhas: por_grupo[r['grupo']].add(r['extra'].split(';')[1])
-    multi = {g for g, ds in por_grupo.items() if len({d for d in ds} & {'dir=costas', 'dir=esquerda', 'dir=frente', 'dir=direita'}) >= 2}
+    dirs_validas = {'dir=costas', 'dir=esquerda', 'dir=frente', 'dir=direita', 'dir=s', 'dir=sl', 'dir=l', 'dir=nl', 'dir=n', 'dir=no', 'dir=o', 'dir=so'}
+    multi = {g for g, ds in por_grupo.items() if len({d for d in ds} & dirs_validas) >= 2}
     alt = collections.Counter(); alt96 = set()
     for r in linhas:
         alt[r['resolucao']] += 1
@@ -207,6 +212,9 @@ def main():
     ap.add_argument('--fila', type=int, default=24, help='trabalhos renderizados à espera da CPU, no máximo')
     ap.add_argument('--tmp', help='pasta dos EXR temporários (padrão: /dev/shm)')
     ap.add_argument('--exr-codec', default='NONE', help='compressão dos EXR temporários')
+    ap.add_argument('--direcoes', choices=('4', '5', '8'), default='4', help='4 ortogonais, 5 canônicas (s/sl/l/nl/n) ou 8 completas')
+    ap.add_argument('--normal-map', action='store_true', help='renderiza passagem Normal e gera _n.png OpenGL por sprite')
+    ap.add_argument('--espelhar-diagonais', action='store_true', help='no modo 5 direções, gera também so/o/no espelhando albedo e normal map')
     ap.add_argument('--juntar', help='pasta do dataset final (ex.: datasets/v6s)')
     a = ap.parse_args()
     if a.juntar: return juntar(a)
