@@ -35,8 +35,10 @@ const KMax = 256
 
 // Gerador roda o DiT.
 type Gerador struct {
-	s      *ort.Sessao
-	paleta bool
+	s            *ort.Sessao
+	paleta       bool
+	cfgSuportado bool
+	cfgPadrao    float32
 }
 
 // Novo carrega o modelo embutido.
@@ -49,15 +51,26 @@ func Novo() (*Gerador, error) {
 	if err != nil {
 		return nil, err
 	}
+	return NovoDeBytes(b, m.Gerador.Paleta, m.Gerador.CFG, m.Gerador.CFGPadrao)
+}
+
+// NovoDeBytes carrega um modelo ONNX do gerador direto da memória (usado por Novo e por testes locais).
+func NovoDeBytes(b []byte, paleta, cfgSuportado bool, cfgPadrao float32) (*Gerador, error) {
 	ents, saidas := []string{"xt", "src", "t", "ds", "dt", "ta"}, []string{"x0"}
-	if m.Gerador.Paleta {
+	if paleta {
 		ents, saidas = append(ents, "pal", "pm"), []string{"x0", "logits"}
+		if cfgSuportado {
+			ents = append(ents, "dc")
+		}
 	}
 	s, err := ort.NovaSessao(b, ents, saidas)
 	if err != nil {
 		return nil, fmt.Errorf("gerador: %w", err)
 	}
-	return &Gerador{s: s, paleta: m.Gerador.Paleta}, nil
+	if cfgPadrao <= 0 {
+		cfgPadrao = 1.0
+	}
+	return &Gerador{s: s, paleta: paleta, cfgSuportado: cfgSuportado, cfgPadrao: cfgPadrao}, nil
 }
 
 // Paleta devolve os códigos RGB (r<<16 | g<<8 | b) únicos dos pixels opacos, em ordem crescente, no máximo KMax.
@@ -271,6 +284,11 @@ func (g *Gerador) Gerar(src *imagem.RGBA, de, para, tarefa string, passos int, r
 
 // GerarCanvas é o Gerar sem o recorte: devolve o canvas Lado x Lado, na mesma posição da origem preparada.
 func (g *Gerador) GerarCanvas(src *imagem.RGBA, de, para, tarefa string, passos int, ruido []float32) (*imagem.RGBA, error) {
+	return g.GerarCanvasCFG(src, de, para, tarefa, passos, 0, ruido)
+}
+
+// GerarCanvasCFG é o GerarCanvas com escala explícita de CFG (<= 0 usa o padrão do modelo; 1.0 desliga CFG).
+func (g *Gerador) GerarCanvasCFG(src *imagem.RGBA, de, para, tarefa string, passos int, cfg float32, ruido []float32) (*imagem.RGBA, error) {
 	ds, err := indice(Direcoes, de)
 	if err != nil {
 		return nil, err
@@ -286,6 +304,15 @@ func (g *Gerador) GerarCanvas(src *imagem.RGBA, de, para, tarefa string, passos 
 	if passos <= 0 {
 		passos = PassosPadrao
 	}
+	if cfg <= 0 {
+		if g.cfgSuportado {
+			cfg = g.cfgPadrao
+		} else {
+			cfg = 1.0
+		}
+	}
+	usarCFG := g.cfgSuportado && cfg != 1.0
+
 	s := paraArray(src)
 	x := append([]float32(nil), ruido...)
 	forma := []int64{1, 4, Lado, Lado}
@@ -295,28 +322,81 @@ func (g *Gerador) GerarCanvas(src *imagem.RGBA, de, para, tarefa string, passos 
 		ts[i] = float32(1 - float64(i)/float64(passos)) // np.linspace(1, 0, passos+1, dtype=float32)
 	}
 	var cod []int32
+	var pal, pm []float32
 	var extra []ort.Entrada
 	if g.paleta {
 		cod = Paleta(src)
 		if len(cod) == 0 {
 			return nil, imagem.ErrVazia
 		}
-		pal, pm := entradasPaleta(cod)
+		pal, pm = entradasPaleta(cod)
 		extra = []ort.Entrada{{F32: pal, Forma: []int64{1, int64(len(cod)), 3}}, {F32: pm, Forma: []int64{1, int64(len(cod))}}}
+		if g.cfgSuportado && !usarCFG {
+			extra = append(extra, ort.Entrada{F32: []float32{0}, Forma: um})
+		}
+	}
+	// Pré-aloca tensores duplicados para lote B=2 quando CFG está ligado (0 = condicional, 1 = incondicional).
+	var x2, s2, pal2, pm2 []float32
+	var forma2, dois []int64
+	if usarCFG {
+		x2 = make([]float32, 2*len(x))
+		s2 = append(append([]float32(nil), s...), s...)
+		pal2 = append(append([]float32(nil), pal...), pal...)
+		pm2 = append(append([]float32(nil), pm...), pm...)
+		forma2 = []int64{2, 4, Lado, Lado}
+		dois = []int64{2}
 	}
 	var logits []float32
 	for i := 0; i < passos; i++ {
 		t, tn := ts[i], ts[i+1]
-		ents := append([]ort.Entrada{{F32: x, Forma: forma}, {F32: s, Forma: forma},
-			{F32: []float32{t}, Forma: um}, {I64: []int64{ds}, Forma: um},
-			{I64: []int64{dt}, Forma: um}, {I64: []int64{ta}, Forma: um}}, extra...)
-		out, err := g.s.Rodar(ents...)
-		if err != nil {
-			return nil, err
-		}
-		x0 := out[0].Dados
-		if g.paleta {
-			logits = out[1].Dados
+		var x0 []float32
+		if usarCFG {
+			copy(x2[:len(x)], x)
+			copy(x2[len(x):], x)
+			ents := []ort.Entrada{
+				{F32: x2, Forma: forma2}, {F32: s2, Forma: forma2},
+				{F32: []float32{t, t}, Forma: dois}, {I64: []int64{ds, ds}, Forma: dois},
+				{I64: []int64{dt, dt}, Forma: dois}, {I64: []int64{ta, ta}, Forma: dois},
+				{F32: pal2, Forma: []int64{2, int64(len(cod)), 3}},
+				{F32: pm2, Forma: []int64{2, int64(len(cod))}},
+				{F32: []float32{0, 1}, Forma: dois},
+			}
+			out, err := g.s.Rodar(ents...)
+			if err != nil {
+				return nil, err
+			}
+			nX := len(x)
+			x0c, x0u := out[0].Dados[:nX], out[0].Dados[nX:]
+			x0 = make([]float32, nX)
+			for k := 0; k < nX; k++ {
+				v := x0u[k] + cfg*(x0c[k]-x0u[k])
+				if v < -1 {
+					v = -1
+				} else if v > 1 {
+					v = 1
+				}
+				x0[k] = v
+			}
+			if tn <= 0 {
+				nL := len(out[1].Dados) / 2
+				lc, lu := out[1].Dados[:nL], out[1].Dados[nL:]
+				logits = make([]float32, nL)
+				for k := 0; k < nL; k++ {
+					logits[k] = lu[k] + cfg*(lc[k]-lu[k])
+				}
+			}
+		} else {
+			ents := append([]ort.Entrada{{F32: x, Forma: forma}, {F32: s, Forma: forma},
+				{F32: []float32{t}, Forma: um}, {I64: []int64{ds}, Forma: um},
+				{I64: []int64{dt}, Forma: um}, {I64: []int64{ta}, Forma: um}}, extra...)
+			out, err := g.s.Rodar(ents...)
+			if err != nil {
+				return nil, err
+			}
+			x0 = out[0].Dados
+			if g.paleta {
+				logits = out[1].Dados
+			}
 		}
 		if tn <= 0 {
 			x = x0

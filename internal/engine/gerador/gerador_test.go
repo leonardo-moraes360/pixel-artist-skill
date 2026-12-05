@@ -157,3 +157,46 @@ func TestRestaurarDescartaFora(t *testing.T) {
 		t.Fatalf("fora %d, %dx%d", fora, r.W, r.H)
 	}
 }
+
+func TestGeradorCFGParidadeLocal(t *testing.T) {
+	onnxPath := "../../../treino/runs_gerador/pacote_g08b/gerador.onnx"
+	b, err := os.ReadFile(onnxPath)
+	if err != nil {
+		t.Skip("sem pacote_g08b local")
+	}
+	src, err := imagem.Ler("/tmp/g08b_src.png")
+	if err != nil {
+		t.Skip("sem /tmp/g08b_src.png")
+	}
+	esp, err := imagem.Ler("/tmp/g08b_onnx_exp.png")
+	if err != nil {
+		t.Skip("sem /tmp/g08b_onnx_exp.png")
+	}
+	rz, err := npy.LerArquivo("/tmp/g08b_ruido.npy")
+	if err != nil {
+		t.Skip("sem /tmp/g08b_ruido.npy")
+	}
+	ruido := make([]float32, len(rz.F))
+	for i, v := range rz.F {
+		ruido[i] = float32(v)
+	}
+	g, err := NovoDeBytes(b, true, true, 1.6)
+	if err != nil {
+		t.Skipf("ONNX Runtime indisponível: %v", err)
+	}
+	out, err := g.GerarCanvasCFG(src, "frente", "costas", "direcao", 8, 1.6, ruido)
+	if err != nil {
+		t.Fatal(err)
+	}
+	iguais := 0
+	for p := 0; p < Lado*Lado; p++ {
+		if string(out.Pix[p*4:p*4+4]) == string(esp.Pix[p*4:p*4+4]) {
+			iguais++
+		}
+	}
+	frac := float64(iguais) / float64(Lado*Lado)
+	t.Logf("paridade Go ONNX x Python ONNX (g08b CFG=1.6, 8p): %.4f", frac)
+	if frac < 0.99 {
+		t.Fatalf("paridade Go x Python baixa: %.4f", frac)
+	}
+}

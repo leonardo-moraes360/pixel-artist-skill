@@ -18,6 +18,7 @@ import (
 	"log"
 	"os"
 	"runtime"
+	"strings"
 
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/cache"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine"
@@ -98,7 +99,7 @@ func main() {
 		sair(r, err)
 	case "checar":
 		fs := flag.NewFlagSet("checar", flag.ExitOnError)
-		tipo := fs.String("tipo", "sprite", "sprite | cena | tile | prop | efeito")
+		tipo := fs.String("tipo", "sprite", "sprite | cena | tile | prop | efeito | peca")
 		real := fs.String("realismo", "estilizado", "chibi | estilizado | realista | hiper-realista")
 		paleta := fs.String("paleta", "", "paleta mestre (.gpl, .hex, .txt, .json, .png ou hex)")
 		painel := fs.String("painel", "", "grava o painel cor | silhueta | cinza")
@@ -110,6 +111,12 @@ func main() {
 		faixas := fs.Int("faixas", 12, "cena: número de faixas do perfil")
 		sheet := fs.String("sheet", "", "spritesheet: tamanho do quadro WxH (ex.: 128x128)")
 		quadros := fs.String("quadros", "", "pasta com quadros PNG/JPEG ordenados")
+		alfaSombra := fs.Bool("permitir-alfa-sombra", false, "permite alfa parcial nos 20% inferiores (sombra de contato)")
+		camadas := fs.String("camadas", "", "overlays PNG separados por vírgula empilhados sobre a base")
+		normalMap := fs.String("normal-map", "", "mapa normal OpenGL (_n.png) para validar alfa 1:1 e +Y up / Z>0.5")
+		mascara := fs.String("mascara", "", "máscara auxiliar (_pc.png / _m.png) para validar contenção no albedo")
+		rampas := fs.String("rampas-isoladas", "", "paleta ou lista hex de cores reservadas para palette swap")
+		mascaraRampa := fs.String("mascara-rampa", "", "máscara PNG onde as cores de --rampas-isoladas são permitidas")
 		png := posicionalOpcional(fs, os.Args[2:])
 		if png == "" && *quadros == "" {
 			log.Fatal("informe a imagem ou --quadros <pasta>")
@@ -118,6 +125,9 @@ func main() {
 			PNG: png, Tipo: *tipo, Realismo: *real, Paleta: *paleta, Painel: *painel, Zoom: *zoom,
 			Frente: *frente, Fundo: *fundo, Foco: *foco, Perfil: *perfil, Faixas: *faixas,
 			Sheet: *sheet, Quadros: *quadros,
+			PermitirAlfaSombra: *alfaSombra, Camadas: listaCSV(*camadas),
+			NormalMap: *normalMap, Mascara: *mascara,
+			RampasIsoladas: *rampas, MascaraRampa: *mascaraRampa,
 		})
 		sair(r, err)
 	case "normalizar":
@@ -131,12 +141,13 @@ func main() {
 		chromaTol := fs.Float64("chroma-tol", 28.0, "tolerância ΔE76 do chroma-key")
 		limpar := fs.Bool("limpar-furos", false, "fecha buracos internos de 1 px e remove órfãos")
 		contorno := fs.String("contorno-seletivo", "", "cor hex do contorno seletivo nas bordas de sombra")
+		compor := fs.String("compor", "", "camadas PNG separadas por vírgula compostas sobre a entrada antes do contorno")
 		previa := fs.String("previa", "", "grava prévia ampliada nearest neighbor")
 		in, out := doisPosicionais(fs, os.Args[2:])
 		r, err := e.Normalizar(normalizar.Pedido{
 			Entrada: in, Saida: out, Paleta: *paleta, Cores: *cores, Limiar: *limiar,
 			Periodo: *periodo, Tamanho: *tamanho, ChromaKey: *chromaKey, ChromaTol: *chromaTol,
-			LimparFuros: *limpar, ContornoSeletivo: *contorno, Previa: *previa,
+			LimparFuros: *limpar, ContornoSeletivo: *contorno, Compor: listaCSV(*compor), Previa: *previa,
 		})
 		sair(r, err)
 	case "gerar":
@@ -150,9 +161,10 @@ func main() {
 		prefixo := fs.String("prefixo", "", "prefixo dos nomes na pasta (padrão: o nome do PNG)")
 		recortar := fs.Bool("recortar", false, "grava a saída recortada pela silhueta, em escala nativa")
 		espelhar := fs.Bool("espelhar", false, "com --para esquerda ou direita, grava também a lateral oposta espelhada")
+		cfg := fs.Float64("cfg", 0, "escala de Classifier-Free Guidance (0 = padrão do modelo; 1 = desligado)")
 		png := posicional(fs, os.Args[2:])
 		r, err := e.Gerar(engine.PedidoGeracao{PNG: png, De: *de, Para: *para, Tarefa: *tarefa, Sementes: *sementes,
-			Passos: *passos, Saida: *saida, Prefixo: *prefixo, Recortar: *recortar, Espelhar: *espelhar})
+			Passos: *passos, Saida: *saida, Prefixo: *prefixo, Recortar: *recortar, Espelhar: *espelhar, CFG: float32(*cfg)})
 		sair(r, err)
 	case "licencas":
 		for _, n := range []string{"LICENCAS.md", "MODEL_CARD.md", "ATRIBUICOES.md"} {
@@ -211,6 +223,19 @@ func doisPosicionais(fs *flag.FlagSet, args []string) (string, string) {
 		log.Fatal("informe entrada e saída (ex.: pixely normalizar entrada.jpg saida.png)")
 	}
 	return pos[0], pos[1]
+}
+
+func listaCSV(s string) []string {
+	if strings.TrimSpace(s) == "" {
+		return nil
+	}
+	var out []string
+	for _, p := range strings.Split(s, ",") {
+		if p = strings.TrimSpace(p); p != "" {
+			out = append(out, p)
+		}
+	}
+	return out
 }
 
 func sair(v any, err error) {

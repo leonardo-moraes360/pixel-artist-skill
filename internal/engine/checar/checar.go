@@ -18,7 +18,7 @@ import (
 // Pedido descreve as opções de checagem.
 type Pedido struct {
 	PNG      string `json:"png"`
-	Tipo     string `json:"tipo,omitempty"`     // sprite (padrão) | cena | tile | prop | efeito
+	Tipo     string `json:"tipo,omitempty"`     // sprite (padrão) | cena | tile | prop | efeito | peca
 	Realismo string `json:"realismo,omitempty"` // chibi | estilizado | realista | hiper-realista
 	Paleta   string `json:"paleta,omitempty"`   // arquivo .gpl/.hex/.txt/.json/.png ou lista hex
 	Painel   string `json:"painel,omitempty"`   // caminho opcional para gravar painel cor | silhueta | cinza
@@ -32,34 +32,48 @@ type Pedido struct {
 	// Opções de spritesheet / animação:
 	Sheet   string `json:"sheet,omitempty"`   // "WxH" (tamanho de cada quadro na grade)
 	Quadros string `json:"quadros,omitempty"` // pasta com quadros PNG ordenados
+	// Opções modulares (proposta 2026-12-05-sprites-modulares-pixely.md):
+	PermitirAlfaSombra bool     `json:"permitir_alfa_sombra,omitempty"` // permite alfa parcial nos 20% inferiores (sombra de contato)
+	Camadas            []string `json:"camadas,omitempty"`              // overlays alinhados empilhados sobre PNG base
+	NormalMap          string   `json:"normal_map,omitempty"`           // mapa normal OpenGL (_n.png) para validar alfa 1:1 e +Y up / Z>0.5
+	Mascara            string   `json:"mascara,omitempty"`              // máscara auxiliar (_pc.png / _m.png) para validar contenção no albedo
+	RampasIsoladas     string   `json:"rampas_isoladas,omitempty"`      // paleta/lista hex de cores reservadas para palette swap
+	MascaraRampa       string   `json:"mascara_rampa,omitempty"`        // máscara PNG onde cores reservadas são permitidas
 }
 
 // Relatorio é o JSON retornado por Checar.
 type Relatorio struct {
-	Tamanho      [2]int           `json:"tamanho"`
-	EscalaNativa int              `json:"escala_nativa"`
-	Tipo         string           `json:"tipo"`
-	Realismo     string           `json:"realismo,omitempty"`
-	CaixaAlfa    []int            `json:"caixa_xyxy"`
-	Opacos       int              `json:"opacos"`
-	Cobertura    float64          `json:"cobertura"`
-	AlfaParcial  int              `json:"alfa_parcial"`
-	Buracos      int              `json:"buracos"`
-	FurosRaio2   int              `json:"furos_fechamento_r2"`
-	CantosL      int              `json:"cantos_l"`
-	BordaPixels  int              `json:"borda_pixels"`
-	CantosLFrac  float64          `json:"cantos_l_frac"`
-	Isolados     int              `json:"isolados"`
-	IsoladosFrac float64          `json:"isolados_frac"`
-	Cores        int              `json:"cores"`
-	MaiorCorHex  string           `json:"maior_cor,omitempty"`
-	MaiorCorFrac float64          `json:"maior_cor_frac"`
-	Paleta       *RelatorioPaleta `json:"paleta,omitempty"`
-	Cena         *RelatorioCena   `json:"cena,omitempty"`
-	Sheet        *RelatorioSheet  `json:"sheet,omitempty"`
-	Passa        map[string]bool  `json:"passa"`
-	Avisos       []string         `json:"avisos,omitempty"`
-	Arquivos     []string         `json:"arquivos,omitempty"`
+	Tamanho           [2]int              `json:"tamanho"`
+	EscalaNativa      int                 `json:"escala_nativa"`
+	Tipo              string              `json:"tipo"`
+	Realismo          string              `json:"realismo,omitempty"`
+	CaixaAlfa         []int               `json:"caixa_xyxy"`
+	TocaBorda         bool                `json:"toca_borda,omitempty"`
+	Opacos            int                 `json:"opacos"`
+	Cobertura         float64             `json:"cobertura"`
+	AlfaParcial       int                 `json:"alfa_parcial"`
+	AlfaParcialSombra int                 `json:"alfa_parcial_sombra,omitempty"`
+	AlfaParcialCorpo  int                 `json:"alfa_parcial_corpo,omitempty"`
+	Buracos           int                 `json:"buracos"`
+	FurosRaio2        int                 `json:"furos_fechamento_r2"`
+	CantosL           int                 `json:"cantos_l"`
+	BordaPixels       int                 `json:"borda_pixels"`
+	CantosLFrac       float64             `json:"cantos_l_frac"`
+	Isolados          int                 `json:"isolados"`
+	IsoladosFrac      float64             `json:"isolados_frac"`
+	Cores             int                 `json:"cores"`
+	MaiorCorHex       string              `json:"maior_cor,omitempty"`
+	MaiorCorFrac      float64             `json:"maior_cor_frac"`
+	Paleta            *RelatorioPaleta    `json:"paleta,omitempty"`
+	Cena              *RelatorioCena      `json:"cena,omitempty"`
+	Sheet             *RelatorioSheet     `json:"sheet,omitempty"`
+	Camadas           *RelatorioCamadas   `json:"camadas,omitempty"`
+	NormalMap         *RelatorioNormalMap `json:"normal_map,omitempty"`
+	Mascara           *RelatorioMascara   `json:"mascara,omitempty"`
+	Rampas            *RelatorioRampas    `json:"rampas,omitempty"`
+	Passa             map[string]bool     `json:"passa"`
+	Avisos            []string            `json:"avisos,omitempty"`
+	Arquivos          []string            `json:"arquivos,omitempty"`
 }
 
 // RelatorioPaleta resume a conformidade contra a paleta mestre.
@@ -188,7 +202,7 @@ func Checar(q Pedido) (*Relatorio, error) {
 		nat = img.Passo(escala)
 	}
 
-	rel := analisarImagem(nat, img, escala, tipo, q.Realismo, pal)
+	rel := analisarImagem(nat, img, escala, tipo, q.Realismo, pal, q.PermitirAlfaSombra)
 
 	if tipo == "cena" {
 		rc, err := analisarCena(nat, q)
@@ -220,6 +234,50 @@ func Checar(q Pedido) (*Relatorio, error) {
 		rel.Sheet = sh
 	}
 
+	albedoRef := img
+	if len(q.Camadas) > 0 {
+		rc, comp, err := checarCamadas(img, q.PNG, q.Camadas, q.Sheet)
+		if err != nil {
+			return nil, err
+		}
+		rel.Camadas = rc
+		rel.Passa["camadas_dimensoes_iguais"] = rc.DimensoesIguais
+		rel.Passa["camadas_base_sem_furo"] = rc.BaseSemFuro
+		rel.Passa["camadas_sem_borda_cortada"] = rc.CamadasTocaBorda == 0
+		rel.Passa["camadas_pivo_alinhado"] = rc.DesvioBaseYMax <= 2
+		albedoRef = comp
+	}
+
+	if q.NormalMap != "" {
+		rn, err := checarNormalMap(albedoRef, q.NormalMap)
+		if err != nil {
+			return nil, err
+		}
+		rel.NormalMap = rn
+		rel.Passa["normal_map_valido"] = rn.Valido
+		if rn.Chapado {
+			rel.Avisos = append(rel.Avisos, "normal map praticamente chapado (desvio XY < 0,02); confira volume por membro")
+		}
+	}
+
+	if q.Mascara != "" {
+		rm, err := checarMascara(albedoRef, q.Mascara)
+		if err != nil {
+			return nil, err
+		}
+		rel.Mascara = rm
+		rel.Passa["mascara_valida"] = rm.Valida
+	}
+
+	if q.RampasIsoladas != "" {
+		rr, err := checarRampasIsoladas(albedoRef, q.RampasIsoladas, q.MascaraRampa)
+		if err != nil {
+			return nil, err
+		}
+		rel.Rampas = rr
+		rel.Passa["rampas_isoladas"] = rr.Isolada
+	}
+
 	if q.Painel != "" {
 		zoom := q.Zoom
 		if zoom <= 0 {
@@ -234,7 +292,7 @@ func Checar(q Pedido) (*Relatorio, error) {
 	return rel, nil
 }
 
-func analisarImagem(nat, orig *imagem.RGBA, escala int, tipo, realismo string, pal *imagem.PaletaLab) *Relatorio {
+func analisarImagem(nat, orig *imagem.RGBA, escala int, tipo, realismo string, pal *imagem.PaletaLab, permitirAlfaSombra bool) *Relatorio {
 	total := nat.H * nat.W
 	op := make([]bool, total)
 	alfaParcial := 0
@@ -251,10 +309,33 @@ func analisarImagem(nat, orig *imagem.RGBA, escala int, tipo, realismo string, p
 	}
 
 	caixa := []int{}
+	tocaBorda := false
+	y0c, y1c := 0, nat.H
 	if y0, x0, y1, x1, ok := nat.CaixaAlfa(); ok {
 		caixa = []int{x0, y0, x1, y1}
+		tocaBorda = x0 == 0 || y0 == 0 || x1 == nat.W || y1 == nat.H
+		y0c, y1c = y0, y1
 	}
 	cobertura := float64(nOp) / float64(max(total, 1))
+
+	alfaSombra, alfaCorpo := 0, alfaParcial
+	if permitirAlfaSombra && alfaParcial > 0 {
+		// Faixa inferior de 20% da caixa da silhueta (sombra de contato nos pés).
+		faixaY := y1c - int(math.Ceil(0.20*float64(max(1, y1c-y0c))))
+		alfaSombra, alfaCorpo = 0, 0
+		for y := 0; y < nat.H; y++ {
+			for x := 0; x < nat.W; x++ {
+				a := nat.Alfa(y, x)
+				if a > 0 && a < 255 {
+					if y >= faixaY {
+						alfaSombra++
+					} else {
+						alfaCorpo++
+					}
+				}
+			}
+		}
+	}
 
 	// Buracos transparentes cercados pela silhueta (flood-fill a partir das bordas).
 	buracos := contarBuracos(op, nat.H, nat.W)
@@ -291,35 +372,51 @@ func analisarImagem(nat, orig *imagem.RGBA, escala int, tipo, realismo string, p
 	}
 
 	rel := &Relatorio{
-		Tamanho:      [2]int{orig.W, orig.H},
-		EscalaNativa: escala,
-		Tipo:         tipo,
-		Realismo:     realismo,
-		CaixaAlfa:    caixa,
-		Opacos:       nOp,
-		Cobertura:    arred(cobertura, 4),
-		AlfaParcial:  alfaParcial,
-		Buracos:      buracos,
-		FurosRaio2:   furosR2,
-		CantosL:      cantosL,
-		BordaPixels:  bordaPx,
-		CantosLFrac:  arred(cantosFrac, 4),
-		Isolados:     isolados,
-		IsoladosFrac: arred(isoladosFrac, 4),
-		Cores:        len(cores),
-		MaiorCorHex:  maiorCor,
-		MaiorCorFrac: arred(maiorFrac, 4),
-		Passa:        map[string]bool{},
+		Tamanho:           [2]int{orig.W, orig.H},
+		EscalaNativa:      escala,
+		Tipo:              tipo,
+		Realismo:          realismo,
+		CaixaAlfa:         caixa,
+		TocaBorda:         tocaBorda,
+		Opacos:            nOp,
+		Cobertura:         arred(cobertura, 4),
+		AlfaParcial:       alfaParcial,
+		AlfaParcialSombra: alfaSombra,
+		AlfaParcialCorpo:  alfaCorpo,
+		Buracos:           buracos,
+		FurosRaio2:        furosR2,
+		CantosL:           cantosL,
+		BordaPixels:       bordaPx,
+		CantosLFrac:       arred(cantosFrac, 4),
+		Isolados:          isolados,
+		IsoladosFrac:      arred(isoladosFrac, 4),
+		Cores:             len(cores),
+		MaiorCorHex:       maiorCor,
+		MaiorCorFrac:      arred(maiorFrac, 4),
+		Passa:             map[string]bool{},
 	}
 
-	rel.Passa["alfa_binario"] = alfaParcial == 0
+	if permitirAlfaSombra {
+		rel.Passa["alfa_binario"] = alfaCorpo == 0
+	} else {
+		rel.Passa["alfa_binario"] = alfaParcial == 0
+	}
 	if tipo == "cena" || tipo == "tile" {
 		rel.Passa["opaco"] = nOp == total
 	} else {
 		rel.Passa["sem_buracos"] = buracos == 0
 		rel.Passa["cantos_l"] = cantosFrac <= 0.02
-		rel.Passa["cobertura"] = cobertura >= 0.10 && cobertura <= 0.90
-		rel.Passa["sem_area_chapada"] = maiorFrac <= 0.40
+		rel.Passa["sem_borda_cortada"] = !tocaBorda
+		if tipo == "peca" {
+			// Peça modular isolada (luva, elmo, arma): cobertura pode ser < 10%; referência empírica de 4-12 cores.
+			rel.Passa["orcamento_cores_peca"] = len(cores) <= 16
+			if len(cores) > 12 {
+				rel.Avisos = append(rel.Avisos, fmt.Sprintf("peça modular isolada com %d cores (referência empírica: 4–12 cores)", len(cores)))
+			}
+		} else {
+			rel.Passa["cobertura"] = cobertura >= 0.10 && cobertura <= 0.90
+			rel.Passa["sem_area_chapada"] = maiorFrac <= 0.40
+		}
 	}
 
 	if pal != nil {

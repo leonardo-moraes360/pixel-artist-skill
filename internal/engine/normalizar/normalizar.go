@@ -15,18 +15,19 @@ import (
 
 // Pedido descreve as opções de normalização.
 type Pedido struct {
-	Entrada          string  `json:"entrada"`
-	Saida            string  `json:"saida"`
-	Paleta           string  `json:"paleta,omitempty"`            // arquivo .gpl/.hex/.txt/.json/.png ou lista hex
-	Cores            int     `json:"cores,omitempty"`             // limite máximo de cores (sem --paleta)
-	Limiar           float64 `json:"limiar,omitempty"`            // ΔE76 de agrupamento sem --paleta (padrão 6.0)
-	Periodo          string  `json:"periodo,omitempty"`           // "px" ou "px,py"
-	Tamanho          string  `json:"tamanho,omitempty"`           // "WxH" alvo explícito (pula detecção de período)
-	ChromaKey        string  `json:"chroma_key,omitempty"`        // ex.: "#ff00ff" para remover fundo a partir das bordas
-	ChromaTol        float64 `json:"chroma_tol,omitempty"`        // tolerância ΔE76 do chroma-key (padrão 28.0)
-	LimparFuros      bool    `json:"limpar_furos,omitempty"`      // fecha buracos internos de 1 px e pixels órfãos isolados
-	ContornoSeletivo string  `json:"contorno_seletivo,omitempty"` // cor hex para borda da silhueta no lado da sombra (baixo/direita)
-	Previa           string  `json:"previa,omitempty"`            // opcional: grava prévia ampliada nearest neighbor
+	Entrada          string   `json:"entrada"`
+	Saida            string   `json:"saida"`
+	Paleta           string   `json:"paleta,omitempty"`            // arquivo .gpl/.hex/.txt/.json/.png ou lista hex
+	Cores            int      `json:"cores,omitempty"`             // limite máximo de cores (sem --paleta)
+	Limiar           float64  `json:"limiar,omitempty"`            // ΔE76 de agrupamento sem --paleta (padrão 6.0)
+	Periodo          string   `json:"periodo,omitempty"`           // "px" ou "px,py"
+	Tamanho          string   `json:"tamanho,omitempty"`           // "WxH" alvo explícito (pula detecção de período)
+	ChromaKey        string   `json:"chroma_key,omitempty"`        // ex.: "#ff00ff" para remover fundo a partir das bordas
+	ChromaTol        float64  `json:"chroma_tol,omitempty"`        // tolerância ΔE76 do chroma-key (padrão 28.0)
+	LimparFuros      bool     `json:"limpar_furos,omitempty"`      // fecha buracos internos de 1 px e pixels órfãos isolados
+	ContornoSeletivo string   `json:"contorno_seletivo,omitempty"` // cor hex para borda da silhueta no lado da sombra (baixo/direita)
+	Compor           []string `json:"compor,omitempty"`            // camadas alinhadas compostas sobre a entrada antes de limpar/contornar
+	Previa           string   `json:"previa,omitempty"`            // opcional: grava prévia ampliada nearest neighbor
 }
 
 // Relatorio é o JSON retornado por Normalizar.
@@ -39,6 +40,7 @@ type Relatorio struct {
 	Cores            int        `json:"cores"`
 	Transparente     bool       `json:"transparente"`
 	ErroReconstrucao float64    `json:"erro_reconstrucao"`
+	CamadasCompostas int        `json:"camadas_compostas,omitempty"`
 	Saida            string     `json:"saida"`
 	Previa           string     `json:"previa,omitempty"`
 	Aviso            string     `json:"aviso,omitempty"`
@@ -80,48 +82,77 @@ func Normalizar(q Pedido) (*Relatorio, error) {
 	var celX, celY [][2]float64
 	var px, py, fasex, fasey, conf float64
 
-	if q.Tamanho != "" {
-		tw, th, err := parseWxH(q.Tamanho)
-		if err != nil {
-			return nil, fmt.Errorf("tamanho: %w", err)
-		}
-		px = float64(w) / float64(tw)
-		py = float64(h) / float64(th)
-		celX = gradeUniforme(w, tw)
-		celY = gradeUniforme(h, th)
-		conf = 1.0
+	var out *imagem.RGBA
+	nativoCompor := len(q.Compor) > 0 && q.Tamanho == "" && q.Periodo == ""
+	if nativoCompor {
+		px, py, conf = 1.0, 1.0, 1.0
+		celX = gradeUniforme(w, w)
+		celY = gradeUniforme(h, h)
+		out = img.Copia()
 	} else {
-		var fx, fy float64
-		if q.Periodo != "" {
-			partes := strings.Split(strings.TrimSpace(q.Periodo), ",")
-			v0, err := strconv.ParseFloat(strings.TrimSpace(partes[0]), 64)
-			if err != nil || v0 <= 0 {
-				return nil, fmt.Errorf("periodo inválido %q", q.Periodo)
+		if q.Tamanho != "" {
+			tw, th, err := parseWxH(q.Tamanho)
+			if err != nil {
+				return nil, fmt.Errorf("tamanho: %w", err)
 			}
-			fx = v0
-			fy = v0
-			if len(partes) > 1 {
-				v1, err := strconv.ParseFloat(strings.TrimSpace(partes[1]), 64)
-				if err != nil || v1 <= 0 {
+			px = float64(w) / float64(tw)
+			py = float64(h) / float64(th)
+			celX = gradeUniforme(w, tw)
+			celY = gradeUniforme(h, th)
+			conf = 1.0
+		} else {
+			var fx, fy float64
+			if q.Periodo != "" {
+				partes := strings.Split(strings.TrimSpace(q.Periodo), ",")
+				v0, err := strconv.ParseFloat(strings.TrimSpace(partes[0]), 64)
+				if err != nil || v0 <= 0 {
 					return nil, fmt.Errorf("periodo inválido %q", q.Periodo)
 				}
-				fy = v1
+				fx = v0
+				fy = v0
+				if len(partes) > 1 {
+					v1, err := strconv.ParseFloat(strings.TrimSpace(partes[1]), 64)
+					if err != nil || v1 <= 0 {
+						return nil, fmt.Errorf("periodo inválido %q", q.Periodo)
+					}
+					fy = v1
+				}
+			}
+			pmax := math.Max(float64(min(h, w))/4.0, 2.5)
+			var cx, cy float64
+			px, fasex, cx = estimarPeriodo(img, 1, 2.0, pmax, fx)
+			py, fasey, cy = estimarPeriodo(img, 0, 2.0, pmax, fy)
+			conf = math.Min(cx, cy)
+			celX = cortes(w, px, fasex)
+			celY = cortes(h, py, fasey)
+		}
+
+		if len(celX) == 0 || len(celY) == 0 {
+			return nil, fmt.Errorf("grade vazia para imagem %dx%d", w, h)
+		}
+
+		out = reduzirCelulas(img, celX, celY)
+	}
+
+	// Compõe camadas extras (alpha-over) sobre a base antes de quantizar/limpar/contornar a silhueta externa final.
+	for _, camPath := range q.Compor {
+		cam, err := imagem.Ler(camPath)
+		if err != nil {
+			return nil, fmt.Errorf("compor %s: %w", camPath, err)
+		}
+		if !nativoCompor && (cam.W == w && cam.H == h) && (out.W != w || out.H != h) {
+			cam = reduzirCelulas(cam, celX, celY)
+		}
+		if cam.W != out.W || cam.H != out.H {
+			return nil, fmt.Errorf("compor %s: tamanho %dx%d difere da base %dx%d", camPath, cam.W, cam.H, out.W, out.H)
+		}
+		for p := 0; p < out.H*out.W; p++ {
+			if cam.Pix[p*4+3] >= 128 {
+				copy(out.Pix[p*4:p*4+4], cam.Pix[p*4:p*4+4])
+				out.Pix[p*4+3] = 255
 			}
 		}
-		pmax := math.Max(float64(min(h, w))/4.0, 2.5)
-		var cx, cy float64
-		px, fasex, cx = estimarPeriodo(img, 1, 2.0, pmax, fx)
-		py, fasey, cy = estimarPeriodo(img, 0, 2.0, pmax, fy)
-		conf = math.Min(cx, cy)
-		celX = cortes(w, px, fasex)
-		celY = cortes(h, py, fasey)
 	}
-
-	if len(celX) == 0 || len(celY) == 0 {
-		return nil, fmt.Errorf("grade vazia para imagem %dx%d", w, h)
-	}
-
-	out := reduzirCelulas(img, celX, celY)
 
 	// Binariza alfa e quantiza cores opacas.
 	var pal *imagem.PaletaLab
@@ -131,7 +162,7 @@ func Normalizar(q Pedido) (*Relatorio, error) {
 			return nil, err
 		}
 		pal = imagem.NovaPaletaLab(cs)
-	} else {
+	} else if !nativoCompor || q.Cores > 0 {
 		cores, _, cont := imagem.Unicas(out, func(p int) bool { return out.Pix[p*4+3] >= 128 })
 		if len(cores) > 0 {
 			agrup := agruparDeltaE(cores, cont, q.Limiar, q.Cores)
@@ -153,6 +184,14 @@ func Normalizar(q Pedido) (*Relatorio, error) {
 				cache[c] = qCor
 			}
 			out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2], out.Pix[p*4+3] = qCor[0], qCor[1], qCor[2], 255
+		}
+	} else {
+		for p := 0; p < out.H*out.W; p++ {
+			if out.Pix[p*4+3] < 128 {
+				out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2], out.Pix[p*4+3] = 0, 0, 0, 0
+			} else {
+				out.Pix[p*4+3] = 255
+			}
 		}
 	}
 
@@ -198,10 +237,11 @@ func Normalizar(q Pedido) (*Relatorio, error) {
 		Cores:            len(coresOut),
 		Transparente:     transp,
 		ErroReconstrucao: arred(erro, 2),
+		CamadasCompostas: len(q.Compor),
 		Saida:            q.Saida,
 		Previa:           q.Previa,
 	}
-	if q.Tamanho == "" {
+	if q.Tamanho == "" && !nativoCompor {
 		if conf < 0.18 {
 			rel.Aviso = "sem grade clara: ilustração com filtro ou ruído forte; a saída não é pixel art nativa"
 		} else if px < 2.05 && py < 2.05 {

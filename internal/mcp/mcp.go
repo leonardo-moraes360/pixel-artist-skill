@@ -269,31 +269,39 @@ func ferramentas() []map[string]any {
 		},
 		{
 			"name": "checar_sprite",
-			"description": "Roda os checks determinísticos da §8 da skill pixel-artist sem precisar de Python: alfa binário, " +
-				"buracos internos (e fechamento raio 2), cantos em L, isolados, aderência à paleta mestre (.gpl/.hex/.json/.png), " +
-				"painel cor | silhueta | cinza, checks de cena (tipo='cena', port de planos.py) e checagem de spritesheet/quadros " +
-				"(sheet='WxH' ou quadros='pasta/').",
+			"description": "Roda os checks determinísticos da §8 da skill pixel-artist sem precisar de Python: alfa binário " +
+				"(com modo permitir_alfa_sombra para sombras de pés), buracos internos (e fechamento raio 2), cantos em L, " +
+				"isolados, borda cortada, aderência à paleta mestre (.gpl/.hex/.json/.png), painel cor | silhueta | cinza, " +
+				"checks de cena (tipo='cena'), spritesheet/quadros (sheet='WxH' ou quadros='pasta/') e auditoria modular " +
+				"(tipo='peca', camadas, normal_map OpenGL, mascara e rampas_isoladas para palette swap).",
 			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{
-				"png":      str("caminho absoluto da imagem (PNG ou JPEG); opcional se quadros for informado"),
-				"tipo":     enum("tipo de asset", []string{"sprite", "cena", "tile", "prop", "efeito"}),
-				"realismo": enum("nível de realismo (usado nas faixas de detalhe de cena)", engine.RealismosAceitos),
-				"paleta":   str("opcional: paleta mestre (.gpl, .hex, .txt, .json, .png ou hex separados por vírgula)"),
-				"painel":   str("opcional: caminho para gravar o painel cor | silhueta | cinza"),
-				"zoom":     inteiro("fator de ampliação nearest neighbor do painel (padrão 4)", 1, 16),
-				"frente":   str("cena: faixa vertical 'y0,y1' do primeiro plano"),
-				"fundo":    str("cena: caixa 'x0,y0,x1,y1' do plano distante"),
-				"foco":     str("cena: caixa 'x0,y0,x1,y1' do ponto focal"),
-				"perfil":   map[string]any{"type": "boolean", "description": "cena: mede detalhe por faixa horizontal e maior salto em log2"},
-				"faixas":   inteiro("cena: número de faixas do perfil (padrão 12)", 2, 64),
-				"sheet":    str("spritesheet: tamanho de cada quadro na grade, 'WxH' (ex.: 128x128)"),
-				"quadros":  str("animação: pasta com quadros PNG/JPEG ordenados para checar pivô e paleta"),
+				"png":                  str("caminho absoluto da imagem (PNG ou JPEG); opcional se quadros for informado"),
+				"tipo":                 enum("tipo de asset ('peca' para peça modular isolada: dispensa piso de 10% e checa 4–12 cores)", []string{"sprite", "cena", "tile", "prop", "efeito", "peca"}),
+				"realismo":             enum("nível de realismo (usado nas faixas de detalhe de cena)", engine.RealismosAceitos),
+				"paleta":               str("opcional: paleta mestre (.gpl, .hex, .txt, .json, .png ou hex separados por vírgula)"),
+				"painel":               str("opcional: caminho para gravar o painel cor | silhueta | cinza"),
+				"zoom":                 inteiro("fator de ampliação nearest neighbor do painel (padrão 4)", 1, 16),
+				"frente":               str("cena: faixa vertical 'y0,y1' do primeiro plano"),
+				"fundo":                str("cena: caixa 'x0,y0,x1,y1' do plano distante"),
+				"foco":                 str("cena: caixa 'x0,y0,x1,y1' do ponto focal"),
+				"perfil":               map[string]any{"type": "boolean", "description": "cena: mede detalhe por faixa horizontal e maior salto em log2"},
+				"faixas":               inteiro("cena: número de faixas do perfil (padrão 12)", 2, 64),
+				"sheet":                str("spritesheet: tamanho de cada quadro na grade, 'WxH' (ex.: 128x128)"),
+				"quadros":              str("animação: pasta com quadros PNG/JPEG ordenados para checar pivô e paleta"),
+				"permitir_alfa_sombra": map[string]any{"type": "boolean", "description": "permite alfa parcial nos 20% inferiores da silhueta (sombra de contato)"},
+				"camadas":              map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "description": "opcional: caminhos absolutos das camadas sobrepostas ao png base (auditoria inter-camadas)"},
+				"normal_map":           str("opcional: caminho do mapa normal OpenGL (_n.png) para validar dimensões, alfa 1:1 e +Y up / Z>0.5"),
+				"mascara":              str("opcional: caminho da máscara auxiliar (_pc.png / _m.png) para validar contenção no albedo"),
+				"rampas_isoladas":      str("opcional: paleta ou lista hex de cores reservadas para palette swap"),
+				"mascara_rampa":        str("opcional: máscara PNG onde cores de rampas_isoladas são permitidas (sem ela, acusa qualquer ocorrência)"),
 			}},
 		},
 		{
 			"name": "normalizar_sprite",
 			"description": "Recupera a grade de pixel de uma imagem (PNG ou JPEG) com pixels falsos (difusão, upscale, JPEG) " +
 				"ou encaixa no tamanho alvo (WxH), com mediana do miolo, alfa binário, chroma-key opcional, quantização " +
-				"perceptual CIELAB em paleta (.gpl/.hex/.json/.png) ou agrupamento por ΔE, sem depender de Python.",
+				"perceptual CIELAB em paleta (.gpl/.hex/.json/.png) ou agrupamento por ΔE, e composição opcional de camadas " +
+				"antes do contorno seletivo (evita costuras internas), sem depender de Python.",
 			"inputSchema": map[string]any{"type": "object", "required": []string{"entrada", "saida"}, "properties": map[string]any{
 				"entrada":           str("caminho absoluto da imagem de entrada (PNG ou JPEG)"),
 				"saida":             str("caminho absoluto do PNG nativo de saída"),
@@ -306,6 +314,7 @@ func ferramentas() []map[string]any {
 				"chroma_tol":        map[string]any{"type": "number", "description": "tolerância ΔE76 do chroma-key (padrão 28.0)"},
 				"limpar_furos":      map[string]any{"type": "boolean", "description": "fecha buracos internos de 1 px e remove órfãos isolados"},
 				"contorno_seletivo": str("opcional: cor hex para aplicar contorno seletivo nas bordas de sombra (baixo/direita)"),
+				"compor":            map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "description": "opcional: camadas PNG alinhadas compostas sobre a entrada antes de limpar/contornar"},
 				"previa":            str("opcional: caminho para gravar prévia ampliada nearest neighbor"),
 			}},
 		},
@@ -325,6 +334,7 @@ func ferramentas() []map[string]any {
 				"prefixo":  str("opcional: prefixo dos nomes na pasta (padrão: o nome do PNG de origem)"),
 				"recortar": map[string]any{"type": "boolean", "description": "grava a saída recortada pela silhueta, em escala nativa"},
 				"espelhar": map[string]any{"type": "boolean", "description": "com para='esquerda' ou 'direita', grava também a lateral oposta espelhada"},
+				"cfg":      map[string]any{"type": "number", "description": "escala opcional de Classifier-Free Guidance (0 = padrão do modelo; 1 = desligado)"},
 			}},
 		},
 		{
@@ -338,6 +348,7 @@ func ferramentas() []map[string]any {
 				"saida":    str("pasta de saída (padrão: a do PNG) ou, com uma semente, um arquivo .png"),
 				"prefixo":  str("opcional: prefixo dos nomes na pasta (padrão: o nome do PNG de origem)"),
 				"recortar": map[string]any{"type": "boolean", "description": "grava a saída recortada pela silhueta, em escala nativa"},
+				"cfg":      map[string]any{"type": "number", "description": "escala opcional de Classifier-Free Guidance (0 = padrão do modelo; 1 = desligado)"},
 			}},
 		},
 		{

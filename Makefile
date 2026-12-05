@@ -20,10 +20,10 @@ ORT_WHEEL_windows_amd64 = win_amd64
 ORT_WHEEL   = $(ORT_WHEEL_$(GOOS)_$(GOARCH))
 ORT_MANIF   = internal/engine/ort/MANIFESTO
 
-# Modelos: pacote exportado por `python -m pixely.exportar`, publicado na Release pixely-v0.7 (sha256 em
+# Modelos: pacote exportado por `python -m pixely.exportar`, publicado na Release pixely-v0.8 (sha256 em
 # internal/models/MANIFESTO). PACOTE=<pasta> usa um pacote local em vez da Release (desenvolvimento).
-MODELOS_TAG ?= pixely-v0.7
-MODELOS_ARQ ?= pixely-v0.7-onnx.tar
+MODELOS_TAG ?= pixely-v0.8
+MODELOS_ARQ ?= pixely-v0.8-onnx.tar
 MODELOS_URL  = https://github.com/leonardo-moraes360/pixel-artist-skill/releases/download/$(MODELOS_TAG)/$(MODELOS_ARQ)
 PACOTE      ?=
 

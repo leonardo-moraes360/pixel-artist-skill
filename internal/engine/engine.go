@@ -200,6 +200,8 @@ type PedidoGeracao struct {
 	Recortar bool `json:"recortar,omitempty"`
 	// Espelhar (G8): com --para esquerda ou direita, grava também a lateral oposta espelhada horizontalmente.
 	Espelhar bool `json:"espelhar,omitempty"`
+	// CFG: escala de Classifier-Free Guidance (<= 0 usa o padrão do modelo; 1.0 desliga CFG).
+	CFG float32 `json:"cfg,omitempty"`
 }
 
 // SaidaGerada descreve um PNG gravado pelo gerador.
@@ -343,7 +345,7 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 			"do gerador (%d a %d px); a saída tende a sair mais ruidosa", pos.Altura, AlturaMinimaTreino,
 			AlturaMinimaTreino, gerador.Lado-2))
 	}
-	k := cache.Chave(img.Pix, img.H, img.W, "gerar", q.De, q.Para, q.Tarefa, q.Sementes, q.Passos, todosNomes, q.Recortar,
+	k := cache.Chave(img.Pix, img.H, img.W, "gerar", q.De, q.Para, q.Tarefa, q.Sementes, q.Passos, q.CFG, todosNomes, q.Recortar,
 		q.Espelhar, versao(models.Gerador))
 	fora := make([]int, len(nomes))
 	emCache := false
@@ -370,7 +372,7 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 			return nil, err
 		}
 		for s, nome := range nomes {
-			out, err := g.GerarCanvas(src, q.De, q.Para, q.Tarefa, q.Passos, gerador.Ruido(uint64(s)))
+			out, err := g.GerarCanvasCFG(src, q.De, q.Para, q.Tarefa, q.Passos, q.CFG, gerador.Ruido(uint64(s)))
 			if err != nil {
 				return nil, err
 			}
