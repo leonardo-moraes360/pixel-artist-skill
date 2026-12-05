@@ -19,10 +19,11 @@ Uso: python treino/pixely/sintese3d/pixelizar.py <pasta do render> <saida> [--co
 """
 import os, sys, json, argparse, colorsys
 import numpy as np
-import OpenEXR
 from PIL import Image
 
-DIRS = ['costas', 'esquerda', 'frente', 'direita']          # mesma ordem do gerador
+DIRS = ['costas', 'esquerda', 'frente', 'direita']          # mesma ordem do gerador (4 dirs)
+DIRS_ORDEM = ['costas', 'esquerda', 'frente', 'direita', 's', 'sl', 'l', 'nl', 'n', 'no', 'o', 'so']
+ESPELHO_5 = {'sl': 'so', 'l': 'o', 'nl': 'no'}              # 5 canônicas -> 8 direções (invertendo R no normal map)
 
 def ajustar_cor(rgb255, clarear=0.0, saturar=1.0):
     """Curva suave de valor V' = 1 - (1 - V)^clarear (levanta médios, preto e branco ficam; sem estouro) e ganho de
@@ -54,9 +55,35 @@ def tirar_ilhas(m, n):
     return out
 
 def ler(exr):
+    if exr.endswith('.npz'):
+        d = np.load(exr)
+        return {k: np.asarray(d[k], np.float32) for k in d.files}
+    import OpenEXR
     f = OpenEXR.File(exr); out = {}
     for p in f.parts:
         for nome, ch in p.channels.items(): out[nome.split('.', 1)[-1]] = np.asarray(ch.pixels, np.float32)
+    return out
+
+def normal_para_opengl(n_world, al_hi, m, cam_rot, s):
+    """Passagem Normal do Cycles (mundo) -> normal map OpenGL (+X dir, +Y cima, +Z câmera, alfa 1:1 com `m`)."""
+    cov = np.maximum(blocos(al_hi[..., None], s), 1e-6)
+    nw = blocos(n_world[..., :3] * al_hi[..., None], s) / cov
+    R = np.asarray(cam_rot, np.float32)
+    nc = np.einsum('ij,hwj->hwi', R, nw)
+    nc[..., 2] = np.maximum(nc[..., 2], 0.15)
+    norm = np.linalg.norm(nc, axis=-1, keepdims=True)
+    nc = np.where(norm > 1e-6, nc / np.maximum(norm, 1e-6), np.array([0.0, 0.0, 1.0], np.float32))
+    rgb = np.clip(np.round((nc * 0.5 + 0.5) * 255.0), 0, 255).astype(np.uint8)
+    rgb[..., 2] = np.maximum(rgb[..., 2], 128)
+    out = np.zeros(m.shape + (4,), np.uint8)
+    out[m, :3] = rgb[m]; out[m, 3] = 255
+    return out
+
+def espelhar_normal(nm):
+    """Espelha horizontalmente um normal map OpenGL invertendo o canal R (nx -> -nx)."""
+    out = nm[:, ::-1].copy()
+    op = out[..., 3] > 0
+    out[op, 0] = 255 - out[op, 0]
     return out
 
 def blocos(x, s):
@@ -147,46 +174,67 @@ def main(argv=None):
     ap.add_argument('--saturar', type=float, default=1.0, help='ganho de saturação (1 = desligado; calibrado 1.3)')
     ap.add_argument('--sem-ilhas', type=int, default=0, help='remove pedaços soltos da silhueta com até N células (0 = não remove)')
     ap.add_argument('--brilho', type=float, default=0.35, help='limiar do especular (luminância) para o brilho pontual')
+    ap.add_argument('--espelhar-diagonais', action='store_true', help='no modo 5 direções (s/sl/l/nl/n), gera também so/o/no espelhando albedo e invertendo R no normal map')
     a = ap.parse_args(argv); os.makedirs(a.saida, exist_ok=True)
     for velho in os.listdir(a.saida):                      # quadros de uma passada anterior (outro nº de quadros) não podem sobrar
         if velho.endswith('.png'): os.remove(os.path.join(a.saida, velho))
     meta = json.load(open(os.path.join(a.render, 'render.json'))); s = meta['super']
+    cam_rot = meta.get('cam_rot')
     celulas = []
     for item in meta['arquivos']:
         e = ler(item['exr'])
-        al = blocos(e['Combined'][..., 3], s); m = al >= 0.5
+        al_hi = e['Combined'][..., 3]
+        al = blocos(al_hi, s); m = al >= 0.5
         if a.sem_ilhas: m = tirar_ilhas(m, a.sem_ilhas)
         cov = np.maximum(blocos(e['Combined'][..., 3:4], s), 1e-6)
         alb = blocos(e['Diffuse Color'] * e['Combined'][..., 3:4], s) / cov           # média só da parte coberta
-        luz = blocos(lum(e['Diffuse Direct'] + e['Diffuse Indirect']) * e['Combined'][..., 3], s) / cov[..., 0]
-        esp = blocos(lum(e['Glossy Direct'] * e['Glossy Color']) * e['Combined'][..., 3], s) / cov[..., 0]
-        celulas.append((item, m, srgb(alb), luz, esp))
+        luz = blocos(lum(e['Diffuse Direct'] + e['Diffuse Indirect']) * al_hi, s) / cov[..., 0]
+        esp = blocos(lum(e['Glossy Direct'] * e['Glossy Color']) * al_hi, s) / cov[..., 0]
+        nm = normal_para_opengl(e['Normal'], al_hi, m, cam_rot, s) if ('Normal' in e and cam_rot is not None) else None
+        celulas.append((item, m, srgb(alb), luz, esp, nm))
     ref = np.percentile(np.concatenate([c[3][c[1]] for c in celulas]), 95)          # luz "cheia" da folha inteira
     cortes = np.linspace(0, 1, a.niveis + 1)[1:-1] ** 0.85                           # faixas um pouco puxadas para a sombra
     imgs = []
-    for item, m, alb, luz, esp in celulas:
+    for item, m, alb, luz, esp, nm in celulas:
         k = np.digitize(np.clip(luz / ref, 0, 1), cortes)                            # 0 .. niveis-1
         k = np.where(esp > a.brilho, a.niveis, k)                                    # brilho pontual = um nível acima
         borda = m & ~(np.pad(m, 1)[:-2, 1:-1] & np.pad(m, 1)[2:, 1:-1] & np.pad(m, 1)[1:-1, :-2] & np.pad(m, 1)[1:-1, 2:])
         k = np.where(borda, -1, k)                                                   # contorno: abaixo da sombra mais escura
         rgb = np.zeros(m.shape + (3,), np.float64)
         rgb[m] = rampas(alb[m], k[m], a.niveis)                                      # contorno (k = -1): o tom mais escuro da rampa
-        imgs.append((item, m, rgb))
-    tudo = np.concatenate([r[mm] for _, mm, r in imgs]) * 255
+        imgs.append((item, m, rgb, nm))
+    tudo = np.concatenate([r[mm] for _, mm, r, _ in imgs]) * 255
     pal = np.clip(np.round(kmedias(tudo, a.cores)), 0, 255)
     pal = np.unique(pal, axis=0)
     pal_saida = ajustar_cor(pal, a.clarear, a.saturar)          # a busca usa a paleta original; a saída, a corrigida
-    usadas = set(); por_dir = {}
-    for item, m, rgb in imgs:
+    usadas = set(); por_dir = {}; por_dir_n = {}
+    for item, m, rgb, nm in imgs:
         out = np.zeros(m.shape + (4,), np.uint8)
         v = rgb[m] * 255; idx = mais_proxima(v, pal); usadas |= set(idx.tolist())
         out[m, :3] = pal_saida[idx].astype(np.uint8); out[m, 3] = 255
-        nome = f"{item['dir']}_{item['quadro']:02d}.png"; Image.fromarray(out).save(os.path.join(a.saida, nome))
-        por_dir.setdefault(item['dir'], []).append(out)
-    linhas = [np.concatenate(por_dir[d], 1) for d in DIRS if d in por_dir]
+        d, q = item['dir'], item['quadro']
+        Image.fromarray(out).save(os.path.join(a.saida, f'{d}_{q:02d}.png'))
+        por_dir.setdefault(d, []).append(out)
+        if nm is not None:
+            Image.fromarray(nm).save(os.path.join(a.saida, f'{d}_{q:02d}_n.png'))
+            por_dir_n.setdefault(d, []).append(nm)
+        if a.espelhar_diagonais and d in ESPELHO_5:
+            de = ESPELHO_5[d]
+            out_e = out[:, ::-1].copy()
+            Image.fromarray(out_e).save(os.path.join(a.saida, f'{de}_{q:02d}.png'))
+            por_dir.setdefault(de, []).append(out_e)
+            if nm is not None:
+                nm_e = espelhar_normal(nm)
+                Image.fromarray(nm_e).save(os.path.join(a.saida, f'{de}_{q:02d}_n.png'))
+                por_dir_n.setdefault(de, []).append(nm_e)
+    ordem = [d for d in DIRS_ORDEM if d in por_dir] + [d for d in por_dir if d not in DIRS_ORDEM]
+    linhas = [np.concatenate(por_dir[d], 1) for d in ordem]
     Image.fromarray(np.concatenate(linhas, 0)).save(os.path.join(a.saida, 'folha.png'))
+    if por_dir_n:
+        linhas_n = [np.concatenate(por_dir_n[d], 1) for d in ordem if d in por_dir_n]
+        Image.fromarray(np.concatenate(linhas_n, 0)).save(os.path.join(a.saida, 'folha_n.png'))
     info = {'clarear': a.clarear, 'saturar': a.saturar, 'cores_paleta': len(pal), 'cores_usadas': len(usadas), 'niveis': a.niveis, 'W': meta['W'], 'H': meta['H'],
-            'altura_alvo': meta['altura'], 'quadros': len(meta['frames']), 'anim': meta['anim'], 'modelo': meta['modelo']}
+            'altura_alvo': meta['altura'], 'quadros': len(meta['frames']), 'direcoes': ordem, 'normal_map': bool(por_dir_n), 'anim': meta['anim'], 'modelo': meta['modelo']}
     json.dump(info, open(os.path.join(a.saida, 'pixelizar.json'), 'w'), indent=1, ensure_ascii=False); print(json.dumps(info))
     return info
 
