@@ -5,6 +5,20 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ## [Não lançado]
 
+## [0.4.0] - 2026-12-05
+
+Gerador `g08c` (`pixely-v0.8`) com CE ponderada em `t` e Classifier-Free Guidance (eliminando o chuvisco nos detalhados em 8 passos), auditoria de sprites modulares no `pixely` (`checar`/`normalizar`), síntese 3D Fase 2 (5/8 direções e normal maps OpenGL), retomada completa de treino e skill `0.18.0`.
+
+### Adicionado
+- Gerador **g08c** (pacote de modelos `pixely-v0.8`, `cfg_padrao=1.4`, 8 passos de Euler): recorde em todas as linhas dos detalhados (`v6_pares`: 0,420 / 0,532; `v6_pares_a48`: 0,418 / 0,565, +0,019 em direção sobre `g06b`) e salto na limpeza pelo revisor `pixely` (`limpo_antes` de 0,397–0,407 para 0,474–0,476, quase igual ao alvo real 0,481–0,496; `P(chuvisco)` de 0,094–0,115 para 0,051–0,069), mantendo `critico.onnx` e `categoria.onnx` idênticos ao `pixely-v0.7` e 100% de paridade estrita Go × Python nos 6 goldens.
+- Suporte a **Classifier-Free Guidance (CFG)** no `exportar.py`, `onnx_ref.py` e no binário Go `pixely` (`--cfg` na CLI, parâmetro `cfg` no MCP `gerar_direcao`/`proximo_quadro`, inferência em lote `B=2` em 1 chamada ONNX por passo).
+- `pixely checar` / `checar_sprite`: auditoria de sprites modulares (`--camadas`, `--normal-map` OpenGL +Y up / Z > 0,5 / alfa 1:1, `--mascara`, `--tipo peca` com orçamento empírico de 4–12 cores, `--permitir-alfa-sombra` para sombra nos pés, `--rampas-isoladas` + `--mascara-rampa` para *palette swap*, e `sem_borda_cortada` em sprite único).
+- `pixely normalizar` / `normalizar_sprite`: `--compor` para compor camadas alinhadas antes de `--limpar-furos` e `--contorno-seletivo`, evitando costuras escuras internas.
+- Skill **0.18.0**: orçamento empírico de cores por tipo de asset (§2.5: peça modular isolada 4–12 cores, personagem estilizado 20–40 cores, realista até paleta mestre HD) e documentação das novas opções modulares de `checar_sprite` e `normalizar_sprite` (§8, §10). Proposta em `docs/propostas/2026-12-05-sprites-modulares-pixely.md`.
+- Treino do gerador (`modelo.py`, `modelo_paleta.py`, `treinar.py`): `--ce-pow` (ponderação `(1-t)^p` na cross-entropy), `--p-cfg` / `--cfg`, `--drop`, `--wd`, `--aum-cor` (rotação de matiz em OKLab preservando luminância `L`), `--salvar-cada` e `--retomar` (`ultimo.pt` atômico com rede, EMA, otimizador, scheduler e passo).
+- Síntese 3D Fase 2 (`treino/pixely/sintese3d/`): `--direcoes 4|5|8` (incluindo diagonais isométricas `sl`/`nl`), `--normal-map` (passagem `Normal` do Cycles -> normal map OpenGL `_n.png` com alfa 1:1) e `--espelhar-diagonais` (espelha `so`/`o`/`no` invertendo canal R no normal map), com teste ponta a ponta validado pelo binário Go (`treino/tests/test_sintese3d_fase2.py`).
+- Scripts dos experimentos de sintético de IA em `experiments/ia_sintetico/` e handoff em `docs/handoffs/2026-12-05-gerador-detalhados-e-ia-sintetica.md`.
+
 ## [0.3.0] - 2026-12-04
 
 Zero Python no fluxo padrão (`checar`, `normalizar`, leitura nativa de JPEG), gerador `g06b` (`pixely-v0.7`), fechamento da triagem `v0.2.0` (G8/G9/item 11), suporte ao Antigravity, release multiplataforma e skill `0.17.0`.
