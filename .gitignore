@@ -33,6 +33,8 @@ datasets/v5/metadata.csv
 datasets/v6/metadata.csv
 datasets/v7/metadata.csv
 datasets/v7/contato/
+datasets/v7_critico/metadata.csv
+datasets/v7s/metadata.csv
 datasets/v3/metadata.csv
 
 # Layout antigo (antes de treino/ e datasets/): dados locais que ainda estejam em pixely/
@@ -50,6 +52,7 @@ experiments/avaliacao/gosto/*.npz
 experiments/agentes/inkling_dev/log.jsonl
 
 # Ferramentas locais
+.claude/
 skill-backups/
 graphify-out/
 .DS_Store

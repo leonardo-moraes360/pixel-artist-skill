@@ -51,6 +51,18 @@ NOTAS = {
     'commons': 'Wikimedia Commons: licença por arquivo (modelos de licença da página do arquivo); só arquivos com primeiro upload antes de 2023-01-01. Página do arquivo na coluna `url`.',
     'v6_eliza_compose': 'Personagens compostos a partir de camadas ElizaWy/LPC @ 386731c5 (OGA-BY-3.0). Autoria = união dos Credits.txt das camadas usadas.',
     'v6_lpc_compose': 'Personagens compostos via `gerador/pares_lpc.py` + CREDITS.csv do Universal LPC (raw_v3). Autoria e licença = união das camadas.',
+    'v6_render3d': (
+        'Sprites gerados por render 3D e pixelização (`treino/pixely/sintese3d/`) de modelos de personagem com licença aberta.\n'
+        'Cada sprite é derivado do modelo e herda a licença dele (coluna `licenca`): CC0 (KayKit, Kenney, Quaternius e parte do\n'
+        'OpenGameArt), CC-BY 3.0 e CC-BY-SA 3.0 (OpenGameArt, com autoria por item) e, na raposa do Khronos, CC0 no modelo com CC-BY 4.0 no rig e na animação. Os itens CC-BY-SA mantêm a CC-BY-SA na\n'
+        'redistribuição. Kenney e OpenGameArt entraram só por download manual do dono (o robots.txt desses sites barra agentes de\n'
+        'IA); o agente não acessou esses sites.'
+    ),
+    'v7_render3d': (
+        'Sprites gerados por render 3D e pixelização — Fase 2 (`treino/pixely/sintese3d/`: 8 direções, normal maps OpenGL `_n.png`,\n'
+        'paleta adaptativa e variantes modulares) a partir dos mesmos modelos de personagem com licença aberta do `v6s`.\n'
+        'Cada sprite herda a licença do modelo original (coluna `licenca`); itens CC-BY-SA mantêm a CC-BY-SA na redistribuição.'
+    ),
 }
 POR_ARQUIVO = ('stendhal', 'mana_tmwa', 'mana_evol', 'mana_tmw2', 'mana_sourceoftales', 'crossfire', 'solarus', 'commons')
 POR_GRUPO = (
@@ -87,11 +99,18 @@ def _tabela_por_grupo(rows, col='grupo', com_extra=False):
 
 def main(data):
     mp = os.path.join(data, 'metadata.csv')
-    rows = list(csv.DictReader(open(mp, newline='') if os.path.exists(mp) else gzip.open(mp + '.gz', 'rt', encoding='utf-8')))
+    mpgz = mp + '.gz'
+    f_in = gzip.open(mpgz, 'rt', encoding='utf-8', newline='') if os.path.exists(mpgz) else open(mp, newline='', encoding='utf-8')
+    with f_in:
+        rows = list(csv.DictReader(f_in))
     por_fonte = collections.defaultdict(list)
     for r in rows: por_fonte[r['fonte']].append(r)
     import re
-    m = re.search(r'v(\d+)', os.path.basename(os.path.normpath(data))); versao = 'v' + m.group(1) if m else 'v2'
+    nome = os.path.basename(os.path.normpath(data))
+    m = re.search(r'(v\d+(?:[a-z0-9_]+)?)', nome)
+    versao = m.group(1) if m else 'v2'
+    if versao.endswith('s'):
+        versao = f'{versao} (sintético, render 3D)'
     out = [CABECALHO.replace('{versao}', versao)]
     for f in sorted(por_fonte):
         lics = sorted({l for r in por_fonte[f] for l in r['licenca'].split(';')})
@@ -107,7 +126,7 @@ def main(data):
             col = {'wesnoth_addons': 'repositório', 'oga': 'página', 'cdda_v3': 'tileset'}.get(f, 'grupo')
             out.extend(_tabela_por_grupo(por_fonte[f], col=col, com_extra=f in ('lpc', 'lpc_v3')))
             continue
-        if f.startswith('v6_') or f not in NOTAS:
+        if f.startswith(('v6_', 'v7_')) or f not in NOTAS:
             out.extend(_tabela_por_autoria(por_fonte[f]))
             continue
         out.extend(_tabela_por_grupo(por_fonte[f]))

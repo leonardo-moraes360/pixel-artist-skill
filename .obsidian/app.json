@@ -1,5 +1,6 @@
 {
   "userIgnoreFilters": [
+    ".claude/",
     "datasets/v1/images/",
     "datasets/v2/",
     "datasets/v3/images/",
@@ -8,6 +9,9 @@
     "datasets/v5/images/",
     "datasets/v5/contato/",
     "datasets/v6s/images/",
+    "datasets/v7/images/",
+    "datasets/v7_critico/images/",
+    "datasets/v7s/images/",
     "pixely/data_v6/images/",
     "pixely/raw/",
     "pixely/raw_extra/",

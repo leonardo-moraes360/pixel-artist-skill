@@ -1,0 +1,61 @@
+{
+ "itens": 36872,
+ "grupos": 66,
+ "grupos_multi_direcao": 66,
+ "grupos_com_h_96_ou_mais": 65,
+ "com_normal_map": 36872,
+ "por_direcao": {
+  "l": 4652,
+  "n": 4397,
+  "nl": 4494,
+  "no": 4667,
+  "o": 4770,
+  "s": 4507,
+  "sl": 4570,
+  "so": 4815
+ },
+ "trabalhos": 741,
+ "duplicatas_removidas": 5199,
+ "cor_corrigida": 741,
+ "recusados_quadros": 4633,
+ "folhas_recusadas_inteiras": 6,
+ "por_licenca": {
+  "CC0-1.0": 30537,
+  "CC0-1.0 (modelo) + CC-BY-4.0 (rig, animação, conversão)": 569,
+  "CC-BY-3.0": 4433,
+  "CC-BY-SA-3.0": 1333
+ },
+ "por_categoria": {
+  "animal": 12422,
+  "personagem": 21795,
+  "npc_monstro": 2655
+ },
+ "por_modo": {
+  "chibi": 19819,
+  "realista": 7500,
+  "estilizado": 9553
+ },
+ "por_resolucao": {
+  "alta": 24564,
+  "media": 12091,
+  "baixa": 217
+ },
+ "por_detalhe": {
+  "medio": 4244,
+  "alto": 32440,
+  "baixo": 188
+ },
+ "fonte_modelos": {
+  "kenney": 8812,
+  "kaykit": 7231,
+  "khronos": 569,
+  "oga": 13441,
+  "qt": 6819
+ },
+ "sintetico": 1,
+ "origem_sintetica": "render3d",
+ "split": {
+  "treino": 36872
+ },
+ "segundos_cpu_render": 7625
+}
