@@ -20,7 +20,7 @@ RAIZ = os.path.join(AQUI, '..')                      # treino/
 DATASETS = os.path.join(RAIZ, '..', 'datasets')
 
 # camadas do gerador que ficam em fp32 na quantização int8 (condição, timestep, entrada e saída)
-SENSIVEIS = ('ada', 't_mlp', 'entrada', 'saida', 'e_src', 'e_tgt', 'e_tar', 'cor', 'transp')   # cor/transp: g04
+SENSIVEIS = ('ada', 't_mlp', 'entrada', 'saida', 'e_src', 'e_tgt', 'e_tar', 'cor', 'transp', 'stem_hi', 'down', 'dec_')   # cor/transp: g04; stem/dec: g09
 
 def carregar_critico(run):
     """(meta, rede) do crítico e da categoria de um run (best_critic.pt e best_cat.pt)."""
@@ -62,7 +62,8 @@ class PassoPaletaCFG(torch.nn.Module):
 
 def exportar_gerador(rede, caminho, com_cfg=False):
     M.Bloco.forward = _bloco_sdpa
-    B = 2; x = torch.randn(B, 4, 64, 64); i = torch.zeros(B, dtype=torch.long)
+    L = getattr(rede, 'lado', 64)
+    B = 2; x = torch.randn(B, 4, L, L); i = torch.zeros(B, dtype=torch.long)
     if isinstance(rede, MP.GeradorPaleta):
         K = 5; pal = torch.rand(B, K, 3) * 2 - 1; pm = torch.ones(B, K)
         if com_cfg:
@@ -99,30 +100,48 @@ REPO = 'https://github.com/leonardo-moraes360/pixel-artist-skill/blob/main'
 LICENCAS = """# Licenças dos modelos do pixely
 
 - **Código** (pixely e o binário `pixely`): MIT, ver `LICENSE` do repositório.
-- **Crítico e categoria** (pixely v0.5): treinados no dataset `{dc}` (datasets/{dc}). **Gerador** ({ger}): treinado no dataset
-  `{dg}` (datasets/{dg}), incluindo personagens compostos do Universal LPC e do ElizaWy/LPC.
+- **Crítico e categoria** (pixely v0.5): treinados em {dc_desc}. **Gerador** ({ger}): treinado em {dg_desc}, incluindo
+  personagens compostos do Universal LPC e do ElizaWy/LPC e, quando aplicável (`v6s`/`v7s`), renders 3D licenciados de
+  modelos abertos.
 - Os dados de treino incluem obras CC BY-SA 3.0/4.0 e GPL 2.0+/3.0 (Battle for Wesnoth e add-ons, Cataclysm DDA,
   Universal LPC, Tuxemon, Pixel Dungeon, Mindustry, OpenGFX, Freeciv, ContentDB do Luanti, Stendhal, The Mana World,
-  BrowserQuest, Solarus, entre outros), além de CC0, CC BY/OGA-BY, MIT, Unlicense, 0BSD, WTFPL, Apache, BSD, Zlib, ISC,
-  LGPL, AGPL, EUPL e MPL. Nenhum dado NC ou ND.
+  BrowserQuest, Solarus, modelos 3D OpenGameArt/Khronos, entre outros), além de CC0, CC BY/OGA-BY, MIT, Unlicense,
+  0BSD, WTFPL, Apache, BSD, Zlib, ISC, LGPL, AGPL, EUPL e MPL. Nenhum dado NC ou ND.
 - O pacote **não contém** imagens dos datasets. Ao redistribuir os pesos, mantenha este arquivo e as atribuições
-  (`ATRIBUICOES.md`, também em {repo}/datasets/{dc}/ATRIBUICOES.md e {repo}/datasets/{dg}/ATRIBUICOES.md).
+  (`ATRIBUICOES.md`, também em {links}).
 """
 
+def _lista_datasets(valor):
+    if isinstance(valor, (list, tuple)):
+        itens = [str(x).strip() for x in valor]
+    else:
+        itens = [x.strip() for x in str(valor).split(',')]
+    return [x for x in itens if x]
+
+def _fmt_datasets(ds):
+    partes = [f'`{d}` (datasets/{d})' for d in ds]
+    return partes[0] if len(partes) == 1 else ', '.join(partes[:-1]) + ' e ' + partes[-1]
+
 def documentos(saida, dc, dg, ger='g04'):
-    """LICENCAS.md, MODEL_CARD.md e ATRIBUICOES.md (dos dois datasets) ao lado dos modelos, para o binário embutir."""
-    open(os.path.join(saida, 'LICENCAS.md'), 'w').write(LICENCAS.format(dc=dc, dg=dg, ger=ger, repo=REPO))
+    """LICENCAS.md, MODEL_CARD.md e ATRIBUICOES.md (dos datasets usados) ao lado dos modelos, para o binário embutir."""
+    dcs = _lista_datasets(dc)
+    dgs = _lista_datasets(dg)
+    todos = list(dict.fromkeys(dcs + dgs))
+    links = ', '.join(f'{REPO}/datasets/{d}/ATRIBUICOES.md' for d in todos)
+    open(os.path.join(saida, 'LICENCAS.md'), 'w').write(
+        LICENCAS.format(dc_desc=_fmt_datasets(dcs), dg_desc=_fmt_datasets(dgs), ger=ger, links=links)
+    )
     mc = os.path.join(RAIZ, 'MODEL_CARD.md')
     if os.path.exists(mc): open(os.path.join(saida, 'MODEL_CARD.md'), 'w').write(open(mc).read())
     with open(os.path.join(saida, 'ATRIBUICOES.md'), 'w') as f:
-        for d in (dc, dg):
+        for d in todos:
             p = os.path.join(DATASETS, d, 'ATRIBUICOES.md')
             if os.path.exists(p): f.write(f'<!-- {d} -->\n' + open(p).read() + '\n\n')
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--run', default=os.path.join(RAIZ, 'runs', 'v05'))
     ap.add_argument('--gerador', default=os.path.join(RAIZ, 'runs_gerador', 'g04')); ap.add_argument('--saida', default=os.path.join(RAIZ, 'runs_gerador', 'pacote'))
-    ap.add_argument('--dados-critico', default='v4'); ap.add_argument('--dados-gerador', default='v6')
+    ap.add_argument('--dados-critico', default='v4'); ap.add_argument('--dados-gerador', default='v6,v6s')
     ap.add_argument('--cfg-padrao', type=float, default=1.6, help='escala CFG padrão gravada no meta.json quando o modelo tem p_cfg > 0')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True); tmp = tempfile.mkdtemp()
     mc, nc, mk, nk = carregar_critico(a.run); S = mc['critic_canvas']; B = 2
@@ -136,8 +155,9 @@ def main():
     fp16(os.path.join(tmp, 'k.onnx'), os.path.join(a.saida, 'categoria.onnx'))
     ck = torch.load(os.path.join(a.gerador, 'ema.pt'), map_location='cpu', weights_only=False); cfg = ck['cfg']
     com_cfg = bool(cfg.get('paleta')) and float(cfg.get('p_cfg', 0.0)) > 0.0
-    if cfg.get('paleta'): rede = MP.GeradorPaleta(64, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8), fdim=cfg.get('fdim', 32))
-    else: rede = M.GeradorDiT(64, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8))
+    lado = int(cfg.get('lado', 64)); n_dirs = int(cfg.get('n_dirs', 4)); escala = int(cfg.get('escala', 1)); ch_conv = int(cfg.get('ch_conv', 64))
+    if cfg.get('paleta'): rede = MP.GeradorPaleta(lado, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8), fdim=cfg.get('fdim', 32), n_dirs=n_dirs, escala=escala, ch_conv=ch_conv)
+    else: rede = M.GeradorDiT(lado, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8), n_dirs=n_dirs)
     rede.load_state_dict(ck['state_dict']); rede.eval()
     exportar_gerador(rede, os.path.join(tmp, 'g.onnx'), com_cfg=com_cfg)
     nomes = [n.name for n in onnx.load(os.path.join(tmp, 'g.onnx')).graph.node]
@@ -147,6 +167,9 @@ def main():
                      op_types_to_quantize=['MatMul', 'Gemm'], nodes_to_exclude=[n for n in nomes if any(k in n for k in SENSIVEIS)])
     chaves_c = ('defeitos', 'condicoes', 'mapa', 'critic_canvas', 'multirrotulo', 'dependentes', 'versao')
     meta_ger = {'paleta': bool(cfg.get('paleta')), 'entradas': [i.name for i in onnx.load(os.path.join(tmp, 'g.onnx')).graph.input]}
+    if lado != 64: meta_ger['lado'] = lado
+    if n_dirs != 4: meta_ger['n_dirs'] = n_dirs
+    if escala != 1: meta_ger['escala'] = escala
     if com_cfg:
         meta_ger |= {'cfg': True, 'cfg_padrao': float(a.cfg_padrao)}
     meta = {'critico': {k: mc[k] for k in chaves_c if k in mc}, 'categoria': {k: mk[k] for k in ('categorias', 'modos', 'cat_canvas') if k in mk},

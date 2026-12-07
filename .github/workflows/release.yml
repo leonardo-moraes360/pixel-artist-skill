@@ -77,7 +77,7 @@ jobs:
           nome="pixely_${VERSAO}_${PLAT}"
           mkdir -p "dist/$nome"
           cp dist/pixely LICENSE "dist/$nome/"
-          cp .cache/build/pacote/LICENCAS.md .cache/build/pacote/MODEL_CARD.md .cache/build/pacote/ATRIBUICOES.md "dist/$nome/"
+          cp .cache/build/docs/LICENCAS.md .cache/build/docs/MODEL_CARD.md .cache/build/docs/ATRIBUICOES.md "dist/$nome/"
           tar -C dist -czf "dist/$nome.tar.gz" "$nome"
           gh release upload "$VERSAO" "dist/$nome.tar.gz" --clobber
 

@@ -51,10 +51,28 @@ ifeq ($(PACOTE),)
 	tar -xf $(TMP)/$(MODELOS_ARQ) -C $(TMP)/pacote
 	$(MAKE) modelos PACOTE=$(TMP)/pacote
 else
+	@mkdir -p $(TMP)/docs
 	for m in critico categoria gerador; do zstd -q -19 -f $(PACOTE)/$$m.onnx -o $(DADOS)/$$m.onnx.zst; done
 	cp $(PACOTE)/meta.json $(DADOS)/meta.json
-	for t in ATRIBUICOES.md MODEL_CARD.md LICENCAS.md; do \
-	  if [ -f $(PACOTE)/$$t ]; then zstd -q -19 -f $(PACOTE)/$$t -o $(DADOS)/$$t.zst; fi; done
+	if [ -f $(PACOTE)/ATRIBUICOES.md ]; then \
+	  cp $(PACOTE)/ATRIBUICOES.md $(TMP)/docs/ATRIBUICOES.md; \
+	  if [ -f datasets/v6s/ATRIBUICOES.md ] && ! grep -q '<!-- v6s -->' $(TMP)/docs/ATRIBUICOES.md; then \
+	    printf '\n<!-- v6s -->\n' >> $(TMP)/docs/ATRIBUICOES.md; \
+	    cat datasets/v6s/ATRIBUICOES.md >> $(TMP)/docs/ATRIBUICOES.md; \
+	  fi; \
+	  zstd -q -19 -f $(TMP)/docs/ATRIBUICOES.md -o $(DADOS)/ATRIBUICOES.md.zst; \
+	fi
+	if [ -f $(PACOTE)/LICENCAS.md ]; then \
+	  cp $(PACOTE)/LICENCAS.md $(TMP)/docs/LICENCAS.md; \
+	  if ! grep -q 'datasets/v6s' $(TMP)/docs/LICENCAS.md; then \
+	    printf '\n- **Pré-treino sintético 3D do gerador (`v6s`)**: `datasets/v6s` (CC0, CC-BY 3.0, CC-BY-SA 3.0 e CC0 + CC-BY 4.0 em `datasets/v6s/ATRIBUICOES.md`).\n' >> $(TMP)/docs/LICENCAS.md; \
+	  fi; \
+	  zstd -q -19 -f $(TMP)/docs/LICENCAS.md -o $(DADOS)/LICENCAS.md.zst; \
+	fi
+	if [ -f $(PACOTE)/MODEL_CARD.md ]; then \
+	  cp $(PACOTE)/MODEL_CARD.md $(TMP)/docs/MODEL_CARD.md; \
+	  zstd -q -19 -f $(TMP)/docs/MODEL_CARD.md -o $(DADOS)/MODEL_CARD.md.zst; \
+	fi
 	cp $(SKILL) $(DADOS)/SKILL.md
 	@echo "modelos prontos em $(DADOS)"
 endif
