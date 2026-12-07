@@ -1,18 +1,18 @@
 # Compilar o `pixely` a partir do fonte
 
-As Releases trazem o binário pronto só para **linux/amd64**. Em outro sistema ou arquitetura, compile como abaixo. O
+As Releases trazem o binário pronto para **linux/amd64**, **linux/arm64** e **darwin/arm64**. Em Windows ou outra arquitetura, compile como abaixo. O
 binário final embute os modelos e a biblioteca do ONNX Runtime da plataforma, então não depende de nada instalado.
 
 ## Requisitos
 
 - Go na versão do `go.mod` (1.25 ou mais nova), com **cgo** (`CGO_ENABLED=1`) e um compilador C (gcc ou clang).
-- `make`, `curl`, `unzip`, `tar`, `zstd` e `sha256sum` (no macOS: `shasum -a 256`, ver abaixo).
+- `make`, `curl`, `unzip`, `tar`, `zstd` e `sha256sum` (no macOS o `Makefile` usa `shasum -a 256` automaticamente).
 
 ## Passo a passo (na própria máquina)
 
 ```bash
 git clone https://github.com/leonardo-moraes360/pixel-artist-skill && cd pixel-artist-skill
-make modelos      # pacote ONNX da Release pixely-v0.6, sha256 conferido (internal/models/MANIFESTO)
+make modelos      # pacote ONNX da Release pixely-v0.8, sha256 conferido (internal/models/MANIFESTO)
 make ort          # ONNX Runtime da plataforma (wheel oficial do PyPI), sha256 conferido (internal/engine/ort/MANIFESTO)
 make test         # testes, inclusive a paridade com os goldens
 make build        # gera bin/pixely
@@ -32,8 +32,7 @@ Para outra plataforma, inclua a linha do wheel em `internal/engine/ort/MANIFESTO
 `https://pypi.org/pypi/onnxruntime/<versão>/json`) e o nome em `ORT_WHEEL_<os>_<arch>` no `Makefile`. A versão mínima
 é a 1.31 (API 31, pedida pelo `onnxruntime_go`).
 
-- **macOS:** troque `sha256sum -c -` por `shasum -a 256 -c -` nos alvos `modelos` e `ort` do `Makefile`, ou instale
-  o `coreutils` (`brew install coreutils`).
+- **macOS:** instale o `zstd` (`brew install zstd`); o `Makefile` já detecta `shasum -a 256` automaticamente quando `sha256sum` não existe.
 - **Windows:** use o MSYS2 (UCRT64) com `make`, `zstd` e `unzip`, ou rode os passos à mão. O `go build` precisa do
   gcc do MinGW-w64.
 

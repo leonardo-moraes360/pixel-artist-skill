@@ -30,11 +30,16 @@ python -m pixely.dataset.baixar --pesos       # checkpoints v0.1 a v0.5 em runs/
 
 | pasta | sprites | conteúdo |
 | --- | --- | --- |
-| `data/` | 3.045 | v1: Crawl, Superpowers, LPC (8 categorias). Base do v0.1. |
+| `datasets/v1/` | 3.045 | v1: Crawl, Superpowers, LPC (8 categorias). Base do v0.1. Ver [v1/DATASHEET.md](../datasets/v1/DATASHEET.md) e [v1/ATRIBUICOES.md](../datasets/v1/ATRIBUICOES.md). |
 | `datasets/v2/` | 15.838 | v2: v1 + Battle for Wesnoth (core, campanhas e 22 add-ons), Cataclysm DDA, Crawl atual, Tuxemon, LPC antropomórficos. Ver [v2/DATASHEET.md](../datasets/v2/DATASHEET.md) e [v2/ATRIBUICOES.md](../datasets/v2/ATRIBUICOES.md). |
-| `datasets/v4/` | 248.542 | v4: pool do v3 sem limites de mistura + 475 add-ons do servidor oficial do Wesnoth (+58.209) + ContentDB do Luanti (+49.118, licenças livres por pacote). A regra animal + antropomórfico ≥ 25% vai para o sampler do treino. O git guarda `metadata.csv.gz`. Ver [v4/DATASHEET.md](../datasets/v4/DATASHEET.md), [v4/FONTES_V4.md](../datasets/v4/FONTES_V4.md) e [v4/ATRIBUICOES.md](../datasets/v4/ATRIBUICOES.md). |
-| `datasets/v5/` | 265.421 | v5: pool do v4 + personagens de várias raças com animação (Stendhal, The Mana World, Evol, Moubootaur Legends, Source of Tales, BrowserQuest, Remixed Dungeon, Crossfire, Children of Solarus, Wikimedia Commons: +13.456 quadros com `anim`/`dir`/`quadro` em `extra`) e +3.212 cenas de mapas renderizados, com licença por arquivo e commits anteriores a 2023. Grupos do v4 mantêm o split. Ver [v5/DATASHEET.md](../datasets/v5/DATASHEET.md), [v5/FONTES_V5.md](../datasets/v5/FONTES_V5.md) e [v5/ATRIBUICOES.md](../datasets/v5/ATRIBUICOES.md). |
 | `datasets/v3/` | 89.813 | v3: v2 inteiro (mesmo split) + o que os CAPS do v2 cortavam + CDDA (terreno, móveis, itens), Crawl (dngn/item/gui), Tuxemon (tiles e recortes de mapas renderizados), Pixel Dungeon/Shattered, Mindustry, OpenGFX, Freeciv, LPC (mais animações), 21 add-ons do Wesnoth e 80 pacotes do OpenGameArt. 21.406 opacos. Ver [v3/DATASHEET.md](../datasets/v3/DATASHEET.md), [v3/FONTES_V3.md](../datasets/v3/FONTES_V3.md) e [v3/ATRIBUICOES.md](../datasets/v3/ATRIBUICOES.md). |
+| `datasets/v4/` | 248.489 | v4: pool do v3 sem limites de mistura + 475 add-ons do servidor oficial do Wesnoth (+58.209) + ContentDB do Luanti (+49.065, licenças livres por pacote). A regra animal + antropomórfico ≥ 25% vai para o sampler do treino. O git guarda `metadata.csv.gz`. Ver [v4/DATASHEET.md](../datasets/v4/DATASHEET.md), [v4/FONTES_V4.md](../datasets/v4/FONTES_V4.md) e [v4/ATRIBUICOES.md](../datasets/v4/ATRIBUICOES.md). |
+| `datasets/v5/` | 265.368 | v5: pool do v4 + personagens de várias raças com animação (Stendhal, The Mana World, Evol, Moubootaur Legends, Source of Tales, BrowserQuest, Remixed Dungeon, Crossfire, Children of Solarus, Wikimedia Commons: +13.456 quadros com `anim`/`dir`/`quadro` em `extra`) e +3.212 cenas de mapas renderizados, com licença por arquivo e commits anteriores a 2023. Grupos do v4 mantêm o split. Ver [v5/DATASHEET.md](../datasets/v5/DATASHEET.md), [v5/FONTES_V5.md](../datasets/v5/FONTES_V5.md) e [v5/ATRIBUICOES.md](../datasets/v5/ATRIBUICOES.md). |
+| `datasets/v6/` | 164.892 | v6: foco em personagens detalhados e compostos multi-direção (ElizaWy/LPC, Universal LPC, Wesnoth, ManaPlus, Tuxemon, Stendhal, Solarus, BrowserQuest). Ver [v6/DATASHEET.md](../datasets/v6/DATASHEET.md), [v6/FONTES_V6.md](../datasets/v6/FONTES_V6.md) e [v6/ATRIBUICOES.md](../datasets/v6/ATRIBUICOES.md). |
+| `datasets/v6s/` | 120.518 | v6s: sintético por render 3D pixelizado (4 direções, só treino, modelos abertos KayKit/Kenney/Quaternius/OpenGameArt/Khronos). Base de pré-treino do gerador (`g06`/`g08`). Ver [v6s/DATASHEET.md](../datasets/v6s/DATASHEET.md) e [v6s/ATRIBUICOES.md](../datasets/v6s/ATRIBUICOES.md). |
+| `datasets/v7/` | 165.429 | v7: baseline final sem IA (v6 + Hero of Allacrost, Valyria Tear e add-ons do Wesnoth anteriores a 2023). Ver [v7/DATASHEET.md](../datasets/v7/DATASHEET.md), [v7/FONTES_V7.md](../datasets/v7/FONTES_V7.md) e [v7/ATRIBUICOES.md](../datasets/v7/ATRIBUICOES.md). |
+| `datasets/v7s/` | 36.872 | v7s: síntese 3D Fase 2 (8 direções completas, 100% com normal map OpenGL `_n.png`, paleta adaptativa rica e variantes modulares; só treino). Ver [v7s/DATASHEET.md](../datasets/v7s/DATASHEET.md) e [v7s/ATRIBUICOES.md](../datasets/v7s/ATRIBUICOES.md). |
+| `datasets/v7_critico/` | 307.819 | v7_critico: união deduplicada (`v7` + `v5`) com 4 níveis nativos de `modo` (`chibi`, `estilizado`, `realista`, `hiper_realista`) e cobertura completa de opacos/cenas para o crítico v0.6. Ver [v7_critico/DATASHEET.md](../datasets/v7_critico/DATASHEET.md) e [v7_critico/ATRIBUICOES.md](../datasets/v7_critico/ATRIBUICOES.md). |
 
 Split **por grupo** (folha, unidade ou personagem; quadros do mesmo personagem nunca ficam em splits diferentes) ~70/15/15.
 No v2, os grupos do v1 mantêm o split do v1. Para reconstruir a partir das fontes (commits fixados):
@@ -99,7 +104,7 @@ python -m pixely.critico.train --out runs/v05 --data ../datasets/v4 --width 96 -
   --opaque-frac 0.4 --epochs 90 --patience 12 --per-epoch 65536 --batch 128 --val-reps 2 \
   --defeitos v4 --multi --mapa --aa-min 0.25 --fonte-pow 0.5
 python -m pixely.critico.ssl --data ../datasets/v4 --out runs/v05 --width 64 --depth 4 --epochs 30 --per-epoch 65536 --batch 256
-(cd .. && pixely/.venv/bin/python -I pixely/avaliar_sinteticos.py --run treino/runs/v04 --n 1000 --saida treino/runs/v04/sinteticos.json)  # gerado por IA x feito à mão
+python ../experiments/avaliacao/pixely_estudos/avaliar_sinteticos.py --run runs/v04 --n 1000 --saida runs/v04/sinteticos.json  # gerado por IA x feito à mão
 python -m pixely.critico.eval_test runs/v02 --data ../datasets/v3 --saida runs/v03/v02_no_teste_v3.json   # v0.2 no teste do v3
 python ../experiments/avaliacao/pixely_estudos/avaliar_higiene.py --runs runs/v02 runs/v03 --data ../datasets/v3 --saida runs/v03/higiene.json  # cenas e raposa
 ```
@@ -129,7 +134,7 @@ A inferência (crítico, revisor e gerador) roda no binário `pixely`, em Go, co
 [README do repositório](../README.md#instalar). Para levar um modelo treinado aqui para o binário:
 
 ```bash
-python -m pixely.exportar --run runs/v05 --gerador runs_gerador/g04 --saida runs_gerador/pacote
+python -m pixely.exportar --run runs/v05 --gerador runs_gerador/g08c --dados-gerador v6,v6s --cfg-padrao 1.4 --saida runs_gerador/pacote
 ```
 
 O pacote (crítico fp16, categoria fp16, gerador int8, `meta.json`, licenças e atribuições) é publicado numa Release e

@@ -25,13 +25,15 @@ Instale a skill pixel-artist e o MCP pixely do repositório leonardo-moraes360/p
 1. Adicione o marketplace e instale o plugin:
    claude plugin marketplace add leonardo-moraes360/pixel-artist-skill
    claude plugin install pixel-artist@pixel-artist-skill
-2. Baixe o binário pixely da Release mais recente (arquivo pixely_<versão>_linux_amd64.tar.gz e o SHA256SUMS),
-   confira o SHA256 com `sha256sum -c` antes de extrair, e copie o executável `pixely` para ~/.local/bin
-   (garanta que essa pasta está no PATH). Não use `curl | sh`.
+2. Baixe o binário pixely da Release mais recente para a arquitetura da máquina
+   (pixely_<versão>_{linux_amd64,linux_arm64,darwin_arm64}.tar.gz e o SHA256SUMS), confira o SHA256 com
+   `sha256sum -c` (ou `shasum -a 256 -c` no macOS) antes de extrair, e copie o executável `pixely` para
+   ~/.local/bin (garanta que essa pasta está no PATH). Não use `curl | sh`.
 3. Confirme com `pixely versao` (deve mostrar "modelos_embutidos": true).
 4. O plugin já declara o MCP `pixely` (comando `pixely mcp`). Reinicie a sessão e confira que as ferramentas
-   revisar_sprite, gerar_direcao, proximo_quadro e licencas aparecem.
-Se a máquina não for linux/amd64, pare e me avise: nesse caso é preciso compilar (docs/desenvolvimento/compilar.md).
+   revisar_sprite, checar_sprite, normalizar_sprite, gerar_direcao, proximo_quadro e licencas aparecem.
+Se a máquina não for linux/amd64, linux/arm64 nem darwin/arm64, pare e me avise: nesse caso é preciso compilar
+(docs/desenvolvimento/compilar.md).
 ```
 
 ### Na mão
@@ -60,7 +62,7 @@ git clone --depth 1 https://github.com/leonardo-moraes360/pixel-artist-skill && 
 ./install.sh --antigravity --binario
 ```
 
-(O pacote pronto `pixel-artist-antigravity.tar.gz` também sai em cada Release para extrair em `~/.gemini/config/plugins/pixel-artist`.)
+(O pacote pronto `pixel-artist-antigravity.tar.gz` também sai em cada Release para extrair em `~/.gemini/config/plugins/` — ele cria a pasta `pixel-artist/`: `mkdir -p ~/.gemini/config/plugins && tar -xzf pixel-artist-antigravity.tar.gz -C ~/.gemini/config/plugins`.)
 
 **Cópia manual (sem marketplace) e claude.ai:**
 
@@ -95,7 +97,8 @@ você ──pede──▶ agente + skill pixel-artist ──desenha──▶ spr
     detectado só conhece chibi, realista e hiper_realista e não é o realismo pedido.
 - **O gerador** cria outras direções e o próximo quadro de animação, na paleta do sprite original. Ainda é
   experimental: funciona bem no estilo LPC e é fraco fora dele (ver [docs/resultados/gerador.md](docs/resultados/gerador.md)).
-  Na validação, acerta 0,73 da cor ao trocar a direção de personagens compostos e só 0,40 nos detalhados. Limites:
+  Na validação (`g08c`, 8 passos com CFG), acerta ~0,75 da cor ao trocar a direção de personagens compostos e ~0,42 nos
+  detalhados (com limpeza no revisor próxima ao alvo real). Limites:
   - só aceita sprites de **até 64×64 em escala nativa**, e funciona melhor com personagens de 48 a 62 px de altura;
   - não reduza um sprite maior para caber: a redução perde contorno, olhos e dentes antes de o gerador entrar, e a
     saída não volta ao tamanho original sem redesenho. Para personagens maiores, desenhe as vistas à mão (e espelhe
@@ -126,7 +129,7 @@ pixely licencas
 | `plugins/pixel-artist/` | a skill e suas ferramentas Python de análise |
 | `cmd/`, `internal/` | o binário `pixely` (MCP + CLI) |
 | `treino/` | treino e export dos modelos (Python): [treino/README.md](treino/README.md), [model card](treino/MODEL_CARD.md) |
-| `datasets/` | documentação, metadados e atribuições dos datasets v1 a v5 (as imagens ficam nas Releases) |
+| `datasets/` | documentação, metadados e atribuições dos datasets `v1` a `v7`, `v6s`, `v7s` e `v7_critico` (as imagens ficam nas Releases) |
 | `experiments/` | os experimentos que deram origem às regras da skill |
 | `docs/` | arquitetura, resultados, propostas e guias de desenvolvimento |
 

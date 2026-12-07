@@ -5,6 +5,18 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ## [Não lançado]
 
+### Adicionado
+- Datasets `datasets/v7s` (síntese 3D Fase 2: 36.872 sprites em 8 direções, 100% com normal map OpenGL `_n.png`, paleta adaptativa e variantes modulares) e `datasets/v7_critico` (307.819 itens unificando `v7` + `v5` com 4 níveis nativos de `modo` para o crítico v0.6), catálogos `catalogo_v7s*.json`, `build_critico_v06.py`, suporte a 4 níveis de `modo` no crítico (`critico/train.py`), preparação do gerador Fase 2 (96/128 px, 8 direções, `--espelhar-ausentes`) e pipeline OKLab/azimute em `experiments/ia_sintetico/`.
+- Notas de 2026-12-05/06 em `docs/notas/` e proposta `docs/propostas/2026-12-06-animacao-ciclos-completos-e-keyframes.md`.
+- Teste Go (`internal/models/models_test.go`) garantindo que `v6s` esteja presente nas atribuições e licenças embutidas.
+
+### Corrigido
+- `plugins/pixel-artist/hooks/hooks.json`: aviso de `SessionStart` passa a orientar `./install.sh --so-binario` (evitando conflito com a trava de cópia duplicada quando o plugin já está instalado).
+- `install.sh`: documenta `--so-binario`, rejeita opções `--*` desconhecidas, aceita `Linux/arm64`, avisa se `~/.local/bin` não estiver no `PATH` e evita registrar MCP `pixely` duplicado ou falhar em reexecuções quando o plugin ou o MCP já existem no Claude Code.
+- `scripts/package_antigravity.sh` e `README.md`: o tarball `pixel-artist-antigravity.tar.gz` agora empacota a raiz `pixel-artist/` (em vez de `pixel-artist-antigravity/`) e o README orienta extrair em `~/.gemini/config/plugins/`.
+- Atribuições embutidas do `pixely`: `exportar.py` (`--dados-gerador v6,v6s`), `Makefile` (`modelos`) e `.github/workflows/release.yml` (`.cache/build/docs/`) agora incluem `datasets/v6s/ATRIBUICOES.md` e a nota de `v6s` em `LICENCAS.md`.
+- CI de dados (`.github/workflows/pr.yml`) e `atribuicoes.py`: cobertura completa de licenças e paridade de `ATRIBUICOES.md` para `v6`, `v6s`, `v7`, `v7s` e `v7_critico` (preferindo `metadata.csv.gz` e preservando notas de `v6_render3d`/`v7_render3d`), além de atualização dos docs defasados (`README.md`, `AGENTS.md`, `SECURITY.md`, `treino/README.md`, `docs/desenvolvimento/`).
+
 ## [0.4.0] - 2026-12-05
 
 Gerador `g08c` (`pixely-v0.8`) com CE ponderada em `t` e Classifier-Free Guidance (eliminando o chuvisco nos detalhados em 8 passos), auditoria de sprites modulares no `pixely` (`checar`/`normalizar`), síntese 3D Fase 2 (5/8 direções e normal maps OpenGL), retomada completa de treino e skill `0.18.0`.
