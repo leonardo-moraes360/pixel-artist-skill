@@ -5,8 +5,8 @@ gosto do dono. Skill alvo: pixel-artist 0.12.0.
 
 ## Status
 
-**Produzido, postado e classificadores votaram.** Aguardando 220 votos do dono em
-http://127.0.0.1:8765/ (`lote_400` 160 + `lote_400_teste` 40 + `lote_400_repeticao` 20).
+**Concluído e encerrado em 2026-12-07** (decisão do dono; ver [2026-12-07-decisoes-pendencias-secundarias.md](../../../docs/notas/2026-12-07-decisoes-pendencias-secundarias.md)).
+Os 220 itens foram integralmente votados pelo dono em 2026-12-01 (`lote_400` 160 + `lote_400_teste` 40 + `lote_400_repeticao` 20; banco em `experiments/avaliacao/gosto/dados/votos.db` com 830/830 votos e 0 pendentes).
 
 ## Matriz de cobertura (categoria × realismo)
 
@@ -64,9 +64,42 @@ resolução [· 4 quadros]; origem nunca na descrição. Referência: path do da
 | `classificador:w96_gosto98` | 220 | 1,00 | razoável 220 |
 | `classificador:w96` | 220 | 0,88 | ruim 63 · razoável 120 · bom 37 |
 
-## Aguardando dono
+## Resultados apurados (fechamento em 2026-12-07)
 
-220 pendentes em http://127.0.0.1:8765/
+### Votos do dono (`220/220`)
+
+| lote | n | média | `nota ≥ 2` | distribuição (`0 / 1 / 2 / 3`) |
+|---|---:|---:|---:|---|
+| `lote_400` (treino) | 160 | 1,24 | 35,0% (56) | `50 / 54 / 23 / 33` |
+| `lote_400_teste` (teste) | 40 | 1,07 | 32,5% (13) | `17 / 10 / 6 / 7` |
+| `lote_400_repeticao` (cega) | 20 | 1,80 | 65,0% (13) | `3 / 4 / 7 / 6` |
+
+Nos 200 itens novos (`lote_400` + `lote_400_teste`):
+
+- **Qualidade:** `claude-completo` (n=140) média **1,37** (`40,0%` ≥ 2) vs. `claude-rascunho` (n=60) média **0,83** (`21,7%` ≥ 2) — o voto cego separa claramente produção completa de rascunho.
+- **Referência:** `com_ref` (n=100) média **1,15** (`34,0%` ≥ 2) vs. `sem_ref` (n=100) média **1,27** (`35,0%` ≥ 2).
+- **Realismo:** `estilizado` 1,37 (n=52) · `chibi` 1,31 (n=49) · `realista` 1,23 (n=52) · `hiper-realista` 0,91 (n=47).
+- **Categoria (n=20 cada):** `ui` **2,25** (80%) · `efeito` **2,20** (65%) · `tile` **2,10** (70%) · `prop` 1,15 (30%) · `antropomorfico` 0,95 (20%) · `cenario` 0,85 (25%) · `personagem` 0,80 (10%) · `animal` 0,70 (25%) · `retrato` 0,60 (10%) · `npc_monstro` 0,50 (10%).
+
+### Teto de consistência humana (`lote_400_repeticao`, n=20)
+
+- **Concordância exata:** 50,0% (10/20)
+- **Dentro de ±1 nível:** **100,0%** (20/20)
+- **Binário (`nota ≥ 2`):** **85,0%** (17/20)
+- **Kappa ponderado quadrático:** **0,792** · **Spearman:** **0,844**
+
+### Concordância dos classificadores vs. dono
+
+| classificador | conjunto | métrica |
+|---|---|---|
+| `classificador:w96` (P(`limpo`)) | 220 itens | exata 26,8% · ±1 67,7% · kappa **−0,174** · Spearman **−0,211** (inverso ao gosto) |
+| `classificador:w96_gosto` | 220 itens | exata 27,3% · ±1 76,8% · kappa 0,055 · Spearman 0,080 |
+| `classificador:w96_gosto98` | 220 itens | deu "razoável" para todos (kappa 0,000) |
+| **DINOv2-small** (PCA 16, treino pré-400 = 610) | `lote_400` (160) / `lote_400_teste` (40) | AUC **0,767** (ρ +0,409) / AUC **0,695** (ρ +0,382) |
+| **DINOv2-small** (PCA 16, treino 770 c/ `lote_400`) | `lote_400_teste` (40) | AUC **0,732** (ρ +0,390) |
+| **DINOv2-small** (PCA 64, LOGO 810 únicos) | `lote_400` / `lote_400_teste` | AUC **0,782** / **0,772** (ponderada geral **0,741**) |
+
+JSON completo em [resultado_810_dino.json](../../avaliacao/gosto/resultado_810_dino.json).
 
 ## Arquivos
 
