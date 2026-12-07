@@ -292,6 +292,13 @@ func descrever(caminho string, semente, escala, alturaEntrada int) (SaidaGerada,
 	return s, nil
 }
 
+func ladoGerador() int {
+	if m, err := models.Metadados(); err == nil && m.Gerador.Lado > 0 {
+		return m.Gerador.Lado
+	}
+	return gerador.Lado
+}
+
 // Gerar produz uma variante por semente. Por padrão cada saída volta no tamanho e na posição da entrada; com
 // Recortar, sai recortada em escala nativa.
 func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
@@ -303,8 +310,10 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 		return nil, fmt.Errorf("de e para são iguais (%s): o gerador só foi treinado para trocar a direção, e pedir a "+
 			"mesma direção não devolve a entrada; para animar, use a tarefa proximo_quadro", q.De)
 	}
-	if q.Espelhar && (q.Tarefa != "direcao" || (q.Para != "esquerda" && q.Para != "direita")) {
-		return nil, fmt.Errorf("espelhar só vale na tarefa direcao com --para esquerda ou direita")
+	if q.Espelhar {
+		if _, ok := gerador.DirecaoOposta(q.Para); q.Tarefa != "direcao" || !ok {
+			return nil, fmt.Errorf("espelhar só vale na tarefa direcao com --para lateral ou diagonal simétrica")
+		}
 	}
 	if q.Sementes <= 0 {
 		q.Sementes = 1
@@ -331,7 +340,8 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 	if err != nil {
 		return nil, fmt.Errorf("ler %s: %w", q.PNG, err)
 	}
-	src, pos, err := gerador.PrepararPosicao(img)
+	lado := ladoGerador()
+	src, pos, err := gerador.PrepararPosicaoLado(img, lado)
 	if err != nil {
 		return nil, err
 	}
@@ -343,7 +353,7 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 	if pos.Altura < AlturaMinimaTreino {
 		resp.Avisos = append(resp.Avisos, fmt.Sprintf("altura nativa de %d px, abaixo de %d: fora da faixa de treino "+
 			"do gerador (%d a %d px); a saída tende a sair mais ruidosa", pos.Altura, AlturaMinimaTreino,
-			AlturaMinimaTreino, gerador.Lado-2))
+			AlturaMinimaTreino, lado-2))
 	}
 	k := cache.Chave(img.Pix, img.H, img.W, "gerar", q.De, q.Para, q.Tarefa, q.Sementes, q.Passos, q.CFG, todosNomes, q.Recortar,
 		q.Espelhar, versao(models.Gerador))
@@ -368,11 +378,18 @@ func (e *Engine) Gerar(q PedidoGeracao) (*RespostaGeracao, error) {
 		if err != nil {
 			return nil, err
 		}
+		if g.Lado() != lado {
+			lado = g.Lado()
+			src, pos, err = gerador.PrepararPosicaoLado(img, lado)
+			if err != nil {
+				return nil, err
+			}
+		}
 		if err := os.MkdirAll(filepath.Dir(nomes[0]), 0o755); err != nil {
 			return nil, err
 		}
 		for s, nome := range nomes {
-			out, err := g.GerarCanvasCFG(src, q.De, q.Para, q.Tarefa, q.Passos, q.CFG, gerador.Ruido(uint64(s)))
+			out, err := g.GerarCanvasCFG(src, q.De, q.Para, q.Tarefa, q.Passos, q.CFG, gerador.RuidoLado(uint64(s), lado))
 			if err != nil {
 				return nil, err
 			}
@@ -478,10 +495,151 @@ func (e *Engine) Normalizar(q normalizar.Pedido) (*normalizar.Relatorio, error) 
 	return normalizar.Normalizar(q)
 }
 
+// PedidoKeyframes interpola quadros intermediários entre dois keyframes (inicio e fim) na mesma direção.
+type PedidoKeyframes struct {
+	Inicio   string  `json:"inicio"`
+	Fim      string  `json:"fim"`
+	Direcao  string  `json:"direcao"`
+	Pos      float32 `json:"pos,omitempty"`     // posição relativa em (0, 1); padrão 0.5 quando Quadros <= 1
+	Quadros  int     `json:"quadros,omitempty"` // se > 1, gera Quadros intermediários igualmente espaçados
+	Sementes int     `json:"sementes,omitempty"`
+	Passos   int     `json:"passos,omitempty"`
+	Saida    string  `json:"saida,omitempty"`
+	Prefixo  string  `json:"prefixo,omitempty"`
+	Recortar bool    `json:"recortar,omitempty"`
+	CFG      float32 `json:"cfg,omitempty"`
+}
+
+// InterpolarKeyframes gera quadros intermediários entre Inicio e Fim (exige modelo v2 com keyframes).
+func (e *Engine) InterpolarKeyframes(q PedidoKeyframes) (*RespostaGeracao, error) {
+	inicioTempo := time.Now()
+	if q.Inicio == "" || q.Fim == "" {
+		return nil, fmt.Errorf("informe inicio e fim")
+	}
+	if q.Direcao == "" {
+		q.Direcao = "frente"
+	}
+	if q.Sementes <= 0 {
+		q.Sementes = 1
+	}
+	if q.Sementes > 16 {
+		return nil, fmt.Errorf("sementes: no máximo 16")
+	}
+	if q.Passos <= 0 {
+		q.Passos = gerador.PassosPadrao
+	}
+	var posicoes []float32
+	if q.Quadros > 1 {
+		if q.Quadros > 16 {
+			return nil, fmt.Errorf("quadros: no máximo 16")
+		}
+		posicoes = make([]float32, q.Quadros)
+		for i := 0; i < q.Quadros; i++ {
+			posicoes[i] = float32(i+1) / float32(q.Quadros+1)
+		}
+	} else {
+		p := q.Pos
+		if p <= 0 {
+			p = 0.5
+		}
+		if p >= 1 {
+			return nil, fmt.Errorf("pos=%.3f fora de (0, 1)", p)
+		}
+		posicoes = []float32{p}
+	}
+	g, err := e.gerador()
+	if err != nil {
+		return nil, err
+	}
+	if !g.SuportaKeyframes() {
+		return nil, fmt.Errorf("o modelo embutido não suporta interpolar_keyframes")
+	}
+	lado := g.Lado()
+	imgIni, err := imagem.Ler(q.Inicio)
+	if err != nil {
+		return nil, fmt.Errorf("ler %s: %w", q.Inicio, err)
+	}
+	imgFim, err := imagem.Ler(q.Fim)
+	if err != nil {
+		return nil, fmt.Errorf("ler %s: %w", q.Fim, err)
+	}
+	srcIni, pos, err := gerador.PrepararPosicaoLado(imgIni, lado)
+	if err != nil {
+		return nil, err
+	}
+	srcFim, _, err := gerador.PrepararPosicaoLado(imgFim, lado)
+	if err != nil {
+		return nil, err
+	}
+	escala := pos.Escala
+	if q.Recortar {
+		escala = 1
+	}
+	pasta := q.Saida
+	if pasta == "" {
+		pasta = filepath.Dir(q.Inicio)
+	}
+	base := q.Prefixo
+	if base == "" {
+		base = strings.TrimSuffix(filepath.Base(q.Inicio), filepath.Ext(q.Inicio))
+	}
+	var nomes []string
+	var posParaNome []float32
+	var semParaNome []int
+	if ehArquivoPNG(q.Saida) {
+		if len(posicoes) != 1 || q.Sementes != 1 {
+			return nil, fmt.Errorf("saida %q é um arquivo .png: use 1 quadro e 1 semente, ou passe uma pasta", q.Saida)
+		}
+		nomes = []string{q.Saida}
+		posParaNome = []float32{posicoes[0]}
+		semParaNome = []int{0}
+	} else {
+		for qi, p := range posicoes {
+			for s := 0; s < q.Sementes; s++ {
+				nomes = append(nomes, filepath.Join(pasta, fmt.Sprintf("%s_kf%02d_s%d.png", base, qi+1, s)))
+				posParaNome = append(posParaNome, p)
+				semParaNome = append(semParaNome, s)
+			}
+		}
+	}
+	if err := os.MkdirAll(filepath.Dir(nomes[0]), 0o755); err != nil {
+		return nil, err
+	}
+	resp := &RespostaGeracao{Arquivos: nomes, AlturaEntrada: pos.Altura}
+	for i, nome := range nomes {
+		if _, err := os.Stat(nome); err == nil {
+			resp.Sobrescritos = append(resp.Sobrescritos, nome)
+		}
+		out, err := g.InterpolarKeyframesCanvasCFG(srcIni, srcFim, q.Direcao, posParaNome[i], q.Passos, q.CFG, gerador.RuidoLado(uint64(semParaNome[i]), lado))
+		if err != nil {
+			return nil, err
+		}
+		fora := 0
+		if q.Recortar {
+			if y0, x0, y1, x1, ok := out.CaixaAlfa(); ok {
+				out = out.Recorte(y0, x0, y1, x1)
+			}
+		} else {
+			out, fora = gerador.Restaurar(out, pos)
+		}
+		if err := out.Gravar(nome); err != nil {
+			return nil, err
+		}
+		d, err := descrever(nome, semParaNome[i], escala, pos.Altura)
+		if err != nil {
+			return nil, err
+		}
+		d.ForaDoQuadro = fora
+		resp.Saidas = append(resp.Saidas, d)
+	}
+	resp.Segundos = math.Round(time.Since(inicioTempo).Seconds()*1000) / 1000
+	return resp, nil
+}
+
 func nomeEspelho(caminho, para string) string {
-	oposta := "esquerda"
-	if para == "esquerda" {
-		oposta = "direita"
+	oposta, ok := gerador.DirecaoOposta(para)
+	if !ok {
+		oposta = "esquerda"
 	}
 	dir := filepath.Dir(caminho)
 	ext := filepath.Ext(caminho)

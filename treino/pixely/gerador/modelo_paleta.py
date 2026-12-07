@@ -58,14 +58,18 @@ def desl_lista(r):
     return [(0, 0)] + [(dy, dx) for dy in range(-r, r + 1) for dx in range(-r, r + 1) if (dy, dx) != (0, 0)]
 
 class GeradorPaleta(GeradorDiT):
-    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4, fdim=32, copia=False, desloc=0, vistas=False, st=False, drop=0.0, n_dirs=4, escala=1, ch_conv=64):
+    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4, fdim=32, copia=False, desloc=0, vistas=False, st=False, drop=0.0, n_dirs=4, escala=1, ch_conv=64, keyframes=False):
         assert escala in (1, 2), f'escala suportada: 1 ou 2 (recebeu {escala})'
         assert lado % (escala * patch) == 0, f'lado ({lado}) precisa ser múltiplo de escala*patch ({escala * patch})'
-        super().__init__(lado // escala, patch, d, camadas, cab, drop=drop, n_dirs=n_dirs)
+        super().__init__(lado // escala, patch, d, camadas, cab, drop=drop, n_dirs=n_dirs, n_tarefas=3 if keyframes else 2)
         self.lado_dit = lado // escala
         self.lado = lado
         self.escala, self.ch_conv = escala, ch_conv
-        self.fdim, self.copia, self.desloc, self.vistas, self.st = fdim, copia, desloc, vistas, st
+        self.fdim, self.copia, self.desloc, self.vistas, self.st, self.keyframes = fdim, copia, desloc, vistas, st, keyframes
+        if keyframes:
+            # v2 (keyframes): MLP para posição relativa pos_kf ∈ (0, 1) entre src (t=0) e src2 (t=1); começa neutro
+            self.kf_mlp = nn.Sequential(nn.Linear(d, d), nn.SiLU(), nn.Linear(d, d))
+            nn.init.zeros_(self.kf_mlp[2].weight); nn.init.zeros_(self.kf_mlp[2].bias)
         # g06e: classe extra "copiar o pixel da origem na mesma posição" (próximo quadro como diferença: a rede só
         # precisa decidir onde algo muda; onde nada muda, a classe de cópia preserva o padrão miúdo da origem)
         if copia: self.e_copia = nn.Parameter(torch.zeros(fdim))
@@ -73,7 +77,7 @@ class GeradorPaleta(GeradorDiT):
         # e só muda de lugar; ver docs/notas/2026-12-03-literatura-detalhe-pixel-art.md)
         if desloc: self.e_desl = nn.Parameter(torch.zeros((2 * desloc + 1) ** 2, fdim)); self.b_desl = nn.Parameter(torch.full(((2 * desloc + 1) ** 2,), -6.0))   # começa quase igual ao init
         # g06g: as 4 direções do mesmo quadro na entrada (16 canais; a direção pedida e as ausentes vêm transparentes)
-        c_in = 12 + (16 if vistas else 0)
+        c_in = 12 + (4 if keyframes else 0) + (16 if vistas else 0)
         if escala == 2:
             # g09: híbrido 128x128 — Conv 2x em resolução cheia (preserva contorno 1px) + DiT em 32x32 (1024 tokens) + skip
             ch = ch_conv
@@ -110,20 +114,24 @@ class GeradorPaleta(GeradorDiT):
         c_out = self.fdim if c_out is None else c_out
         return t.reshape(B, g, g, c_out, p, p).permute(0, 3, 1, 4, 2, 5).reshape(B, c_out, self.lado_dit, self.lado_dit)
 
-    def forward(self, xt, src, t, d_src, d_tgt, tarefa, pal_rgb, pal_mask, vis=None, drop_cond=None):
+    def forward(self, xt, src, t, d_src, d_tgt, tarefa, pal_rgb, pal_mask, vis=None, drop_cond=None, src2=None, pos_kf=None):
         """Devolve (logits (B, 1+K[+n], H, W), x0 previsto (B, 4, H, W) em [-1, 1], RGB pré-multiplicado).
         `drop_cond`: máscara bool (B,) para CFG; nas amostras marcadas, a entrada condicional vira transparente e
-        os embeddings de direção/tarefa são zerados (mantém a paleta para o prior incondicional de sprite limpo)."""
+        os embeddings de direção/tarefa são zerados (mantém a paleta para o prior incondicional de sprite limpo).
+        `src2`, `pos_kf`: keyframe final (B, 4, H, W) e posição relativa em (0, 1) quando `keyframes=True`."""
         B = xt.shape[0]
         src_in, vis_in = src, vis
+        src_null = self.cor_transp.to(src.dtype).view(1, 4, 1, 1).expand_as(src)
+        src2_in = (src2 if src2 is not None else src_null) if self.keyframes else None
         if drop_cond is not None:
             m4 = drop_cond[:, None, None, None]
-            src_null = self.cor_transp.to(src.dtype).view(1, 4, 1, 1).expand_as(src)
             src_in = torch.where(m4, src_null, src)
+            if self.keyframes:
+                src2_in = torch.where(m4, src_null, src2_in)
             if self.vistas and vis is not None:
                 vis_null = self.cor_transp.to(vis.dtype).repeat(4).view(1, 16, 1, 1).expand_as(vis)
                 vis_in = torch.where(m4, vis_null, vis)
-        ent = [xt, src_in, src_in.flip(3)] + ([vis_in] if self.vistas else [])
+        ent = [xt, src_in, src_in.flip(3)] + ([src2_in] if self.keyframes else []) + ([vis_in] if self.vistas else [])
         x_in = torch.cat(ent, 1)
         if self.escala == 2:
             s0 = self.stem_hi(x_in)
@@ -132,6 +140,10 @@ class GeradorPaleta(GeradorDiT):
             s0 = None
             h = self.entrada(self._patches(x_in)) + self.pos
         c_cond = self.e_src(d_src) + self.e_tgt(d_tgt) + self.e_tar(tarefa)
+        if self.keyframes:
+            pkf = pos_kf if pos_kf is not None else torch.zeros(B, device=xt.device, dtype=t.dtype)
+            c_kf = self.kf_mlp(emb_tempo(pkf, self.d))
+            c_cond = c_cond + torch.where((tarefa == 2)[:, None], c_kf, torch.zeros_like(c_kf))
         if drop_cond is not None:
             c_cond = torch.where(drop_cond[:, None], torch.zeros_like(c_cond), c_cond)
         c = self.t_mlp(emb_tempo(t, self.d)) + c_cond
@@ -167,18 +179,20 @@ class GeradorPaleta(GeradorDiT):
 
 def _modulo(m): return getattr(m, 'module', m)
 
-def perda(modelo, x0, src, d_src, d_tgt, tarefa, pal_rgb, pal_mask, idx, reforco=0.25, peso_ce=1.0, idx_src=None, vis=None, ce_pow=0.0, p_cfg=0.0, peso_fg=0.0):
+def perda(modelo, x0, src, d_src, d_tgt, tarefa, pal_rgb, pal_mask, idx, reforco=0.25, peso_ce=1.0, idx_src=None, vis=None, ce_pow=0.0, p_cfg=0.0, peso_fg=0.0, src2=None, pos_kf=None):
     from pixely.gerador.modelo import amostrar_t
     t = amostrar_t(x0.shape[0], x0.device, reforco); eps = torch.randn_like(x0)
     xt = (1 - t)[:, None, None, None] * x0 + t[:, None, None, None] * eps
     drop_cond = (torch.rand(x0.shape[0], device=x0.device) < p_cfg) if p_cfg > 0 else None
-    logits, x0p = modelo(xt, src, t, d_src, d_tgt, tarefa, pal_rgb, pal_mask, vis, drop_cond=drop_cond)
+    logits, x0p = modelo(xt, src, t, d_src, d_tgt, tarefa, pal_rgb, pal_mask, vis, drop_cond=drop_cond, src2=src2, pos_kf=pos_kf)
     tt = t.clamp(min=0.05)[:, None, None, None]
     vp, v = ((xt - x0p) / tt).float(), ((xt - x0) / tt).float()
     w_pix = None
     if peso_fg > 0:
         # g09 (128x128): reequilibra gradiente entre silhueta (+halo 2px) e fundo transparente sem alterar o ótimo da MSE
-        fg = ((x0[:, 3] > 0) | (src[:, 3] > 0)).float()[:, None]
+        fg_m = (x0[:, 3] > 0) | (src[:, 3] > 0)
+        if src2 is not None: fg_m = fg_m | (src2[:, 3] > 0)
+        fg = fg_m.float()[:, None]
         fg_dil = F.max_pool2d(fg, 5, stride=1, padding=2)[:, 0]
         w_pix = 1.0 + peso_fg * fg_dil
         w_pix = w_pix / w_pix.mean((1, 2), keepdim=True).clamp(min=1e-6)
@@ -212,12 +226,14 @@ def perda(modelo, x0, src, d_src, d_tgt, tarefa, pal_rgb, pal_mask, idx, reforco
     return lv + peso_ce * lce, lv.detach(), lce.detach()
 
 @torch.no_grad()
-def gerar(modelo, src, src_u8, d_src, d_tgt, tarefa, passos=32, semente=0, pausa=None, vis=None, pal_u8=None, cfg=1.0):
+def gerar(modelo, src, src_u8, d_src, d_tgt, tarefa, passos=32, semente=0, pausa=None, vis=None, pal_u8=None, cfg=1.0, src2=None, src2_u8=None, pos_kf=None):
     """Euler de t = 1 a 0 com o x0 da mistura de paleta; no fim, argmax por pixel. Devolve RGBA uint8 (B, H, W, 4).
     `pausa(t_passo)`: chamada depois de cada passo (ciclo de trabalho da GPU na avaliação). `pal_u8`: de onde sai a
-    paleta (g06g: origem + outras direções); sem ele, a origem. `cfg`: escala de Classifier-Free Guidance (1.0 = desligado)."""
+    paleta (g06g: origem + outras direções; keyframes: união de src + src2); sem ele, a origem. `cfg`: escala CFG."""
     import time
-    cod, rgb, mask = paleta(src_u8 if pal_u8 is None else pal_u8)
+    if pal_u8 is None:
+        pal_u8 = torch.cat([src_u8, src2_u8], 2) if src2_u8 is not None else src_u8
+    cod, rgb, mask = paleta(pal_u8)
     g = torch.Generator(device=src.device).manual_seed(semente)
     x = torch.randn(src.shape, generator=g, device=src.device)
     ts = torch.linspace(1.0, 0.0, passos + 1, device=src.device)
@@ -226,9 +242,9 @@ def gerar(modelo, src, src_u8, d_src, d_tgt, tarefa, passos=32, semente=0, pausa
         tp = time.time(); t, tn = ts[i], ts[i + 1]
         tb = t.expand(x.shape[0])
         with torch.autocast(device_type=src.device.type, dtype=torch.bfloat16, enabled=src.device.type == 'cuda'):
-            logits, x0 = modelo(x, src, tb, d_src, d_tgt, tarefa, rgb, mask, vis)
+            logits, x0 = modelo(x, src, tb, d_src, d_tgt, tarefa, rgb, mask, vis, src2=src2, pos_kf=pos_kf)
             if cfg != 1.0:
-                lu, x0u = modelo(x, src, tb, d_src, d_tgt, tarefa, rgb, mask, vis, drop_cond=drop_all)
+                lu, x0u = modelo(x, src, tb, d_src, d_tgt, tarefa, rgb, mask, vis, drop_cond=drop_all, src2=src2, pos_kf=pos_kf)
         x0 = x0.float()
         if cfg != 1.0:
             x0 = (x0u.float() + cfg * (x0 - x0u.float())).clamp(-1.0, 1.0)

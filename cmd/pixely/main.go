@@ -161,17 +161,26 @@ func main() {
 		sair(r, err)
 	case "gerar":
 		fs := flag.NewFlagSet("gerar", flag.ExitOnError)
-		de := fs.String("de", "frente", "direção de origem: costas | esquerda | frente | direita")
+		de := fs.String("de", "frente", "direção de origem (4 ou 8 direções conforme o modelo: costas, esquerda, frente, direita, costas_direita, frente_direita, frente_esquerda, costas_esquerda)")
 		para := fs.String("para", "costas", "direção a gerar")
-		tarefa := fs.String("tarefa", "direcao", "direcao | proximo_quadro")
+		tarefa := fs.String("tarefa", "direcao", "direcao | proximo_quadro | interpolar_keyframes")
+		fim := fs.String("fim", "", "keyframe final (para --tarefa interpolar_keyframes)")
+		pos := fs.Float64("pos", 0.5, "posição relativa em (0, 1) para interpolar_keyframes quando --quadros <= 1")
+		quadros := fs.Int("quadros", 1, "quantidade de quadros intermediários em interpolar_keyframes")
 		sementes := fs.Int("sementes", 1, "variantes (uma por semente)")
 		passos := fs.Int("passos", 8, "passos de amostragem (8 é o padrão medido; mais passos não melhoram)")
 		saida := fs.String("saida", "", "pasta de saída (padrão: a do PNG) ou, com uma semente, um arquivo .png")
 		prefixo := fs.String("prefixo", "", "prefixo dos nomes na pasta (padrão: o nome do PNG)")
 		recortar := fs.Bool("recortar", false, "grava a saída recortada pela silhueta, em escala nativa")
-		espelhar := fs.Bool("espelhar", false, "com --para esquerda ou direita, grava também a lateral oposta espelhada")
+		espelhar := fs.Bool("espelhar", false, "com --para lateral ou diagonal simétrica, grava também a direção oposta espelhada")
 		cfg := fs.Float64("cfg", 0, "escala de Classifier-Free Guidance (0 = padrão do modelo; 1 = desligado)")
 		png := posicional(fs, os.Args[2:])
+		if *tarefa == "interpolar_keyframes" || *fim != "" {
+			r, err := e.InterpolarKeyframes(engine.PedidoKeyframes{Inicio: png, Fim: *fim, Direcao: *de, Pos: float32(*pos),
+				Quadros: *quadros, Sementes: *sementes, Passos: *passos, Saida: *saida, Prefixo: *prefixo, Recortar: *recortar, CFG: float32(*cfg)})
+			sair(r, err)
+			return
+		}
 		r, err := e.Gerar(engine.PedidoGeracao{PNG: png, De: *de, Para: *para, Tarefa: *tarefa, Sementes: *sementes,
 			Passos: *passos, Saida: *saida, Prefixo: *prefixo, Recortar: *recortar, Espelhar: *espelhar, CFG: float32(*cfg)})
 		sair(r, err)

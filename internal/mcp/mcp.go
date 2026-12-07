@@ -12,6 +12,7 @@ import (
 
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/checar"
+	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/gerador"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/engine/normalizar"
 	"github.com/leonardo-moraes360/pixel-artist-skill/internal/models"
 )
@@ -201,6 +202,16 @@ func (s *Servidor) chamar(nome string, args json.RawMessage) map[string]any {
 			return falha(err)
 		}
 		return texto(r, false)
+	case "interpolar_keyframes":
+		var q engine.PedidoKeyframes
+		if err := json.Unmarshal(args, &q); err != nil {
+			return falha(err)
+		}
+		r, err := s.Engine.InterpolarKeyframes(q)
+		if err != nil {
+			return falha(err)
+		}
+		return texto(r, false)
 	case "checar_sprite":
 		var q checar.Pedido
 		if err := json.Unmarshal(args, &q); err != nil {
@@ -241,7 +252,18 @@ func (s *Servidor) chamar(nome string, args json.RawMessage) map[string]any {
 }
 
 func ferramentas() []map[string]any {
-	dirs := []string{"costas", "esquerda", "frente", "direita"}
+	lado := gerador.Lado
+	dirs := gerador.Direcoes
+	temKeyframes := false
+	if m, err := models.Metadados(); err == nil && m != nil {
+		if m.Gerador.Lado > 0 {
+			lado = m.Gerador.Lado
+		}
+		if m.Gerador.NDirs >= len(gerador.Direcoes8) {
+			dirs = gerador.Direcoes8
+		}
+		temKeyframes = m.Gerador.Keyframes
+	}
 	str := func(desc string) map[string]any { return map[string]any{"type": "string", "description": desc} }
 	inteiro := func(desc string, min, max int) map[string]any {
 		return map[string]any{"type": "integer", "description": desc, "minimum": min, "maximum": max}
@@ -249,7 +271,7 @@ func ferramentas() []map[string]any {
 	enum := func(desc string, vals []string) map[string]any {
 		return map[string]any{"type": "string", "description": desc, "enum": vals}
 	}
-	return []map[string]any{
+	lista := []map[string]any{
 		{
 			"name": "revisar_sprite",
 			"description": "Revisa um sprite com o crítico do pixely (12 defeitos, mapa por pixel) em 3 camadas: hipóteses, " +
@@ -328,10 +350,10 @@ func ferramentas() []map[string]any {
 		},
 		{
 			"name": "gerar_direcao",
-			"description": "Gera outra direção do mesmo sprite, na paleta da entrada. Só aceita sprites de até 64x64 em escala " +
-				"nativa e funciona melhor com 48 a 62 px de altura; não reduza um sprite maior para caber. Treinado em LPC + " +
-				"sprites de jogos abertos: fora desse estilo o resultado ainda é fraco; revise antes de usar. A saída volta " +
-				"no tamanho e na posição da entrada (recortar=true para a saída recortada) e o JSON descreve cada arquivo.",
+			"description": fmt.Sprintf("Gera outra direção do mesmo sprite, na paleta da entrada. Só aceita sprites de até %dx%d em escala "+
+				"nativa e funciona melhor com 48 a %d px de altura; não reduza um sprite maior para caber. Treinado em LPC + "+
+				"sprites de jogos abertos: fora desse estilo o resultado ainda é fraco; revise antes de usar. A saída volta "+
+				"no tamanho e na posição da entrada (recortar=true para a saída recortada) e o JSON descreve cada arquivo.", lado, lado, lado-2),
 			"inputSchema": map[string]any{"type": "object", "required": []string{"png", "de", "para"}, "properties": map[string]any{
 				"png":      str("caminho absoluto do PNG de origem"),
 				"de":       enum("direção do sprite de origem", dirs),
@@ -341,13 +363,13 @@ func ferramentas() []map[string]any {
 				"saida":    str("pasta de saída (padrão: a do PNG) ou, com uma semente, um arquivo .png"),
 				"prefixo":  str("opcional: prefixo dos nomes na pasta (padrão: o nome do PNG de origem)"),
 				"recortar": map[string]any{"type": "boolean", "description": "grava a saída recortada pela silhueta, em escala nativa"},
-				"espelhar": map[string]any{"type": "boolean", "description": "com para='esquerda' ou 'direita', grava também a lateral oposta espelhada"},
+				"espelhar": map[string]any{"type": "boolean", "description": "com para lateral ou diagonal simétrica, grava também a direção oposta espelhada"},
 				"cfg":      map[string]any{"type": "number", "description": "escala opcional de Classifier-Free Guidance (0 = padrão do modelo; 1 = desligado)"},
 			}},
 		},
 		{
 			"name":        "proximo_quadro",
-			"description": "Gera o próximo quadro de animação do sprite, na mesma direção e paleta (mesmos limites de gerar_direcao: até 64x64 em escala nativa).",
+			"description": fmt.Sprintf("Gera o próximo quadro de animação do sprite, na mesma direção e paleta (mesmos limites de gerar_direcao: até %dx%d em escala nativa).", lado, lado),
 			"inputSchema": map[string]any{"type": "object", "required": []string{"png", "direcao"}, "properties": map[string]any{
 				"png":      str("caminho absoluto do PNG do quadro atual"),
 				"direcao":  enum("direção do sprite", dirs),
@@ -365,4 +387,24 @@ func ferramentas() []map[string]any {
 			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{}},
 		},
 	}
+	if temKeyframes {
+		lista = append(lista, map[string]any{
+			"name":        "interpolar_keyframes",
+			"description": fmt.Sprintf("Gera quadros intermediários entre dois keyframes (inicio e fim) na mesma direção e paleta unida (até %dx%d em escala nativa).", lado, lado),
+			"inputSchema": map[string]any{"type": "object", "required": []string{"inicio", "fim", "direcao"}, "properties": map[string]any{
+				"inicio":   str("caminho absoluto do PNG do keyframe inicial (t=0)"),
+				"fim":      str("caminho absoluto do PNG do keyframe final (t=1; passe igual a inicio para fechar loop)"),
+				"direcao":  enum("direção do sprite", dirs),
+				"pos":      map[string]any{"type": "number", "description": "posição relativa em (0, 1) quando quadros <= 1 (padrão 0.5)"},
+				"quadros":  inteiro("quantidade de quadros intermediários igualmente espaçados (1 a 16)", 1, 16),
+				"sementes": inteiro("variantes a gerar por quadro", 1, 16),
+				"passos":   inteiro("passos de amostragem (padrão 8)", 1, 64),
+				"saida":    str("pasta de saída (padrão: a do keyframe inicial) ou arquivo .png (com 1 quadro e 1 semente)"),
+				"prefixo":  str("opcional: prefixo dos nomes na pasta"),
+				"recortar": map[string]any{"type": "boolean", "description": "grava a saída recortada pela silhueta, em escala nativa"},
+				"cfg":      map[string]any{"type": "number", "description": "escala opcional de Classifier-Free Guidance (0 = padrão do modelo; 1 = desligado)"},
+			}},
+		})
+	}
+	return lista
 }

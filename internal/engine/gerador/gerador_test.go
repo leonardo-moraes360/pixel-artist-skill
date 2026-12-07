@@ -200,3 +200,125 @@ func TestGeradorCFGParidadeLocal(t *testing.T) {
 		t.Fatalf("paridade Go x Python baixa: %.4f", frac)
 	}
 }
+
+func TestPrepararPosicaoLado128E96(t *testing.T) {
+	// Sprite 80x40 não cabe em 64x64, mas cabe em 96x96 e 128x128 com pés na base (lado-2).
+	a := imagem.Nova(80, 40)
+	for p := 0; p < 80*40; p++ {
+		a.Pix[p*4], a.Pix[p*4+1], a.Pix[p*4+3] = uint8(p%251), uint8((p/251)%251), 255
+	}
+	if _, _, err := PrepararPosicaoLado(a, 64); err == nil {
+		t.Fatal("sprite 80x40 deveria falhar em lado=64")
+	}
+	for _, lado := range []int{96, 128} {
+		c, pos, err := PrepararPosicaoLado(a, lado)
+		if err != nil {
+			t.Fatalf("lado %d: %v", lado, err)
+		}
+		if c.H != lado || c.W != lado {
+			t.Fatalf("lado %d: canvas %dx%d", lado, c.W, c.H)
+		}
+		y0, x0, y1, x1, ok := c.CaixaAlfa()
+		if !ok || y1 != lado-2 || y0 != lado-2-80 || x0 != (lado-40)/2 || x1 != x0+40 {
+			t.Fatalf("lado %d: caixa (%d,%d,%d,%d)", lado, y0, x0, y1, x1)
+		}
+		r, fora := Restaurar(c, pos)
+		if fora != 0 || string(r.Pix) != string(a.Pix) {
+			t.Fatalf("lado %d: restaurar divergiu (fora=%d)", lado, fora)
+		}
+		if got := len(RuidoLado(7, lado)); got != 4*lado*lado {
+			t.Fatalf("RuidoLado(%d) len=%d, esperado %d", lado, got, 4*lado*lado)
+		}
+	}
+}
+
+func TestDirecoes8EPaletaUniao(t *testing.T) {
+	if len(Direcoes8) != 8 {
+		t.Fatalf("Direcoes8 len=%d", len(Direcoes8))
+	}
+	pares := [][2]string{
+		{"esquerda", "direita"},
+		{"costas_direita", "costas_esquerda"},
+		{"frente_direita", "frente_esquerda"},
+	}
+	for _, p := range pares {
+		if op, ok := DirecaoOposta(p[0]); !ok || op != p[1] {
+			t.Errorf("DirecaoOposta(%q) = %q, %v", p[0], op, ok)
+		}
+		if op, ok := DirecaoOposta(p[1]); !ok || op != p[0] {
+			t.Errorf("DirecaoOposta(%q) = %q, %v", p[1], op, ok)
+		}
+	}
+	if _, ok := DirecaoOposta("frente"); ok {
+		t.Error("frente não tem oposta horizontal")
+	}
+	a, b := imagem.Nova(2, 2), imagem.Nova(2, 2)
+	a.Pix[0], a.Pix[1], a.Pix[2], a.Pix[3] = 10, 20, 30, 255
+	b.Pix[0], b.Pix[1], b.Pix[2], b.Pix[3] = 40, 50, 60, 255
+	cod := PaletaUniao(a, b)
+	if len(cod) != 2 || cod[0] != (10<<16|20<<8|30) || cod[1] != (40<<16|50<<8|60) {
+		t.Fatalf("PaletaUniao inesperado: %v", cod)
+	}
+}
+
+func TestGeradorV2Paridade128D8KeyframesLocal(t *testing.T) {
+	b, err := os.ReadFile("/tmp/v2_parity/gerador.onnx")
+	if err != nil {
+		t.Skip("sem /tmp/v2_parity/gerador.onnx")
+	}
+	src, err := imagem.Ler("/tmp/v2_parity/src.png")
+	if err != nil {
+		t.Fatal(err)
+	}
+	src2, err := imagem.Ler("/tmp/v2_parity/src2.png")
+	if err != nil {
+		t.Fatal(err)
+	}
+	expDir, err := imagem.Ler("/tmp/v2_parity/exp_dir.png")
+	if err != nil {
+		t.Fatal(err)
+	}
+	expKF, err := imagem.Ler("/tmp/v2_parity/exp_kf.png")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rz, err := npy.LerArquivo("/tmp/v2_parity/ruido.npy")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ruido := make([]float32, len(rz.F))
+	for i, v := range rz.F {
+		ruido[i] = float32(v)
+	}
+	g, err := NovoComOpcoes(b, Opcoes{Paleta: true, CFG: true, CFGPadrao: 1.4, Lado: 128, NDirs: 8, Keyframes: true})
+	if err != nil {
+		t.Skipf("ONNX Runtime indisponível: %v", err)
+	}
+	outDir, err := g.GerarCanvasCFG(src, "costas_direita", "frente_esquerda", "direcao", 4, 1.4, ruido)
+	if err != nil {
+		t.Fatal(err)
+	}
+	outKF, err := g.InterpolarKeyframesCanvasCFG(src, src2, "frente_direita", 0.5, 4, 1.4, ruido)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		nome     string
+		got, exp *imagem.RGBA
+	}{
+		{"direcao_128_d8_cfg", outDir, expDir},
+		{"keyframes_128_d8_cfg", outKF, expKF},
+	} {
+		iguais := 0
+		for p := 0; p < 128*128; p++ {
+			if string(tc.got.Pix[p*4:p*4+4]) == string(tc.exp.Pix[p*4:p*4+4]) {
+				iguais++
+			}
+		}
+		frac := float64(iguais) / float64(128*128)
+		t.Logf("%s: paridade Go x Python = %.4f", tc.nome, frac)
+		if frac < 0.999 {
+			t.Fatalf("%s: paridade baixa %.4f", tc.nome, frac)
+		}
+	}
+}

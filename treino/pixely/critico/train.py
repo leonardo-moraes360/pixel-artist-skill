@@ -78,12 +78,13 @@ def modo_idx(r):
 
 class TrainStream(torch.utils.data.IterableDataset):
     """Gera lotes de treino (corrupção + augmentation) em workers paralelos: na GPU o gargalo é a CPU."""
-    def __init__(self, rows, steps, seed, bs, cfg, cats, crit_tr=None, crit_op=None, p_rows=None, p_tr=None, p_op=None):
+    def __init__(self, rows, steps, seed, bs, cfg, cats, crit_tr=None, crit_op=None, p_rows=None, p_tr=None, p_op=None, modos=None):
         self.rows, self.steps, self.seed, self.bs, self.cfg, self.cats = rows, steps, seed, bs, cfg, cats
+        self.modos = list(modos) if modos is not None else list(MODOS)
         self.crit_tr = crit_tr if crit_tr is not None else rows; self.crit_op = crit_op or []
         self.p_rows, self.p_tr, self.p_op = p_rows, p_tr, p_op   # pesos de amostragem (v0.4); None = uniforme
     def __iter__(self):
-        CFG.update(self.cfg); set_labels(self.cats); set_defeitos(self.cfg['defeitos'])
+        CFG.update(self.cfg); set_labels(self.cats); set_modos(self.modos); set_defeitos(self.cfg['defeitos'])
         info = torch.utils.data.get_worker_info()
         wid, nw = (info.id, info.num_workers) if info else (0, 1)
         rng = np.random.default_rng(self.seed * 1000 + wid)
@@ -466,8 +467,12 @@ def evaluate(net, X, y, head, bs=512, cond=None):
     return {'loss': sum(losses) / len(X), 'acc': float((p == y).float().mean()), 'macro_f1': float(f1[present].mean()), 'cm': cm.tolist(), 'f1': f1.round(3).tolist()}
 
 def meta_of(a, n_params):
+    versao = ('v0.6' if (a.mapa and 'estilizado' in MODOS) else
+              'v0.5' if a.mapa else
+              'v0.4' if a.defeitos == 'v4' else
+              ('v0.3' if a.opaque_frac > 0 else 'v0.2'))
     return {'width': a.width, 'drop': a.drop, 'depth': a.depth, 'critic_input': a.critic_input, 'critic_canvas': a.critic_canvas,
-            'opaque_frac': a.opaque_frac, 'versao': 'v0.4' if a.defeitos == 'v4' else ('v0.3' if a.opaque_frac > 0 else 'v0.2'),
+            'opaque_frac': a.opaque_frac, 'versao': versao,
             'aa_min': a.aa_min, 'fonte_pow': a.fonte_pow, 'multirrotulo': bool(a.multi), 'mapa': bool(a.mapa),
             'condicoes': NIVEIS if a.multi else [], 'dependentes': {k: sorted(v) for k, v in DEPENDE.items()} if a.multi else {},
             'critic_patch': PATCH, 'cat_canvas': CANVAS, 'categorias': CATS, 'modos': MODOS if a.modo_weight > 0 else [],
@@ -546,7 +551,7 @@ def main():
     t0 = time.time()
     for ep in range(1, a.epochs + 1):
         net.train(); tl_c = tl_k = n_c = n_k = 0; corr_c = corr_k = 0; t_ep = time.time(); t_espera = 0.0; t_lote = time.time()
-        loader = torch.utils.data.DataLoader(TrainStream(tr, steps_ep, a.seed * 100 + ep, a.batch, dict(CFG), CATS, ctr, cop, *pesos), batch_size=None,
+        loader = torch.utils.data.DataLoader(TrainStream(tr, steps_ep, a.seed * 100 + ep, a.batch, dict(CFG), CATS, ctr, cop, *pesos, modos=MODOS), batch_size=None,
                                              num_workers=workers, persistent_workers=False, prefetch_factor=4 if workers else None, pin_memory=DEV.type == 'cuda')
         for lote in loader:
             t_espera += time.time() - t_lote
