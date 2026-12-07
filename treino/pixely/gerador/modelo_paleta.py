@@ -58,8 +58,13 @@ def desl_lista(r):
     return [(0, 0)] + [(dy, dx) for dy in range(-r, r + 1) for dx in range(-r, r + 1) if (dy, dx) != (0, 0)]
 
 class GeradorPaleta(GeradorDiT):
-    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4, fdim=32, copia=False, desloc=0, vistas=False, st=False, drop=0.0):
-        super().__init__(lado, patch, d, camadas, cab, drop=drop)
+    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4, fdim=32, copia=False, desloc=0, vistas=False, st=False, drop=0.0, n_dirs=4, escala=1, ch_conv=64):
+        assert escala in (1, 2), f'escala suportada: 1 ou 2 (recebeu {escala})'
+        assert lado % (escala * patch) == 0, f'lado ({lado}) precisa ser múltiplo de escala*patch ({escala * patch})'
+        super().__init__(lado // escala, patch, d, camadas, cab, drop=drop, n_dirs=n_dirs)
+        self.lado_dit = lado // escala
+        self.lado = lado
+        self.escala, self.ch_conv = escala, ch_conv
         self.fdim, self.copia, self.desloc, self.vistas, self.st = fdim, copia, desloc, vistas, st
         # g06e: classe extra "copiar o pixel da origem na mesma posição" (próximo quadro como diferença: a rede só
         # precisa decidir onde algo muda; onde nada muda, a classe de cópia preserva o padrão miúdo da origem)
@@ -68,8 +73,28 @@ class GeradorPaleta(GeradorDiT):
         # e só muda de lugar; ver docs/notas/2026-12-03-literatura-detalhe-pixel-art.md)
         if desloc: self.e_desl = nn.Parameter(torch.zeros((2 * desloc + 1) ** 2, fdim)); self.b_desl = nn.Parameter(torch.full(((2 * desloc + 1) ** 2,), -6.0))   # começa quase igual ao init
         # g06g: as 4 direções do mesmo quadro na entrada (16 canais; a direção pedida e as ausentes vêm transparentes)
-        self.entrada = nn.Linear((12 + (16 if vistas else 0)) * patch * patch, d)
-        self.saida = nn.Linear(d, fdim * patch * patch); nn.init.normal_(self.saida.weight, std=0.02); nn.init.zeros_(self.saida.bias)
+        c_in = 12 + (16 if vistas else 0)
+        if escala == 2:
+            # g09: híbrido 128x128 — Conv 2x em resolução cheia (preserva contorno 1px) + DiT em 32x32 (1024 tokens) + skip
+            ch = ch_conv
+            self.stem_hi = nn.Sequential(
+                nn.Conv2d(c_in, ch, 3, padding=1), nn.GroupNorm(8, ch), nn.SiLU(),
+                nn.Conv2d(ch, ch, 3, padding=1), nn.GroupNorm(8, ch), nn.SiLU(),
+            )
+            self.down = nn.Conv2d(ch, ch, 3, stride=2, padding=1)
+            self.entrada = nn.Linear(ch * patch * patch, d)
+            self.saida = nn.Linear(d, ch * patch * patch); nn.init.normal_(self.saida.weight, std=0.02); nn.init.zeros_(self.saida.bias)
+            self.ada_dec = nn.Sequential(nn.SiLU(), nn.Linear(d, 2 * ch)); nn.init.zeros_(self.ada_dec[1].weight); nn.init.zeros_(self.ada_dec[1].bias)
+            self.dec_in = nn.Conv2d(2 * ch, ch, 3, padding=1)
+            self.dec_gn = nn.GroupNorm(8, ch, affine=False)
+            self.dec_out = nn.Sequential(
+                nn.SiLU(),
+                nn.Conv2d(ch, ch, 3, padding=1), nn.GroupNorm(8, ch), nn.SiLU(),
+                nn.Conv2d(ch, fdim, 1),
+            )
+        else:
+            self.entrada = nn.Linear(c_in * patch * patch, d)
+            self.saida = nn.Linear(d, fdim * patch * patch); nn.init.normal_(self.saida.weight, std=0.02); nn.init.zeros_(self.saida.bias)
         self.cor = nn.Sequential(nn.Linear(3, 64), nn.SiLU(), nn.Linear(64, 64), nn.SiLU(), nn.Linear(64, fdim))
         self.transp = nn.Parameter(torch.randn(fdim) * 0.02)
         self.register_buffer('cor_transp', torch.tensor([0., 0., 0., -1.]), persistent=False)   # sem criar tensor (e sincronizar) a cada passo
@@ -80,9 +105,10 @@ class GeradorPaleta(GeradorDiT):
         if self.desloc: return self.e_desl, desl_lista(self.desloc)
         return None, []
 
-    def _mapa(self, t, B):
-        p, g = self.p, self.lado // self.p
-        return t.reshape(B, g, g, self.fdim, p, p).permute(0, 3, 1, 4, 2, 5).reshape(B, self.fdim, self.lado, self.lado)
+    def _mapa(self, t, B, c_out=None):
+        p, g = self.p, self.lado_dit // self.p
+        c_out = self.fdim if c_out is None else c_out
+        return t.reshape(B, g, g, c_out, p, p).permute(0, 3, 1, 4, 2, 5).reshape(B, c_out, self.lado_dit, self.lado_dit)
 
     def forward(self, xt, src, t, d_src, d_tgt, tarefa, pal_rgb, pal_mask, vis=None, drop_cond=None):
         """Devolve (logits (B, 1+K[+n], H, W), x0 previsto (B, 4, H, W) em [-1, 1], RGB pré-multiplicado).
@@ -98,14 +124,27 @@ class GeradorPaleta(GeradorDiT):
                 vis_null = self.cor_transp.to(vis.dtype).repeat(4).view(1, 16, 1, 1).expand_as(vis)
                 vis_in = torch.where(m4, vis_null, vis)
         ent = [xt, src_in, src_in.flip(3)] + ([vis_in] if self.vistas else [])
-        h = self.entrada(self._patches(torch.cat(ent, 1))) + self.pos
+        x_in = torch.cat(ent, 1)
+        if self.escala == 2:
+            s0 = self.stem_hi(x_in)
+            h = self.entrada(self._patches(self.down(s0))) + self.pos
+        else:
+            s0 = None
+            h = self.entrada(self._patches(x_in)) + self.pos
         c_cond = self.e_src(d_src) + self.e_tgt(d_tgt) + self.e_tar(tarefa)
         if drop_cond is not None:
             c_cond = torch.where(drop_cond[:, None], torch.zeros_like(c_cond), c_cond)
         c = self.t_mlp(emb_tempo(t, self.d)) + c_cond
         h = self._blocos(h, c)
         s, e = self.ada_f(c)[:, None].chunk(2, -1)
-        f = self._mapa(self.saida(self.nf(h) * (1 + e) + s), B).float()                     # (B, fdim, H, W)
+        if self.escala == 2:
+            u = self._mapa(self.saida(self.nf(h) * (1 + e) + s), B, self.ch_conv)
+            u = F.interpolate(u, scale_factor=2, mode='nearest')
+            sd, ed = self.ada_dec(c)[:, :, None, None].chunk(2, 1)
+            u = self.dec_gn(self.dec_in(torch.cat([u, s0], 1))) * (1 + ed) + sd
+            f = self.dec_out(u).float()                                                       # (B, fdim, H, W)
+        else:
+            f = self._mapa(self.saida(self.nf(h) * (1 + e) + s), B).float()                   # (B, fdim, H, W)
         emb = torch.cat([self.transp[None, None].expand(B, 1, -1), self.cor(pal_rgb.float())], 1)   # (B, 1+K, fdim)
         logits = torch.einsum('bfhw,bkf->bkhw', f, emb) / math.sqrt(self.fdim)
         valido = torch.cat([torch.ones(B, 1, dtype=torch.bool, device=xt.device), pal_mask], 1)
@@ -128,14 +167,24 @@ class GeradorPaleta(GeradorDiT):
 
 def _modulo(m): return getattr(m, 'module', m)
 
-def perda(modelo, x0, src, d_src, d_tgt, tarefa, pal_rgb, pal_mask, idx, reforco=0.25, peso_ce=1.0, idx_src=None, vis=None, ce_pow=0.0, p_cfg=0.0):
+def perda(modelo, x0, src, d_src, d_tgt, tarefa, pal_rgb, pal_mask, idx, reforco=0.25, peso_ce=1.0, idx_src=None, vis=None, ce_pow=0.0, p_cfg=0.0, peso_fg=0.0):
     from pixely.gerador.modelo import amostrar_t
     t = amostrar_t(x0.shape[0], x0.device, reforco); eps = torch.randn_like(x0)
     xt = (1 - t)[:, None, None, None] * x0 + t[:, None, None, None] * eps
     drop_cond = (torch.rand(x0.shape[0], device=x0.device) < p_cfg) if p_cfg > 0 else None
     logits, x0p = modelo(xt, src, t, d_src, d_tgt, tarefa, pal_rgb, pal_mask, vis, drop_cond=drop_cond)
     tt = t.clamp(min=0.05)[:, None, None, None]
-    lv = F.mse_loss(((xt - x0p) / tt).float(), ((xt - x0) / tt).float())
+    vp, v = ((xt - x0p) / tt).float(), ((xt - x0) / tt).float()
+    w_pix = None
+    if peso_fg > 0:
+        # g09 (128x128): reequilibra gradiente entre silhueta (+halo 2px) e fundo transparente sem alterar o ótimo da MSE
+        fg = ((x0[:, 3] > 0) | (src[:, 3] > 0)).float()[:, None]
+        fg_dil = F.max_pool2d(fg, 5, stride=1, padding=2)[:, 0]
+        w_pix = 1.0 + peso_fg * fg_dil
+        w_pix = w_pix / w_pix.mean((1, 2), keepdim=True).clamp(min=1e-6)
+        lv = (((vp - v) ** 2).mean(1) * w_pix).mean()
+    else:
+        lv = F.mse_loss(vp, v)
     _, offs = _modulo(modelo).copias()
     ok = idx != -100
     if offs:
@@ -151,10 +200,13 @@ def perda(modelo, x0, src, d_src, d_tgt, tarefa, pal_rgb, pal_mask, idx, reforco
         nll = F.cross_entropy(logits.float(), idx, ignore_index=-100, reduction='none')
     if ce_pow > 0:
         # pondera CE por (1 - t)^ce_pow: em ruído alto o fluxo (lv) decide a estrutura; perto de t=0 a CE fecha na paleta
-        ok_f = ok.float()
+        ok_f = ok.float() * (w_pix if w_pix is not None else 1.0)
         lce_b = (nll * ok_f).sum((1, 2)) / ok_f.sum((1, 2)).clamp(min=1.0)
         w_ce = (1.0 - t.float()).clamp(min=0.0) ** ce_pow
         lce = (lce_b * w_ce).mean()
+    elif w_pix is not None:
+        ok_f = ok.float() * w_pix
+        lce = (nll * ok_f).sum() / ok_f.sum().clamp(min=1.0)
     else:
         lce = nll[ok].mean()
     return lv + peso_ce * lce, lv.detach(), lce.detach()

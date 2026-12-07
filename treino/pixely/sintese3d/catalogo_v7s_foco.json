@@ -1,0 +1,5083 @@
+[
+ {
+  "grupo": "kaykit_barbarian",
+  "variante": "base",
+  "anim": "Walking_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Barbarian.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Axe|1H_Axe_Offhand|2H_Axe|Mug|Barbarian_Round_Shield|Barbarian_Cape|Barbarian_Hat)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_barbarian",
+  "variante": "base",
+  "anim": "Running_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Barbarian.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Axe|1H_Axe_Offhand|2H_Axe|Mug|Barbarian_Round_Shield|Barbarian_Cape|Barbarian_Hat)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_barbarian",
+  "variante": "base",
+  "anim": "Idle",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Barbarian.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Axe|1H_Axe_Offhand|2H_Axe|Mug|Barbarian_Round_Shield|Barbarian_Cape|Barbarian_Hat)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_barbarian",
+  "variante": "base",
+  "anim": "1H_Melee_Attack_Chop",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Barbarian.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Axe|1H_Axe_Offhand|2H_Axe|Mug|Barbarian_Round_Shield|Barbarian_Cape|Barbarian_Hat)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_barbarian",
+  "variante": "equipado",
+  "anim": "Walking_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Barbarian.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Axe_Offhand|2H_Axe|Mug|Barbarian_Round_Shield)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_barbarian",
+  "variante": "equipado",
+  "anim": "Running_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Barbarian.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Axe_Offhand|2H_Axe|Mug|Barbarian_Round_Shield)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_barbarian",
+  "variante": "equipado",
+  "anim": "Idle",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Barbarian.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Axe_Offhand|2H_Axe|Mug|Barbarian_Round_Shield)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_barbarian",
+  "variante": "equipado",
+  "anim": "1H_Melee_Attack_Chop",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Barbarian.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Axe_Offhand|2H_Axe|Mug|Barbarian_Round_Shield)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_knight",
+  "variante": "base",
+  "anim": "Walking_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Sword|1H_Sword_Offhand|2H_Sword|Badge_Shield|Rectangle_Shield|Round_Shield|Spike_Shield|Knight_Cape|Knight_Helmet)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_knight",
+  "variante": "base",
+  "anim": "Running_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Sword|1H_Sword_Offhand|2H_Sword|Badge_Shield|Rectangle_Shield|Round_Shield|Spike_Shield|Knight_Cape|Knight_Helmet)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_knight",
+  "variante": "base",
+  "anim": "Idle",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Sword|1H_Sword_Offhand|2H_Sword|Badge_Shield|Rectangle_Shield|Round_Shield|Spike_Shield|Knight_Cape|Knight_Helmet)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_knight",
+  "variante": "base",
+  "anim": "1H_Melee_Attack_Chop",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Sword|1H_Sword_Offhand|2H_Sword|Badge_Shield|Rectangle_Shield|Round_Shield|Spike_Shield|Knight_Cape|Knight_Helmet)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_knight",
+  "variante": "equipado",
+  "anim": "Walking_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Sword_Offhand|2H_Sword|Badge_Shield|Rectangle_Shield|Spike_Shield)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_knight",
+  "variante": "equipado",
+  "anim": "Running_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Sword_Offhand|2H_Sword|Badge_Shield|Rectangle_Shield|Spike_Shield)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_knight",
+  "variante": "equipado",
+  "anim": "Idle",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Sword_Offhand|2H_Sword|Badge_Shield|Rectangle_Shield|Spike_Shield)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_knight",
+  "variante": "equipado",
+  "anim": "1H_Melee_Attack_Chop",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Sword_Offhand|2H_Sword|Badge_Shield|Rectangle_Shield|Spike_Shield)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_mage",
+  "variante": "base",
+  "anim": "Walking_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Wand|2H_Staff|Spellbook|Spellbook_open|Mage_Cape|Mage_Hat)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_mage",
+  "variante": "base",
+  "anim": "Running_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Wand|2H_Staff|Spellbook|Spellbook_open|Mage_Cape|Mage_Hat)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_mage",
+  "variante": "base",
+  "anim": "Idle",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Wand|2H_Staff|Spellbook|Spellbook_open|Mage_Cape|Mage_Hat)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_mage",
+  "variante": "base",
+  "anim": "Spellcast_Shoot",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Wand|2H_Staff|Spellbook|Spellbook_open|Mage_Cape|Mage_Hat)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_mage",
+  "variante": "equipado",
+  "anim": "Walking_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Staff|Spellbook|Spellbook_open)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_mage",
+  "variante": "equipado",
+  "anim": "Running_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Staff|Spellbook|Spellbook_open)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_mage",
+  "variante": "equipado",
+  "anim": "Idle",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Staff|Spellbook|Spellbook_open)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_mage",
+  "variante": "equipado",
+  "anim": "Spellcast_Shoot",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Staff|Spellbook|Spellbook_open)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue",
+  "variante": "base",
+  "anim": "Walking_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Crossbow|2H_Crossbow|Knife|Knife_Offhand|Throwable|Rogue_Cape)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue",
+  "variante": "base",
+  "anim": "Running_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Crossbow|2H_Crossbow|Knife|Knife_Offhand|Throwable|Rogue_Cape)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue",
+  "variante": "base",
+  "anim": "Idle",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Crossbow|2H_Crossbow|Knife|Knife_Offhand|Throwable|Rogue_Cape)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue",
+  "variante": "base",
+  "anim": "1H_Ranged_Shoot",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Crossbow|2H_Crossbow|Knife|Knife_Offhand|Throwable|Rogue_Cape)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue",
+  "variante": "equipado",
+  "anim": "Walking_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Crossbow|Knife|Knife_Offhand|Throwable)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue",
+  "variante": "equipado",
+  "anim": "Running_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Crossbow|Knife|Knife_Offhand|Throwable)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue",
+  "variante": "equipado",
+  "anim": "Idle",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Crossbow|Knife|Knife_Offhand|Throwable)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue",
+  "variante": "equipado",
+  "anim": "1H_Ranged_Shoot",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Crossbow|Knife|Knife_Offhand|Throwable)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue_hooded",
+  "variante": "base",
+  "anim": "Walking_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue_Hooded.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Crossbow|2H_Crossbow|Knife|Knife_Offhand|Throwable|Rogue_Cape)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue_hooded",
+  "variante": "base",
+  "anim": "Running_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue_Hooded.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Crossbow|2H_Crossbow|Knife|Knife_Offhand|Throwable|Rogue_Cape)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue_hooded",
+  "variante": "base",
+  "anim": "Idle",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue_Hooded.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Crossbow|2H_Crossbow|Knife|Knife_Offhand|Throwable|Rogue_Cape)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue_hooded",
+  "variante": "base",
+  "anim": "1H_Ranged_Shoot",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue_Hooded.glb",
+  "opts": [
+   "--ocultar",
+   "^(1H_Crossbow|2H_Crossbow|Knife|Knife_Offhand|Throwable|Rogue_Cape)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue_hooded",
+  "variante": "equipado",
+  "anim": "Walking_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue_Hooded.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Crossbow|Knife|Knife_Offhand|Throwable)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue_hooded",
+  "variante": "equipado",
+  "anim": "Running_A",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue_Hooded.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Crossbow|Knife|Knife_Offhand|Throwable)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue_hooded",
+  "variante": "equipado",
+  "anim": "Idle",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue_Hooded.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Crossbow|Knife|Knife_Offhand|Throwable)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "kaykit_rogue_hooded",
+  "variante": "equipado",
+  "anim": "1H_Ranged_Shoot",
+  "modelo": "kaykit/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue_Hooded.glb",
+  "opts": [
+   "--ocultar",
+   "^(2H_Crossbow|Knife|Knife_Offhand|Throwable)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Kay Lousberg (KayKit Adventurers 1.0)",
+  "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b7",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "oga_archer",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Animated Archer/archer_version_3.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-archer",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_archer",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/Animated Archer/archer_version_3.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-archer",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_archer",
+  "variante": "",
+  "anim": "Attack",
+  "modelo": "oga/Animated Archer/archer_version_3.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-archer",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_barbarian",
+  "variante": "",
+  "anim": "Armature.000Action",
+  "modelo": "oga/Rigged, textured Barbarian/_extraido/low_barbarian_rig_051/LOW_barbarian_rig_051.blend",
+  "opts": [],
+  "quadros": 1,
+  "licenca": "CC-BY-3.0",
+  "autoria": "thecubber (Submitted by bart ), Model by thecubber, commissioned by the OpenGameArt.org community (http://opengameart.org)",
+  "url": "https://opengameart.org/content/rigged-textured-barbarian",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_basic_male",
+  "variante": "",
+  "anim": "VM_walk",
+  "modelo": "oga/Basic male/_extraido/Male/Varsoi male.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Alejandro CG (Submitted by rogerdv ), Created by Alejandro CG, for The Key of the World project",
+  "url": "https://opengameart.org/content/basic-male",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_basic_male",
+  "variante": "",
+  "anim": "VM_run",
+  "modelo": "oga/Basic male/_extraido/Male/Varsoi male.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Alejandro CG (Submitted by rogerdv ), Created by Alejandro CG, for The Key of the World project",
+  "url": "https://opengameart.org/content/basic-male",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_basic_male",
+  "variante": "",
+  "anim": "VM_idle",
+  "modelo": "oga/Basic male/_extraido/Male/Varsoi male.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Alejandro CG (Submitted by rogerdv ), Created by Alejandro CG, for The Key of the World project",
+  "url": "https://opengameart.org/content/basic-male",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_bezerker",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Animated Bezerker/berzerker_v002.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-bezerker",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_bezerker",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/Animated Bezerker/berzerker_v002.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-bezerker",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_bezerker",
+  "variante": "",
+  "anim": "Attack",
+  "modelo": "oga/Animated Bezerker/berzerker_v002.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-bezerker",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_brigand",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Animated Defender AKA Brigand/_extraido/Defender/Defender.blend",
+  "opts": [
+   "--sem-material",
+   "Weapon"
+  ],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Danimal, You need to credit: Konstantin Maystrenko->Concept, AnthonyMyers->Modeller, Danimal->Retopo/Rigging/Animation",
+  "url": "https://opengameart.org/content/animated-defender-aka-brigand",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_brigand",
+  "variante": "",
+  "anim": "Flee",
+  "modelo": "oga/Animated Defender AKA Brigand/_extraido/Defender/Defender.blend",
+  "opts": [
+   "--sem-material",
+   "Weapon"
+  ],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Danimal, You need to credit: Konstantin Maystrenko->Concept, AnthonyMyers->Modeller, Danimal->Retopo/Rigging/Animation",
+  "url": "https://opengameart.org/content/animated-defender-aka-brigand",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_dark_elf",
+  "variante": "",
+  "anim": "Run-flee",
+  "modelo": "oga/Dark Elf, game-ready and animated/_extraido/DarkElf-Final/DarkElf-Final.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-SA-3.0",
+  "autoria": "Danimal, Credit Contmike, Danimal and Lamoot",
+  "url": "https://opengameart.org/content/dark-elf-game-ready-and-animated",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_dark_elf",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "oga/Dark Elf, game-ready and animated/_extraido/DarkElf-Final/DarkElf-Final.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-SA-3.0",
+  "autoria": "Danimal, Credit Contmike, Danimal and Lamoot",
+  "url": "https://opengameart.org/content/dark-elf-game-ready-and-animated",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_darkpriest",
+  "variante": "",
+  "anim": "VM_walk",
+  "modelo": "oga/Dark Priest/Dark Priest.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-SA-3.0",
+  "autoria": "Danimal, Credit to Danimal, Dread Knight, Katarzyna Zalecka, Ancient Beast project https://AncientBeast.com",
+  "url": "https://opengameart.org/content/dark-priest",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_darkpriest",
+  "variante": "",
+  "anim": "VM_run",
+  "modelo": "oga/Dark Priest/Dark Priest.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-SA-3.0",
+  "autoria": "Danimal, Credit to Danimal, Dread Knight, Katarzyna Zalecka, Ancient Beast project https://AncientBeast.com",
+  "url": "https://opengameart.org/content/dark-priest",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_darkpriest",
+  "variante": "",
+  "anim": "VM_idle",
+  "modelo": "oga/Dark Priest/Dark Priest.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-SA-3.0",
+  "autoria": "Danimal, Credit to Danimal, Dread Knight, Katarzyna Zalecka, Ancient Beast project https://AncientBeast.com",
+  "url": "https://opengameart.org/content/dark-priest",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_darkpriest",
+  "variante": "",
+  "anim": "VM_attack_melee_1h.R",
+  "modelo": "oga/Dark Priest/Dark Priest.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-SA-3.0",
+  "autoria": "Danimal, Credit to Danimal, Dread Knight, Katarzyna Zalecka, Ancient Beast project https://AncientBeast.com",
+  "url": "https://opengameart.org/content/dark-priest",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_executioner",
+  "variante": "",
+  "anim": "Armature.000Action",
+  "modelo": "oga/Rigged, textured Executioner/_extraido/exec_rigged.blend_/exec_rigged.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "thecubber (Submitted by bart ), Model by thecubber, commissioned by the OpenGameArt.org community (http://opengameart.org)",
+  "url": "https://opengameart.org/content/rigged-textured-executioner",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_female_mage",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Animated Female Mage/female_mage_v002.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-female-mage",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_female_mage",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/Animated Female Mage/female_mage_v002.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-female-mage",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_female_mage",
+  "variante": "",
+  "anim": "Attack",
+  "modelo": "oga/Animated Female Mage/female_mage_v002.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-female-mage",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_goblin",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Goblin/goblin-FINAL.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "CDmir",
+  "url": "https://opengameart.org/content/goblin-1",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_goblin",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/Goblin/goblin-FINAL.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "CDmir",
+  "url": "https://opengameart.org/content/goblin-1",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_goblin",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/Goblin/goblin-FINAL.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "CDmir",
+  "url": "https://opengameart.org/content/goblin-1",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_goblin",
+  "variante": "",
+  "anim": "Attack.000",
+  "modelo": "oga/Goblin/goblin-FINAL.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "CDmir",
+  "url": "https://opengameart.org/content/goblin-1",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_golem",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Rock Golem/RockGolem.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Dm3d (revisão), umask007 (rig e UV), hendori-sama (modelo original, BlendSwap 9415, CC-BY)",
+  "url": "https://opengameart.org/content/rock-golem",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_golem",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/Rock Golem/RockGolem.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Dm3d (revisão), umask007 (rig e UV), hendori-sama (modelo original, BlendSwap 9415, CC-BY)",
+  "url": "https://opengameart.org/content/rock-golem",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_golem",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/Rock Golem/RockGolem.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Dm3d (revisão), umask007 (rig e UV), hendori-sama (modelo original, BlendSwap 9415, CC-BY)",
+  "url": "https://opengameart.org/content/rock-golem",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_golem",
+  "variante": "",
+  "anim": "Attack1",
+  "modelo": "oga/Rock Golem/RockGolem.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Dm3d (revisão), umask007 (rig e UV), hendori-sama (modelo original, BlendSwap 9415, CC-BY)",
+  "url": "https://opengameart.org/content/rock-golem",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_horror",
+  "variante": "",
+  "anim": "Armature|Walk|BaseLayer",
+  "modelo": "oga/3D Horror Game Monster/_extraido/Poses/Poses/Walk.fbx",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "City Building Game Art, Credit \"HorrorGameMaker.com\" or \"www.HorrorGameMaker.com\", this is not mandatory.",
+  "url": "https://opengameart.org/content/3d-horror-game-monster",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_horror",
+  "variante": "",
+  "anim": "Armature|Run|BaseLayer",
+  "modelo": "oga/3D Horror Game Monster/_extraido/Poses/Poses/Run.fbx",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "City Building Game Art, Credit \"HorrorGameMaker.com\" or \"www.HorrorGameMaker.com\", this is not mandatory.",
+  "url": "https://opengameart.org/content/3d-horror-game-monster",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_horror",
+  "variante": "",
+  "anim": "Armature|Idle|BaseLayer",
+  "modelo": "oga/3D Horror Game Monster/_extraido/Poses/Poses/Idle.fbx",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "City Building Game Art, Credit \"HorrorGameMaker.com\" or \"www.HorrorGameMaker.com\", this is not mandatory.",
+  "url": "https://opengameart.org/content/3d-horror-game-monster",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_human_q",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Animated Human Low Poly/_extraido/Animated Human by @Quaternius/Animated Human by @Quaternius/Blend/Animated Human.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/animated-human-low-poly",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_human_q",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/Animated Human Low Poly/_extraido/Animated Human by @Quaternius/Animated Human by @Quaternius/Blend/Animated Human.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/animated-human-low-poly",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_human_q",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/Animated Human Low Poly/_extraido/Animated Human by @Quaternius/Animated Human by @Quaternius/Blend/Animated Human.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/animated-human-low-poly",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_human_q",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "oga/Animated Human Low Poly/_extraido/Animated Human by @Quaternius/Animated Human by @Quaternius/Blend/Animated Human.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/animated-human-low-poly",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_knight_anim",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Animated Knight/knight.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-knight",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_knight_anim",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/Animated Knight/knight.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-knight",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_knight_anim",
+  "variante": "",
+  "anim": "Attack",
+  "modelo": "oga/Animated Knight/knight.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-knight",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_knight_q",
+  "variante": "",
+  "anim": "Walking",
+  "modelo": "oga/LowPoly Animated Knight/_extraido/Knight Character by @Quaternius/Knight Character by @Quaternius/Blends/KnightCharacter.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-animated-knight",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_knight_q",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/LowPoly Animated Knight/_extraido/Knight Character by @Quaternius/Knight Character by @Quaternius/Blends/KnightCharacter.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-animated-knight",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_knight_q",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/LowPoly Animated Knight/_extraido/Knight Character by @Quaternius/Knight Character by @Quaternius/Blends/KnightCharacter.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-animated-knight",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_knight_q",
+  "variante": "",
+  "anim": "Run_swordAttack",
+  "modelo": "oga/LowPoly Animated Knight/_extraido/Knight Character by @Quaternius/Knight Character by @Quaternius/Blends/KnightCharacter.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-animated-knight",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_lizardman",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Lizardman/_extraido/Lizardman/Lizardman2.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-SA-3.0",
+  "autoria": "Skorpio",
+  "url": "https://opengameart.org/content/lizardman-0",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_lizardman",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/Lizardman/_extraido/Lizardman/Lizardman2.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-SA-3.0",
+  "autoria": "Skorpio",
+  "url": "https://opengameart.org/content/lizardman-0",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_lizardman",
+  "variante": "",
+  "anim": "Attack1",
+  "modelo": "oga/Lizardman/_extraido/Lizardman/Lizardman2.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-SA-3.0",
+  "autoria": "Skorpio",
+  "url": "https://opengameart.org/content/lizardman-0",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_mage",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Animated Mage/mage.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-mage",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_mage",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/Animated Mage/mage.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-mage",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_mage",
+  "variante": "",
+  "anim": "Attack",
+  "modelo": "oga/Animated Mage/mage.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "Clement Wu, Nikolaus & Botanic (Submitted by Botanic )",
+  "url": "https://opengameart.org/content/animated-mage",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_female",
+  "variante": "leve",
+  "anim": "human_female_run",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_female.blend",
+  "opts": [
+   "--mostrar",
+   "^human_female_(light_(armor|boots|gloves)|hair_1)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_female",
+  "variante": "leve",
+  "anim": "human_female_idle",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_female.blend",
+  "opts": [
+   "--mostrar",
+   "^human_female_(light_(armor|boots|gloves)|hair_1)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_female",
+  "variante": "medio",
+  "anim": "human_female_run",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_female.blend",
+  "opts": [
+   "--mostrar",
+   "^human_female_(medium_(armor|boots|gloves)|hair_2)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_female",
+  "variante": "medio",
+  "anim": "human_female_idle",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_female.blend",
+  "opts": [
+   "--mostrar",
+   "^human_female_(medium_(armor|boots|gloves)|hair_2)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_female",
+  "variante": "pesado",
+  "anim": "human_female_run",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_female.blend",
+  "opts": [
+   "--mostrar",
+   "^human_female_(heavy_(armor|boots|gloves|helmet))$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_female",
+  "variante": "pesado",
+  "anim": "human_female_idle",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_female.blend",
+  "opts": [
+   "--mostrar",
+   "^human_female_(heavy_(armor|boots|gloves|helmet))$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_male",
+  "variante": "leve",
+  "anim": "human_male_run",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_male.blend",
+  "opts": [
+   "--mostrar",
+   "^human_male_(light_(armor|boots|gloves)|hair_1)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_male",
+  "variante": "leve",
+  "anim": "human_male_idle",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_male.blend",
+  "opts": [
+   "--mostrar",
+   "^human_male_(light_(armor|boots|gloves)|hair_1)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_male",
+  "variante": "medio",
+  "anim": "human_male_run",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_male.blend",
+  "opts": [
+   "--mostrar",
+   "^human_male_(medium_(armor|boots|gloves)|hair_2)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_male",
+  "variante": "medio",
+  "anim": "human_male_idle",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_male.blend",
+  "opts": [
+   "--mostrar",
+   "^human_male_(medium_(armor|boots|gloves)|hair_2)$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_male",
+  "variante": "pesado",
+  "anim": "human_male_run",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_male.blend",
+  "opts": [
+   "--mostrar",
+   "^human_male_(heavy_(armor|boots|gloves|helmet))$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_modular_male",
+  "variante": "pesado",
+  "anim": "human_male_idle",
+  "modelo": "oga/Modular RPG Characters/_extraido/modular_rpg_characters/modular_rpg_characters/human_male.blend",
+  "opts": [
+   "--mostrar",
+   "^human_male_(heavy_(armor|boots|gloves|helmet))$"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "System G6 (Qoma)",
+  "url": "https://opengameart.org/content/modular-rpg-characters",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_monk_cd",
+  "variante": "",
+  "anim": "Idle.000",
+  "modelo": "oga/Monk/MONK.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "CDmir",
+  "url": "https://opengameart.org/content/monk",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_mudeater",
+  "variante": "",
+  "anim": "Walk.Male.L",
+  "modelo": "oga/Mudeater (animated)/mudeater.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "CDmir",
+  "url": "https://opengameart.org/content/mudeater-animated",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_mutant",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/Mutant Grunt/mutant_grunt.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "laleksic (modelo), Nmn (design, CC0)",
+  "url": "https://opengameart.org/content/mutant-grunt",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_mutant",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "oga/Mutant Grunt/mutant_grunt.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "laleksic (modelo), Nmn (design, CC0)",
+  "url": "https://opengameart.org/content/mutant-grunt",
+  "modo": "estilizado",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_cleric",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Cleric.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_cleric",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Cleric.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_cleric",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Cleric.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_cleric",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Cleric.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_monk",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Monk.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_monk",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Monk.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_monk",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Monk.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_monk",
+  "variante": "",
+  "anim": "Attack",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Monk.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_ranger",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Ranger.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_ranger",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Ranger.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_ranger",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Ranger.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_ranger",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Ranger.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_rogue",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Rogue.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_rogue",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Rogue.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_rogue",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Rogue.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_rogue",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Rogue.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_warrior",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Warrior.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_warrior",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Warrior.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_warrior",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Warrior.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_warrior",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Warrior.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_wizard",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Wizard.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_wizard",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Wizard.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_wizard",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Wizard.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_rpg_wizard",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "oga/LowPoly RPG Characters/_extraido/rpg_characters_-_nov_2020/RPG Characters - Nov 2020/Blends/Wizard.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "quaternius",
+  "url": "https://opengameart.org/content/lowpoly-rpg-characters",
+  "modo": "chibi",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_scifi",
+  "variante": "",
+  "anim": "03 run",
+  "modelo": "oga/SciFi Girl/Scifi_girl.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "VSG",
+  "url": "https://opengameart.org/content/scifi-girl",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_scifi",
+  "variante": "",
+  "anim": "01 idle",
+  "modelo": "oga/SciFi Girl/Scifi_girl.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "VSG",
+  "url": "https://opengameart.org/content/scifi-girl",
+  "modo": "estilizado",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_sinbad",
+  "variante": "",
+  "anim": "RunBase",
+  "modelo": "oga/Sinbad the Ogre/_extraido/sinbad_blender/Sinbad.blend",
+  "opts": [],
+  "quadros": 1,
+  "licenca": "CC-BY-SA-3.0",
+  "autoria": "Zi Ye (Submitted by LFA )",
+  "url": "https://opengameart.org/content/sinbad-the-ogre",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_troll",
+  "variante": "",
+  "anim": "ArmatureAction",
+  "modelo": "oga/Troll Mauler/troll.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC-BY-3.0",
+  "autoria": "piacenti, I appreciate if you let me know you are using the model.",
+  "url": "https://opengameart.org/content/troll-mauler",
+  "modo": "realista",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "oga_warwolf",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "oga/WarWolf/WarWolf.blend",
+  "opts": [],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "TripleSnail (animações e redução), ThetankOmeter (modelo original, BlendSwap 6773, CC0)",
+  "url": "https://opengameart.org/content/warwolf",
+  "modo": "realista",
+  "categoria": "npc_monstro",
+  "cores_sorteio": [
+   36,
+   84
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "base",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "base",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "base",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "base",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "peasant",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "peasant",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "peasant",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "peasant",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "ranger",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "ranger",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "ranger",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_female",
+  "variante": "ranger",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "base",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "base",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "base",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "base",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "peasant",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "peasant",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "peasant",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "peasant",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "ranger",
+  "anim": "Walk_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "ranger",
+  "anim": "Jog_Fwd_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "ranger",
+  "anim": "Idle_Loop",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "qt_universal_male",
+  "variante": "ranger",
+  "anim": "Sword_Attack",
+  "modelo": "quaternius/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "opts": [
+   "--extra-modelo",
+   "quaternius/Modular Character Outfits - Fantasy[Standard]/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf",
+   "--anim-arquivo",
+   "quaternius/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb"
+  ],
+  "quadros": 8,
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, packs Universal Base Characters, Universal Animation Library e Modular Character Outfits - Fantasy)",
+  "url": "https://quaternius.com",
+  "modo": "realista",
+  "categoria": "personagem",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "khronos_fox",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "khronos/Models/Fox/glTF-Binary/Fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0 (modelo) + CC-BY-4.0 (rig, animação, conversão)",
+  "autoria": "PixelMannen (modelo); tomkranis (rig e animação); AsoboStudio e scurest (conversão glTF)",
+  "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8/Models/Fox",
+  "modo": "realista",
+  "categoria": "animal",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "khronos_fox",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "khronos/Models/Fox/glTF-Binary/Fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0 (modelo) + CC-BY-4.0 (rig, animação, conversão)",
+  "autoria": "PixelMannen (modelo); tomkranis (rig e animação); AsoboStudio e scurest (conversão glTF)",
+  "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8/Models/Fox",
+  "modo": "realista",
+  "categoria": "animal",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "khronos_fox",
+  "variante": "",
+  "anim": "Survey",
+  "modelo": "khronos/Models/Fox/glTF-Binary/Fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0 (modelo) + CC-BY-4.0 (rig, animação, conversão)",
+  "autoria": "PixelMannen (modelo); tomkranis (rig e animação); AsoboStudio e scurest (conversão glTF)",
+  "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8/Models/Fox",
+  "modo": "realista",
+  "categoria": "animal",
+  "cores_sorteio": [
+   28,
+   56
+  ]
+ },
+ {
+  "grupo": "k_pet_beaver",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-beaver.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_beaver",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-beaver.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_beaver",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-beaver.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_bee",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bee.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_bee",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bee.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_bee",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bee.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_bunny",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bunny.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_bunny",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bunny.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_bunny",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-bunny.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_cat",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cat.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_cat",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cat.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_cat",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cat.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_caterpillar",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-caterpillar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_caterpillar",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-caterpillar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_caterpillar",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-caterpillar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_chick",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-chick.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_chick",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-chick.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_chick",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-chick.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_cow",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cow.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_cow",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cow.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_cow",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-cow.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_crab",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-crab.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_crab",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-crab.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_crab",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-crab.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_deer",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-deer.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_deer",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-deer.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_deer",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-deer.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_dog",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-dog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_dog",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-dog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_dog",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-dog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_elephant",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-elephant.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_elephant",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-elephant.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_elephant",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-elephant.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_fox",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_fox",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_fox",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-fox.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_giraffe",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-giraffe.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_giraffe",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-giraffe.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_giraffe",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-giraffe.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_hog",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-hog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_hog",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-hog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_hog",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-hog.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_koala",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-koala.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_koala",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-koala.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_koala",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-koala.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_lion",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-lion.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_lion",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-lion.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_lion",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-lion.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_monkey",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-monkey.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_monkey",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-monkey.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_monkey",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-monkey.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_panda",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-panda.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_panda",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-panda.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_panda",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-panda.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_parrot",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-parrot.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_parrot",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-parrot.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_parrot",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-parrot.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_penguin",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-penguin.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_penguin",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-penguin.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_penguin",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-penguin.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_pig",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-pig.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_pig",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-pig.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_pig",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-pig.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_polar",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-polar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_polar",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-polar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_polar",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-polar.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_tiger",
+  "variante": "",
+  "anim": "walk",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-tiger.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_tiger",
+  "variante": "",
+  "anim": "run",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-tiger.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "k_pet_tiger",
+  "variante": "",
+  "anim": "idle",
+  "modelo": "kenney/Cube Pets · Kenney/_extraido/kenney_cube-pets_1.0/Models/GLB format/animal-tiger.glb",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Kenney (www.kenney.nl)",
+  "url": "https://kenney.nl/assets/cube-pets",
+  "modo": "chibi",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_uacp_cow",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Cow.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_uacp_cow",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Cow.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_uacp_cow",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Cow.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_uacp_cow",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Cow.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_uacp_pug",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_uacp_pug",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_uacp_pug",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_uacp_pug",
+  "variante": "",
+  "anim": "Punch",
+  "modelo": "quaternius/Ultimate Animated Character Pack/glTF/Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Ultimate Animated Character Pack)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_zombies_germanshepherd",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_GermanShepherd.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_zombies_germanshepherd",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_GermanShepherd.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_zombies_germanshepherd",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_GermanShepherd.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_zombies_germanshepherd",
+  "variante": "",
+  "anim": "Attack",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_GermanShepherd.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_zombies_pug",
+  "variante": "",
+  "anim": "Walk",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_zombies_pug",
+  "variante": "",
+  "anim": "Run",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_zombies_pug",
+  "variante": "",
+  "anim": "Idle",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ },
+ {
+  "grupo": "qt_zombies_pug",
+  "variante": "",
+  "anim": "Attack",
+  "modelo": "quaternius/Zombies/Characters/glTF/Characters_Pug.gltf",
+  "opts": [
+   "--encaixe",
+   "lado"
+  ],
+  "quadros": 8,
+  "pix_opts": [
+   "--sem-ilhas",
+   "4"
+  ],
+  "licenca": "CC0-1.0",
+  "autoria": "Quaternius (quaternius.com, pack Zombies)",
+  "url": "https://quaternius.com",
+  "modo": "estilizado",
+  "categoria": "animal",
+  "cores_sorteio": [
+   24,
+   44
+  ]
+ }
+]

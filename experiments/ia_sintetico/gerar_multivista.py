@@ -26,6 +26,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--saida', required=True); ap.add_argument('--n', type=int, default=8)
     ap.add_argument('--semente', type=int, default=0); ap.add_argument('--passos', type=int, default=40)
     ap.add_argument('--lado', type=int, default=768); ap.add_argument('--lora', type=float, default=1.0)
+    ap.add_argument('--elevacao', type=float, default=30.0, help='elevação da câmera ortográfica em graus (30° = RPG top-down; 0° = frontal)')
     ap.add_argument('--repixelar', type=float, default=0.0, help='força do img2img pixel-art-xl depois (0 = não)')
     a = ap.parse_args()
     from diffusers import AutoencoderKL, StableDiffusionXLImg2ImgPipeline
@@ -43,7 +44,7 @@ def main():
         pipe.load_lora_weights('nerijs/pixel-art-xl', adapter_name='pixel'); pipe.set_adapters(['pixel'], adapter_weights=[a.lora])
     if hasattr(pipe.vae, 'enable_slicing'): pipe.vae.enable_slicing()
     azs = list(AZ)
-    cams = get_orthogonal_camera(elevation_deg=[0] * 4, distance=[1.8] * 4, left=-0.55, right=0.55, bottom=-0.55, top=0.55,
+    cams = get_orthogonal_camera(elevation_deg=[a.elevacao] * 4, distance=[1.8] * 4, left=-0.55, right=0.55, bottom=-0.55, top=0.55,
                                  azimuth_deg=[x - 90 for x in azs], device=dev)
     ctrl = ((get_plucker_embeds_from_cameras_ortho(cams.c2w, [1.1] * 4, a.lado) + 1.0) / 2.0).clamp(0, 1)
     rep = None
@@ -65,7 +66,7 @@ def main():
                 im = rep(p, image=im, strength=a.repixelar, negative_prompt=NEG, num_inference_steps=30, guidance_scale=6.0,
                          generator=torch.Generator(dev).manual_seed(seed)).images[0]
             nome = f'{iid}_az{az:03d}.png'; im.save(out / nome); vistas[AZ[az]] = nome
-        json.dump({'id': iid, 'descricao': desc, 'prompt': p, 'negativo': NEG, 'semente': seed, 'vistas': vistas,
+        json.dump({'id': iid, 'descricao': desc, 'prompt': p, 'negativo': NEG, 'semente': seed, 'elevacao_deg': a.elevacao, 'vistas': vistas,
                    'origem_sintetica': 'ia:sdxl-base-1.0+mv-adapter-t2mv+pixel-art-xl' + ('+img2img' if rep else ''),
                    'licenca_modelo': 'CreativeML OpenRAIL++-M; MV-Adapter Apache-2.0; pixel-art-xl OpenRAIL-M',
                    'segundos': round(time.time() - t0, 1)}, open(out / f'{iid}.json', 'w'), ensure_ascii=False)
