@@ -31,3 +31,4 @@ verificável. A skill só muda com aprovação do dono (seção 9 do `SKILL.md`)
 | [pixel art e pseudo pixel art sintéticas de IA nos datasets (v8 em diante; v7 é o baseline sem IA)](2026-12-03-sintetico-ia.md) | aprovada pelo dono em 2026-12-03 (salvaguardas propostas) |
 | [alinhar a skill ao binário sem Python (`checar`/`normalizar`) e às lições da Rodada 3](2026-12-04-rodada3-e-fluxo-binario.md) | itens 1–4 aprovados pelo dono e aplicados em 2026-12-04 (skill 0.17.0; item 5 adiado) |
 | [suporte a sprites modulares no `pixely` (camadas, normal maps, rampas e contorno pós-composição)](2026-12-05-sprites-modulares-pixely.md) | aprovada pelo dono e aplicada em 2026-12-05 (Go + skill 0.18.0 + `sintese3d` Fase 2) |
+| [animação completa de sprites em pixel art nativo (ciclos, *keyframes*, *reframe* e auditoria temporal)](2026-12-06-animacao-ciclos-completos-e-keyframes.md) | proposta (aguardando aprovação do dono) |

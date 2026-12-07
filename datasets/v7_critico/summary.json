@@ -1,0 +1,48 @@
+{
+  "itens": 307819,
+  "grupos": 27879,
+  "splits": {
+    "treino": 267140,
+    "validacao": 18804,
+    "teste": 21875
+  },
+  "categorias": {
+    "tile": 64848,
+    "prop": 66966,
+    "npc_monstro": 24154,
+    "animal": 9079,
+    "antropomorfico": 33497,
+    "personagem": 98770,
+    "cenario": 4068,
+    "retrato": 126,
+    "efeito": 2457,
+    "ui": 3854
+  },
+  "modos": {
+    "estilizado": 128305,
+    "chibi": 39799,
+    "realista": 133973,
+    "hiper_realista": 5742
+  },
+  "detalhe": {
+    "medio": 101976,
+    "alto": 63808,
+    "baixo": 142035
+  },
+  "tipo": {
+    "tile": 67808,
+    "sprite": 236121,
+    "cena": 3890
+  },
+  "opaco": {
+    "1": 74859,
+    "0": 232960
+  },
+  "sintetico": 0,
+  "stats_build": {
+    "ok_v7": 165429,
+    "ok_v5": 142390,
+    "dup_v5": 122978,
+    "split_alinhado_por_grupo": 14768
+  }
+}

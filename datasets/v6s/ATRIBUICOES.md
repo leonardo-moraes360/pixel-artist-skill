@@ -18,7 +18,6 @@ OpenGameArt), CC-BY 3.0 e CC-BY-SA 3.0 (OpenGameArt, com autoria por item) e, na
 redistribuição. Kenney e OpenGameArt entraram só por download manual do dono (o robots.txt desses sites barra agentes de
 IA); o agente não acessou esses sites.
 
-
 | autoria | licença | itens | exemplo |
 |---|---|---|---|
 | Alejandro CG (Submitted by rogerdv ), Created by Alejandro CG, for The Key of the World project | CC-BY-3.0 | 572 | render3d/oga_basic_male |

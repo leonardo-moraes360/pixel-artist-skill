@@ -57,11 +57,14 @@ def tirar_ilhas(m, n):
 def ler(exr):
     if exr.endswith('.npz'):
         d = np.load(exr)
-        return {k: np.asarray(d[k], np.float32) for k in d.files}
-    import OpenEXR
-    f = OpenEXR.File(exr); out = {}
-    for p in f.parts:
-        for nome, ch in p.channels.items(): out[nome.split('.', 1)[-1]] = np.asarray(ch.pixels, np.float32)
+        out = {k: np.asarray(d[k], np.float32) for k in d.files}
+    else:
+        import OpenEXR
+        f = OpenEXR.File(exr); out = {}
+        for p in f.parts:
+            for nome, ch in p.channels.items(): out[nome.split('.', 1)[-1]] = np.asarray(ch.pixels, np.float32)
+    if 'Normal' not in out and all(f'Normal.{c}' in out for c in ('X', 'Y', 'Z')):
+        out['Normal'] = np.stack((out['Normal.X'], out['Normal.Y'], out['Normal.Z']), axis=-1)
     return out
 
 def normal_para_opengl(n_world, al_hi, m, cam_rot, s):

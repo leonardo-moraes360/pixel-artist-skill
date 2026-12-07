@@ -107,3 +107,19 @@ def test_sintese3d_5_direcoes_espelho_e_normal_map_opengl(tmp_path):
             assert rel['passa']['normal_map_valido'], f'{d}: {rel["normal_map"]}'
             assert not rel['normal_map']['chapado'], f'{d}: normal map chapado'
             assert rel['normal_map']['alfa_faltando'] == 0 and rel['normal_map']['alfa_sobrando'] == 0
+
+
+def test_ler_normal_canais_separados_blender5(tmp_path):
+    """Blender 5 grava a passagem Normal em canais separados Normal.X/Y/Z no EXR multicamada."""
+    h, w = 8, 8
+    nx = np.full((h, w), 0.1, np.float32)
+    ny = np.full((h, w), -0.2, np.float32)
+    nz = np.full((h, w), 0.9, np.float32)
+    p = tmp_path / 'sample.npz'
+    np.savez(p, **{'Normal.X': nx, 'Normal.Y': ny, 'Normal.Z': nz})
+    out = pixelizar.ler(str(p))
+    assert 'Normal' in out and out['Normal'].shape == (h, w, 3)
+    assert np.allclose(out['Normal'][..., 0], nx)
+    assert np.allclose(out['Normal'][..., 1], ny)
+    assert np.allclose(out['Normal'][..., 2], nz)
+

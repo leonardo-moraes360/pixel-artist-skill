@@ -6,6 +6,7 @@
 *.jpeg
 *.webp
 ATRIBUICOES.md
+.claude/
 .obsidian/
 graphify-out/
 dist/

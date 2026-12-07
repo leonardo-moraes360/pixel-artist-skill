@@ -21,7 +21,7 @@ torch.set_num_threads(int(os.environ.get('PIXELY_THREADS', '1')))
 RANK, MUNDO, LOCAL = int(os.environ.get('RANK', 0)), int(os.environ.get('WORLD_SIZE', 1)), int(os.environ.get('LOCAL_RANK', 0))
 _GPU = torch.cuda.is_available() and os.environ.get('PIXELY_CPU') != '1'
 DEV = torch.device(('cuda' if MUNDO == 1 else f'cuda:{LOCAL}') if _GPU else 'cpu')
-TROCA_LR = {0: 0, 1: 3, 2: 2, 3: 1}          # espelhar troca esquerda <-> direita
+TROCA_LR = {0: 0, 1: 3, 2: 2, 3: 1, 4: 7, 5: 6, 6: 5, 7: 4}   # espelhar troca esquerda <-> direita e diagonais L <-> O
 
 def matiz(a, dh, cache):
     """Rotação de matiz pela tabela de cores (mesma dh -> mesma troca de cor em origem e alvo)."""
@@ -159,18 +159,70 @@ def transladar(src, tgt, g, maxd=4):
         return torch.where(ok[..., None], b, torch.zeros_like(b))
     return mover(src), mover(tgt)
 
-# ------------------------------------------------------------------ g02: vários conjuntos com máscara de quadros
-def carregar(caminhos):
-    """Concatena conjuntos (LPC, v5...). Conjuntos sem `disp` (LPC) ganham a máscara pelos quadros válidos `nq`."""
-    fols, disps, splits, orig, hms, grs = [], [], [], [], [], []
+# ------------------------------------------------------------------ g02/g09: vários conjuntos (denso 64 ou esparso 128/8-dir)
+class Acervo:
+    """Armazenamento esparso de sprites: `quadros` (M, L, L, 4) uint8 + `mapa` (N, D, F) int32 (-1 = ausente)."""
+    def __init__(self, quadros, mapa):
+        self.quadros = quadros
+        self.mapa = mapa
+        self.lado = int(quadros.shape[1])
+        self.n_dirs = int(mapa.shape[1])
+        self._zero = np.zeros((self.lado, self.lado, 4), np.uint8)
+    def __len__(self): return len(self.mapa)
+    def quadro(self, i, d, q):
+        idx = int(self.mapa[i, d, q])
+        return self.quadros[idx] if idx >= 0 else self._zero
+    def vistas(self, i, q, e=None):
+        out = np.zeros((self.n_dirs, self.lado, self.lado, 4), np.uint8)
+        for d in range(self.n_dirs):
+            if e is not None and d == e: continue
+            idx = int(self.mapa[i, d, q])
+            if idx >= 0: out[d] = self.quadros[idx]
+        return out
+
+def _encaixar_lote(q, lado):
+    """Encaixa quadros (M, H, W, 4) em (M, lado, lado, 4) ancorados na base e centralizados na horizontal."""
+    H, W = q.shape[1], q.shape[2]
+    if H == lado and W == lado: return q
+    assert H <= lado and W <= lado, f'quadro {H}x{W} maior que --lado {lado}'
+    out = np.zeros((len(q), lado, lado, 4), np.uint8)
+    y0, x0 = lado - H, (lado - W) // 2
+    out[:, y0:y0 + H, x0:x0 + W] = q
+    return out
+
+def carregar(caminhos, lado=64, n_dirs=4):
+    """Concatena conjuntos (LPC, v5, v6s, v7 64 ou 128, densos ou esparsos) num `Acervo` unificado."""
+    quadros_l, mapas_l, disps, splits, orig, hms, grs = [], [], [], [], [], [], []
+    off = 0
     for k, c in enumerate(caminhos):
-        d = np.load(c); f = d['folhas']; hms.append(d['hmax'] if 'hmax' in d else np.zeros(len(f), np.int16))
-        grs.append(np.array([f'{k}:{g}' for g in d['grupo']]) if 'grupo' in d else np.array([f'{k}:#{i}' for i in range(len(f))]))
-        if 'disp' in d: disp = d['disp']
-        else: disp = np.arange(f.shape[2])[None, None, :] < d['nq'][:, None, None].astype(int); disp = np.repeat(disp, 4, 1)
-        fols.append(f); disps.append(disp); splits.append(d['split']); orig.append(np.full(len(f), k))
+        d = np.load(c)
+        if 'quadros' in d:
+            qk = _encaixar_lote(d['quadros'], lado)
+            mk = d['mapa'].astype(np.int32)
+            disp = d['disp'] if 'disp' in d else (mk >= 0)
+            N, D, F = mk.shape
+        else:
+            f = d['folhas']; N, D, F = f.shape[:3]
+            if 'disp' in d: disp = d['disp']
+            else: disp = np.arange(F)[None, None, :] < d['nq'][:, None, None].astype(int); disp = np.repeat(disp, D, 1)
+            ii, dd, qq = np.nonzero(disp)
+            qk = _encaixar_lote(f[ii, dd, qq], lado)
+            mk = np.full((N, D, F), -1, np.int32)
+            mk[ii, dd, qq] = np.arange(len(qk), dtype=np.int32)
+        if D < n_dirs:
+            mk_pad = np.full((N, n_dirs, F), -1, np.int32); mk_pad[:, :D] = mk; mk = mk_pad
+            dp_pad = np.zeros((N, n_dirs, F), bool); dp_pad[:, :D] = disp; disp = dp_pad
+        elif D > n_dirs:
+            mk = mk[:, :n_dirs]; disp = disp[:, :n_dirs]
+        mk_off = np.where(mk >= 0, mk + off, -1).astype(np.int32)
+        off += len(qk)
+        quadros_l.append(qk); mapas_l.append(mk_off); disps.append(disp)
+        hms.append(d['hmax'] if 'hmax' in d else np.zeros(N, np.int16))
+        grs.append(np.array([f'{k}:{g}' for g in d['grupo']]) if 'grupo' in d else np.array([f'{k}:#{i}' for i in range(N)]))
+        splits.append(d['split']); orig.append(np.full(N, k))
     carregar.grupos = np.concatenate(grs)      # personagem de origem de cada folha (para --por-grupo)
-    return np.concatenate(fols), np.concatenate(disps), np.concatenate(splits), np.concatenate(orig), np.concatenate(hms)
+    acervo = Acervo(np.concatenate(quadros_l, 0), np.concatenate(mapas_l, 0))
+    return acervo, np.concatenate(disps), np.concatenate(splits), np.concatenate(orig), np.concatenate(hms)
 
 def tuplas(disp, idx):
     """Pares válidos: direção (i, q, d, e) com d != e nas duas direções disponíveis no quadro q; próximo quadro (i, d, q)."""
@@ -183,12 +235,18 @@ def tuplas(disp, idx):
     return np.array(dr, np.int64).reshape(-1, 4), np.array(px, np.int64).reshape(-1, 3)
 
 class FluxoGPU2(FluxoGPU):
-    """Como FluxoGPU, mas sorteia de listas de pares válidos (respeita quadros ausentes) e sobreamostra os conjuntos depois
-    do primeiro (`p_extra`): são eles que trazem estilos e proporções além do LPC."""
-    def __init__(self, fol, disp, orig, idx, lote, semente, p_prox=0.3, p_extra=0.5, pesos_conj=None, grupos=None, por_grupo=()):
-        self.fol = torch.from_numpy(fol).to(DEV); self.lote, self.p_prox = lote, p_prox
+    """Sorteia pares válidos de um `Acervo` (64 ou 128, 4 ou 8 direções); mantém quadros na GPU se couberem (< 2 GB)
+    ou em RAM de CPU transferindo só o lote (overhead < 0,5 ms/passo)."""
+    def __init__(self, acervo, disp, orig, idx, lote, semente, p_prox=0.3, p_extra=0.5, pesos_conj=None, grupos=None, por_grupo=()):
+        self.acervo = acervo; self.lado = acervo.lado; self.n_dirs = acervo.n_dirs
+        self.em_gpu = (DEV.type == 'cuda') and (acervo.quadros.nbytes < 2 * 1024 ** 3)
+        if self.em_gpu:
+            self.quadros_g = torch.from_numpy(acervo.quadros).to(DEV)
+            self.mapa_g = torch.from_numpy(acervo.mapa.astype(np.int64)).to(DEV)
+        self.lote, self.p_prox = lote, p_prox
         self.disp = torch.from_numpy(disp).to(DEV)
-        self.g = torch.Generator(device=DEV).manual_seed(semente); self.troca = torch.tensor([0, 3, 2, 1], device=DEV)
+        self.g = torch.Generator(device=DEV).manual_seed(semente)
+        self.troca = torch.tensor([0, 3, 2, 1, 7, 6, 5, 4][:self.n_dirs], device=DEV)
         dr, px = tuplas(disp, idx)
         def pesos(i):
             if pesos_conj is not None:
@@ -207,8 +265,13 @@ class FluxoGPU2(FluxoGPU):
             return torch.tensor(np.where(extra, p_extra / n_ex, (1 - p_extra) / n_lp) if extra.any() else np.ones(len(i)), dtype=torch.float, device=DEV)
         self.dr, self.px = torch.from_numpy(dr).to(DEV), torch.from_numpy(px).to(DEV)
         self.wdr, self.wpx = pesos(dr[:, 0]), pesos(px[:, 0])
+    def _pegar(self, i, d, q):
+        if self.em_gpu:
+            return self.quadros_g[self.mapa_g[i, d, q]]
+        idx = self.acervo.mapa[i.cpu().numpy(), d.cpu().numpy(), q.cpu().numpy()]
+        return torch.from_numpy(self.acervo.quadros[idx]).to(DEV, non_blocking=True)
     def lote_(self):
-        B, g = self.lote, self.g
+        B, g, L = self.lote, self.g, self.lado
         n_px = int((torch.rand(B, device=DEV, generator=g) < self.p_prox).sum()); n_dr = B - n_px
         if not hasattr(self, 'tem_px'): self.tem_px = bool(len(self.wpx)) and float(self.wpx.sum()) > 0
         if not self.tem_px: n_px, n_dr = 0, B          # conjunto sem animação (ex.: só a IA de quadro único): só troca de direção
@@ -216,19 +279,21 @@ class FluxoGPU2(FluxoGPU):
         a = self.dr[sel(self.wdr, n_dr)]; b = self.px[sel(self.wpx, n_px)]
         i = torch.cat([a[:, 0], b[:, 0]]); q = torch.cat([a[:, 1], b[:, 2]]); qa = torch.cat([a[:, 1], b[:, 2] + 1])
         d = torch.cat([a[:, 2], b[:, 1]]); e = torch.cat([a[:, 3], b[:, 1]]); prox = torch.cat([torch.zeros(n_dr, dtype=torch.bool, device=DEV), torch.ones(n_px, dtype=torch.bool, device=DEV)])
-        src, tgt = self.fol[i, d, q], self.fol[i, e, qa]
+        src, tgt = self._pegar(i, d, q), self._pegar(i, e, qa)
         vis = None
         if getattr(self, 'vistas', False):
             # g06g: as 4 direções do quadro q da origem; somem a pedida (na troca de direção) e as ausentes
-            vis = self.fol[i, :, q]                                                          # (B, 4, H, W, 4)
-            ok = self.disp[i, :, q] & ~((torch.arange(4, device=DEV)[None] == e[:, None]) & ~prox[:, None])
+            ic, qc = i.cpu().numpy(), q.cpu().numpy()
+            vs = np.stack([self.acervo.vistas(int(ic[j]), int(qc[j]))[:4] for j in range(B)])
+            vis = torch.from_numpy(vs).to(DEV, non_blocking=True)
+            ok = self.disp[i, :4, q] & ~((torch.arange(4, device=DEV)[None] == e[:, None]) & ~prox[:, None])
             vis = torch.where(ok[:, :, None, None, None], vis, torch.zeros_like(vis))
         esp = torch.rand(B, device=DEV, generator=g) < 0.5
         src = torch.where(esp[:, None, None, None], src.flip(2), src); tgt = torch.where(esp[:, None, None, None], tgt.flip(2), tgt)
-        if vis is not None: vis = torch.where(esp[:, None, None, None, None], vis.flip(3)[:, self.troca], vis)
+        if vis is not None: vis = torch.where(esp[:, None, None, None, None], vis.flip(3)[:, self.troca[:4]], vis)
         d = torch.where(esp, self.troca[d], d); e = torch.where(esp, self.troca[e], e)
         perm = self.PERMS.to(DEV)[torch.randint(6, (B,), device=DEV, generator=g)]
-        idxc = torch.cat([perm, torch.full((B, 1), 3, device=DEV)], 1)[:, None, None, :].expand(-1, 64, 64, -1)
+        idxc = torch.cat([perm, torch.full((B, 1), 3, device=DEV)], 1)[:, None, None, :].expand(-1, L, L, -1)
         tgt, src = tgt.gather(3, idxc), src.gather(3, idxc)
         if vis is not None: vis = vis.gather(4, idxc[:, None].expand(-1, 4, -1, -1, -1)); self.vis_u8 = vis
         if getattr(self, 'aum', False):
@@ -245,20 +310,18 @@ class FluxoGPU2(FluxoGPU):
         if getattr(self, 'cru', False): return self._t(tgt), self._t(src), d, e, prox.long(), tgt, src   # g04: uint8 para a paleta
         return self._t(tgt), self._t(src), d, e, prox.long()
 
-def vistas_np(fol, disp, i, q, e=None):
-    """As 4 direções do quadro q (g06g), com a direção pedida `e` (troca de direção) e as ausentes transparentes."""
-    v = fol[i, :, q].copy(); ok = disp[i, :, q].copy()
-    if e is not None: ok[e] = False
-    v[~ok] = 0
-    return v
-
-def conjunto_fixo2(fol, disp, idx, n, semente, p_prox=0.3):
-    dr, px = tuplas(disp, idx); rng = np.random.default_rng(semente); out = []
+def conjunto_fixo2(acervo, disp, idx, n, semente, p_prox=0.3, so_diag=False):
+    dr, px = tuplas(disp, idx)
+    if so_diag:
+        dr = dr[(dr[:, 2] >= 4) | (dr[:, 3] >= 4)] if len(dr) else dr
+        px = px[px[:, 1] >= 4] if len(px) else px
+    rng = np.random.default_rng(semente); out = []
+    if not len(dr) and not len(px): return out
     for _ in range(n):
-        if len(px) and rng.random() < p_prox:
-            i, d, q = px[rng.integers(len(px))]; out.append((fol[i, d, q], fol[i, d, q + 1], int(d), int(d), 1, vistas_np(fol, disp, i, q)))
+        if len(px) and (not len(dr) or rng.random() < p_prox):
+            i, d, q = px[rng.integers(len(px))]; out.append((acervo.quadro(i, d, q), acervo.quadro(i, d, q + 1), int(d), int(d), 1, acervo.vistas(i, q)[:4]))
         elif len(dr):
-            i, q, d, e = dr[rng.integers(len(dr))]; out.append((fol[i, d, q], fol[i, e, q], int(d), int(e), 0, vistas_np(fol, disp, i, q, e)))
+            i, q, d, e = dr[rng.integers(len(dr))]; out.append((acervo.quadro(i, d, q), acervo.quadro(i, e, q), int(d), int(e), 0, acervo.vistas(i, q, e)[:4]))
     return out
 
 def entrada_vistas(vis_u8):
@@ -307,7 +370,7 @@ def avaliar(rede, pares, passos=32, lote=64, carga=1.0, cfg=1.0):
             out = x[j] if pal else M.para_rgba(x[j].float(), p[0])
             m = metricas(out, p[1]); m['tarefa'] = M.TAREFAS[p[4]]; res['gerador'].append(m)
             c = metricas(p[0], p[1]); c['tarefa'] = m['tarefa']; res['copia'].append(c)
-            if {p[2], p[3]} == {1, 3}: e = metricas(p[0][:, ::-1], p[1]); e['tarefa'] = m['tarefa']; res['espelho'].append(e)
+            if {p[2], p[3]} in ({1, 3}, {4, 7}, {5, 6}): e = metricas(p[0][:, ::-1], p[1]); e['tarefa'] = m['tarefa']; res['espelho'].append(e)
             if len(exemplos) < 24: exemplos.append((p[0], out, p[1]))
     resumo = {}
     for nome, lista in res.items():
@@ -316,13 +379,16 @@ def avaliar(rede, pares, passos=32, lote=64, carga=1.0, cfg=1.0):
             if sel: resumo[f'{nome}/{tar}'] = {k: round(float(np.mean([r[k] for r in sel])), 4) for k in ('iou_alfa', 'acerto_uniao', 'acerto_cor_inter')} | {'n': len(sel)}
     return resumo, exemplos
 
-def painel(exemplos, caminho, z=3):
+def painel(exemplos, caminho, z=None):
     from PIL import Image
+    if not exemplos: return
+    L = exemplos[0][0].shape[0]
+    if z is None: z = 2 if L >= 128 else 3
     def rgb(a):
         bg = np.where((np.indices(a.shape[:2]).sum(0) // 4) % 2, 200, 228)[..., None]; al = a[..., 3:4] / 255
         return (a[..., :3] * al + bg * (1 - al)).astype(np.uint8)
-    linhas = [np.concatenate([rgb(s), np.full((64, 4, 3), 255, np.uint8), rgb(o), np.full((64, 4, 3), 255, np.uint8), rgb(t)], 1) for s, o, t in exemplos]
-    cols = [np.concatenate(linhas[i:i + 8] + [np.full((64, linhas[0].shape[1], 3), 255, np.uint8)] * (8 - len(linhas[i:i + 8])), 0) for i in range(0, len(linhas), 8)]
+    linhas = [np.concatenate([rgb(s), np.full((L, 4, 3), 255, np.uint8), rgb(o), np.full((L, 4, 3), 255, np.uint8), rgb(t)], 1) for s, o, t in exemplos]
+    cols = [np.concatenate(linhas[i:i + 8] + [np.full((L, linhas[0].shape[1], 3), 255, np.uint8)] * (8 - len(linhas[i:i + 8])), 0) for i in range(0, len(linhas), 8)]
     im = np.concatenate([np.pad(c, ((0, 0), (0, 12), (0, 0)), constant_values=255) for c in cols], 1)
     Image.fromarray(np.repeat(np.repeat(im, z, 0), z, 1)).save(caminho)
 
@@ -337,6 +403,11 @@ def main():
     ap.add_argument('--passos', type=int, default=40000); ap.add_argument('--lote', type=int, default=128); ap.add_argument('--lr', type=float, default=3e-4)
     # com torchrun use --dim: ele lê `--d` como abreviação de uma opção dele
     ap.add_argument('--d', '--dim', dest='d', type=int, default=256); ap.add_argument('--camadas', type=int, default=8); ap.add_argument('--patch', type=int, default=2)
+    ap.add_argument('--lado', type=int, default=64, help='lado do canvas quadrado (64 ou 128)')
+    ap.add_argument('--n-dirs', type=int, choices=(4, 8), default=4, help='4 direções ortogonais ou 8 (inclui diagonais)')
+    ap.add_argument('--escala', type=int, choices=(1, 2), default=1, help='1 = DiT puro; 2 = híbrido Conv 2x + DiT + skip (128x128 em 1024 tokens)')
+    ap.add_argument('--ch-conv', type=int, default=64, help='canais do stem/decoder convolucional quando --escala 2')
+    ap.add_argument('--peso-fg', type=float, default=0.0, help='reforço de perda na silhueta (+halo 2px) vs fundo transparente (ex.: 3.0 em 128x128)')
     ap.add_argument('--reforco', type=float, default=0.25, help='fração de timesteps em ruído alto U(0.8, 1)')
     ap.add_argument('--carga', type=float, default=0.5, help='fração do tempo com a GPU trabalhando (pausa entre passos; consumo médio menor)')
     ap.add_argument('--paleta', action='store_true', help='g04: saída em índice da paleta da origem + origem espelhada na entrada')
@@ -368,15 +439,19 @@ def main():
         if DEV.type == 'cuda': torch.cuda.set_device(DEV)
         dist.init_process_group('nccl' if DEV.type == 'cuda' else 'gloo')
         if a.so_avaliar and RANK > 0: dist.destroy_process_group(); return     # avaliação: só o processo 0
-    torch.manual_seed(0); fol, disp, split, orig, hmax = carregar(a.dados)
+    torch.manual_seed(0); fol, disp, split, orig, hmax = carregar(a.dados, lado=a.lado, n_dirs=a.n_dirs)
     tr, va, te = np.nonzero(split == 0)[0], np.nonzero(split == 1)[0], np.nonzero(split == 2)[0]
-    rede = (MP.GeradorPaleta(64, a.patch, a.d, a.camadas, fdim=a.fdim, copia=a.copia, desloc=a.desloc, vistas=a.vistas, st=a.st, drop=a.drop) if a.paleta else M.GeradorDiT(64, a.patch, a.d, a.camadas, drop=a.drop)).to(DEV)
+    rede = (MP.GeradorPaleta(a.lado, a.patch, a.d, a.camadas, fdim=a.fdim, copia=a.copia, desloc=a.desloc, vistas=a.vistas, st=a.st, drop=a.drop, n_dirs=a.n_dirs, escala=a.escala, ch_conv=a.ch_conv) if a.paleta else M.GeradorDiT(a.lado, a.patch, a.d, a.camadas, drop=a.drop, n_dirs=a.n_dirs)).to(DEV)
     rede.ckpt, rede.ckpt_cada = a.ckpt, a.ckpt_cada
     if a.init:
         sd = torch.load(a.init, map_location=DEV, weights_only=True)['state_dict']
         w = sd['entrada.weight']
-        if w.shape != rede.entrada.weight.shape:         # --vistas: canais novos começam com peso zero (mesma saída do init)
+        if w.shape != rede.entrada.weight.shape and w.shape[0] == rede.entrada.weight.shape[0] and w.shape[1] < rede.entrada.weight.shape[1]:
             sd['entrada.weight'] = torch.cat([w, torch.zeros(w.shape[0], rede.entrada.weight.shape[1] - w.shape[1], device=w.device, dtype=w.dtype)], 1)
+        for ek in ('e_src.weight', 'e_tgt.weight'):
+            if ek in sd and sd[ek].shape[0] < getattr(rede, ek.split('.')[0]).weight.shape[0]:
+                cur = getattr(rede, ek.split('.')[0]).weight.data.clone()
+                cur[:sd[ek].shape[0]] = sd[ek]; sd[ek] = cur
         faltam, _ = rede.load_state_dict(sd, strict=not (a.copia or a.desloc))
         if RANK == 0 and faltam: print(json.dumps({'init_sem': faltam}), flush=True)     # --copia: e_copia começa do zero
     ema = copy.deepcopy(rede).eval()
@@ -417,7 +492,7 @@ def main():
                 cod, prgb, pmask = MP.paleta(pal); idx = MP.indices(cod, pmask, tu)
                 idx_src = MP.indices(cod, pmask, su) if (a.copia or a.desloc) else None
                 with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
-                    l, lv, lce = MP.perda(treino, x0, src, ds, dt, ta, prgb, pmask, idx, a.reforco, a.peso_ce, idx_src, vis, ce_pow=a.ce_pow, p_cfg=a.p_cfg)
+                    l, lv, lce = MP.perda(treino, x0, src, ds, dt, ta, prgb, pmask, idx, a.reforco, a.peso_ce, idx_src, vis, ce_pow=a.ce_pow, p_cfg=a.p_cfg, peso_fg=a.peso_fg)
                 acc_v += lv.item(); acc_ce += lce.item()
             else:
                 x0, src, ds, dt, ta = fg.lote_()
@@ -459,11 +534,14 @@ def main():
     alvos = []                               # avaliação separada por conjunto (LPC, v5...) e, onde houver `hmax`, só o bloco A (>= 48)
     for k, cam in enumerate(a.dados):
         rot = os.path.splitext(os.path.basename(cam))[0]; idx = base[orig[base] == k]
-        alvos.append((rot, idx))
-        if (hmax[idx] > 0).any(): alvos.append((rot + '_a48', idx[hmax[idx] >= 48]))
-    for rot, idx in alvos:
+        alvos.append((rot, idx, False))
+        if (hmax[idx] > 0).any(): alvos.append((rot + '_a48', idx[hmax[idx] >= 48], False))
+        if a.lado > 64 and (hmax[idx] >= 65).any(): alvos.append((rot + '_a65', idx[hmax[idx] >= 65], False))
+        if a.n_dirs > 4 and len(idx) and disp[idx, 4:, :].any(): alvos.append((rot + '_diag', idx, True))
+    for rot, idx, so_diag in alvos:
         if not len(idx): continue
-        pares = conjunto_fixo2(fol, disp, idx, a.n_aval, 303 if a.teste else 101)
+        pares = conjunto_fixo2(fol, disp, idx, a.n_aval, 303 if a.teste else 101, so_diag=so_diag)
+        if not pares: continue
         resumo, ex = avaliar(ema, pares, passos=a.passos_aval, lote=a.lote_aval, carga=a.carga, cfg=a.cfg); tudo[rot] = resumo | {'personagens': int(len(idx))}
         painel(ex, os.path.join(a.saida, f'painel_{nome}_{rot}.png')); print(rot, json.dumps(resumo, ensure_ascii=False), flush=True)
     json.dump({'params': nparams, 'cfg': vars(a), nome: tudo}, open(os.path.join(a.saida, f'resultado_{nome}.json'), 'w'), indent=1, ensure_ascii=False)

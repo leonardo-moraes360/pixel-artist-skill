@@ -25,13 +25,14 @@ def chave(t, h):
     base = '_'.join(x for x in (t['grupo'], t['variante'], re.sub(r'[^A-Za-z0-9]+', '-', t['anim']).strip('-'), str(h)) if x)
     return base[:90] + '_' + hashlib.sha1(json.dumps([t, h], sort_keys=True).encode()).hexdigest()[:6]
 
-def pix_cor(k, a):
+def pix_cor(k, a, t=None):
     """Opções de cor do pixelizar: curva de valor e saturação, e teto de paleta sorteado por trabalho (determinístico pela
-    chave) para a distribuição de cores não ficar presa em 24."""
+    chave) para a distribuição de cores não ficar presa em 24. Se o item do catálogo definir `cores_sorteio`, ele vence."""
     out = []
     if a.clarear: out += ['--clarear', str(a.clarear), '--saturar', str(a.saturar)]
-    if a.cores_sorteio:
-        lo, hi = a.cores_sorteio; out += ['--cores', str(lo + int(hashlib.sha1(k.encode()).hexdigest(), 16) % (hi - lo + 1))]
+    faixa = (t.get('cores_sorteio') if t else None) or a.cores_sorteio
+    if faixa:
+        lo, hi = faixa; out += ['--cores', str(lo + int(hashlib.sha1(k.encode()).hexdigest(), 16) % (hi - lo + 1))]
     return out
 
 def argv_render(t, h, a, saida):
@@ -41,8 +42,11 @@ def argv_render(t, h, a, saida):
             *[os.path.join(a.raiz, o) if i and t['opts'][i - 1] in ('--anim-arquivo', '--pele', '--extra-modelo') else o for i, o in enumerate(t['opts'])]]
 
 def argv_montar(t, k, a, pix, parte):
-    return [pix, parte, '--personagem', k, '--grupo', f"render3d/{t['grupo']}", '--licenca', t['licenca'], '--autoria', t['autoria'],
-            '--url', t['url'], '--modo', t['modo'], '--categoria', t['categoria'], '--pixely', a.pixely]
+    out = [pix, parte, '--personagem', k, '--grupo', f"render3d/{t['grupo']}", '--licenca', t['licenca'], '--autoria', t['autoria'],
+           '--url', t['url'], '--modo', t['modo'], '--categoria', t['categoria'], '--pixely', a.pixely,
+           '--fonte', getattr(a, 'fonte', 'v6_render3d'), '--versao', getattr(a, 'versao', 'v6s')]
+    if t.get('variante'): out += ['--variante', t['variante']]
+    return out
 
 class Renderizador:
     """Um processo `render.py --servir` (sessão do Blender aberta entre trabalhos). Recomeça sozinho se o processo cair;
@@ -89,7 +93,7 @@ def etapa_cpu(t, h, k, a, tmp, parte, seg_render):
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 pix_extra = ['--espelhar-diagonais'] if getattr(a, 'espelhar_diagonais', False) else []
-                pixelizar.main([os.path.join(tmp, 'exr'), os.path.join(tmp, 'pix'), *t.get('pix_opts', []), *pix_cor(k, a), *pix_extra])
+                pixelizar.main([os.path.join(tmp, 'exr'), os.path.join(tmp, 'pix'), *t.get('pix_opts', []), *pix_cor(k, a, t), *pix_extra])
         except BaseException: return k, 'erro pixelizar', traceback.format_exc()[-300:]
         t1 = time.time()
         try:
@@ -191,6 +195,8 @@ def juntar(a):
         alt[r['resolucao']] += 1
         if int(r['h']) >= 96: alt96.add(r['grupo'])
     resumo = {'itens': len(linhas), 'grupos': len(por_grupo), 'grupos_multi_direcao': len(multi), 'grupos_com_h_96_ou_mais': len(alt96),
+              'com_normal_map': sum(1 for r in linhas if ';normal=' in r['extra']),
+              'por_direcao': dict(collections.Counter(next((p[4:] for p in r['extra'].split(';') if p.startswith('dir=')), '') for r in linhas)),
               'trabalhos': len(feitos), 'duplicatas_removidas': duplicatas, 'cor_corrigida': sum(1 for f in feitos if f.get('cor')), 'recusados_quadros': sum(1 for r in recusas if r['id']),
               'folhas_recusadas_inteiras': sum(1 for r in recusas if not r['id']),
               'por_licenca': dict(collections.Counter(r['licenca'] for r in linhas)),
@@ -215,6 +221,8 @@ def main():
     ap.add_argument('--direcoes', choices=('4', '5', '8'), default='4', help='4 ortogonais, 5 canônicas (s/sl/l/nl/n) ou 8 completas')
     ap.add_argument('--normal-map', action='store_true', help='renderiza passagem Normal e gera _n.png OpenGL por sprite')
     ap.add_argument('--espelhar-diagonais', action='store_true', help='no modo 5 direções, gera também so/o/no espelhando albedo e normal map')
+    ap.add_argument('--versao', default='v6s', help='valor da coluna versao no metadata.csv (ex.: v7s)')
+    ap.add_argument('--fonte', default='v6_render3d', help='valor da coluna fonte no metadata.csv (ex.: v7_render3d)')
     ap.add_argument('--juntar', help='pasta do dataset final (ex.: datasets/v6s)')
     a = ap.parse_args()
     if a.juntar: return juntar(a)

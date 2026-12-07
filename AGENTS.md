@@ -7,20 +7,20 @@ experimentos.
 **Recebeu o link para instalar?** Siga a seção [Instalar do README](README.md#instalar): ela tem um prompt pronto e
 os comandos manuais (plugin pelo marketplace, binário com SHA256 conferido, MCP). Não altere arquivos do repositório
 para instalar. Para conferir a instalação: o `SKILL.md` instalado começa com `name: "pixel-artist"`, `pixely versao`
-mostra `"modelos_embutidos": true` e a sessão lista as ferramentas `revisar_sprite`, `gerar_direcao`,
-`proximo_quadro` e `licencas`.
+mostra `"modelos_embutidos": true` e a sessão lista as ferramentas `revisar_sprite`, `checar_sprite`,
+`normalizar_sprite`, `gerar_direcao`, `proximo_quadro` e `licencas`.
 
 ## Estrutura
 
 | caminho | conteúdo |
 |---|---|
 | `.claude-plugin/marketplace.json` | catálogo do marketplace (1 plugin) |
-| `plugins/pixel-artist/` | plugin: `plugin.json`, `.mcp.json` (MCP `pixely`), `skills/pixel-artist/SKILL.md` e `tools/` (análise em Python) |
-| `cmd/pixely/`, `internal/` | binário `pixely`: `mcp`, `engine` (`ort`, `imagem`, `revisor`, `gerador`), `models`, `cache`. Arquitetura: [docs/desenvolvimento/binario.md](docs/desenvolvimento/binario.md) |
+| `plugins/pixel-artist/` | plugin: `plugin.json`, `.mcp.json` (MCP `pixely`), `hooks/hooks.json`, `skills/pixel-artist/SKILL.md` e `tools/` (análise em Python) |
+| `cmd/pixely/`, `internal/` | binário `pixely`: `mcp`, `engine` (`ort`, `imagem`, `revisor`, `checar`, `normalizar`, `gerador`), `models`, `cache`. Arquitetura: [docs/desenvolvimento/binario.md](docs/desenvolvimento/binario.md) |
 | `internal/testdata/goldens/` | saídas da antiga inferência Python, para provar paridade do Go (versionado) |
 | `treino/` | pacote Python `pixely`: treino do crítico e do gerador, montagem dos datasets e export para ONNX ([treino/README.md](treino/README.md)) |
-| `datasets/v1..v7/`, `v6s/` | DATASHEET, FONTES, ATRIBUICOES, metadados e `MANIFESTO.json`; imagens nas Releases `dataset-vN` |
-| `experiments/` | `cavaleiro/`, `lotes/`, `replicacao/` (raposa, ruivo), `avaliacao/` (gosto, votos), `agentes/` (skillopt, inkling), `sintese3d_desempenho/` |
+| `datasets/v1..v7/`, `v6s/`, `v7s/`, `v7_critico/` | DATASHEET, FONTES, ATRIBUICOES, metadados e `MANIFESTO.json`; imagens nas Releases `dataset-vN` |
+| `experiments/` | `cavaleiro/`, `lotes/`, `replicacao/` (raposa, ruivo), `avaliacao/` (gosto, votos), `agentes/` (skillopt, inkling), `ia_sintetico/`, `sintese3d_desempenho/` |
 | `docs/` | `desenvolvimento/` (binário, compilar, release), `resultados/`, `propostas/` (índice com status), `handoffs/`, `notas/` |
 | `.github/` | CI de PR (com job `plano`), release por tag `v*`, gitleaks, CodeQL, Dependabot |
 

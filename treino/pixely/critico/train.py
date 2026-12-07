@@ -28,7 +28,8 @@ from pixely.critico import corrupt as C
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CATS_ORDEM = ['personagem', 'npc_monstro', 'prop', 'tile', 'efeito', 'ui', 'retrato', 'cenario', 'animal', 'antropomorfico']
 CATS = CATS_ORDEM[:8]          # padrão do v0.1 (sobrescrito por set_labels)
-MODOS = ['chibi', 'realista', 'hiper_realista']
+MODOS_ORDEM = ['chibi', 'estilizado', 'realista', 'hiper_realista']
+MODOS = ['chibi', 'realista', 'hiper_realista']   # padrão v0.2–v0.5 (sobrescrito por set_modos quando estilizado existe)
 from pixely.comum.imagem import PATCH, CANVAS, hue_rotate, patch_of, place_native, fit_canvas, to_array   # sem torch (inferência via ONNX)
 
 def to_tensor(a): return torch.from_numpy(to_array(a))
@@ -52,6 +53,14 @@ def set_defeitos(nomes):
 
 def set_labels(cats):
     global CATS; CATS = list(cats)
+
+def set_modos(modos):
+    global MODOS; MODOS = list(modos)
+
+def modos_from(rows):
+    present = {r.get('modo') for r in rows if r.get('modo') in MODOS_ORDEM}
+    if not present: return list(MODOS)
+    return [m for m in MODOS_ORDEM if m in present]
 
 def labels_from(rows, merge=None):
     """Categorias presentes no dataset, na ordem canônica. merge='tile+cenario' junta classes no rótulo da primeira."""
@@ -183,9 +192,9 @@ def critic_sample(a, rng, augment):
 def cond_de(modo, rng):
     """Nível de realismo da amostra: 15% desconhecido; senão o modo do item (70%) ou um nível sorteado."""
     if rng.random() < 0.15: return 0
-    base = {'chibi': 1, 'realista': 3, 'hiper_realista': 4}.get(modo)
+    base = {'chibi': 1, 'estilizado': 2, 'realista': 3, 'hiper_realista': 4}.get(modo)
     if base is not None and rng.random() < 0.7:
-        return 2 if (base == 3 and rng.random() < 0.3) else base
+        return 2 if ('estilizado' not in MODOS and base == 3 and rng.random() < 0.3) else base
     return int(rng.integers(1, len(NIVEIS)))
 
 def critic_sample_multi(a, rng, augment, modo=None):
@@ -501,7 +510,7 @@ def main():
     CFG.update({'critic_input': a.critic_input, 'critic_canvas': a.critic_canvas, 'opaque_frac': a.opaque_frac, 'multi': bool(a.multi), 'mapa': bool(a.mapa)})
     set_defeitos(C.DEFEITOS_V4 if a.defeitos == 'v4' else C.DEFEITOS)
     torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed)
-    rows = load_meta(a.data); set_labels(labels_from(rows, a.merge_cats))
+    rows = load_meta(a.data); set_labels(labels_from(rows, a.merge_cats)); set_modos(modos_from(rows))
     use_modo = a.modo_weight > 0 and any(modo_idx(r) >= 0 for r in rows)
     if not use_modo: a.modo_weight = 0
     tr = [r for r in rows if r['split'] == 'treino']; va = [r for r in rows if r['split'] == 'validacao']; te = [r for r in rows if r['split'] == 'teste']

@@ -42,6 +42,8 @@ def main(argv=None, critico=None):
     ap.add_argument('--pixely', default='bin/pixely')
     ap.add_argument('--grupo', help='grupo (personagem/corpo) do split; padrão: render3d/<personagem>')
     ap.add_argument('--fonte', default='v6_render3d')
+    ap.add_argument('--versao', default='v6s')
+    ap.add_argument('--variante', default='')
     ap.add_argument('--min-cores', type=int, default=12, help='folha com menos cores que isso é modelo sem textura')
     a = ap.parse_args(argv); img_dir = os.path.join(a.saida, 'images'); os.makedirs(img_dir, exist_ok=True)
     info = json.load(open(os.path.join(a.pix, 'pixelizar.json')))
@@ -63,6 +65,7 @@ def main(argv=None, critico=None):
         if ruins or r.get('escala_desfeita', 1) != 1:
             recusas.append({'id': iid, 'dir': d, 'quadro': q, 'motivo': ';'.join(ruins) or f"escala {r.get('escala_desfeita')}"}); os.remove(caminho); continue
         extra_str = f'anim={info["anim"]};dir={d};quadro={q};folha=render3d/{a.personagem}/{info["anim"]}'
+        if a.variante: extra_str += f';variante={a.variante}'
         nm_src = os.path.join(a.pix, f'{d}_{q:02d}_n.png')
         if os.path.exists(nm_src):
             nm_im = np.array(Image.open(nm_src).convert('RGBA'))[y0:y1, x0:x1]
@@ -73,7 +76,7 @@ def main(argv=None, critico=None):
                        'n_cores': nc, 'escala_original': 1, 'grupo': a.grupo or f'render3d/{a.personagem}', 'licenca': a.licenca,
                        'autoria': a.autoria, 'url': a.url,
                        'extra': extra_str,
-                       'modo': a.modo, 'split': a.split, 'tipo': 'sprite', 'opaco': 0, 'pixel_estrito': 1, 'versao': 'v6s',
+                       'modo': a.modo, 'split': a.split, 'tipo': 'sprite', 'opaco': 0, 'pixel_estrito': 1, 'versao': a.versao,
                        'id_v2': '', 'detalhe': detalhe(h, nc), 'vista': vista,
                        'sintetico': 1, 'origem_sintetica': 'render3d', 'permissao': 'licenca'})
     novo = not os.path.exists(os.path.join(a.saida, 'metadata.csv'))

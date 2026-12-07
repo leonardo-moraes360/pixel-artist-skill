@@ -4,8 +4,9 @@
 #      ./install.sh --project        copia para ./.claude/skills do projeto atual
 #      ./install.sh --antigravity    instala o plugin completo em ~/.gemini/config/plugins/pixel-artist
 #      ./install.sh --with-deps      cria venv em ~/.local/share/pixel-artist/venv com numpy, scipy e Pillow
-#      ./install.sh --binario [vX]   baixa o pixely da Release (SHA256 conferido) e põe em ~/.local/bin;
-#                                    se `claude` existir, registra o MCP no escopo do usuário
+#      ./install.sh --binario [vX]   copia a skill e baixa o pixely da Release (SHA256 conferido) em ~/.local/bin;
+#                                    se `claude` existir sem o plugin instalado, registra o MCP no escopo do usuário
+#      ./install.sh --so-binario [v] baixa só o binário pixely (sem copiar a skill; ideal para quem usa o plugin)
 #      ./install.sh --forcar         ignora o aviso de plugin já instalado (evite duas cópias da skill)
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -20,13 +21,20 @@ while [ $# -gt 0 ]; do
     --forcar|--force) FORCAR=1 ;;
     --so-binario) BINARIO=1; SOMENTE_BIN=1; if [ $# -gt 1 ] && [[ "$2" == v* ]]; then VERSAO="$2"; shift; fi ;;
     --binario) BINARIO=1; if [ $# -gt 1 ] && [[ "$2" == v* ]]; then VERSAO="$2"; shift; fi ;;
-    -h|--help) sed -n 2,9p "$0"; exit 0 ;;
+    -h|--help) sed -n 2,10p "$0"; exit 0 ;;
+    -*) echo "erro: opção desconhecida: $1 (use --help)" >&2; exit 1 ;;
     *) DEST="$1" ;;
   esac
   shift
 done
 
 [ -f "$SRC/SKILL.md" ] || { echo "erro: SKILL.md não encontrado em $SRC" >&2; exit 1; }
+
+PLUG_JSON="${HOME}/.claude/plugins/installed_plugins.json"
+PLUGIN_INSTALADO=0
+if [ -f "$PLUG_JSON" ] && grep -q '"pixel-artist' "$PLUG_JSON"; then
+  PLUGIN_INSTALADO=1
+fi
 
 if [ "$ANTIGRAVITY" = 1 ]; then
   AG_DEST="${HOME}/.gemini/config/plugins/pixel-artist"
@@ -39,16 +47,13 @@ if [ "$ANTIGRAVITY" = 1 ]; then
   echo "ok: plugin Antigravity instalado em $AG_DEST"
 elif [ "$SOMENTE_BIN" = 0 ]; then
   # Evita duas cópias da skill no Claude Code (plugin do marketplace + cópia manual em ~/.claude/skills).
-  if [ "$FORCAR" = 0 ] && [ "$DEST" = "${HOME}/.claude/skills" ]; then
-    PLUG_JSON="${HOME}/.claude/plugins/installed_plugins.json"
-    if [ -f "$PLUG_JSON" ] && grep -q '"pixel-artist' "$PLUG_JSON"; then
-      echo "aviso: o plugin pixel-artist já está instalado pelo marketplace ($PLUG_JSON)." >&2
-      echo "Não copie outra versão para ~/.claude/skills (o agente carregaria duas cópias). Atualize com:" >&2
-      echo "  claude plugin update pixel-artist@pixel-artist-skill" >&2
-      echo "Para instalar só o binário: ./install.sh --so-binario" >&2
-      echo "Para forçar a cópia manual mesmo assim: ./install.sh --forcar" >&2
-      exit 1
-    fi
+  if [ "$FORCAR" = 0 ] && [ "$DEST" = "${HOME}/.claude/skills" ] && [ "$PLUGIN_INSTALADO" = 1 ]; then
+    echo "aviso: o plugin pixel-artist já está instalado pelo marketplace ($PLUG_JSON)." >&2
+    echo "Não copie outra versão para ~/.claude/skills (o agente carregaria duas cópias). Atualize com:" >&2
+    echo "  claude plugin update pixel-artist@pixel-artist-skill" >&2
+    echo "Para instalar só o binário: ./install.sh --so-binario" >&2
+    echo "Para forçar a cópia manual mesmo assim: ./install.sh --forcar" >&2
+    exit 1
   fi
   mkdir -p "$DEST"
   if [ -e "$DEST/pixel-artist" ]; then
@@ -73,9 +78,9 @@ fi
 if [ "$BINARIO" = 1 ]; then
   OS="$(uname -s)"; ARCH="$(uname -m)"
   case "$OS/$ARCH" in
-    Linux/x86_64)   PLAT="linux_amd64" ;;
-    Linux/aarch64)  PLAT="linux_arm64" ;;
-    Darwin/arm64)   PLAT="darwin_arm64" ;;
+    Linux/x86_64)              PLAT="linux_amd64" ;;
+    Linux/aarch64|Linux/arm64) PLAT="linux_arm64" ;;
+    Darwin/arm64)              PLAT="darwin_arm64" ;;
     *)
       echo "binário pré-compilado indisponível para $OS/$ARCH; compile a partir do fonte: docs/desenvolvimento/compilar.md" >&2
       exit 1 ;;
@@ -98,8 +103,18 @@ if [ "$BINARIO" = 1 ]; then
   install -m 0755 "$TMP/pixely_${VERSAO}_${PLAT}/pixely" "$HOME/.local/bin/pixely"
   echo "ok: pixely $VERSAO ($PLAT) em $HOME/.local/bin/pixely"
   "$HOME/.local/bin/pixely" versao >/dev/null && echo "ok: binário roda"
+  case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) echo "aviso: $HOME/.local/bin não está no PATH; adicione-o para que o MCP pixely suba." >&2 ;;
+  esac
   if [ "$ANTIGRAVITY" = 0 ] && command -v claude >/dev/null 2>&1; then
-    claude mcp add pixely --scope user -- "$HOME/.local/bin/pixely" mcp && echo "ok: MCP pixely registrado"
+    if [ "$PLUGIN_INSTALADO" = 1 ]; then
+      echo "ok: plugin pixel-artist já declara o MCP pixely (nenhum registro extra necessário)"
+    elif claude mcp get pixely >/dev/null 2>&1; then
+      echo "ok: MCP pixely já estava registrado no Claude Code"
+    else
+      claude mcp add pixely --scope user -- "$HOME/.local/bin/pixely" mcp && echo "ok: MCP pixely registrado"
+    fi
   fi
   echo "lembrete: reinicie a sessão do agente para que o MCP pixely fique disponível."
 fi

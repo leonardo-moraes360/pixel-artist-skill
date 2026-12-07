@@ -13,10 +13,10 @@ Substitui a inferência em Python, que era `revisor.py`, `predict.py`, `gerador/
 | `internal/engine/ort` | inicializa o ONNX Runtime. A biblioteca nativa embutida (zstd) é carregada por `memfd_create` no Linux; nos outros sistemas, vai para o cache do usuário com o sha256 conferido. Cria sessões a partir de bytes |
 | `internal/engine/imagem` | PNG e JPEG para NRGBA (equivalente a `convert('RGBA')` do PIL), `native_scale`, `to_array`, `place_native`, `fit_canvas`, `hue_rotate` (HLS, half-even), Lab D65, `binary_erosion` (cruz, borda 0), EDT exato com índices, `unique` RGB lexicográfico, parser universal de paleta (`.gpl`, `.hex`, `.txt`, `.json`, `.png`, inline) e quantização CIELAB |
 | `internal/engine/revisor` | port 1:1 do revisor em 3 camadas (spec abaixo) |
-| `internal/engine/checar` | checks determinísticos da §8 sem Python: alfa binário, buracos internos + fechamento morfológico de raio 2, cantos em L, isolados, aderência à paleta mestre, painel cor \| silhueta \| cinza, checks de cena (port de `tools/planos.py`) e checagem de spritesheet/quadros |
-| `internal/engine/normalizar` | port de `tools/normalizar.py` em Go (detecção de período/fase ou tamanho alvo `WxH`, chroma-key, mediana do miolo, alfa binário, quantização CIELAB, limpeza opcional de furos/órfãos e contorno seletivo) |
-| `internal/engine/gerador` | `preparar`, Euler (8 passos por padrão) e saída por índice da paleta da origem (g04) |
-| `internal/models` | `go:embed` dos `.onnx` (zstd), `meta.json`, `ATRIBUICOES.md`, `MODEL_CARD.md` e `SKILL.md`. `make modelos` baixa o pacote da Release `pixely-v0.6` (sha256 fixado em `internal/models/MANIFESTO`). Sem os dados, o build usa a tag `semmodelos` e os testes que dependem deles são pulados |
+| `internal/engine/checar` | checks determinísticos da §8 sem Python: alfa binário (`--permitir-alfa-sombra`), buracos internos + fechamento morfológico de raio 2, cantos em L, isolados, `sem_borda_cortada`, aderência à paleta mestre, painel cor \| silhueta \| cinza, checks de cena (port de `tools/planos.py`), spritesheet/quadros e auditoria modular (`--camadas`, `--normal-map` OpenGL, `--mascara`, `--tipo peca`, `--rampas-isoladas` + `--mascara-rampa`) |
+| `internal/engine/normalizar` | port de `tools/normalizar.py` em Go (detecção de período/fase ou tamanho alvo `WxH`, chroma-key, mediana do miolo, alfa binário, quantização CIELAB, composição de camadas `--compor`, limpeza opcional de furos/órfãos e contorno seletivo) |
+| `internal/engine/gerador` | `preparar`, Euler (8 passos por padrão), saída por índice da paleta da origem (`g04+`), Classifier-Free Guidance em lote `B=2` (`g08c`, `--cfg`), `--espelhar` (lateral oposta) e ordenação automática pelo crítico quando `--sementes > 1` |
+| `internal/models` | `go:embed` dos `.onnx` (zstd), `meta.json`, `LICENCAS.md`, `ATRIBUICOES.md` (`v4`, `v6` e `v6s`), `MODEL_CARD.md` e `SKILL.md`. `make modelos` baixa o pacote da Release `pixely-v0.8` (sha256 fixado em `internal/models/MANIFESTO`). Sem os dados, o binário ainda compila (`Disponivel() == false`) e os testes que dependem deles são pulados |
 | `internal/cache` | LRU em memória + disco (`os.UserCacheDir()/pixely`). Chave: sha256 dos pixels RGBA + forma + operação + parâmetros + hash dos modelos |
 
 ## Modelos (pacote `exportar.py`)
@@ -24,12 +24,13 @@ Substitui a inferência em Python, que era `revisor.py`, `predict.py`, `gerador/
 |---|---|---|
 | `critico.onnx` (fp16 por dentro, E/S fp32) | `x` f32 [B,4,64,64], `c` i64 [B] | `logits` f32 [B,12], `mapa` f32 [B,12,64,64] |
 | `categoria.onnx` (fp16) | `x` f32 [B,4,64,64] | `logits` [B,10], `modo` [B,3] |
-| `gerador.onnx` (int8 dinâmico, g04) | `xt`, `src` f32 [B,4,64,64], `t` f32 [B], `ds`, `dt`, `ta` i64 [B], `pal` f32 [B,K,3], `pm` f32 [B,K] | `x0` f32 [B,4,64,64], `logits` f32 [B,1+K,64,64] |
+| `gerador.onnx` (int8 dinâmico, `g08c`) | `xt`, `src` f32 [B,4,64,64], `t` f32 [B], `ds`, `dt`, `ta` i64 [B], `pal` f32 [B,K,3], `pm` f32 [B,K], `dc` f32 [B] (CFG) | `x0` f32 [B,4,64,64], `logits` f32 [B,1+K,64,64] |
 
 O `meta.json` traz:
 - `critico`: `defeitos` (13, com `limpo` primeiro), `condicoes` (desconhecido, chibi, estilizado, realista,
   hiper_realista), `critic_canvas` 64 e `mapa`.
 - `categoria`: `categorias` (10), `modos` e `cat_canvas`.
+- `gerador`: `paleta`, `cfg`, `cfg_padrao` (1,4 no `g08c`) e `entradas`.
 - `versao`: hash de cada `.onnx`.
 
 ## Revisor (spec do port; fonte: `revisor.py` do PR #46)
@@ -117,16 +118,19 @@ O `meta.json` traz:
   (`y0 = 62 − H`, x centralizado).
 - `para_array`: RGB pré-multiplicado em [−1, 1] e alfa como `2a − 1`.
 - Euler: `ts = linspace(1, 0, passos+1)`, com `x ← x + (tn − t)·(x − x0)/t` a cada passo. O último passo usa `x0`.
-- Paleta (g04, `meta.json` com `gerador.paleta`): códigos RGB únicos dos pixels opacos da origem
+- Paleta (`g04+`, `meta.json` com `gerador.paleta`): códigos RGB únicos dos pixels opacos da origem
   (`r<<16 | g<<8 | b`), em ordem crescente, no máximo 256; `pal` = RGB em [−1, 1] e `pm` = 1. No último passo, argmax
   dos `logits` por pixel (classe 0 = transparente, k ≥ 1 = cor k−1): a saída só usa cores da origem, sem encaixe.
-  Referência Python: `treino/pixely/gerador/onnx_ref.py`.
+  Com `gerador.cfg` (`g08c`), cada passo roda em lote `B=2` (`dc=0` condicionado e `dc=1` sem condição) combinando os
+  logits pela escala `--cfg` (`cfg_padrao=1.4`, `1` desliga). Referência Python: `treino/pixely/gerador/onnx_ref.py`.
 - `para_rgba` (g02, sem `gerador.paleta`): alfa é o canal > 0, e o RGB é encaixado na paleta única do sprite de
   origem (distância quadrática).
 - Depois, recorte pela caixa do alfa (`Gerar`, usado na paridade). Desde a v0.2.1 o `engine` usa `GerarCanvas` e
   `Restaurar`: a saída volta no tamanho, na escala e na posição da entrada (o pixel em `(yb, xb)` do canvas volta para
   a origem do recorte), e o que cair fora do quadro da entrada é descartado e contado em `fora_do_quadro`. Com
-  `recortar`, o engine grava a saída recortada, como antes.
+  `recortar`, o engine grava a saída recortada, como antes. Com `--espelhar` (`esquerda`/`direita`), grava também a
+  lateral oposta espelhada; com `--sementes > 1`, ordena as variantes pelo crítico (`rank`, `limpo`,
+  `defeitos_confirmados` e `isolados`).
 - `de == para` na tarefa `direcao` é recusado: o treino sorteia pares com `d != e`.
 - Direções: costas, esquerda, frente, direita. Tarefas: direcao, proximo_quadro.
 
@@ -138,4 +142,4 @@ O `meta.json` traz:
 | revisor | (defeito, estado) iguais em ≥ 95% dos casos (45 sprites × 3 realismos), com relatório das diferenças |
 | gerador | com o ruído injetado, ≥ 99% dos pixels iguais ao PNG esperado na mesma classe de CPU dos goldens (`PIXELY_PARIDADE_ESTRITA=1`); o int8 dinâmico do ONNX Runtime escolhe o kernel pela CPU (AVX-512 VNNI, AVX2), e os 8 passos ampliam a diferença, então em outra CPU o teste exige só paleta, tamanho ±4 px e média ≥ 60% |
 
-Os goldens do crítico e do revisor vieram de `pixely/scripts/gerar_goldens.py` (commit `b19f2ef4`), rodado uma vez antes de a inferência Python sair do repositório; regenerá-los exige esse commit. Os PNGs esperados do gerador (g04) saem de `python -m pixely.gerador.onnx_ref --pacote <pacote> --goldens ../internal/testdata/goldens/gerador`, com os mesmos `*_src.png` e `*_ruido.npy`.
+Os goldens do crítico e do revisor vieram de `pixely/scripts/gerar_goldens.py` (commit `b19f2ef4`), rodado uma vez antes de a inferência Python sair do repositório; regenerá-los exige esse commit. Os PNGs esperados do gerador (`g08c`) saem de `python -m pixely.gerador.onnx_ref --pacote <pacote> --goldens ../internal/testdata/goldens/gerador`, com os mesmos `*_src.png` e `*_ruido.npy`.
