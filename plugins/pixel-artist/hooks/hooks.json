@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v pixely >/dev/null 2>&1 || echo 'pixel-artist: binário pixely não encontrado no PATH (o MCP pixely não sobe sem ele). Instale com ./install.sh --binario (ver README) e reinicie a sessão.'"
+            "command": "command -v pixely >/dev/null 2>&1 || echo 'pixel-artist: binário pixely não encontrado no PATH (o MCP pixely não sobe sem ele). Instale com ./install.sh --so-binario (garanta ~/.local/bin no PATH; ver README) e reinicie a sessão.'"
           }
         ]
       }
