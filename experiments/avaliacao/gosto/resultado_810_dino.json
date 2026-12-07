@@ -1,0 +1,124 @@
+{
+ "backbone": "dinov2-small",
+ "n_unicos": 810,
+ "n_total_com_repeticao": 830,
+ "n_pos": 254,
+ "repeticao_lote_400": {
+  "n": 20,
+  "concordancia_exata": 0.5,
+  "concordancia_pm1": 1.0,
+  "kappa_ponderado": 0.7917,
+  "spearman": 0.8445,
+  "concordancia_binaria_ge2": 0.85,
+  "matriz": [
+   [
+    2,
+    3,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    3,
+    0
+   ],
+   [
+    0,
+    0,
+    3,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    4
+   ]
+  ]
+ },
+ "dino_pca16_logo": {
+  "auc_media": 0.6305,
+  "auc_ponderada": 0.7397,
+  "C_por_dobra": {
+   "cavaleiro": 0.1,
+   "cavaleiro_criativo": 1.0,
+   "cavaleiro_series": 0.1,
+   "cavaleiro_v05": 0.1,
+   "lote_100": 0.01,
+   "lote_200": 0.1,
+   "lote_300": 1.0,
+   "lote_400": 0.01,
+   "lote_400_teste": 1.0,
+   "lote_misto": 0.1,
+   "lote_refs": 0.1,
+   "lote_vivos": 0.01
+  },
+  "auc_por_lote": {
+   "cavaleiro": 0.4762,
+   "cavaleiro_criativo": 0.375,
+   "cavaleiro_series": 0.5,
+   "cavaleiro_v05": 0.7083,
+   "lote_100": 0.7131,
+   "lote_200": 0.7187,
+   "lote_300": 0.8531,
+   "lote_400": 0.7752,
+   "lote_400_teste": 0.7322,
+   "lote_misto": 0.6364,
+   "lote_refs": 0.5885,
+   "lote_vivos": 0.4889
+  }
+ },
+ "dino_pca64_logo": {
+  "auc_media": 0.695,
+  "auc_ponderada": 0.7408,
+  "C_por_dobra": {
+   "cavaleiro": 1.0,
+   "cavaleiro_criativo": 1.0,
+   "cavaleiro_series": 1.0,
+   "cavaleiro_v05": 1.0,
+   "lote_100": 0.01,
+   "lote_200": 1.0,
+   "lote_300": 1.0,
+   "lote_400": 0.01,
+   "lote_400_teste": 1.0,
+   "lote_misto": 1.0,
+   "lote_refs": 1.0,
+   "lote_vivos": 1.0
+  },
+  "auc_por_lote": {
+   "cavaleiro": 0.7143,
+   "cavaleiro_criativo": 0.875,
+   "cavaleiro_series": 0.5833,
+   "cavaleiro_v05": 0.875,
+   "lote_100": 0.7167,
+   "lote_200": 0.718,
+   "lote_300": 0.8211,
+   "lote_400": 0.7823,
+   "lote_400_teste": 0.7721,
+   "lote_misto": 0.5455,
+   "lote_refs": 0.5144,
+   "lote_vivos": 0.4222
+  }
+ },
+ "holdout_pre400_pca16": {
+  "lote_400": {
+   "n": 160,
+   "auc": 0.7673,
+   "spearman": 0.4094,
+   "C": 0.01
+  },
+  "lote_400_teste": {
+   "n": 40,
+   "auc": 0.6952,
+   "spearman": 0.3817,
+   "C": 0.01
+  }
+ },
+ "holdout_770_para_lote_400_teste_pca16": {
+  "n": 40,
+  "auc": 0.7322,
+  "spearman": 0.3904,
+  "C": 1.0
+ }
+}

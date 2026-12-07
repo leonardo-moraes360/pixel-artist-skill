@@ -74,3 +74,15 @@ nota ≥ 2 como positivo.
   e prop, efeito e UI as maiores (1,35–1,40). Os lotes de 100 e 200, com 10 itens por subagente, tiveram média 0,97, contra
   2,17 no lote misto, que teve 3 por subagente.
 - Classificador novo: `votar_classificador.py --dino --modelo modelo_w96_banco_dino.npz` (votante `classificador:gosto_dino`).
+
+## Rodada 5 (fechamento em 2026-12-07): 830 votos (`lote_400` concluído) e decisão sobre o binário
+
+O [lote 400](../../lotes/400/README.md) foi integralmente votado pelo dono (`830/830` itens em `dados/votos.db`, `0` pendentes: `810` únicos + `20` repetições cegas) e **encerrado em 2026-12-07** ([resultado_810_dino.json](resultado_810_dino.json)):
+
+- **Teto de consistência humana (`lote_400_repeticao`, n=20):** concordância exata **50,0%** (10/20), dentro de ±1 **100,0%** (20/20), binária (`nota ≥ 2`) **85,0%** (17/20), kappa ponderado **0,792** e Spearman **0,844**.
+- **Sinal do lote 400 (200 itens novos):** `claude-completo` teve média **1,37** (`40,0%` ≥ 2) contra **0,83** (`21,7%` ≥ 2) em `claude-rascunho`. P(`limpo`) (`classificador:w96`) manteve correlação negativa com o gosto (Spearman **−0,211**, kappa **−0,174**).
+- **DINOv2-small nos 810 itens únicos (12 lotes, sem repetição):**
+  - **LOGO PCA 16:** AUC média `0,630` · **AUC ponderada `0,740`** (`lote_400` `0,775`, `lote_400_teste` `0,732`).
+  - **LOGO PCA 64 (menos compressão):** AUC média **`0,695`** · **AUC ponderada `0,741`** (`lote_400` **`0,782`**, `lote_400_teste` **`0,772`**).
+  - **Holdout estrito pré-400 (`610` → novos):** `lote_400` AUC **`0,767`** (ρ `+0,409`), `lote_400_teste` AUC `0,695` (ρ `+0,382`); somando `lote_400` (`770` → `lote_400_teste`), AUC **`0,732`** (ρ `+0,390`).
+- **Decisão sobre o binário `pixely` (2026-12-07):** **manter o modelo de gosto DINOv2 como ferramenta opcional em Python, fora do binário Go `pixely`** (ver [2026-12-07-decisoes-pendencias-secundarias.md](../../../docs/notas/2026-12-07-decisoes-pendencias-secundarias.md)). Os pesos do `dinov2-small` (~85 MB, ou ~42 MB em FP16) quase dobrariam o pacote embutido (~46 MB dos 3 modelos atuais) para entregar um sinal estritamente pessoal (regra 94: apenas ordenação opcional entre variantes). Os pesos finais opcionais nos 810 itens ficam em `modelo_810_dino.npz` (local, fora do git).

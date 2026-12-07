@@ -1,5 +1,7 @@
 # Como funciona a animação moderna de pixel art (e como aplicar no Paprika)
 
+**Status (2026-12-07):** **encerrado / pausado por hora** por decisão do dono (ver [2026-12-07-decisoes-pendencias-secundarias.md](2026-12-07-decisoes-pendencias-secundarias.md)). Mantido como referência técnica arquivada caso o plano em 3 camadas do Paprika seja retomado no futuro; no `pixely`, as ferramentas determinísticas correspondentes já foram entregues nas Fases 1 e 2 de [2026-12-06-animacao-ciclos-completos-e-keyframes.md](../propostas/2026-12-06-animacao-ciclos-completos-e-keyframes.md).
+
 Guia técnico consolidado a partir de [pixelengine.ai/#how-to](https://pixelengine.ai/#how-to), das 14 fontes
 levantadas em [2026-12-06-animacao-pixel-art-pixelengine-e-literatura.md](2026-12-06-animacao-pixel-art-pixelengine-e-literatura.md)
 e da proposta [2026-12-06-animacao-ciclos-completos-e-keyframes.md](../propostas/2026-12-06-animacao-ciclos-completos-e-keyframes.md),
