@@ -1,6 +1,6 @@
 # Proposta (novo objetivo do projeto): animação completa de sprites em pixel art nativo (ciclos, *keyframes*, *reframe* e auditoria temporal)
 
-**Status:** proposta (aguardando aprovação do dono).
+**Status:** Fases 1 (núcleo Go) e 2 (`SKILL.md` → `0.19.0`) aprovadas pelo dono e aplicadas em 2026-12-07; spike PixelOE/K-centroid separado; Fases 3 e 4 mantidas como planejadas no roadmap (aguardando decisão de treino 96/128 px).
 
 ## Objetivo integrado ao projeto
 
@@ -152,3 +152,34 @@ Quando o modelo da Fase 3 atingir os critérios de validação:
 - **Fase 4 (MCP):**
   - Testes de integração em `internal/mcp/mcp_test.go` cobrindo `animar_sprite` e `interpolar_keyframes`, saída em
     spritesheet + JSON de metadados e validação automática com `checar_sprite --sheet --loop`.
+
+---
+
+## Decisão e validação (2026-12-07)
+
+Aprovação por fases registrada pelo dono em 2026-12-07:
+
+- **Fase 1 (núcleo determinístico em Go — aplicada):**
+  - Espaço perceptual e quantização determinística em OKLab ([oklab.go](../../internal/engine/imagem/oklab.go)).
+  - Enquadramento 1:1 (`--enquadrar`, `--escala`, `--ancora`, `--preenchimento`, devolvendo `offset_x`/`offset_y`) e
+    quantização conjunta de spritesheet em OKLab (`--sheet WxH`) em
+    [normalizar.go](../../internal/engine/normalizar/normalizar.go) e
+    [enquadrar.go](../../internal/engine/normalizar/enquadrar.go).
+  - Auditoria temporal (`flicker_paleta`, `estabilidade_area`, `estabilidade_altura`, `deriva_pivo`) e fechamento de
+    loop (`--loop` / `fechamento_loop`) em [temporal.go](../../internal/engine/checar/temporal.go) e
+    [checar.go](../../internal/engine/checar/checar.go), expostos na CLI ([main.go](../../cmd/pixely/main.go)) e no MCP
+    ([mcp.go](../../internal/mcp/mcp.go)).
+  - **Validação empírica em 105 sequências reais do split de validação do `v7` (`v7_pares.npz`, N ≥ 3 quadros):**
+    - Falsos alertas em folhas reais (alvo `< 5%`): `flicker_paleta` **3,81%** (4/105), `estabilidade_area` **0,95%**
+      (1/105), `estabilidade_altura` **0,00%** (0/105), `deriva_pivo` **1,90%** (2/105), `fechamento_loop` **2,86%**
+      (3/105).
+    - Revocação em corrupções sintéticas (alvo `≥ 95%`): flicker de 1 quadro **100%** (105/105), encolhimento de 15%
+      **100%** (105/105), salto de pivô de 3 px **100%** (105/105), loop quebrado **100%** (105/105).
+  - O benchmark exploratório de pré-expansão PixelOE / K-centroid ficou separado para avaliação posterior.
+- **Fase 2 (`SKILL.md` §9 — aplicada na versão `0.19.0`):**
+  - Aplicada em [SKILL.md](../../plugins/pixel-artist/skills/pixel-artist/SKILL.md) (§7, §8 e §10) com bump em
+    [plugin.json](../../plugins/pixel-artist/.claude-plugin/plugin.json) (`0.18.0 → 0.19.0`), conciliando na tabela da
+    §7 `ataque: 3–6 (retrô/simples); 8–12 (fluido/detalhado)` e incluindo `run` e `morte`.
+- **Fases 3 e 4 (gerador neural v2 + ferramentas MCP dedicadas):**
+  - Mantidas como **planejadas no roadmap**, aguardando validação de uso da Fase 1 e decisão de treino 96/128 px
+    ([2026-12-05-gerador-detalhados-e-ia-sintetica.md](../handoffs/2026-12-05-gerador-detalhados-e-ia-sintetica.md)).

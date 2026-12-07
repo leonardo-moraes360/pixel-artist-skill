@@ -272,8 +272,9 @@ func ferramentas() []map[string]any {
 			"description": "Roda os checks determinísticos da §8 da skill pixel-artist sem precisar de Python: alfa binário " +
 				"(com modo permitir_alfa_sombra para sombras de pés), buracos internos (e fechamento raio 2), cantos em L, " +
 				"isolados, borda cortada, aderência à paleta mestre (.gpl/.hex/.json/.png), painel cor | silhueta | cinza, " +
-				"checks de cena (tipo='cena'), spritesheet/quadros (sheet='WxH' ou quadros='pasta/') e auditoria modular " +
-				"(tipo='peca', camadas, normal_map OpenGL, mascara e rampas_isoladas para palette swap).",
+				"checks de cena (tipo='cena'), spritesheet/quadros (sheet='WxH' ou quadros='pasta/') com auditoria temporal " +
+				"(flicker_paleta, estabilidade_area, estabilidade_altura, deriva_pivo e fechamento_loop com loop=true) e " +
+				"auditoria modular (tipo='peca', camadas, normal_map OpenGL, mascara e rampas_isoladas para palette swap).",
 			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{
 				"png":                  str("caminho absoluto da imagem (PNG ou JPEG); opcional se quadros for informado"),
 				"tipo":                 enum("tipo de asset ('peca' para peça modular isolada: dispensa piso de 10% e checa 4–12 cores)", []string{"sprite", "cena", "tile", "prop", "efeito", "peca"}),
@@ -286,8 +287,9 @@ func ferramentas() []map[string]any {
 				"foco":                 str("cena: caixa 'x0,y0,x1,y1' do ponto focal"),
 				"perfil":               map[string]any{"type": "boolean", "description": "cena: mede detalhe por faixa horizontal e maior salto em log2"},
 				"faixas":               inteiro("cena: número de faixas do perfil (padrão 12)", 2, 64),
-				"sheet":                str("spritesheet: tamanho de cada quadro na grade, 'WxH' (ex.: 128x128)"),
-				"quadros":              str("animação: pasta com quadros PNG/JPEG ordenados para checar pivô e paleta"),
+				"sheet":                str("spritesheet: tamanho de cada quadro na grade, 'WxH' (ex.: 128x128); ativa auditoria temporal"),
+				"quadros":              str("animação: pasta com quadros PNG/JPEG ordenados para checar pivô, paleta e auditoria temporal"),
+				"loop":                 map[string]any{"type": "boolean", "description": "animação: verifica fechamento de loop (quadro_N -> quadro_0) junto com sheet ou quadros"},
 				"permitir_alfa_sombra": map[string]any{"type": "boolean", "description": "permite alfa parcial nos 20% inferiores da silhueta (sombra de contato)"},
 				"camadas":              map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "description": "opcional: caminhos absolutos das camadas sobrepostas ao png base (auditoria inter-camadas)"},
 				"normal_map":           str("opcional: caminho do mapa normal OpenGL (_n.png) para validar dimensões, alfa 1:1 e +Y up / Z>0.5"),
@@ -300,22 +302,28 @@ func ferramentas() []map[string]any {
 			"name": "normalizar_sprite",
 			"description": "Recupera a grade de pixel de uma imagem (PNG ou JPEG) com pixels falsos (difusão, upscale, JPEG) " +
 				"ou encaixa no tamanho alvo (WxH), com mediana do miolo, alfa binário, chroma-key opcional, quantização " +
-				"perceptual CIELAB em paleta (.gpl/.hex/.json/.png) ou agrupamento por ΔE, e composição opcional de camadas " +
-				"antes do contorno seletivo (evita costuras internas), sem depender de Python.",
+				"perceptual CIELAB (ou paleta mestre conjunta em OKLab para spritesheets com sheet='WxH'), composição " +
+				"opcional de camadas antes do contorno seletivo e enquadramento pré-animação 1:1 sem reamostrar " +
+				"(enquadrar, devolvendo offset_x/offset_y), sem depender de Python.",
 			"inputSchema": map[string]any{"type": "object", "required": []string{"entrada", "saida"}, "properties": map[string]any{
-				"entrada":           str("caminho absoluto da imagem de entrada (PNG ou JPEG)"),
-				"saida":             str("caminho absoluto do PNG nativo de saída"),
-				"paleta":            str("opcional: paleta mestre (.gpl, .hex, .txt, .json, .png ou hex separados por vírgula)"),
-				"cores":             inteiro("limite máximo de cores quando não houver paleta", 2, 256),
-				"limiar":            map[string]any{"type": "number", "description": "limiar ΔE76 de agrupamento sem paleta (padrão 6.0)"},
-				"periodo":           str("opcional: período explícito 'px' ou 'px,py'"),
-				"tamanho":           str("opcional: tamanho alvo explícito 'WxH' (pula detecção de período)"),
-				"chroma_key":        str("opcional: cor hex de fundo a remover a partir das bordas (ex.: '#ff00ff')"),
-				"chroma_tol":        map[string]any{"type": "number", "description": "tolerância ΔE76 do chroma-key (padrão 28.0)"},
-				"limpar_furos":      map[string]any{"type": "boolean", "description": "fecha buracos internos de 1 px e remove órfãos isolados"},
-				"contorno_seletivo": str("opcional: cor hex para aplicar contorno seletivo nas bordas de sombra (baixo/direita)"),
-				"compor":            map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "description": "opcional: camadas PNG alinhadas compostas sobre a entrada antes de limpar/contornar"},
-				"previa":            str("opcional: caminho para gravar prévia ampliada nearest neighbor"),
+				"entrada":                 str("caminho absoluto da imagem de entrada (PNG ou JPEG)"),
+				"saida":                   str("caminho absoluto do PNG nativo de saída"),
+				"paleta":                  str("opcional: paleta mestre (.gpl, .hex, .txt, .json, .png ou hex separados por vírgula)"),
+				"cores":                   inteiro("limite máximo de cores quando não houver paleta", 2, 256),
+				"limiar":                  map[string]any{"type": "number", "description": "limiar ΔE76 de agrupamento sem paleta (padrão 6.0)"},
+				"periodo":                 str("opcional: período explícito 'px' ou 'px,py'"),
+				"tamanho":                 str("opcional: tamanho alvo explícito 'WxH' (pula detecção de período)"),
+				"chroma_key":              str("opcional: cor hex de fundo a remover a partir das bordas (ex.: '#ff00ff')"),
+				"chroma_tol":              map[string]any{"type": "number", "description": "tolerância ΔE76 do chroma-key (padrão 28.0)"},
+				"limpar_furos":            map[string]any{"type": "boolean", "description": "fecha buracos internos de 1 px e remove órfãos isolados"},
+				"contorno_seletivo":       str("opcional: cor hex para aplicar contorno seletivo nas bordas de sombra (baixo/direita)"),
+				"compor":                  map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "description": "opcional: camadas PNG alinhadas compostas sobre a entrada antes de limpar/contornar"},
+				"sheet":                   str("opcional: tamanho de cada quadro 'WxH' para extrair paleta mestre unificada em OKLab sobre toda a folha (e enquadrar por quadro)"),
+				"enquadrar":               map[string]any{"type": "boolean", "description": "ativa enquadramento pré-animação (reframe) em escala nativa 1:1 sem reamostrar, devolvendo offset_x/offset_y"},
+				"enquadrar_escala":        map[string]any{"type": "number", "description": "fator de expansão do enquadrar (1.0 a 3.0; padrão 1.5)", "minimum": 1.0, "maximum": 3.0},
+				"enquadrar_ancora":        enum("âncora do enquadrar (padrão centro; base para pulo; esquerda/direita oposto ao golpe)", []string{"centro", "base", "esquerda", "direita", "topo"}),
+				"enquadrar_preenchimento": str("preenchimento do enquadrar: 'transparente' (padrão), 'solido:#rrggbb' ou 'estender-borda'"),
+				"previa":                  str("opcional: caminho para gravar prévia ampliada nearest neighbor"),
 			}},
 		},
 		{
