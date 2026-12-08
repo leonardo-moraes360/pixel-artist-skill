@@ -50,9 +50,24 @@ e da Fase 3 de [2026-12-06-animacao-ciclos-completos-e-keyframes.md](../proposta
     `n_dirs`, `escala` e `keyframes`.
   - Cobertura de testes em [test_gerador_v2.py](../../treino/tests/test_gerador_v2.py) (`96×96` e `128×128`, 8 dirs,
     *keyframes* e export ONNX).
-- **Fila encadeada em execução (`treino/runs_gerador/g10/encadear.sh`, `--carga 0.65` para nobreak):**
-  1. **`g10a` (pré-treino, 30.000 passos):** `v7s_pares_128_d8` (0,65, por grupo) + `v8_ia_mv_128_oklab` (0,35, por grupo),
-     com `--aum-cor`, validação real em `v7_pares_128_d8_esp` e `v7_compose_pares_128_d8` (peso 0,0 no treino).
-  2. **`g10b` (ajuste fino real, 30.000 passos a partir de `g10a/ema.pt`, `lr=1.5e-4`, sem `--aum-cor`):**
+- **Fila encadeada concluída (`treino/runs_gerador/g10/encadear.sh`, `--carga 0.65`, ~7 h total):**
+  1. **`g10a` (pré-treino, 30.000 passos, 3h30):** `v7s_pares_128_d8` (0,65, por grupo) + `v8_ia_mv_128_oklab` (0,35, por grupo),
+     com `--aum-cor` (`perda_v = 0,0464`, `perda_ce = 0,1320`).
+  2. **`g10b` (ajuste fino real, 30.000 passos a partir de `g10a/ema.pt`, `lr=1.5e-4`, sem `--aum-cor`, 3h29):**
      `v7_compose_pares_128_d8` (0,25) + `v7_pares_128_d8_esp` (0,60) + âncora leve `v7s_pares_128_d8` (0,10) +
-     `v8_ia_mv_128_oklab` (0,05).
+     `v8_ia_mv_128_oklab` (0,05) (`perda_v = 0,0362`, `perda_ce = 0,0653`).
+- **Resultados na validação real (128×128, 8 passos, CFG=1,4) × baseline anterior `g09a` (128×128 sem `v7s`/`v8_ia`/keyframes):**
+  - `v7_compose_pares_128_d8`: direção IoU `0,907` / acc `0,428` (`g09a: 0,417`), próx. quadro IoU `0,962` / acc `0,556`,
+    **`interpolar_keyframes` IoU `0,916` / acc `0,455`** (vs cópia `0,795` / `0,343`, **+11,2 pp**).
+  - `v7_pares_128_d8_esp`: direção IoU `0,830` / acc `0,215` (`g09a: 0,208`), próx. quadro IoU `0,863` / acc **`0,355`**
+    (`g09a: 0,299`, **+5,6 pp**), `interpolar_keyframes` IoU `0,768` / acc `0,160`.
+  - `v7_pares_128_d8_esp_a48`: direção IoU `0,812` / acc `0,189` (`g09a: 0,175`), próx. quadro IoU `0,879` / acc **`0,359`**
+    (`g09a: 0,295`, **+6,4 pp**), `interpolar_keyframes` IoU `0,798` / acc `0,154`.
+  - `v7_pares_128_d8_esp_a65` (> 64 px): direção IoU **`0,713`** (`g09a: 0,646`, **+6,7 pp**), próx. quadro IoU **`0,723`**
+    (`g09a: 0,687`, **+3,6 pp**), `interpolar_keyframes` IoU `0,707`.
+  - `v7_pares_128_d8_esp_diag` (diagonais): direção IoU **`0,708`** (`g09a: 0,622`, **+8,6 pp**), próx. quadro IoU **`0,665`**
+    (`g09a: 0,615`, **+5,0 pp**), `interpolar_keyframes` IoU `0,670`.
+  - **Observação:** no `128×128` com `--escala 2` (`stride=2` + upsample `nearest`), a silhueta e as poses nos painéis saem
+    coerentes (incluindo monstros > 64 px e diagonais), mas o gargalo de 2× reduz o acerto exato pixel a pixel nos
+    sprites pequenos/médios frente ao `g08c` (`64×64` `escala=1`). Fica em aberto avaliar export/benchmark de `g10b`
+    ou um teste `96×96` com `--escala 1` (DiT puro sem downsample 2×) antes de promover a Release oficial.

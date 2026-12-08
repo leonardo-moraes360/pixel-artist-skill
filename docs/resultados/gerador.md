@@ -416,3 +416,42 @@ Qualidade visual / revisor `pixely` (48 pares de validação detalhada):
   bateu **recorde em todas as 4 linhas dos detalhados** (tanto exato quanto tolerância 1 px, +0,019 em direção A48
   contra o `g06b`), recuperou +0,03 a +0,04 nos compostos em relação ao `g08b`, e manteve a limpeza do revisor próxima
   ao alvo real (`limpo_antes` 0,474–0,476 contra 0,481–0,496 nos reais, vs 0,397–0,407 no `g06b`).
+
+## g09a e g10a/g10b: Gerador v2 em 128×128 (`escala=2`), 8 direções + *keyframes* (2026-12-05 a 2026-12-07)
+
+Evolução para canvas `128×128` híbrido (`--escala 2 --ch-conv 64`, 33,6M parâmetros, 1.024 tokens no DiT + skip em
+resolução cheia + `--peso-fg 3.0`), 8 direções (`--n-dirs 8`) e, no `g10`, suporte nativo a **`interpolar_keyframes`**
+(`--keyframes`: `src2` + `pos_kf ∈ (0, 1)` via `kf_mlp` + união de paleta `src + src2`).
+
+- **`g09a` (2026-12-05, 30 mil passos, 1 etapa):** `v7_compose_pares_128` (0,25) + `v7_pares_128` (0,45) +
+  `v6s_pares_128` (0,30), sem *keyframes* nem `v7s`/`v8_ia`.
+- **`g10a → g10b` (2026-12-07, 2 etapas encadeadas, `--carga 0.65`, ~7 h total):**
+  - `g10a` (30 mil passos, pré-treino sintético, `--aum-cor`, `lr=3e-4`): `v7s_pares_128_d8` (0,65) +
+    `v8_ia_mv_128_oklab` (0,35).
+  - `g10b` (30 mil passos a partir de `g10a/ema.pt`, sem `--aum-cor`, `lr=1.5e-4`): `v7_compose_pares_128_d8` (0,25) +
+    `v7_pares_128_d8_esp` (0,60) + `v7s_pares_128_d8` (0,10) + `v8_ia_mv_128_oklab` (0,05).
+
+Validação real em 128×128 (320 pares/recorte, 8 passos, CFG=1,4; IoU da silhueta / acerto exato na união):
+
+| recorte | tarefa | `g09a` (IoU / acc) | **`g10b`** (IoU / acc) | copiar (IoU / acc) |
+|---|---|---:|---:|---:|
+| compostos (`128_d8`) | trocar direção | 0,910 / 0,417 | 0,907 / **0,428** | 0,711 / 0,183 |
+| compostos (`128_d8`) | próximo quadro | 0,962 / **0,561** | 0,962 / 0,556 | 0,818 / 0,373 |
+| compostos (`128_d8`) | *keyframes* | — | **0,916 / 0,455** | 0,795 / 0,343 |
+| detalhados (`128_d8_esp`) | trocar direção | 0,829 / 0,208 | **0,830 / 0,215** | 0,656 / 0,141 |
+| detalhados (`128_d8_esp`) | próximo quadro | 0,848 / 0,299 | **0,863 / 0,355** | 0,803 / 0,444 |
+| detalhados (`128_d8_esp`) | *keyframes* | — | **0,768** / 0,160 | 0,726 / 0,232 |
+| detalhados A48 | trocar direção | 0,805 / 0,175 | **0,812 / 0,189** | 0,651 / 0,136 |
+| detalhados A48 | próximo quadro | 0,853 / 0,295 | **0,879 / 0,359** | 0,823 / 0,458 |
+| detalhados A65 (> 64 px) | trocar direção | 0,646 / 0,040 | **0,713 / 0,044** | 0,612 / 0,083 |
+| detalhados A65 (> 64 px) | próximo quadro | 0,687 / **0,070** | **0,723** / 0,069 | 0,754 / 0,206 |
+| detalhados diagonais (`diag`) | trocar direção | 0,622 / 0,038 | **0,708 / 0,041** | 0,574 / 0,065 |
+| detalhados diagonais (`diag`) | próximo quadro | 0,615 / 0,057 | **0,665 / 0,061** | 0,677 / 0,117 |
+
+- `g10b` supera `g09a` em todos os recortes críticos de alta resolução (`A65` IoU +6,7 pp em direção) e diagonais
+  (`diag` IoU +8,6 pp em direção), sobe +6,4 pp no acerto de próximo quadro detalhado A48 e inaugura
+  `interpolar_keyframes` (batendo a cópia em +11,2 pp nos compostos).
+- **Diagnóstico de `escala=2`:** os painéis mostram silhuetas e poses limpas em 128×128 (inclusive monstros > 64 px e
+  diagonais), mas o downsample 2× no `stem_hi/down` penaliza o acerto exato pixel a pixel nos sprites ≤ 64 px frente ao
+  `g08c` (`escala=1`). Para substituir o `g08c` no binário, avaliar antes `96×96` com `--escala 1` (ou testar `g10b`
+  em votação/revisor e manter `g08c` até fechar a comparação).

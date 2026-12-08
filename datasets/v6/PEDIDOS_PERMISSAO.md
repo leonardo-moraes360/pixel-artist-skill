@@ -1,4 +1,6 @@
-# Pedidos de permissão (rascunho — NÃO enviar)
+# Pedidos de permissão (descartado e encerrado em 2026-12-07)
+
+**Status:** descartado e encerrado pelo dono em 2026-12-07. Nenhuma mensagem foi enviada; mantido apenas como registro histórico do levantamento da fase `v6` (o ganho de volume e detalhe no treino passou a ser coberto por `v7s` e `v8_ia`; ver [2026-12-07-decisoes-pendencias-secundarias.md](../../docs/notas/2026-12-07-decisoes-pendencias-secundarias.md)).
 
 Estilo-alvo: personagem chibi/estilizado detalhado, h≈48–128, paleta 24–64, contorno seletivo, vista 3/4 ou frente. Sem licença aberta redistribuível → só contato do dono.
 
