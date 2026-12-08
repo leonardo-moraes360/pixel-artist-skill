@@ -3,9 +3,10 @@
 //	pixely mcp                                   servidor MCP por stdio
 //	pixely revisar sprite.png [--realismo chibi] [--paleta pal.gpl] [--corrigido c.png] [--painel p.png]
 //	pixely checar sprite.png [--tipo sprite|cena] [--realismo realista] [--paleta pal.gpl] [--painel p.png]
-//	              [--sheet WxH | --quadros pasta/]
+//	              [--sheet WxH | --quadros pasta/] [--loop]
 //	pixely normalizar entrada.jpg saida.png [--paleta pal.gpl] [--tamanho WxH] [--chroma-key #ff00ff]
-//	                  [--limpar-furos] [--contorno-seletivo #17100f] [--previa prev.png]
+//	                  [--limpar-furos] [--contorno-seletivo #17100f] [--sheet WxH]
+//	                  [--enquadrar --escala 1.5 --ancora base --preenchimento transparente] [--previa prev.png]
 //	pixely gerar sprite.png --de frente --para costas [--tarefa direcao|proximo_quadro] [--sementes 1] [--passos 8]
 //	             [--saida pasta|arquivo.png] [--prefixo nome] [--recortar]
 //	pixely licencas | versao
@@ -111,6 +112,7 @@ func main() {
 		faixas := fs.Int("faixas", 12, "cena: número de faixas do perfil")
 		sheet := fs.String("sheet", "", "spritesheet: tamanho do quadro WxH (ex.: 128x128)")
 		quadros := fs.String("quadros", "", "pasta com quadros PNG/JPEG ordenados")
+		loop := fs.Bool("loop", false, "animação: verifica fechamento de loop (quadro_N -> quadro_0) na auditoria temporal")
 		alfaSombra := fs.Bool("permitir-alfa-sombra", false, "permite alfa parcial nos 20% inferiores (sombra de contato)")
 		camadas := fs.String("camadas", "", "overlays PNG separados por vírgula empilhados sobre a base")
 		normalMap := fs.String("normal-map", "", "mapa normal OpenGL (_n.png) para validar alfa 1:1 e +Y up / Z>0.5")
@@ -124,7 +126,7 @@ func main() {
 		r, err := e.Checar(checar.Pedido{
 			PNG: png, Tipo: *tipo, Realismo: *real, Paleta: *paleta, Painel: *painel, Zoom: *zoom,
 			Frente: *frente, Fundo: *fundo, Foco: *foco, Perfil: *perfil, Faixas: *faixas,
-			Sheet: *sheet, Quadros: *quadros,
+			Sheet: *sheet, Quadros: *quadros, Loop: *loop,
 			PermitirAlfaSombra: *alfaSombra, Camadas: listaCSV(*camadas),
 			NormalMap: *normalMap, Mascara: *mascara,
 			RampasIsoladas: *rampas, MascaraRampa: *mascaraRampa,
@@ -142,27 +144,43 @@ func main() {
 		limpar := fs.Bool("limpar-furos", false, "fecha buracos internos de 1 px e remove órfãos")
 		contorno := fs.String("contorno-seletivo", "", "cor hex do contorno seletivo nas bordas de sombra")
 		compor := fs.String("compor", "", "camadas PNG separadas por vírgula compostas sobre a entrada antes do contorno")
+		sheet := fs.String("sheet", "", "spritesheet: tamanho do quadro WxH para quantização conjunta em OKLab (e enquadramento por quadro)")
+		enquadrar := fs.Bool("enquadrar", false, "expande canvas pré-animação em escala 1:1 (reframe; nunca reamostra)")
+		escala := fs.Float64("escala", 0, "fator de escala do --enquadrar (1.0–3.0; padrão 1.5)")
+		ancora := fs.String("ancora", "", "âncora do --enquadrar: centro | base | esquerda | direita | topo (padrão centro)")
+		preench := fs.String("preenchimento", "", "preenchimento do --enquadrar: transparente | solido:#rrggbb | estender-borda (padrão transparente)")
 		previa := fs.String("previa", "", "grava prévia ampliada nearest neighbor")
 		in, out := doisPosicionais(fs, os.Args[2:])
 		r, err := e.Normalizar(normalizar.Pedido{
 			Entrada: in, Saida: out, Paleta: *paleta, Cores: *cores, Limiar: *limiar,
 			Periodo: *periodo, Tamanho: *tamanho, ChromaKey: *chromaKey, ChromaTol: *chromaTol,
-			LimparFuros: *limpar, ContornoSeletivo: *contorno, Compor: listaCSV(*compor), Previa: *previa,
+			LimparFuros: *limpar, ContornoSeletivo: *contorno, Compor: listaCSV(*compor),
+			Sheet: *sheet, Enquadrar: *enquadrar, EnquadrarEscala: *escala,
+			EnquadrarAncora: *ancora, EnquadrarPreenchimento: *preench, Previa: *previa,
 		})
 		sair(r, err)
 	case "gerar":
 		fs := flag.NewFlagSet("gerar", flag.ExitOnError)
-		de := fs.String("de", "frente", "direção de origem: costas | esquerda | frente | direita")
+		de := fs.String("de", "frente", "direção de origem (4 ou 8 direções conforme o modelo: costas, esquerda, frente, direita, costas_direita, frente_direita, frente_esquerda, costas_esquerda)")
 		para := fs.String("para", "costas", "direção a gerar")
-		tarefa := fs.String("tarefa", "direcao", "direcao | proximo_quadro")
+		tarefa := fs.String("tarefa", "direcao", "direcao | proximo_quadro | interpolar_keyframes")
+		fim := fs.String("fim", "", "keyframe final (para --tarefa interpolar_keyframes)")
+		pos := fs.Float64("pos", 0.5, "posição relativa em (0, 1) para interpolar_keyframes quando --quadros <= 1")
+		quadros := fs.Int("quadros", 1, "quantidade de quadros intermediários em interpolar_keyframes")
 		sementes := fs.Int("sementes", 1, "variantes (uma por semente)")
 		passos := fs.Int("passos", 8, "passos de amostragem (8 é o padrão medido; mais passos não melhoram)")
 		saida := fs.String("saida", "", "pasta de saída (padrão: a do PNG) ou, com uma semente, um arquivo .png")
 		prefixo := fs.String("prefixo", "", "prefixo dos nomes na pasta (padrão: o nome do PNG)")
 		recortar := fs.Bool("recortar", false, "grava a saída recortada pela silhueta, em escala nativa")
-		espelhar := fs.Bool("espelhar", false, "com --para esquerda ou direita, grava também a lateral oposta espelhada")
+		espelhar := fs.Bool("espelhar", false, "com --para lateral ou diagonal simétrica, grava também a direção oposta espelhada")
 		cfg := fs.Float64("cfg", 0, "escala de Classifier-Free Guidance (0 = padrão do modelo; 1 = desligado)")
 		png := posicional(fs, os.Args[2:])
+		if *tarefa == "interpolar_keyframes" || *fim != "" {
+			r, err := e.InterpolarKeyframes(engine.PedidoKeyframes{Inicio: png, Fim: *fim, Direcao: *de, Pos: float32(*pos),
+				Quadros: *quadros, Sementes: *sementes, Passos: *passos, Saida: *saida, Prefixo: *prefixo, Recortar: *recortar, CFG: float32(*cfg)})
+			sair(r, err)
+			return
+		}
 		r, err := e.Gerar(engine.PedidoGeracao{PNG: png, De: *de, Para: *para, Tarefa: *tarefa, Sementes: *sementes,
 			Passos: *passos, Saida: *saida, Prefixo: *prefixo, Recortar: *recortar, Espelhar: *espelhar, CFG: float32(*cfg)})
 		sair(r, err)

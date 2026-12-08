@@ -32,6 +32,7 @@ type Pedido struct {
 	// Opções de spritesheet / animação:
 	Sheet   string `json:"sheet,omitempty"`   // "WxH" (tamanho de cada quadro na grade)
 	Quadros string `json:"quadros,omitempty"` // pasta com quadros PNG ordenados
+	Loop    bool   `json:"loop,omitempty"`    // ativa checagem de fechamento de loop (quadro_N -> quadro_0)
 	// Opções modulares (proposta 2026-12-05-sprites-modulares-pixely.md):
 	PermitirAlfaSombra bool     `json:"permitir_alfa_sombra,omitempty"` // permite alfa parcial nos 20% inferiores (sombra de contato)
 	Camadas            []string `json:"camadas,omitempty"`              // overlays alinhados empilhados sobre PNG base
@@ -117,30 +118,32 @@ type RelatorioCena struct {
 
 // QuadroInfo resume um quadro individual da animação.
 type QuadroInfo struct {
-	Indice      int    `json:"indice"`
-	Nome        string `json:"nome,omitempty"`
-	Tamanho     [2]int `json:"tamanho"`
-	CaixaAlfa   []int  `json:"caixa_xyxy"`
-	Altura      int    `json:"altura"`
-	BaseY       int    `json:"base_y"`
-	Opacos      int    `json:"opacos"`
-	Cores       int    `json:"cores"`
-	AlfaParcial int    `json:"alfa_parcial"`
-	TocaBorda   bool   `json:"toca_borda"`
-	ForaPaleta  int    `json:"fora_paleta,omitempty"`
+	Indice      int        `json:"indice"`
+	Nome        string     `json:"nome,omitempty"`
+	Tamanho     [2]int     `json:"tamanho"`
+	CaixaAlfa   []int      `json:"caixa_xyxy"`
+	Altura      int        `json:"altura"`
+	BaseY       int        `json:"base_y"`
+	CentroMassa [2]float64 `json:"centro_massa,omitempty"`
+	Opacos      int        `json:"opacos"`
+	Cores       int        `json:"cores"`
+	AlfaParcial int        `json:"alfa_parcial"`
+	TocaBorda   bool       `json:"toca_borda"`
+	ForaPaleta  int        `json:"fora_paleta,omitempty"`
 }
 
 // RelatorioSheet resume a consistência entre quadros de uma spritesheet ou pasta de frames.
 type RelatorioSheet struct {
-	TotalQuadros     int          `json:"total_quadros"`
-	TamanhoQuadro    [2]int       `json:"tamanho_quadro"`
-	TamanhosIguais   bool         `json:"tamanhos_iguais"`
-	DesvioBaseYMax   int          `json:"desvio_base_y_max"`
-	RazaoAlturaMin   float64      `json:"razao_altura_min"`
-	RazaoAlturaMax   float64      `json:"razao_altura_max"`
-	CoresUniao       int          `json:"cores_uniao"`
-	QuadrosTocaBorda int          `json:"quadros_toca_borda"`
-	Quadros          []QuadroInfo `json:"quadros"`
+	TotalQuadros     int                `json:"total_quadros"`
+	TamanhoQuadro    [2]int             `json:"tamanho_quadro"`
+	TamanhosIguais   bool               `json:"tamanhos_iguais"`
+	DesvioBaseYMax   int                `json:"desvio_base_y_max"`
+	RazaoAlturaMin   float64            `json:"razao_altura_min"`
+	RazaoAlturaMax   float64            `json:"razao_altura_max"`
+	CoresUniao       int                `json:"cores_uniao"`
+	QuadrosTocaBorda int                `json:"quadros_toca_borda"`
+	Temporal         *RelatorioTemporal `json:"temporal,omitempty"`
+	Quadros          []QuadroInfo       `json:"quadros"`
 }
 
 func arred(v float64, casas int) float64 {
@@ -173,7 +176,7 @@ func Checar(q Pedido) (*Relatorio, error) {
 
 	// Modo pasta de quadros (sem PNG único obrigatório).
 	if q.Quadros != "" && q.PNG == "" {
-		sh, err := checarPastaQuadros(q.Quadros, pal)
+		sh, err := checarPastaQuadros(q.Quadros, pal, q.Loop)
 		if err != nil {
 			return nil, err
 		}
@@ -187,6 +190,7 @@ func Checar(q Pedido) (*Relatorio, error) {
 				"sem_vazamento":   sh.QuadrosTocaBorda == 0,
 			},
 		}
+		aplicarPassaTemporal(rel, sh)
 		return rel, nil
 	}
 
@@ -219,19 +223,23 @@ func Checar(q Pedido) (*Relatorio, error) {
 	}
 
 	if q.Sheet != "" {
-		sh, err := checarSpritesheet(img, q.Sheet, pal)
+		sh, err := checarSpritesheet(img, q.Sheet, pal, q.Loop)
 		if err != nil {
 			return nil, err
 		}
 		rel.Sheet = sh
 		rel.Passa["sheet_pivo_estavel"] = sh.DesvioBaseYMax <= 2
 		rel.Passa["sheet_sem_vazamento"] = sh.QuadrosTocaBorda == 0
+		aplicarPassaTemporal(rel, sh)
 	} else if q.Quadros != "" {
-		sh, err := checarPastaQuadros(q.Quadros, pal)
+		sh, err := checarPastaQuadros(q.Quadros, pal, q.Loop)
 		if err != nil {
 			return nil, err
 		}
 		rel.Sheet = sh
+		rel.Passa["sheet_pivo_estavel"] = sh.DesvioBaseYMax <= 2
+		rel.Passa["sheet_sem_vazamento"] = sh.QuadrosTocaBorda == 0
+		aplicarPassaTemporal(rel, sh)
 	}
 
 	albedoRef := img
@@ -891,7 +899,45 @@ func parseWxH(s string) (int, int, error) {
 	return w, h, nil
 }
 
-func checarSpritesheet(img *imagem.RGBA, spec string, pal *imagem.PaletaLab) (*RelatorioSheet, error) {
+func aplicarPassaTemporal(rel *Relatorio, sh *RelatorioSheet) {
+	if sh == nil || sh.Temporal == nil {
+		return
+	}
+	t := sh.Temporal
+	rel.Passa["sheet_sem_flicker"] = t.FlickerPaleta.Passa
+	rel.Passa["sheet_estabilidade_area"] = t.Passa["estabilidade_area"]
+	rel.Passa["sheet_estabilidade_altura"] = t.Passa["estabilidade_altura"]
+	rel.Passa["sheet_deriva_pivo"] = t.DerivaPivo.Passa
+	if !t.FlickerPaleta.Passa {
+		rel.Avisos = append(rel.Avisos, fmt.Sprintf(
+			"flicker de paleta detectado na folha (cores isoladas=%.1f%%, pixels estáticos=%.1f%%); rode normalizar_sprite com --sheet para paleta OKLab unificada",
+			t.FlickerPaleta.CoresIsoladasFrac*100, t.FlickerPaleta.PixelsEstaticosFrac*100,
+		))
+	}
+	if !t.Passa["estabilidade_area"] || !t.Passa["estabilidade_altura"] {
+		rel.Avisos = append(rel.Avisos, fmt.Sprintf(
+			"variação anômala de escala/proporção na folha (área min/max=%.2f, altura min/max=%.2f)",
+			t.EstabilidadeArea, t.EstabilidadeAltura,
+		))
+	}
+	if !t.DerivaPivo.Passa {
+		rel.Avisos = append(rel.Avisos, fmt.Sprintf(
+			"deriva de pivô detectada na folha (desvio base_y=%d px, salto centro=%.2f px)",
+			t.DerivaPivo.DesvioBaseYMax, t.DerivaPivo.SaltoCentroMax,
+		))
+	}
+	if t.FechamentoLoop != nil {
+		rel.Passa["sheet_fechamento_loop"] = t.FechamentoLoop.Passa
+		if !t.FechamentoLoop.Passa {
+			rel.Avisos = append(rel.Avisos, fmt.Sprintf(
+				"fechamento de loop descontínuo (salto retorno/mediana=%.2fx, salto pivô=%.2f px, base_y=%d px)",
+				t.FechamentoLoop.RazaoRetorno, t.FechamentoLoop.SaltoPivoRetorno, t.FechamentoLoop.SaltoBaseYRetorno,
+			))
+		}
+	}
+}
+
+func checarSpritesheet(img *imagem.RGBA, spec string, pal *imagem.PaletaLab, loop bool) (*RelatorioSheet, error) {
 	fw, fh, err := parseWxH(spec)
 	if err != nil {
 		return nil, fmt.Errorf("--sheet: %w", err)
@@ -909,10 +955,10 @@ func checarSpritesheet(img *imagem.RGBA, spec string, pal *imagem.PaletaLab) (*R
 			idx++
 		}
 	}
-	return resumirQuadros(quadros, nomes, pal), nil
+	return resumirQuadros(quadros, nomes, pal, loop), nil
 }
 
-func checarPastaQuadros(pasta string, pal *imagem.PaletaLab) (*RelatorioSheet, error) {
+func checarPastaQuadros(pasta string, pal *imagem.PaletaLab, loop bool) (*RelatorioSheet, error) {
 	ents, err := os.ReadDir(pasta)
 	if err != nil {
 		return nil, err
@@ -939,10 +985,10 @@ func checarPastaQuadros(pasta string, pal *imagem.PaletaLab) (*RelatorioSheet, e
 		}
 		quadros = append(quadros, im)
 	}
-	return resumirQuadros(quadros, arqs, pal), nil
+	return resumirQuadros(quadros, arqs, pal, loop), nil
 }
 
-func resumirQuadros(quadros []*imagem.RGBA, nomes []string, pal *imagem.PaletaLab) *RelatorioSheet {
+func resumirQuadros(quadros []*imagem.RGBA, nomes []string, pal *imagem.PaletaLab, loop bool) *RelatorioSheet {
 	sh := &RelatorioSheet{
 		TotalQuadros:   len(quadros),
 		TamanhosIguais: true,
@@ -961,19 +1007,25 @@ func resumirQuadros(quadros []*imagem.RGBA, nomes []string, pal *imagem.PaletaLa
 			sh.TamanhosIguais = false
 		}
 		nOp, alfaP, fora := 0, 0, 0
+		var sumX, sumY float64
 		coresQ := map[imagem.Cor]bool{}
-		for p := 0; p < q.H*q.W; p++ {
-			a := q.Pix[p*4+3]
-			if a > 0 && a < 255 {
-				alfaP++
-			}
-			if a > 0 {
-				nOp++
-				c := imagem.Cor{q.Pix[p*4], q.Pix[p*4+1], q.Pix[p*4+2]}
-				coresQ[c] = true
-				uniao[c] = true
-				if pal != nil && !pal.Conj[c] {
-					fora++
+		for y := 0; y < q.H; y++ {
+			for x := 0; x < q.W; x++ {
+				p := y*q.W + x
+				a := q.Pix[p*4+3]
+				if a > 0 && a < 255 {
+					alfaP++
+				}
+				if a > 0 {
+					nOp++
+					sumX += float64(x)
+					sumY += float64(y)
+					c := imagem.Cor{q.Pix[p*4], q.Pix[p*4+1], q.Pix[p*4+2]}
+					coresQ[c] = true
+					uniao[c] = true
+					if pal != nil && !pal.Conj[c] {
+						fora++
+					}
 				}
 			}
 		}
@@ -986,6 +1038,9 @@ func resumirQuadros(quadros []*imagem.RGBA, nomes []string, pal *imagem.PaletaLa
 			Cores:       len(coresQ),
 			AlfaParcial: alfaP,
 			ForaPaleta:  fora,
+		}
+		if nOp > 0 {
+			info.CentroMassa = [2]float64{arred(sumX/float64(nOp), 2), arred(sumY/float64(nOp), 2)}
 		}
 		if y0, x0, y1, x1, ok := q.CaixaAlfa(); ok {
 			info.CaixaAlfa = []int{x0, y0, x1, y1}
@@ -1020,6 +1075,7 @@ func resumirQuadros(quadros []*imagem.RGBA, nomes []string, pal *imagem.PaletaLa
 		sh.RazaoAlturaMin = arred(rmin, 3)
 		sh.RazaoAlturaMax = arred(rmax, 3)
 	}
+	sh.Temporal = analisarTemporal(quadros, sh.Quadros, loop)
 	return sh
 }
 

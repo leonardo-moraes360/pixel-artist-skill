@@ -89,3 +89,42 @@ func TestFerramentasChecarENormalizar(t *testing.T) {
 		}
 	}
 }
+
+func TestFerramentasAnimacaoFase1MCP(t *testing.T) {
+	dir := t.TempDir()
+	// Cria spritesheet 2 quadros 16x16 com leve variação de cor para testar normalizar_sprite (sheet + enquadrar)
+	// seguido de checar_sprite (sheet + loop).
+	sheet := imagem.Nova(16, 32)
+	for f := 0; f < 2; f++ {
+		ox := f * 16
+		for y := 4; y < 14; y++ {
+			for x := 4; x < 12; x++ {
+				p := sheet.I(y, ox+x)
+				sheet.Pix[p], sheet.Pix[p+1], sheet.Pix[p+2], sheet.Pix[p+3] = uint8(190+f*3), 120, 80, 255
+			}
+		}
+	}
+	inPath := filepath.Join(dir, "sheet.png")
+	outPath := filepath.Join(dir, "sheet_ok.png")
+	if err := sheet.Gravar(inPath); err != nil {
+		t.Fatal(err)
+	}
+	inJSON, _ := json.Marshal(inPath)
+	outJSON, _ := json.Marshal(outPath)
+	r := conversa(t,
+		fmt.Sprintf(`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"normalizar_sprite","arguments":{"entrada":%s,"saida":%s,"sheet":"16x16","cores":1,"enquadrar":true,"enquadrar_escala":1.5,"enquadrar_ancora":"base"}}}`, inJSON, outJSON),
+		fmt.Sprintf(`{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"checar_sprite","arguments":{"png":%s,"sheet":"24x24","loop":true}}}`, outJSON),
+	)
+	if len(r) != 2 {
+		t.Fatalf("esperava 2 respostas, veio %d", len(r))
+	}
+	for i, resp := range r {
+		if resp["result"].(map[string]any)["isError"] == true {
+			t.Fatalf("chamada %d retornou erro: %v", i, resp)
+		}
+	}
+	txt := r[1]["result"].(map[string]any)["content"].([]any)[0].(map[string]any)["text"].(string)
+	if !strings.Contains(txt, `"fechamento_loop"`) || !strings.Contains(txt, `"flicker_paleta"`) {
+		t.Errorf("resposta MCP de checar_sprite sem campos temporais/loop: %s", txt)
+	}
+}

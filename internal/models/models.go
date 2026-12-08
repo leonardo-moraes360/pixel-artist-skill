@@ -34,10 +34,15 @@ type Meta struct {
 	} `json:"categoria"`
 	// Gerador: Paleta = saída por índice da paleta da origem (g04 em diante), com as entradas `pal` e `pm`.
 	// CFG = modelo treinado com dropout de condição (g08 em diante), com a entrada `dc`.
+	// Lado = lado do canvas (padrão 64; v2: 96 ou 128); NDirs = 4 ou 8; Keyframes = modo interpolar_keyframes (`src2`, `pos`).
 	Gerador struct {
 		Paleta    bool     `json:"paleta"`
 		CFG       bool     `json:"cfg"`
 		CFGPadrao float32  `json:"cfg_padrao"`
+		Lado      int      `json:"lado"`
+		NDirs     int      `json:"n_dirs"`
+		Escala    int      `json:"escala"`
+		Keyframes bool     `json:"keyframes"`
 		Entradas  []string `json:"entradas"`
 	} `json:"gerador"`
 	Formatos map[string]string `json:"formatos"`

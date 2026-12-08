@@ -15,35 +15,62 @@ import (
 
 // Pedido descreve as opções de normalização.
 type Pedido struct {
-	Entrada          string   `json:"entrada"`
-	Saida            string   `json:"saida"`
-	Paleta           string   `json:"paleta,omitempty"`            // arquivo .gpl/.hex/.txt/.json/.png ou lista hex
-	Cores            int      `json:"cores,omitempty"`             // limite máximo de cores (sem --paleta)
-	Limiar           float64  `json:"limiar,omitempty"`            // ΔE76 de agrupamento sem --paleta (padrão 6.0)
-	Periodo          string   `json:"periodo,omitempty"`           // "px" ou "px,py"
-	Tamanho          string   `json:"tamanho,omitempty"`           // "WxH" alvo explícito (pula detecção de período)
-	ChromaKey        string   `json:"chroma_key,omitempty"`        // ex.: "#ff00ff" para remover fundo a partir das bordas
-	ChromaTol        float64  `json:"chroma_tol,omitempty"`        // tolerância ΔE76 do chroma-key (padrão 28.0)
-	LimparFuros      bool     `json:"limpar_furos,omitempty"`      // fecha buracos internos de 1 px e pixels órfãos isolados
-	ContornoSeletivo string   `json:"contorno_seletivo,omitempty"` // cor hex para borda da silhueta no lado da sombra (baixo/direita)
-	Compor           []string `json:"compor,omitempty"`            // camadas alinhadas compostas sobre a entrada antes de limpar/contornar
-	Previa           string   `json:"previa,omitempty"`            // opcional: grava prévia ampliada nearest neighbor
+	Entrada                string   `json:"entrada"`
+	Saida                  string   `json:"saida"`
+	Paleta                 string   `json:"paleta,omitempty"`                  // arquivo .gpl/.hex/.txt/.json/.png ou lista hex
+	Cores                  int      `json:"cores,omitempty"`                   // limite máximo de cores (sem --paleta)
+	Limiar                 float64  `json:"limiar,omitempty"`                  // ΔE76 de agrupamento sem --paleta (padrão 6.0)
+	Periodo                string   `json:"periodo,omitempty"`                 // "px" ou "px,py"
+	Tamanho                string   `json:"tamanho,omitempty"`                 // "WxH" alvo explícito (pula detecção de período)
+	ChromaKey              string   `json:"chroma_key,omitempty"`              // ex.: "#ff00ff" para remover fundo a partir das bordas
+	ChromaTol              float64  `json:"chroma_tol,omitempty"`              // tolerância ΔE76 do chroma-key (padrão 28.0)
+	LimparFuros            bool     `json:"limpar_furos,omitempty"`            // fecha buracos internos de 1 px e pixels órfãos isolados
+	ContornoSeletivo       string   `json:"contorno_seletivo,omitempty"`       // cor hex para borda da silhueta no lado da sombra (baixo/direita)
+	Compor                 []string `json:"compor,omitempty"`                  // camadas alinhadas compostas sobre a entrada antes de limpar/contornar
+	Sheet                  string   `json:"sheet,omitempty"`                   // "WxH" para quantização conjunta de folha em OKLab (e reframe por quadro)
+	Enquadrar              bool     `json:"enquadrar,omitempty"`               // ativa expansão de canvas pré-animação em escala 1:1 (nunca reamostra)
+	EnquadrarEscala        float64  `json:"enquadrar_escala,omitempty"`        // fator 1.0–3.0 (padrão 1.5)
+	EnquadrarAncora        string   `json:"enquadrar_ancora,omitempty"`        // centro | base | esquerda | direita | topo (padrão centro)
+	EnquadrarPreenchimento string   `json:"enquadrar_preenchimento,omitempty"` // transparente | solido:#rrggbb | estender-borda (padrão transparente)
+	Previa                 string   `json:"previa,omitempty"`                  // opcional: grava prévia ampliada nearest neighbor
+}
+
+// RelatorioEnquadramento descreve o enquadramento pré-animação (reframe) aplicado em escala 1:1.
+type RelatorioEnquadramento struct {
+	Escala        float64 `json:"escala"`
+	Ancora        string  `json:"ancora"`
+	Preenchimento string  `json:"preenchimento"`
+	Origem        [2]int  `json:"origem"`
+	Destino       [2]int  `json:"destino"`
+	OffsetX       int     `json:"offset_x"`
+	OffsetY       int     `json:"offset_y"`
+}
+
+// RelatorioSheetNorm resume a quantização conjunta em OKLab de uma spritesheet.
+type RelatorioSheetNorm struct {
+	Quadro       [2]int `json:"quadro"`
+	TotalQuadros int    `json:"total_quadros"`
+	CoresAntes   int    `json:"cores_antes"`
+	CoresDepois  int    `json:"cores_depois"`
+	Espaco       string `json:"espaco"`
 }
 
 // Relatorio é o JSON retornado por Normalizar.
 type Relatorio struct {
-	Entrada          [2]int     `json:"entrada"`
-	Periodo          [2]float64 `json:"periodo"`
-	Fase             [2]float64 `json:"fase"`
-	Nativo           [2]int     `json:"nativo"`
-	ConfiancaGrade   float64    `json:"confianca_grade"`
-	Cores            int        `json:"cores"`
-	Transparente     bool       `json:"transparente"`
-	ErroReconstrucao float64    `json:"erro_reconstrucao"`
-	CamadasCompostas int        `json:"camadas_compostas,omitempty"`
-	Saida            string     `json:"saida"`
-	Previa           string     `json:"previa,omitempty"`
-	Aviso            string     `json:"aviso,omitempty"`
+	Entrada          [2]int                  `json:"entrada"`
+	Periodo          [2]float64              `json:"periodo"`
+	Fase             [2]float64              `json:"fase"`
+	Nativo           [2]int                  `json:"nativo"`
+	ConfiancaGrade   float64                 `json:"confianca_grade"`
+	Cores            int                     `json:"cores"`
+	Transparente     bool                    `json:"transparente"`
+	ErroReconstrucao float64                 `json:"erro_reconstrucao"`
+	CamadasCompostas int                     `json:"camadas_compostas,omitempty"`
+	Sheet            *RelatorioSheetNorm     `json:"sheet,omitempty"`
+	Enquadramento    *RelatorioEnquadramento `json:"enquadramento,omitempty"`
+	Saida            string                  `json:"saida"`
+	Previa           string                  `json:"previa,omitempty"`
+	Aviso            string                  `json:"aviso,omitempty"`
 }
 
 func arred(v float64, casas int) float64 {
@@ -66,6 +93,25 @@ func Normalizar(q Pedido) (*Relatorio, error) {
 		q.ChromaTol = 28.0
 	}
 
+	usarEnquadrar := q.Enquadrar || q.EnquadrarEscala != 0 || q.EnquadrarAncora != "" || q.EnquadrarPreenchimento != ""
+	var cfgEnq configEnquadrar
+	if usarEnquadrar {
+		var err error
+		cfgEnq, err = parseEnquadramento(q.EnquadrarEscala, q.EnquadrarAncora, q.EnquadrarPreenchimento)
+		if err != nil {
+			return nil, fmt.Errorf("enquadrar: %w", err)
+		}
+	}
+
+	var sheetW, sheetH int
+	if q.Sheet != "" {
+		var err error
+		sheetW, sheetH, err = parseWxH(q.Sheet)
+		if err != nil {
+			return nil, fmt.Errorf("sheet: %w", err)
+		}
+	}
+
 	img, err := imagem.Ler(q.Entrada)
 	if err != nil {
 		return nil, fmt.Errorf("ler %s: %w", q.Entrada, err)
@@ -83,8 +129,8 @@ func Normalizar(q Pedido) (*Relatorio, error) {
 	var px, py, fasex, fasey, conf float64
 
 	var out *imagem.RGBA
-	nativoCompor := len(q.Compor) > 0 && q.Tamanho == "" && q.Periodo == ""
-	if nativoCompor {
+	nativoDireto := (len(q.Compor) > 0 || usarEnquadrar || q.Sheet != "") && q.Tamanho == "" && q.Periodo == ""
+	if nativoDireto {
 		px, py, conf = 1.0, 1.0, 1.0
 		celX = gradeUniforme(w, w)
 		celY = gradeUniforme(h, h)
@@ -140,7 +186,7 @@ func Normalizar(q Pedido) (*Relatorio, error) {
 		if err != nil {
 			return nil, fmt.Errorf("compor %s: %w", camPath, err)
 		}
-		if !nativoCompor && (cam.W == w && cam.H == h) && (out.W != w || out.H != h) {
+		if !nativoDireto && (cam.W == w && cam.H == h) && (out.W != w || out.H != h) {
 			cam = reduzirCelulas(cam, celX, celY)
 		}
 		if cam.W != out.W || cam.H != out.H {
@@ -154,63 +200,140 @@ func Normalizar(q Pedido) (*Relatorio, error) {
 		}
 	}
 
-	// Binariza alfa e quantiza cores opacas.
-	var pal *imagem.PaletaLab
-	if q.Paleta != "" {
-		cs, err := imagem.LerPaleta(q.Paleta)
-		if err != nil {
-			return nil, err
+	var relSheet *RelatorioSheetNorm
+	if q.Sheet != "" {
+		if out.W%sheetW != 0 || out.H%sheetH != 0 {
+			return nil, fmt.Errorf("sheet %dx%d não é múltipla do quadro %dx%d", out.W, out.H, sheetW, sheetH)
 		}
-		pal = imagem.NovaPaletaLab(cs)
-	} else if !nativoCompor || q.Cores > 0 {
 		cores, _, cont := imagem.Unicas(out, func(p int) bool { return out.Pix[p*4+3] >= 128 })
-		if len(cores) > 0 {
-			agrup := agruparDeltaE(cores, cont, q.Limiar, q.Cores)
-			pal = imagem.NovaPaletaLab(agrup)
+		coresAntes := len(cores)
+		var palOK *imagem.PaletaOKLab
+		espaco := "oklab"
+		if q.Paleta != "" {
+			cs, err := imagem.LerPaleta(q.Paleta)
+			if err != nil {
+				return nil, err
+			}
+			palOK = imagem.NovaPaletaOKLab(cs)
+			espaco = "paleta_oklab"
+		} else if len(cores) > 0 {
+			// Extrai paleta mestre unificada em OKLab sobre todos os quadros da folha.
+			agrup := imagem.QuantizarOKLab(cores, cont, q.Cores, q.Limiar/150.0)
+			palOK = imagem.NovaPaletaOKLab(agrup)
 		}
-	}
-
-	if pal != nil {
-		cache := map[imagem.Cor]imagem.Cor{}
-		for p := 0; p < out.H*out.W; p++ {
-			if out.Pix[p*4+3] < 128 {
-				out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2], out.Pix[p*4+3] = 0, 0, 0, 0
-				continue
+		if palOK != nil {
+			cache := map[imagem.Cor]imagem.Cor{}
+			for p := 0; p < out.H*out.W; p++ {
+				if out.Pix[p*4+3] < 128 {
+					out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2], out.Pix[p*4+3] = 0, 0, 0, 0
+					continue
+				}
+				c := imagem.Cor{out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2]}
+				qCor, ok := cache[c]
+				if !ok {
+					qCor = palOK.MaisProxima(c)
+					cache[c] = qCor
+				}
+				out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2], out.Pix[p*4+3] = qCor[0], qCor[1], qCor[2], 255
 			}
-			c := imagem.Cor{out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2]}
-			qCor, ok := cache[c]
-			if !ok {
-				qCor = pal.MaisProxima(c)
-				cache[c] = qCor
+		} else {
+			for p := 0; p < out.H*out.W; p++ {
+				if out.Pix[p*4+3] < 128 {
+					out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2], out.Pix[p*4+3] = 0, 0, 0, 0
+				} else {
+					out.Pix[p*4+3] = 255
+				}
 			}
-			out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2], out.Pix[p*4+3] = qCor[0], qCor[1], qCor[2], 255
+		}
+		coresDepois, _, _ := imagem.Unicas(out, func(p int) bool { return out.Pix[p*4+3] > 0 })
+		relSheet = &RelatorioSheetNorm{
+			Quadro:       [2]int{sheetW, sheetH},
+			TotalQuadros: (out.W / sheetW) * (out.H / sheetH),
+			CoresAntes:   coresAntes,
+			CoresDepois:  len(coresDepois),
+			Espaco:       espaco,
 		}
 	} else {
-		for p := 0; p < out.H*out.W; p++ {
-			if out.Pix[p*4+3] < 128 {
-				out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2], out.Pix[p*4+3] = 0, 0, 0, 0
-			} else {
-				out.Pix[p*4+3] = 255
+		// Binariza alfa e quantiza cores opacas.
+		var pal *imagem.PaletaLab
+		if q.Paleta != "" {
+			cs, err := imagem.LerPaleta(q.Paleta)
+			if err != nil {
+				return nil, err
+			}
+			pal = imagem.NovaPaletaLab(cs)
+		} else if !nativoDireto || q.Cores > 0 {
+			cores, _, cont := imagem.Unicas(out, func(p int) bool { return out.Pix[p*4+3] >= 128 })
+			if len(cores) > 0 {
+				agrup := agruparDeltaE(cores, cont, q.Limiar, q.Cores)
+				pal = imagem.NovaPaletaLab(agrup)
+			}
+		}
+
+		if pal != nil {
+			cache := map[imagem.Cor]imagem.Cor{}
+			for p := 0; p < out.H*out.W; p++ {
+				if out.Pix[p*4+3] < 128 {
+					out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2], out.Pix[p*4+3] = 0, 0, 0, 0
+					continue
+				}
+				c := imagem.Cor{out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2]}
+				qCor, ok := cache[c]
+				if !ok {
+					qCor = pal.MaisProxima(c)
+					cache[c] = qCor
+				}
+				out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2], out.Pix[p*4+3] = qCor[0], qCor[1], qCor[2], 255
+			}
+		} else {
+			for p := 0; p < out.H*out.W; p++ {
+				if out.Pix[p*4+3] < 128 {
+					out.Pix[p*4], out.Pix[p*4+1], out.Pix[p*4+2], out.Pix[p*4+3] = 0, 0, 0, 0
+				} else {
+					out.Pix[p*4+3] = 255
+				}
 			}
 		}
 	}
 
 	if q.LimparFuros {
-		out = limparFurosEOrfaos(out)
+		if q.Sheet != "" {
+			out = aplicarPorQuadro(out, sheetW, sheetH, limparFurosEOrfaos)
+		} else {
+			out = limparFurosEOrfaos(out)
+		}
 	}
 	if q.ContornoSeletivo != "" {
 		cc, err := imagem.ParseHex(q.ContornoSeletivo)
 		if err != nil {
 			return nil, fmt.Errorf("contorno_seletivo: %w", err)
 		}
-		out = aplicarContornoSeletivo(out, cc)
+		if q.Sheet != "" {
+			out = aplicarPorQuadro(out, sheetW, sheetH, func(f *imagem.RGBA) *imagem.RGBA {
+				return aplicarContornoSeletivo(f, cc)
+			})
+		} else {
+			out = aplicarContornoSeletivo(out, cc)
+		}
+	}
+
+	erro := erroReconstrucao(img, out, celX, celY)
+
+	var relEnq *RelatorioEnquadramento
+	if usarEnquadrar {
+		if q.Sheet != "" {
+			out, relEnq = enquadrarSheet(out, sheetW, sheetH, cfgEnq)
+			if relSheet != nil {
+				relSheet.Quadro = relEnq.Destino
+			}
+		} else {
+			out, relEnq = enquadrarImagem(out, cfgEnq)
+		}
 	}
 
 	if err := out.Gravar(q.Saida); err != nil {
 		return nil, fmt.Errorf("gravar %s: %w", q.Saida, err)
 	}
-
-	erro := erroReconstrucao(img, out, celX, celY)
 
 	if q.Previa != "" {
 		k := max(1, 512/max(out.H, out.W))
@@ -238,10 +361,12 @@ func Normalizar(q Pedido) (*Relatorio, error) {
 		Transparente:     transp,
 		ErroReconstrucao: arred(erro, 2),
 		CamadasCompostas: len(q.Compor),
+		Sheet:            relSheet,
+		Enquadramento:    relEnq,
 		Saida:            q.Saida,
 		Previa:           q.Previa,
 	}
-	if q.Tamanho == "" && !nativoCompor {
+	if q.Tamanho == "" && !nativoDireto {
 		if conf < 0.18 {
 			rel.Aviso = "sem grade clara: ilustração com filtro ou ruído forte; a saída não é pixel art nativa"
 		} else if px < 2.05 && py < 2.05 {

@@ -1,4 +1,55 @@
-# Model card: pixely v0.5 (largura 96, crítico multirrótulo + mapa de defeito por pixel; embedding de estilo)
+# Model card: pixely v0.6 (base `v7_critico`, `estilizado` nativo, 0 itens `Other`, 5,7× mais cenas opacas)
+
+## Uso pretendido
+O mesmo do v0.5: guarda de higiene e de regras de estilo com mapa por pixel para o revisor em 3 camadas, julgada
+relativa ao nível de realismo (`chibi`, `estilizado`, `realista`, `hiper_realista`). **Não** é juiz de gosto.
+
+## O que mudou (v0.5 → v0.6)
+- **Dados (`datasets/v7_critico`):** união deduplicada por MD5 de `v7` + `v5` (307.819 itens em 27.879 grupos; 267.140
+  treino / 18.804 validação / 21.875 teste; 0 vazamento por grupo). Elimina definitivamente os 53 itens `Other` do
+  ContentDB que restavam nos pesos do v0.5 (`checar_licencas.py`: 0 fora da regra).
+- **4 níveis nativos de `modo`:** `chibi` (39.799), `estilizado` (128.305), `realista` (133.973) e `hiper_realista`
+  (5.742). O condicionamento `cond_de()` usa `estilizado` diretamente sem depender do sorteio sobre `realista`.
+- **5,7× mais cenas opacas:** 3.890 cenas opacas (`cenario` 4.068; `opaco=1` 74.859) contra 678 no `v4`.
+- **Arquitetura e treino:** mesma CNN de largura 96 e profundidade 4 com cabeça FPN de mapa (5.290.598 parâmetros). 90
+  épocas × 65.536 amostras (`best_critic` na época 90; `best_cat` na época 27), 33,6 min na RTX 5090 local com
+  `PIXELY_WORKERS=28` (`runs/v06/`).
+
+## Resultados (teste do `v7_critico`, 21.875 sprites, avaliado uma vez)
+
+| medida | v0.5 (teste `v4`) | v0.5 (mesmo teste `v7_critico`) | v0.6 (teste `v7_critico`) |
+|---|---|---|---|
+| crítico: F1 macro / acerto exato / F1 `limpo` | 0,680 / 0,602 / 0,719 | 0,684 / 0,608 / 0,722 | **0,689 / 0,607 / 0,725** |
+| crítico transparentes: acc / F1 macro / F1 `limpo` | 0,593 / 0,664 / 0,710 | 0,601 / 0,670 / 0,712 | **0,601 / 0,676 / 0,716** |
+| crítico opacos: acc / F1 macro / F1 `limpo` | 0,633 / 0,685 / 0,754 | 0,631 / 0,675 / 0,755 | 0,627 / **0,679** / **0,755** |
+| mapa (validação): mIoU / perda BCE | 0,376 / 0,0228 | — | **0,388 / 0,0219** |
+| categoria: acurácia / F1 macro | 0,739 / 0,540 | 0,740 / 0,525 | **0,787 / 0,559** |
+| modo: F1 macro (3 níveis no v0.5 × **4 níveis** no v0.6) | 0,661 (3 níveis) | 0,631 (3 comuns, `n=13.803`) | **0,670 (4 níveis)** |
+
+Comparativo pareado (`runs/v06/v05_no_teste_v7_critico.json`, mesmas 65.373 amostras de crítico e 21.875 de categoria):
+o `v0.6` supera o `v0.5` no crítico geral (`+0,005` F1 macro; `bandas +0,044`, `preto_puro +0,036`, `flat +0,023`,
+`chuvisco +0,022`, `doubles +0,018`), em transparentes (`+0,006`), em opacos (`+0,004`), em categoria (`+0,048` acc /
+`+0,034` F1 macro, com `cenario` saltando de `0,085` para `0,408` e `ui` de `0,614` para `0,776`) e em modo (`+0,039` F1
+macro mesmo adicionando `estilizado` nativo).
+
+F1 por defeito no teste: `contorno_preto` 0,944 · `alfa_parcial` 0,905 · `grade` 0,874 · `reamostrado` 0,866 ·
+`chuvisco` 0,722 · `degraus` 0,685 · `preto_puro` 0,676 (+0,109 vs v0.5) · `pillow` 0,637 · `doubles` 0,592 (+0,048) ·
+`rgb_float` 0,532 (+0,031) · `flat` 0,428 · `bandas` 0,405.
+
+F1 por categoria no teste: `antropomorfico` 0,886 · `personagem` 0,846 · `tile` 0,845 · `prop` 0,835 · `ui` 0,776
+(+0,195 vs v0.5) · `animal` 0,440 · `cenario` 0,408 (+0,087) · `efeito` 0,227 · `npc_monstro` 0,213 · `retrato` 0,118.
+
+F1 por `modo` (4 níveis nativos) no teste: `chibi` 0,628 · `estilizado` 0,601 · `realista` 0,797 · `hiper_realista`
+0,654 (+0,185 vs v0.5). Nota: a cabeça `cat` atingiu menor perda de validação na época 27 (`val_f1_modo` 0,600),
+enquanto na época 89 a cabeça de `modo` chegava a `val_f1_modo` 0,704.
+
+## Limitações
+- `flat` e `bandas` seguem como os defeitos mais difíceis em composição multirrótulo, especialmente em recortes opacos.
+- `retrato` (126 itens) e `npc_monstro` × `animal` mantêm confusão de fronteira na cabeça de categoria.
+
+---
+
+## Histórico: v0.5 (largura 96, crítico multirrótulo + mapa de defeito por pixel; embedding de estilo)
 
 ## Uso pretendido
 O mesmo do v0.4: guarda de higiene e de regras de estilo, julgada relativa ao nível de realismo. A novidade é dizer

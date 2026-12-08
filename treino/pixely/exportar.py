@@ -20,7 +20,7 @@ RAIZ = os.path.join(AQUI, '..')                      # treino/
 DATASETS = os.path.join(RAIZ, '..', 'datasets')
 
 # camadas do gerador que ficam em fp32 na quantização int8 (condição, timestep, entrada e saída)
-SENSIVEIS = ('ada', 't_mlp', 'entrada', 'saida', 'e_src', 'e_tgt', 'e_tar', 'cor', 'transp', 'stem_hi', 'down', 'dec_')   # cor/transp: g04; stem/dec: g09
+SENSIVEIS = ('ada', 't_mlp', 'kf_mlp', 'entrada', 'saida', 'e_src', 'e_tgt', 'e_tar', 'cor', 'transp', 'stem_hi', 'down', 'dec_')   # cor/transp: g04; stem/dec: g09; kf_mlp: v2
 
 def carregar_critico(run):
     """(meta, rede) do crítico e da categoria de um run (best_critic.pt e best_cat.pt)."""
@@ -60,12 +60,39 @@ class PassoPaletaCFG(torch.nn.Module):
     def forward(self, xt, src, t, ds, dt, ta, pal, pm, dc):
         logits, x0 = self.rede(xt, src, t, ds, dt, ta, pal, pm > 0.5, drop_cond=dc > 0.5); return x0, logits
 
+class PassoPaletaKF(torch.nn.Module):
+    """v2 (keyframes): adiciona `src2` (keyframe final) e `pos` (posição relativa em (0, 1))."""
+    def __init__(self, rede): super().__init__(); self.rede = rede
+    def forward(self, xt, src, src2, t, pos, ds, dt, ta, pal, pm):
+        logits, x0 = self.rede(xt, src, t, ds, dt, ta, pal, pm > 0.5, src2=src2, pos_kf=pos); return x0, logits
+
+class PassoPaletaKFCFG(torch.nn.Module):
+    """v2 (keyframes + CFG): adiciona `src2`, `pos` e `dc`."""
+    def __init__(self, rede): super().__init__(); self.rede = rede
+    def forward(self, xt, src, src2, t, pos, ds, dt, ta, pal, pm, dc):
+        logits, x0 = self.rede(xt, src, t, ds, dt, ta, pal, pm > 0.5, drop_cond=dc > 0.5, src2=src2, pos_kf=pos); return x0, logits
+
 def exportar_gerador(rede, caminho, com_cfg=False):
     M.Bloco.forward = _bloco_sdpa
     L = getattr(rede, 'lado', 64)
     B = 2; x = torch.randn(B, 4, L, L); i = torch.zeros(B, dtype=torch.long)
     if isinstance(rede, MP.GeradorPaleta):
         K = 5; pal = torch.rand(B, K, 3) * 2 - 1; pm = torch.ones(B, K)
+        com_kf = bool(getattr(rede, 'keyframes', False))
+        if com_kf:
+            pos = torch.tensor([0.5, 0.5])
+            if com_cfg:
+                dc = torch.tensor([0.0, 1.0])
+                nomes = ['xt', 'src', 'src2', 't', 'pos', 'ds', 'dt', 'ta', 'pal', 'pm', 'dc']
+                eixos = {n: {0: 'B'} for n in ['xt', 'src', 'src2', 't', 'pos', 'ds', 'dt', 'ta', 'dc', 'x0']} | {'pal': {0: 'B', 1: 'K'}, 'pm': {0: 'B', 1: 'K'}, 'logits': {0: 'B', 1: 'K1'}}
+                torch.onnx.export(PassoPaletaKFCFG(rede).eval(), (x, x, x, torch.rand(B), pos, i, i, i, pal, pm, dc), caminho, dynamo=False, opset_version=17,
+                                  input_names=nomes, output_names=['x0', 'logits'], dynamic_axes=eixos)
+                return
+            nomes = ['xt', 'src', 'src2', 't', 'pos', 'ds', 'dt', 'ta', 'pal', 'pm']
+            eixos = {n: {0: 'B'} for n in ['xt', 'src', 'src2', 't', 'pos', 'ds', 'dt', 'ta', 'x0']} | {'pal': {0: 'B', 1: 'K'}, 'pm': {0: 'B', 1: 'K'}, 'logits': {0: 'B', 1: 'K1'}}
+            torch.onnx.export(PassoPaletaKF(rede).eval(), (x, x, x, torch.rand(B), pos, i, i, i, pal, pm), caminho, dynamo=False, opset_version=17,
+                              input_names=nomes, output_names=['x0', 'logits'], dynamic_axes=eixos)
+            return
         if com_cfg:
             dc = torch.tensor([0.0, 1.0])
             nomes = ['xt', 'src', 't', 'ds', 'dt', 'ta', 'pal', 'pm', 'dc']
@@ -100,7 +127,7 @@ REPO = 'https://github.com/leonardo-moraes360/pixel-artist-skill/blob/main'
 LICENCAS = """# Licenças dos modelos do pixely
 
 - **Código** (pixely e o binário `pixely`): MIT, ver `LICENSE` do repositório.
-- **Crítico e categoria** (pixely v0.5): treinados em {dc_desc}. **Gerador** ({ger}): treinado em {dg_desc}, incluindo
+- **Crítico e categoria** (pixely {versao_critico}): treinados em {dc_desc}. **Gerador** ({ger}): treinado em {dg_desc}, incluindo
   personagens compostos do Universal LPC e do ElizaWy/LPC e, quando aplicável (`v6s`/`v7s`), renders 3D licenciados de
   modelos abertos.
 - Os dados de treino incluem obras CC BY-SA 3.0/4.0 e GPL 2.0+/3.0 (Battle for Wesnoth e add-ons, Cataclysm DDA,
@@ -122,14 +149,14 @@ def _fmt_datasets(ds):
     partes = [f'`{d}` (datasets/{d})' for d in ds]
     return partes[0] if len(partes) == 1 else ', '.join(partes[:-1]) + ' e ' + partes[-1]
 
-def documentos(saida, dc, dg, ger='g04'):
+def documentos(saida, dc, dg, ger='g04', versao_critico='v0.5'):
     """LICENCAS.md, MODEL_CARD.md e ATRIBUICOES.md (dos datasets usados) ao lado dos modelos, para o binário embutir."""
     dcs = _lista_datasets(dc)
     dgs = _lista_datasets(dg)
     todos = list(dict.fromkeys(dcs + dgs))
     links = ', '.join(f'{REPO}/datasets/{d}/ATRIBUICOES.md' for d in todos)
     open(os.path.join(saida, 'LICENCAS.md'), 'w').write(
-        LICENCAS.format(dc_desc=_fmt_datasets(dcs), dg_desc=_fmt_datasets(dgs), ger=ger, links=links)
+        LICENCAS.format(dc_desc=_fmt_datasets(dcs), dg_desc=_fmt_datasets(dgs), ger=ger, links=links, versao_critico=versao_critico)
     )
     mc = os.path.join(RAIZ, 'MODEL_CARD.md')
     if os.path.exists(mc): open(os.path.join(saida, 'MODEL_CARD.md'), 'w').write(open(mc).read())
@@ -155,8 +182,10 @@ def main():
     fp16(os.path.join(tmp, 'k.onnx'), os.path.join(a.saida, 'categoria.onnx'))
     ck = torch.load(os.path.join(a.gerador, 'ema.pt'), map_location='cpu', weights_only=False); cfg = ck['cfg']
     com_cfg = bool(cfg.get('paleta')) and float(cfg.get('p_cfg', 0.0)) > 0.0
+    com_kf = bool(cfg.get('keyframes', False))
+    subpixel = bool(cfg.get('subpixel', False))
     lado = int(cfg.get('lado', 64)); n_dirs = int(cfg.get('n_dirs', 4)); escala = int(cfg.get('escala', 1)); ch_conv = int(cfg.get('ch_conv', 64))
-    if cfg.get('paleta'): rede = MP.GeradorPaleta(lado, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8), fdim=cfg.get('fdim', 32), n_dirs=n_dirs, escala=escala, ch_conv=ch_conv)
+    if cfg.get('paleta'): rede = MP.GeradorPaleta(lado, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8), fdim=cfg.get('fdim', 32), n_dirs=n_dirs, escala=escala, ch_conv=ch_conv, keyframes=com_kf, subpixel=subpixel)
     else: rede = M.GeradorDiT(lado, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8), n_dirs=n_dirs)
     rede.load_state_dict(ck['state_dict']); rede.eval()
     exportar_gerador(rede, os.path.join(tmp, 'g.onnx'), com_cfg=com_cfg)
@@ -170,6 +199,8 @@ def main():
     if lado != 64: meta_ger['lado'] = lado
     if n_dirs != 4: meta_ger['n_dirs'] = n_dirs
     if escala != 1: meta_ger['escala'] = escala
+    if subpixel: meta_ger['subpixel'] = True
+    if com_kf: meta_ger['keyframes'] = True
     if com_cfg:
         meta_ger |= {'cfg': True, 'cfg_padrao': float(a.cfg_padrao)}
     meta = {'critico': {k: mc[k] for k in chaves_c if k in mc}, 'categoria': {k: mk[k] for k in ('categorias', 'modos', 'cat_canvas') if k in mk},
@@ -178,7 +209,9 @@ def main():
             'gerador': meta_ger,
             'versao': {n: hash_arquivo(os.path.join(a.saida, f'{n}.onnx')) for n in ('critico', 'categoria', 'gerador')}}
     json.dump(meta, open(os.path.join(a.saida, 'meta.json'), 'w'), indent=1, ensure_ascii=False)
-    documentos(a.saida, a.dados_critico, a.dados_gerador, os.path.basename(os.path.normpath(a.gerador)))
+    vc = mc.get('versao', 'v0.5')
+    if vc == 'v0.4' and mc.get('mapa'): vc = 'v0.5'
+    documentos(a.saida, a.dados_critico, a.dados_gerador, os.path.basename(os.path.normpath(a.gerador)), versao_critico=vc)
     print(json.dumps({'saida': a.saida, 'mb': {n: round(os.path.getsize(os.path.join(a.saida, f'{n}.onnx')) / 2 ** 20, 1) for n in ('critico', 'categoria', 'gerador')},
                       'versao': meta['versao']}, ensure_ascii=False))
 

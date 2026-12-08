@@ -16,7 +16,11 @@ import numpy as np
 from PIL import Image
 
 DIRS = ['costas', 'esquerda', 'frente', 'direita']
-TAREFAS = ['direcao', 'proximo_quadro']
+DIRS8 = [
+    'costas', 'esquerda', 'frente', 'direita',
+    'costas_direita', 'frente_direita', 'frente_esquerda', 'costas_esquerda',
+]
+TAREFAS = ['direcao', 'proximo_quadro', 'interpolar_keyframes']
 LADO, KMAX = 64, 256
 
 def para_array(a):
@@ -24,11 +28,15 @@ def para_array(a):
     al = x[..., 3:4]
     return np.concatenate([(x[..., :3] * 2 - 1) * al, al * 2 - 1], -1).transpose(2, 0, 1)[None].astype(np.float32)
 
-def paleta(a):
-    """Códigos RGB únicos dos pixels opacos, em ordem crescente, no máximo KMAX."""
-    op = a[..., 3] > 0
-    c = (a[op][:, 0].astype(np.int64) << 16) | (a[op][:, 1].astype(np.int64) << 8) | a[op][:, 2].astype(np.int64)
-    return np.unique(c)[:KMAX]
+def paleta(a, b=None):
+    """Códigos RGB únicos dos pixels opacos (de `a`, ou união de `a` e `b`), em ordem crescente, no máximo KMAX."""
+    imgs = [a] + ([b] if b is not None else [])
+    partes = []
+    for im in imgs:
+        op = im[..., 3] > 0
+        if op.any():
+            partes.append((im[op][:, 0].astype(np.int64) << 16) | (im[op][:, 1].astype(np.int64) << 8) | im[op][:, 2].astype(np.int64))
+    return np.unique(np.concatenate(partes))[:KMAX] if partes else np.zeros(0, np.int64)
 
 def rgb_de(cod):
     return np.stack([(cod >> 16) & 255, (cod >> 8) & 255, cod & 255], -1).astype(np.uint8)
@@ -37,14 +45,21 @@ def recortar(out):
     ys, xs = np.nonzero(out[..., 3] > 0)
     return out[ys.min():ys.max() + 1, xs.min():xs.max() + 1] if len(ys) else out
 
-def gerar(sessao, src, de, para, tarefa, passos, ruido, usa_paleta, recorte=True, usa_cfg=False, cfg=1.0):
-    ds, dt, ta = (np.array([v], np.int64) for v in (DIRS.index(de), DIRS.index(para), TAREFAS.index(tarefa)))
+def gerar(sessao, src, de, para, tarefa, passos, ruido, usa_paleta, recorte=True, usa_cfg=False, cfg=1.0,
+          lado=LADO, n_dirs=4, usa_kf=False, src2=None, pos_kf=0.0):
+    dlista = DIRS8 if n_dirs >= 8 else DIRS
+    ds, dt, ta = (np.array([v], np.int64) for v in (dlista.index(de), dlista.index(para), TAREFAS.index(tarefa)))
     s = para_array(src); x = ruido.astype(np.float32).copy()
     ts = np.linspace(1, 0, passos + 1, dtype=np.float32)
     usar_cfg = usa_cfg and cfg != 1.0
     ent = {'src': s, 'ds': ds, 'dt': dt, 'ta': ta}
+    if usa_kf:
+        s2_img = src2 if src2 is not None else np.zeros((lado, lado, 4), np.uint8)
+        s2 = para_array(s2_img)
+        ent['src2'] = s2
+        ent['pos'] = np.array([pos_kf], np.float32)
     if usa_paleta:
-        cod = paleta(src)
+        cod = paleta(src, src2 if usa_kf and src2 is not None else None)
         ent['pal'] = (rgb_de(cod).astype(np.float32) / 255.0 * 2 - 1)[None]; ent['pm'] = np.ones((1, len(cod)), np.float32)
         if usa_cfg and not usar_cfg:
             ent['dc'] = np.array([0.0], np.float32)
@@ -58,6 +73,9 @@ def gerar(sessao, src, de, para, tarefa, passos, ruido, usa_paleta, recorte=True
             'pm': np.concatenate([ent['pm'], ent['pm']], 0),
             'dc': np.array([0.0, 1.0], np.float32),
         }
+        if usa_kf:
+            ent2['src2'] = np.concatenate([ent['src2'], ent['src2']], 0)
+            ent2['pos'] = np.array([pos_kf, pos_kf], np.float32)
     logits = None
     for i in range(passos):
         t, tn = ts[i], ts[i + 1]
@@ -74,7 +92,7 @@ def gerar(sessao, src, de, para, tarefa, passos, ruido, usa_paleta, recorte=True
             if usa_paleta: logits = res[1]
         if tn <= 0: x = x0; break
         x = x + (tn - t) * (x - x0) / t
-    out = np.zeros((LADO, LADO, 4), np.uint8)
+    out = np.zeros((lado, lado, 4), np.uint8)
     if usa_paleta:
         k = logits[0].argmax(0)
         op = k > 0; out[op, :3] = rgb_de(cod[k[op] - 1]); out[op, 3] = 255
@@ -92,16 +110,16 @@ def sessao(pacote):
     s = ort.InferenceSession(os.path.join(pacote, 'gerador.onnx'), op, providers=['CPUExecutionProvider'])
     meta = json.load(open(os.path.join(pacote, 'meta.json')))
     g = meta.get('gerador', {})
-    return s, bool(g.get('paleta')), bool(g.get('cfg')), float(g.get('cfg_padrao', 1.0))
+    return s, bool(g.get('paleta')), bool(g.get('cfg')), float(g.get('cfg_padrao', 1.0)), int(g.get('lado', 64)), int(g.get('n_dirs', 4)), bool(g.get('keyframes', False))
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--pacote', required=True); ap.add_argument('--goldens', required=True)
-    a = ap.parse_args(); s, pal, usa_cfg, cfg_padrao = sessao(a.pacote)
+    a = ap.parse_args(); s, pal, usa_cfg, cfg_padrao, lado, n_dirs, usa_kf = sessao(a.pacote)
     casos = json.load(open(os.path.join(a.goldens, 'indice.json')))
     for c in casos:
         src = np.array(Image.open(os.path.join(a.goldens, c['id'] + '_src.png')).convert('RGBA'))
         ruido = np.load(os.path.join(a.goldens, c['id'] + '_ruido.npy'))
-        out = gerar(s, src, c['de'], c['para'], c['tarefa'], c['passos'], ruido, pal, usa_cfg=usa_cfg, cfg=cfg_padrao)
+        out = gerar(s, src, c['de'], c['para'], c['tarefa'], c['passos'], ruido, pal, usa_cfg=usa_cfg, cfg=cfg_padrao, lado=lado, n_dirs=n_dirs, usa_kf=usa_kf)
         Image.fromarray(out).save(os.path.join(a.goldens, c['id'] + '_esperado.png'))
         print(c['id'], out.shape)
 

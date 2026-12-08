@@ -20,6 +20,7 @@ DIRS8 = [
     'costas_direita', 'frente_direita', 'frente_esquerda', 'costas_esquerda',
 ]
 TAREFAS = ['direcao', 'proximo_quadro']
+TAREFAS_KF = ['direcao', 'proximo_quadro', 'interpolar_keyframes']
 
 def para_tensor(a):
     """RGBA uint8 (H, W, 4) -> float (4, H, W) em [-1, 1]; RGB pré-multiplicado pelo alfa (transparente = 0 em RGB)."""
@@ -57,13 +58,13 @@ class Bloco(nn.Module):
         return x + g2 * self.drop(self.mlp(h))
 
 class GeradorDiT(nn.Module):
-    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4, drop=0.0, n_dirs=4):
+    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4, drop=0.0, n_dirs=4, n_tarefas=2):
         super().__init__()
-        self.lado, self.p, self.d, self.n_dirs = lado, patch, d, n_dirs; n = (lado // patch) ** 2
+        self.lado, self.p, self.d, self.n_dirs, self.n_tarefas = lado, patch, d, n_dirs, n_tarefas; n = (lado // patch) ** 2
         self.entrada = nn.Linear(8 * patch * patch, d)
         self.pos = nn.Parameter(torch.zeros(1, n, d)); nn.init.normal_(self.pos, std=0.02)
         self.t_mlp = nn.Sequential(nn.Linear(d, d), nn.SiLU(), nn.Linear(d, d))
-        self.e_src = nn.Embedding(n_dirs, d); self.e_tgt = nn.Embedding(n_dirs, d); self.e_tar = nn.Embedding(len(TAREFAS), d)
+        self.e_src = nn.Embedding(n_dirs, d); self.e_tgt = nn.Embedding(n_dirs, d); self.e_tar = nn.Embedding(n_tarefas, d)
         self.blocos = nn.ModuleList([Bloco(d, cab, drop) for _ in range(camadas)])
         self.nf = nn.LayerNorm(d, elementwise_affine=False)
         self.ada_f = nn.Sequential(nn.SiLU(), nn.Linear(d, 2 * d)); nn.init.zeros_(self.ada_f[1].weight); nn.init.zeros_(self.ada_f[1].bias)

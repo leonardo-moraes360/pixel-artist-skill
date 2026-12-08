@@ -234,28 +234,42 @@ def tuplas(disp, idx):
             if q + 1 < disp.shape[2]: px += [(i, d, q) for d in np.nonzero(disp[i, :, q] & disp[i, :, q + 1])[0]]
     return np.array(dr, np.int64).reshape(-1, 4), np.array(px, np.int64).reshape(-1, 3)
 
+def tuplas_kf(disp, idx):
+    """Triplas válidas de interpolação entre keyframes: (i, d, q0, qm, q1) com q0 < qm < q1 disponíveis na mesma direção."""
+    kf = []
+    for i in idx:
+        for d in range(disp.shape[1]):
+            qs = np.nonzero(disp[i, d])[0]
+            if len(qs) < 3: continue
+            for a_i in range(len(qs) - 2):
+                for c_i in range(a_i + 2, len(qs)):
+                    for b_i in range(a_i + 1, c_i):
+                        kf.append((i, d, int(qs[a_i]), int(qs[b_i]), int(qs[c_i])))
+    return np.array(kf, np.int64).reshape(-1, 5)
+
 class FluxoGPU2(FluxoGPU):
-    """Sorteia pares válidos de um `Acervo` (64 ou 128, 4 ou 8 direções); mantém quadros na GPU se couberem (< 2 GB)
-    ou em RAM de CPU transferindo só o lote (overhead < 0,5 ms/passo)."""
-    def __init__(self, acervo, disp, orig, idx, lote, semente, p_prox=0.3, p_extra=0.5, pesos_conj=None, grupos=None, por_grupo=()):
+    """Sorteia pares válidos de um `Acervo` (64, 96 ou 128, 4 ou 8 direções, opcionalmente com triplas de keyframes);
+    mantém quadros na GPU se couberem (< 2 GB) ou em RAM de CPU transferindo só o lote (overhead < 0,5 ms/passo)."""
+    def __init__(self, acervo, disp, orig, idx, lote, semente, p_prox=0.3, p_extra=0.5, pesos_conj=None, grupos=None, por_grupo=(), keyframes=False, p_kf=0.25):
         self.acervo = acervo; self.lado = acervo.lado; self.n_dirs = acervo.n_dirs
         self.em_gpu = (DEV.type == 'cuda') and (acervo.quadros.nbytes < 2 * 1024 ** 3)
         if self.em_gpu:
             self.quadros_g = torch.from_numpy(acervo.quadros).to(DEV)
             self.mapa_g = torch.from_numpy(acervo.mapa.astype(np.int64)).to(DEV)
-        self.lote, self.p_prox = lote, p_prox
+        self.lote, self.p_prox, self.keyframes, self.p_kf = lote, p_prox, keyframes, p_kf
         self.disp = torch.from_numpy(disp).to(DEV)
         self.g = torch.Generator(device=DEV).manual_seed(semente)
         self.troca = torch.tensor([0, 3, 2, 1, 7, 6, 5, 4][:self.n_dirs], device=DEV)
         dr, px = tuplas(disp, idx)
         def pesos(i):
+            if not len(i): return torch.zeros(0, dtype=torch.float, device=DEV)
             if pesos_conj is not None:
                 # g05: fração fixa por conjunto (ex.: sintético <= 30%); nos conjuntos de `por_grupo`, cada personagem
                 # de origem pesa igual (um pack grande não domina o conjunto)
                 w = np.zeros(len(i))
                 for k, pk in enumerate(pesos_conj):
                     m = orig[i] == k
-                    if not m.any(): continue
+                    if not m.any() or pk <= 0: continue
                     if k in por_grupo and grupos is not None:
                         g = grupos[i[m]]; _, inv, cnt = np.unique(g, return_inverse=True, return_counts=True); wk = 1.0 / cnt[inv]
                     else: wk = np.ones(m.sum())
@@ -265,6 +279,13 @@ class FluxoGPU2(FluxoGPU):
             return torch.tensor(np.where(extra, p_extra / n_ex, (1 - p_extra) / n_lp) if extra.any() else np.ones(len(i)), dtype=torch.float, device=DEV)
         self.dr, self.px = torch.from_numpy(dr).to(DEV), torch.from_numpy(px).to(DEV)
         self.wdr, self.wpx = pesos(dr[:, 0]), pesos(px[:, 0])
+        if keyframes:
+            kf = tuplas_kf(disp, idx)
+            self.kf = torch.from_numpy(kf).to(DEV)
+            self.wkf = pesos(kf[:, 0])
+        else:
+            self.kf = torch.zeros((0, 5), dtype=torch.long, device=DEV)
+            self.wkf = torch.zeros(0, dtype=torch.float, device=DEV)
     def _pegar(self, i, d, q):
         if self.em_gpu:
             return self.quadros_g[self.mapa_g[i, d, q]]
@@ -272,14 +293,46 @@ class FluxoGPU2(FluxoGPU):
         return torch.from_numpy(self.acervo.quadros[idx]).to(DEV, non_blocking=True)
     def lote_(self):
         B, g, L = self.lote, self.g, self.lado
-        n_px = int((torch.rand(B, device=DEV, generator=g) < self.p_prox).sum()); n_dr = B - n_px
-        if not hasattr(self, 'tem_px'): self.tem_px = bool(len(self.wpx)) and float(self.wpx.sum()) > 0
-        if not self.tem_px: n_px, n_dr = 0, B          # conjunto sem animação (ex.: só a IA de quadro único): só troca de direção
+        if not hasattr(self, 'tem_px'):
+            self.tem_px = bool(len(self.wpx)) and float(self.wpx.sum()) > 0
+            self.tem_kf = self.keyframes and bool(len(self.wkf)) and float(self.wkf.sum()) > 0
+        u = torch.rand(B, device=DEV, generator=g)
+        pkf = self.p_kf if self.tem_kf else 0.0
+        ppx = self.p_prox if self.tem_px else 0.0
+        n_kf = int((u < pkf).sum())
+        n_px = int(((u >= pkf) & (u < pkf + ppx)).sum())
+        n_dr = B - n_kf - n_px
         sel = lambda w, n: torch.multinomial(w, n, replacement=True, generator=g) if n else torch.zeros(0, dtype=torch.long, device=DEV)
         a = self.dr[sel(self.wdr, n_dr)]; b = self.px[sel(self.wpx, n_px)]
-        i = torch.cat([a[:, 0], b[:, 0]]); q = torch.cat([a[:, 1], b[:, 2]]); qa = torch.cat([a[:, 1], b[:, 2] + 1])
-        d = torch.cat([a[:, 2], b[:, 1]]); e = torch.cat([a[:, 3], b[:, 1]]); prox = torch.cat([torch.zeros(n_dr, dtype=torch.bool, device=DEV), torch.ones(n_px, dtype=torch.bool, device=DEV)])
-        src, tgt = self._pegar(i, d, q), self._pegar(i, e, qa)
+        if self.keyframes:
+            c = self.kf[sel(self.wkf, n_kf)]
+            rev = torch.rand(n_kf, device=DEV, generator=g) < 0.5
+            q0_c = torch.where(rev, c[:, 4], c[:, 2])
+            q1_c = torch.where(rev, c[:, 2], c[:, 4])
+            qm_c = c[:, 3]
+            pos_raw = (c[:, 3] - c[:, 2]).float() / (c[:, 4] - c[:, 2]).float().clamp(min=1.0)
+            pos_c = torch.where(rev, 1.0 - pos_raw, pos_raw)
+            i = torch.cat([a[:, 0], b[:, 0], c[:, 0]])
+            q = torch.cat([a[:, 1], b[:, 2], q0_c])
+            qa = torch.cat([a[:, 1], b[:, 2] + 1, qm_c])
+            d = torch.cat([a[:, 2], b[:, 1], c[:, 1]])
+            e = torch.cat([a[:, 3], b[:, 1], c[:, 1]])
+            ta = torch.cat([torch.zeros(n_dr, dtype=torch.long, device=DEV),
+                            torch.ones(n_px, dtype=torch.long, device=DEV),
+                            torch.full((n_kf,), 2, dtype=torch.long, device=DEV)])
+            src, tgt = self._pegar(i, d, q), self._pegar(i, e, qa)
+            src2 = torch.zeros((B, L, L, 4), dtype=torch.uint8, device=DEV)
+            if n_kf:
+                src2[n_dr + n_px:] = self._pegar(c[:, 0], c[:, 1], q1_c)
+            pos_kf = torch.cat([torch.zeros(n_dr + n_px, dtype=torch.float, device=DEV), pos_c])
+            prox = ta > 0
+        else:
+            i = torch.cat([a[:, 0], b[:, 0]]); q = torch.cat([a[:, 1], b[:, 2]]); qa = torch.cat([a[:, 1], b[:, 2] + 1])
+            d = torch.cat([a[:, 2], b[:, 1]]); e = torch.cat([a[:, 3], b[:, 1]])
+            prox = torch.cat([torch.zeros(n_dr, dtype=torch.bool, device=DEV), torch.ones(n_px, dtype=torch.bool, device=DEV)])
+            ta = prox.long()
+            src, tgt = self._pegar(i, d, q), self._pegar(i, e, qa)
+            src2 = pos_kf = None
         vis = None
         if getattr(self, 'vistas', False):
             # g06g: as 4 direções do quadro q da origem; somem a pedida (na troca de direção) e as ausentes
@@ -290,38 +343,58 @@ class FluxoGPU2(FluxoGPU):
             vis = torch.where(ok[:, :, None, None, None], vis, torch.zeros_like(vis))
         esp = torch.rand(B, device=DEV, generator=g) < 0.5
         src = torch.where(esp[:, None, None, None], src.flip(2), src); tgt = torch.where(esp[:, None, None, None], tgt.flip(2), tgt)
+        if src2 is not None: src2 = torch.where(esp[:, None, None, None], src2.flip(2), src2)
         if vis is not None: vis = torch.where(esp[:, None, None, None, None], vis.flip(3)[:, self.troca[:4]], vis)
         d = torch.where(esp, self.troca[d], d); e = torch.where(esp, self.troca[e], e)
         perm = self.PERMS.to(DEV)[torch.randint(6, (B,), device=DEV, generator=g)]
         idxc = torch.cat([perm, torch.full((B, 1), 3, device=DEV)], 1)[:, None, None, :].expand(-1, L, L, -1)
         tgt, src = tgt.gather(3, idxc), src.gather(3, idxc)
+        if src2 is not None: src2 = src2.gather(3, idxc)
         if vis is not None: vis = vis.gather(4, idxc[:, None].expand(-1, 4, -1, -1, -1)); self.vis_u8 = vis
         if getattr(self, 'aum', False):
             # g06d: rotação de matiz em metade das amostras e translação conjunta de até 4 px
             rod = torch.rand(B, device=DEV, generator=g) < 0.5
             dh = torch.where(rod, torch.rand(B, device=DEV, generator=g), torch.zeros(B, device=DEV))
             src, tgt = matiz_gpu(src, dh), matiz_gpu(tgt, dh)
+            if src2 is not None: src2 = matiz_gpu(src2, dh)
             src, tgt = transladar(src, tgt, g)
         elif getattr(self, 'aum_cor', False):
             # g08: rotação de matiz em OKLab (preserva luminância L, sem translação que quebra o pivô dos pés)
             rod = torch.rand(B, device=DEV, generator=g) < 0.5
             ang = torch.where(rod, torch.rand(B, device=DEV, generator=g) * (2.0 * np.pi), torch.zeros(B, device=DEV))
             src, tgt = matiz_oklab_gpu(src, ang), matiz_oklab_gpu(tgt, ang)
-        if getattr(self, 'cru', False): return self._t(tgt), self._t(src), d, e, prox.long(), tgt, src   # g04: uint8 para a paleta
-        return self._t(tgt), self._t(src), d, e, prox.long()
+            if src2 is not None: src2 = matiz_oklab_gpu(src2, ang)
+        if self.keyframes:
+            return self._t(tgt), self._t(src), d, e, ta, tgt, src, self._t(src2), src2, pos_kf
+        if getattr(self, 'cru', False): return self._t(tgt), self._t(src), d, e, ta, tgt, src   # g04: uint8 para a paleta
+        return self._t(tgt), self._t(src), d, e, ta
 
-def conjunto_fixo2(acervo, disp, idx, n, semente, p_prox=0.3, so_diag=False):
+def conjunto_fixo2(acervo, disp, idx, n, semente, p_prox=0.3, so_diag=False, keyframes=False, p_kf=0.25):
     dr, px = tuplas(disp, idx)
+    kf = tuplas_kf(disp, idx) if keyframes else np.zeros((0, 5), np.int64)
     if so_diag:
         dr = dr[(dr[:, 2] >= 4) | (dr[:, 3] >= 4)] if len(dr) else dr
         px = px[px[:, 1] >= 4] if len(px) else px
+        kf = kf[kf[:, 1] >= 4] if len(kf) else kf
     rng = np.random.default_rng(semente); out = []
-    if not len(dr) and not len(px): return out
+    if not len(dr) and not len(px) and not len(kf): return out
+    zero = np.zeros((acervo.lado, acervo.lado, 4), np.uint8)
     for _ in range(n):
-        if len(px) and (not len(dr) or rng.random() < p_prox):
-            i, d, q = px[rng.integers(len(px))]; out.append((acervo.quadro(i, d, q), acervo.quadro(i, d, q + 1), int(d), int(d), 1, acervo.vistas(i, q)[:4]))
+        u = rng.random()
+        pkf = p_kf if len(kf) else 0.0
+        ppx = p_prox if len(px) else 0.0
+        if len(kf) and ((not len(dr) and not len(px)) or u < pkf):
+            i, d, q0, qm, q1 = kf[rng.integers(len(kf))]
+            pos = float(qm - q0) / float(q1 - q0)
+            out.append((acervo.quadro(i, d, q0), acervo.quadro(i, d, qm), int(d), int(d), 2, acervo.vistas(i, q0)[:4], acervo.quadro(i, d, q1), pos))
+        elif len(px) and (not len(dr) or u < pkf + ppx):
+            i, d, q = px[rng.integers(len(px))]
+            item = (acervo.quadro(i, d, q), acervo.quadro(i, d, q + 1), int(d), int(d), 1, acervo.vistas(i, q)[:4])
+            out.append(item + ((zero, 0.0) if keyframes else ()))
         elif len(dr):
-            i, q, d, e = dr[rng.integers(len(dr))]; out.append((acervo.quadro(i, d, q), acervo.quadro(i, e, q), int(d), int(e), 0, acervo.vistas(i, q, e)[:4]))
+            i, q, d, e = dr[rng.integers(len(dr))]
+            item = (acervo.quadro(i, d, q), acervo.quadro(i, e, q), int(d), int(e), 0, acervo.vistas(i, q, e)[:4])
+            out.append(item + ((zero, 0.0) if keyframes else ()))
     return out
 
 def entrada_vistas(vis_u8):
@@ -353,28 +426,36 @@ def pausador(carga):
 def avaliar(rede, pares, passos=32, lote=64, carga=1.0, cfg=1.0):
     rede.eval(); res = {'gerador': [], 'copia': [], 'espelho': []}; exemplos = []; pausa = pausador(carga)
     pal = isinstance(rede, MP.GeradorPaleta)
+    tem_kf = bool(getattr(rede, 'keyframes', False))
+    tarefas_lista = M.TAREFAS_KF if tem_kf else M.TAREFAS
     for k in range(0, len(pares), lote):
         bl = pares[k:k + lote]
         src = torch.stack([M.para_tensor(p[0]) for p in bl]).to(DEV)
         ds = torch.tensor([p[2] for p in bl], device=DEV); dt = torch.tensor([p[3] for p in bl], device=DEV); ta = torch.tensor([p[4] for p in bl], device=DEV)
         if pal:
             su = torch.from_numpy(np.stack([np.ascontiguousarray(p[0]) for p in bl])).to(DEV)
-            vis = palu = None
+            vis = palu = src2 = s2u = pos_kf = None
+            if tem_kf and len(bl[0]) >= 8:
+                src2 = torch.stack([M.para_tensor(p[6]) for p in bl]).to(DEV)
+                s2u = torch.from_numpy(np.stack([np.ascontiguousarray(p[6]) for p in bl])).to(DEV)
+                pos_kf = torch.tensor([float(p[7]) for p in bl], dtype=torch.float32, device=DEV)
             if getattr(rede, 'vistas', False):
-                vis, pv = entrada_vistas(torch.from_numpy(np.stack([p[5] for p in bl])).to(DEV)); palu = torch.cat([su, pv], 2)
-            x = MP.gerar(rede, src, su, ds, dt, ta, passos, pausa=pausa, vis=vis, pal_u8=palu, cfg=cfg).cpu().numpy()
+                vis, pv = entrada_vistas(torch.from_numpy(np.stack([p[5] for p in bl])).to(DEV))
+                palu = torch.cat([su, pv] + ([s2u] if s2u is not None else []), 2)
+            x = MP.gerar(rede, src, su, ds, dt, ta, passos, pausa=pausa, vis=vis, pal_u8=palu, cfg=cfg, src2=src2, src2_u8=s2u, pos_kf=pos_kf).cpu().numpy()
         else:
             with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
                 x = M.gerar(rede, src, ds, dt, ta, passos, pausa=pausa)
         for j, p in enumerate(bl):
             out = x[j] if pal else M.para_rgba(x[j].float(), p[0])
-            m = metricas(out, p[1]); m['tarefa'] = M.TAREFAS[p[4]]; res['gerador'].append(m)
+            m = metricas(out, p[1]); m['tarefa'] = tarefas_lista[p[4]]; res['gerador'].append(m)
             c = metricas(p[0], p[1]); c['tarefa'] = m['tarefa']; res['copia'].append(c)
-            if {p[2], p[3]} in ({1, 3}, {4, 7}, {5, 6}): e = metricas(p[0][:, ::-1], p[1]); e['tarefa'] = m['tarefa']; res['espelho'].append(e)
+            if p[4] == 0 and {p[2], p[3]} in ({1, 3}, {4, 7}, {5, 6}):
+                e = metricas(p[0][:, ::-1], p[1]); e['tarefa'] = m['tarefa']; res['espelho'].append(e)
             if len(exemplos) < 24: exemplos.append((p[0], out, p[1]))
     resumo = {}
     for nome, lista in res.items():
-        for tar in M.TAREFAS + ['todas']:
+        for tar in tarefas_lista + ['todas']:
             sel = [r for r in lista if tar == 'todas' or r['tarefa'] == tar]
             if sel: resumo[f'{nome}/{tar}'] = {k: round(float(np.mean([r[k] for r in sel])), 4) for k in ('iou_alfa', 'acerto_uniao', 'acerto_cor_inter')} | {'n': len(sel)}
     return resumo, exemplos
@@ -403,10 +484,14 @@ def main():
     ap.add_argument('--passos', type=int, default=40000); ap.add_argument('--lote', type=int, default=128); ap.add_argument('--lr', type=float, default=3e-4)
     # com torchrun use --dim: ele lê `--d` como abreviação de uma opção dele
     ap.add_argument('--d', '--dim', dest='d', type=int, default=256); ap.add_argument('--camadas', type=int, default=8); ap.add_argument('--patch', type=int, default=2)
-    ap.add_argument('--lado', type=int, default=64, help='lado do canvas quadrado (64 ou 128)')
+    ap.add_argument('--lado', type=int, default=64, help='lado do canvas quadrado (64, 96 ou 128)')
     ap.add_argument('--n-dirs', type=int, choices=(4, 8), default=4, help='4 direções ortogonais ou 8 (inclui diagonais)')
     ap.add_argument('--escala', type=int, choices=(1, 2), default=1, help='1 = DiT puro; 2 = híbrido Conv 2x + DiT + skip (128x128 em 1024 tokens)')
+    ap.add_argument('--subpixel', action='store_true', help='g11 (com --escala 2): projeção 4x4 por pixel sem stride=2/nearest + refino residual full-res')
     ap.add_argument('--ch-conv', type=int, default=64, help='canais do stem/decoder convolucional quando --escala 2')
+    ap.add_argument('--keyframes', action='store_true', help='v2: adiciona tarefa interpolar_keyframes (src_inicio + src_fim + pos_kf em (0, 1))')
+    ap.add_argument('--p-prox', type=float, default=None, help='fração de pares proximo_quadro (padrão 0.30; com --keyframes, 0.25)')
+    ap.add_argument('--p-kf', type=float, default=0.25, help='fração de triplas interpolar_keyframes quando --keyframes está ativo')
     ap.add_argument('--peso-fg', type=float, default=0.0, help='reforço de perda na silhueta (+halo 2px) vs fundo transparente (ex.: 3.0 em 128x128)')
     ap.add_argument('--reforco', type=float, default=0.25, help='fração de timesteps em ruído alto U(0.8, 1)')
     ap.add_argument('--carga', type=float, default=0.5, help='fração do tempo com a GPU trabalhando (pausa entre passos; consumo médio menor)')
@@ -433,6 +518,8 @@ def main():
     ap.add_argument('--st', action='store_true', help='g06h: argmax straight-through no x0 do treino')
     ap.add_argument('--n-aval', type=int, default=480); ap.add_argument('--teste', action='store_true'); ap.add_argument('--so-avaliar', action='store_true')
     a = ap.parse_args(); os.makedirs(a.saida, exist_ok=True)
+    if a.p_prox is None: a.p_prox = 0.25 if a.keyframes else 0.3
+    assert not a.keyframes or a.paleta, '--keyframes exige --paleta'
     if MUNDO > 1:
         import torch.distributed as dist
         assert a.lote % MUNDO == 0, f'--lote ({a.lote}) precisa ser múltiplo do número de GPUs ({MUNDO})'
@@ -441,19 +528,22 @@ def main():
         if a.so_avaliar and RANK > 0: dist.destroy_process_group(); return     # avaliação: só o processo 0
     torch.manual_seed(0); fol, disp, split, orig, hmax = carregar(a.dados, lado=a.lado, n_dirs=a.n_dirs)
     tr, va, te = np.nonzero(split == 0)[0], np.nonzero(split == 1)[0], np.nonzero(split == 2)[0]
-    rede = (MP.GeradorPaleta(a.lado, a.patch, a.d, a.camadas, fdim=a.fdim, copia=a.copia, desloc=a.desloc, vistas=a.vistas, st=a.st, drop=a.drop, n_dirs=a.n_dirs, escala=a.escala, ch_conv=a.ch_conv) if a.paleta else M.GeradorDiT(a.lado, a.patch, a.d, a.camadas, drop=a.drop, n_dirs=a.n_dirs)).to(DEV)
+    rede = (MP.GeradorPaleta(a.lado, a.patch, a.d, a.camadas, fdim=a.fdim, copia=a.copia, desloc=a.desloc, vistas=a.vistas, st=a.st, drop=a.drop, n_dirs=a.n_dirs, escala=a.escala, ch_conv=a.ch_conv, keyframes=a.keyframes, subpixel=a.subpixel) if a.paleta else M.GeradorDiT(a.lado, a.patch, a.d, a.camadas, drop=a.drop, n_dirs=a.n_dirs)).to(DEV)
     rede.ckpt, rede.ckpt_cada = a.ckpt, a.ckpt_cada
     if a.init:
         sd = torch.load(a.init, map_location=DEV, weights_only=True)['state_dict']
-        w = sd['entrada.weight']
-        if w.shape != rede.entrada.weight.shape and w.shape[0] == rede.entrada.weight.shape[0] and w.shape[1] < rede.entrada.weight.shape[1]:
-            sd['entrada.weight'] = torch.cat([w, torch.zeros(w.shape[0], rede.entrada.weight.shape[1] - w.shape[1], device=w.device, dtype=w.dtype)], 1)
-        for ek in ('e_src.weight', 'e_tgt.weight'):
+        for wk, mod in (('entrada.weight', rede.entrada), ('stem_hi.0.weight', rede.stem_hi[0] if getattr(rede, 'escala', 1) == 2 else None)):
+            if mod is None or wk not in sd: continue
+            w = sd[wk]
+            if w.shape != mod.weight.shape and w.shape[0] == mod.weight.shape[0] and w.shape[1] < mod.weight.shape[1]:
+                pad_shape = list(w.shape); pad_shape[1] = mod.weight.shape[1] - w.shape[1]
+                sd[wk] = torch.cat([w, torch.zeros(pad_shape, device=w.device, dtype=w.dtype)], 1)
+        for ek in ('e_src.weight', 'e_tgt.weight', 'e_tar.weight'):
             if ek in sd and sd[ek].shape[0] < getattr(rede, ek.split('.')[0]).weight.shape[0]:
                 cur = getattr(rede, ek.split('.')[0]).weight.data.clone()
                 cur[:sd[ek].shape[0]] = sd[ek]; sd[ek] = cur
-        faltam, _ = rede.load_state_dict(sd, strict=not (a.copia or a.desloc))
-        if RANK == 0 and faltam: print(json.dumps({'init_sem': faltam}), flush=True)     # --copia: e_copia começa do zero
+        faltam, _ = rede.load_state_dict(sd, strict=not (a.copia or a.desloc or a.keyframes))
+        if RANK == 0 and faltam: print(json.dumps({'init_sem': faltam}), flush=True)     # --copia/--keyframes: pesos novos começam do zero
     ema = copy.deepcopy(rede).eval()
     if a.compilar:
         for b in rede.blocos: b.compile()        # in-place: o state_dict não ganha prefixo; a EMA (cópia anterior) fica sem compilar
@@ -477,22 +567,29 @@ def main():
             passo_ini = int(u['passo']); hist = list(u.get('hist', []))
             if RANK == 0: print(json.dumps({'retomado_de': ck_ult, 'passo': passo_ini}), flush=True)
         if a.pesos_conjuntos: assert len(a.pesos_conjuntos) == len(a.dados) and abs(sum(a.pesos_conjuntos) - 1) < 1e-6, '--pesos-conjuntos: um por arquivo, soma 1'
-        fg = FluxoGPU2(fol, disp, orig, tr, a.lote // MUNDO, 1 + RANK + passo_ini, p_extra=a.p_extra, pesos_conj=a.pesos_conjuntos, grupos=carregar.grupos, por_grupo=set(a.por_grupo)); fg.cru = a.paleta; fg.aum = a.aum; fg.aum_cor = a.aum_cor; fg.vistas = a.vistas
+        fg = FluxoGPU2(fol, disp, orig, tr, a.lote // MUNDO, 1 + RANK + passo_ini, p_prox=a.p_prox, p_extra=a.p_extra, pesos_conj=a.pesos_conjuntos, grupos=carregar.grupos, por_grupo=set(a.por_grupo), keyframes=a.keyframes, p_kf=a.p_kf); fg.cru = a.paleta; fg.aum = a.aum; fg.aum_cor = a.aum_cor; fg.vistas = a.vistas
         od = torch.from_numpy(orig).to(DEV)[fg.dr[:, 0]]
         if RANK == 0:
-            print(json.dumps({'fracao_sorteio_por_conjunto': [round(float(fg.wdr[od == k].sum() / fg.wdr.sum()), 4) for k in range(len(a.dados))]}), flush=True)
+            info_f = {'fracao_sorteio_por_conjunto': [round(float(fg.wdr[od == k].sum() / fg.wdr.sum()), 4) for k in range(len(a.dados))]}
+            if a.keyframes: info_f['triplas_kf_treino'] = int(len(fg.kf))
+            print(json.dumps(info_f), flush=True)
         t0 = time.time(); acc = 0.0; acc_v = acc_ce = 0.0
         for s in range(passo_ini + 1, a.passos + 1):
             tp = time.time()
             rede.train()
             if a.paleta:
-                x0, src, ds, dt, ta, tu, su = fg.lote_()
-                vis = None; pal = su
-                if a.vistas: vis, pv = entrada_vistas(fg.vis_u8); pal = torch.cat([su, pv], 2)
+                if a.keyframes:
+                    x0, src, ds, dt, ta, tu, su, src2, s2u, pos_kf = fg.lote_()
+                    pal = torch.cat([su, s2u], 2)
+                else:
+                    x0, src, ds, dt, ta, tu, su = fg.lote_()
+                    src2 = pos_kf = None; pal = su
+                vis = None
+                if a.vistas: vis, pv = entrada_vistas(fg.vis_u8); pal = torch.cat([pal, pv], 2)
                 cod, prgb, pmask = MP.paleta(pal); idx = MP.indices(cod, pmask, tu)
                 idx_src = MP.indices(cod, pmask, su) if (a.copia or a.desloc) else None
                 with torch.autocast(device_type=DEV.type, dtype=torch.bfloat16, enabled=DEV.type == 'cuda'):
-                    l, lv, lce = MP.perda(treino, x0, src, ds, dt, ta, prgb, pmask, idx, a.reforco, a.peso_ce, idx_src, vis, ce_pow=a.ce_pow, p_cfg=a.p_cfg, peso_fg=a.peso_fg)
+                    l, lv, lce = MP.perda(treino, x0, src, ds, dt, ta, prgb, pmask, idx, a.reforco, a.peso_ce, idx_src, vis, ce_pow=a.ce_pow, p_cfg=a.p_cfg, peso_fg=a.peso_fg, src2=src2, pos_kf=pos_kf)
                 acc_v += lv.item(); acc_ce += lce.item()
             else:
                 x0, src, ds, dt, ta = fg.lote_()
@@ -540,7 +637,7 @@ def main():
         if a.n_dirs > 4 and len(idx) and disp[idx, 4:, :].any(): alvos.append((rot + '_diag', idx, True))
     for rot, idx, so_diag in alvos:
         if not len(idx): continue
-        pares = conjunto_fixo2(fol, disp, idx, a.n_aval, 303 if a.teste else 101, so_diag=so_diag)
+        pares = conjunto_fixo2(fol, disp, idx, a.n_aval, 303 if a.teste else 101, p_prox=a.p_prox, so_diag=so_diag, keyframes=a.keyframes, p_kf=a.p_kf)
         if not pares: continue
         resumo, ex = avaliar(ema, pares, passos=a.passos_aval, lote=a.lote_aval, carga=a.carga, cfg=a.cfg); tudo[rot] = resumo | {'personagens': int(len(idx))}
         painel(ex, os.path.join(a.saida, f'painel_{nome}_{rot}.png')); print(rot, json.dumps(resumo, ensure_ascii=False), flush=True)

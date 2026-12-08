@@ -20,10 +20,36 @@ import (
 
 // Direções e tarefas, na ordem dos embeddings do modelo.
 var (
-	Direcoes = []string{"costas", "esquerda", "frente", "direita"}
-	Tarefas  = []string{"direcao", "proximo_quadro"}
+	Direcoes  = []string{"costas", "esquerda", "frente", "direita"}
+	Direcoes8 = []string{
+		"costas", "esquerda", "frente", "direita",
+		"costas_direita", "frente_direita", "frente_esquerda", "costas_esquerda",
+	}
+	Tarefas          = []string{"direcao", "proximo_quadro"}
+	TarefasKeyframes = []string{"direcao", "proximo_quadro", "interpolar_keyframes"}
 )
 
+// DirecaoOposta devolve a direção espelhada na horizontal (lateral ou diagonal) quando houver simetria.
+func DirecaoOposta(dir string) (string, bool) {
+	switch dir {
+	case "esquerda":
+		return "direita", true
+	case "direita":
+		return "esquerda", true
+	case "costas_direita":
+		return "costas_esquerda", true
+	case "costas_esquerda":
+		return "costas_direita", true
+	case "frente_direita":
+		return "frente_esquerda", true
+	case "frente_esquerda":
+		return "frente_direita", true
+	default:
+		return "", false
+	}
+}
+
+// Lado é o lado padrão do canvas do gerador (v1: 64). Modelos v2 usam g.Lado() lido do meta.json (96 ou 128).
 const Lado = 64
 
 // PassosPadrao: 8 passos dão o mesmo acerto que 32, 4x mais rápido (docs/resultados/integracao.md).
@@ -33,12 +59,54 @@ const PassosPadrao = 8
 // fora, como em treino/pixely/gerador/modelo_paleta.py).
 const KMax = 256
 
+// Opcoes configura o carregamento de um modelo ONNX do gerador (valores zero mantêm o padrão 64x64, 4 direções).
+type Opcoes struct {
+	Paleta    bool
+	CFG       bool
+	CFGPadrao float32
+	Lado      int
+	NDirs     int
+	Keyframes bool
+}
+
 // Gerador roda o DiT.
 type Gerador struct {
 	s            *ort.Sessao
 	paleta       bool
 	cfgSuportado bool
 	cfgPadrao    float32
+	lado         int
+	nDirs        int
+	keyframes    bool
+}
+
+// Lado devolve o lado do canvas quadrado do modelo carregado (64, 96 ou 128).
+func (g *Gerador) Lado() int {
+	if g == nil || g.lado <= 0 {
+		return Lado
+	}
+	return g.lado
+}
+
+// NDirs devolve o número de direções suportadas pelo modelo (4 ou 8).
+func (g *Gerador) NDirs() int {
+	if g == nil || g.nDirs <= 0 {
+		return len(Direcoes)
+	}
+	return g.nDirs
+}
+
+// Direcoes devolve as direções aceitas pelo modelo carregado (4 cardeais ou 8 com diagonais).
+func (g *Gerador) Direcoes() []string {
+	if g.NDirs() >= len(Direcoes8) {
+		return Direcoes8
+	}
+	return Direcoes
+}
+
+// SuportaKeyframes indica se o modelo foi exportado com interpolação entre dois keyframes (`src2`, `pos`).
+func (g *Gerador) SuportaKeyframes() bool {
+	return g != nil && g.keyframes
 }
 
 // Novo carrega o modelo embutido.
@@ -51,15 +119,45 @@ func Novo() (*Gerador, error) {
 	if err != nil {
 		return nil, err
 	}
-	return NovoDeBytes(b, m.Gerador.Paleta, m.Gerador.CFG, m.Gerador.CFGPadrao)
+	return NovoComOpcoes(b, Opcoes{
+		Paleta:    m.Gerador.Paleta,
+		CFG:       m.Gerador.CFG,
+		CFGPadrao: m.Gerador.CFGPadrao,
+		Lado:      m.Gerador.Lado,
+		NDirs:     m.Gerador.NDirs,
+		Keyframes: m.Gerador.Keyframes,
+	})
 }
 
-// NovoDeBytes carrega um modelo ONNX do gerador direto da memória (usado por Novo e por testes locais).
+// NovoDeBytes carrega um modelo ONNX do gerador direto da memória (padrão 64x64, 4 direções).
 func NovoDeBytes(b []byte, paleta, cfgSuportado bool, cfgPadrao float32) (*Gerador, error) {
-	ents, saidas := []string{"xt", "src", "t", "ds", "dt", "ta"}, []string{"x0"}
-	if paleta {
+	return NovoComOpcoes(b, Opcoes{
+		Paleta:    paleta,
+		CFG:       cfgSuportado,
+		CFGPadrao: cfgPadrao,
+	})
+}
+
+// NovoComOpcoes carrega um modelo ONNX do gerador com suporte explícito a Lado (64/96/128), 4/8 direções e keyframes.
+func NovoComOpcoes(b []byte, op Opcoes) (*Gerador, error) {
+	lado := op.Lado
+	if lado <= 0 {
+		lado = Lado
+	}
+	nDirs := op.NDirs
+	if nDirs <= 0 {
+		nDirs = len(Direcoes)
+	}
+	var ents []string
+	if op.Keyframes {
+		ents = []string{"xt", "src", "src2", "t", "pos", "ds", "dt", "ta"}
+	} else {
+		ents = []string{"xt", "src", "t", "ds", "dt", "ta"}
+	}
+	saidas := []string{"x0"}
+	if op.Paleta {
 		ents, saidas = append(ents, "pal", "pm"), []string{"x0", "logits"}
-		if cfgSuportado {
+		if op.CFG {
 			ents = append(ents, "dc")
 		}
 	}
@@ -67,18 +165,37 @@ func NovoDeBytes(b []byte, paleta, cfgSuportado bool, cfgPadrao float32) (*Gerad
 	if err != nil {
 		return nil, fmt.Errorf("gerador: %w", err)
 	}
+	cfgPadrao := op.CFGPadrao
 	if cfgPadrao <= 0 {
 		cfgPadrao = 1.0
 	}
-	return &Gerador{s: s, paleta: paleta, cfgSuportado: cfgSuportado, cfgPadrao: cfgPadrao}, nil
+	return &Gerador{
+		s:            s,
+		paleta:       op.Paleta,
+		cfgSuportado: op.CFG,
+		cfgPadrao:    cfgPadrao,
+		lado:         lado,
+		nDirs:        nDirs,
+		keyframes:    op.Keyframes,
+	}, nil
 }
 
 // Paleta devolve os códigos RGB (r<<16 | g<<8 | b) únicos dos pixels opacos, em ordem crescente, no máximo KMax.
 func Paleta(a *imagem.RGBA) []int32 {
+	return PaletaUniao(a)
+}
+
+// PaletaUniao devolve os códigos RGB únicos da união de um ou mais sprites, em ordem crescente, no máximo KMax.
+func PaletaUniao(imgs ...*imagem.RGBA) []int32 {
 	vistos := map[int32]bool{}
-	for p := 0; p < a.H*a.W; p++ {
-		if a.Pix[p*4+3] > 0 {
-			vistos[int32(a.Pix[p*4])<<16|int32(a.Pix[p*4+1])<<8|int32(a.Pix[p*4+2])] = true
+	for _, a := range imgs {
+		if a == nil {
+			continue
+		}
+		for p := 0; p < a.H*a.W; p++ {
+			if a.Pix[p*4+3] > 0 {
+				vistos[int32(a.Pix[p*4])<<16|int32(a.Pix[p*4+1])<<8|int32(a.Pix[p*4+2])] = true
+			}
 		}
 	}
 	cod := make([]int32, 0, len(vistos))
@@ -147,12 +264,27 @@ type Posicao struct {
 // Preparar binariza o alfa em 128, desfaz a escala inteira ANTES do recorte e põe o sprite num canvas 64x64 com os
 // pés na base (y0 = 62 - H) e x centralizado.
 func Preparar(a *imagem.RGBA) (*imagem.RGBA, error) {
-	c, _, err := PrepararPosicao(a)
+	c, _, err := PrepararPosicaoLado(a, Lado)
 	return c, err
 }
 
-// PrepararPosicao é o Preparar que também devolve a Posicao do sprite no canvas.
+// PrepararLado é o Preparar com lado configurável (64, 96 ou 128).
+func PrepararLado(a *imagem.RGBA, lado int) (*imagem.RGBA, error) {
+	c, _, err := PrepararPosicaoLado(a, lado)
+	return c, err
+}
+
+// PrepararPosicao é o Preparar que também devolve a Posicao do sprite no canvas padrão (64x64).
 func PrepararPosicao(a *imagem.RGBA) (*imagem.RGBA, Posicao, error) {
+	return PrepararPosicaoLado(a, Lado)
+}
+
+// PrepararPosicaoLado binariza o alfa em 128, desfaz a escala inteira e põe o sprite num canvas lado x lado com os
+// pés na base (y0 = lado - 2 - H) e x centralizado.
+func PrepararPosicaoLado(a *imagem.RGBA, lado int) (*imagem.RGBA, Posicao, error) {
+	if lado <= 0 {
+		lado = Lado
+	}
 	pos := Posicao{H: a.H, W: a.W, Escala: 1}
 	a = a.Copia()
 	for p := 0; p < a.H*a.W; p++ {
@@ -171,16 +303,16 @@ func PrepararPosicao(a *imagem.RGBA) (*imagem.RGBA, Posicao, error) {
 		return nil, pos, imagem.ErrVazia
 	}
 	a = a.Recorte(y0, x0, y1, x1)
-	if a.H > Lado || a.W > Lado {
+	if a.H > lado || a.W > lado {
 		return nil, pos, fmt.Errorf("sprite %dx%d maior que %dx%d em escala nativa: o gerador só trabalha em %dx%d "+
-			"(reduzir pixel art para caber perde contorno e detalhe; veja o README)", a.W, a.H, Lado, Lado, Lado, Lado)
+			"(reduzir pixel art para caber perde contorno e detalhe; veja o README)", a.W, a.H, lado, lado, lado, lado)
 	}
-	c := imagem.Nova(Lado, Lado)
+	c := imagem.Nova(lado, lado)
 	yb := 0
-	if a.H <= Lado-2 {
-		yb = Lado - 2 - a.H
+	if a.H <= lado-2 {
+		yb = lado - 2 - a.H
 	}
-	xb := (Lado - a.W) / 2
+	xb := (lado - a.W) / 2
 	for y := 0; y < a.H; y++ {
 		copy(c.Pix[c.I(yb+y, xb):c.I(yb+y, xb+a.W-1)+4], a.Pix[a.I(y, 0):a.I(y, a.W-1)+4])
 	}
@@ -260,10 +392,18 @@ func ParaRGBA(x []float32, src *imagem.RGBA) *imagem.RGBA {
 	return out
 }
 
-// Ruido gera o ruído inicial (normal padrão) com semente; não reproduz o numpy (ver docs/desenvolvimento/binario.md).
+// Ruido gera o ruído inicial (normal padrão) com semente para o canvas padrão (64x64).
 func Ruido(semente uint64) []float32 {
+	return RuidoLado(semente, Lado)
+}
+
+// RuidoLado gera o ruído inicial (normal padrão) com semente para um canvas lado x lado.
+func RuidoLado(semente uint64, lado int) []float32 {
+	if lado <= 0 {
+		lado = Lado
+	}
 	r := rand.New(rand.NewPCG(semente, 0x9e3779b97f4a7c15))
-	x := make([]float32, 4*Lado*Lado)
+	x := make([]float32, 4*lado*lado)
 	for i := range x {
 		x[i] = float32(r.NormFloat64())
 	}
@@ -282,24 +422,53 @@ func (g *Gerador) Gerar(src *imagem.RGBA, de, para, tarefa string, passos int, r
 	return res, nil
 }
 
-// GerarCanvas é o Gerar sem o recorte: devolve o canvas Lado x Lado, na mesma posição da origem preparada.
+// GerarCanvas é o Gerar sem o recorte: devolve o canvas g.Lado() x g.Lado(), na mesma posição da origem preparada.
 func (g *Gerador) GerarCanvas(src *imagem.RGBA, de, para, tarefa string, passos int, ruido []float32) (*imagem.RGBA, error) {
 	return g.GerarCanvasCFG(src, de, para, tarefa, passos, 0, ruido)
 }
 
 // GerarCanvasCFG é o GerarCanvas com escala explícita de CFG (<= 0 usa o padrão do modelo; 1.0 desliga CFG).
 func (g *Gerador) GerarCanvasCFG(src *imagem.RGBA, de, para, tarefa string, passos int, cfg float32, ruido []float32) (*imagem.RGBA, error) {
-	ds, err := indice(Direcoes, de)
+	ds, err := indice(g.Direcoes(), de)
 	if err != nil {
 		return nil, err
 	}
-	dt, err := indice(Direcoes, para)
+	dt, err := indice(g.Direcoes(), para)
 	if err != nil {
 		return nil, err
 	}
 	ta, err := indice(Tarefas, tarefa)
 	if err != nil {
 		return nil, err
+	}
+	return g.gerarCanvasInterno(src, nil, ds, dt, ta, 0, passos, cfg, ruido)
+}
+
+// InterpolarKeyframesCanvasCFG gera um quadro intermediário em posKF ∈ (0, 1) ancorado em srcIni (t=0) e srcFim (t=1).
+func (g *Gerador) InterpolarKeyframesCanvasCFG(srcIni, srcFim *imagem.RGBA, dir string, posKF float32, passos int, cfg float32, ruido []float32) (*imagem.RGBA, error) {
+	if !g.keyframes {
+		return nil, fmt.Errorf("gerador: o modelo carregado não suporta interpolar_keyframes")
+	}
+	if posKF <= 0 || posKF >= 1 {
+		return nil, fmt.Errorf("gerador: pos_kf=%.3f fora de (0, 1)", posKF)
+	}
+	ds, err := indice(g.Direcoes(), dir)
+	if err != nil {
+		return nil, err
+	}
+	return g.gerarCanvasInterno(srcIni, srcFim, ds, ds, 2, posKF, passos, cfg, ruido)
+}
+
+func (g *Gerador) gerarCanvasInterno(src, src2 *imagem.RGBA, ds, dt, ta int64, posKF float32, passos int, cfg float32, ruido []float32) (*imagem.RGBA, error) {
+	lado := g.Lado()
+	if src == nil || src.H != lado || src.W != lado {
+		return nil, fmt.Errorf("gerador: canvas de entrada precisa ser %dx%d", lado, lado)
+	}
+	if src2 != nil && (src2.H != lado || src2.W != lado) {
+		return nil, fmt.Errorf("gerador: canvas do keyframe final precisa ser %dx%d", lado, lado)
+	}
+	if len(ruido) != 4*lado*lado {
+		return nil, fmt.Errorf("gerador: ruído tem %d floats, esperado %d (%dx%d)", len(ruido), 4*lado*lado, lado, lado)
 	}
 	if passos <= 0 {
 		passos = PassosPadrao
@@ -314,8 +483,17 @@ func (g *Gerador) GerarCanvasCFG(src *imagem.RGBA, de, para, tarefa string, pass
 	usarCFG := g.cfgSuportado && cfg != 1.0
 
 	s := paraArray(src)
+	var sFim []float32
+	if g.keyframes {
+		if src2 != nil {
+			sFim = paraArray(src2)
+		} else {
+			sFim = paraArray(imagem.Nova(lado, lado))
+		}
+	}
 	x := append([]float32(nil), ruido...)
-	forma := []int64{1, 4, Lado, Lado}
+	l64 := int64(lado)
+	forma := []int64{1, 4, l64, l64}
 	um := []int64{1}
 	ts := make([]float32, passos+1)
 	for i := range ts {
@@ -325,7 +503,11 @@ func (g *Gerador) GerarCanvasCFG(src *imagem.RGBA, de, para, tarefa string, pass
 	var pal, pm []float32
 	var extra []ort.Entrada
 	if g.paleta {
-		cod = Paleta(src)
+		if src2 != nil {
+			cod = PaletaUniao(src, src2)
+		} else {
+			cod = Paleta(src)
+		}
 		if len(cod) == 0 {
 			return nil, imagem.ErrVazia
 		}
@@ -336,14 +518,17 @@ func (g *Gerador) GerarCanvasCFG(src *imagem.RGBA, de, para, tarefa string, pass
 		}
 	}
 	// Pré-aloca tensores duplicados para lote B=2 quando CFG está ligado (0 = condicional, 1 = incondicional).
-	var x2, s2, pal2, pm2 []float32
+	var x2, s2, sFim2, pal2, pm2 []float32
 	var forma2, dois []int64
 	if usarCFG {
 		x2 = make([]float32, 2*len(x))
 		s2 = append(append([]float32(nil), s...), s...)
+		if g.keyframes {
+			sFim2 = append(append([]float32(nil), sFim...), sFim...)
+		}
 		pal2 = append(append([]float32(nil), pal...), pal...)
 		pm2 = append(append([]float32(nil), pm...), pm...)
-		forma2 = []int64{2, 4, Lado, Lado}
+		forma2 = []int64{2, 4, l64, l64}
 		dois = []int64{2}
 	}
 	var logits []float32
@@ -353,13 +538,25 @@ func (g *Gerador) GerarCanvasCFG(src *imagem.RGBA, de, para, tarefa string, pass
 		if usarCFG {
 			copy(x2[:len(x)], x)
 			copy(x2[len(x):], x)
-			ents := []ort.Entrada{
-				{F32: x2, Forma: forma2}, {F32: s2, Forma: forma2},
-				{F32: []float32{t, t}, Forma: dois}, {I64: []int64{ds, ds}, Forma: dois},
-				{I64: []int64{dt, dt}, Forma: dois}, {I64: []int64{ta, ta}, Forma: dois},
-				{F32: pal2, Forma: []int64{2, int64(len(cod)), 3}},
-				{F32: pm2, Forma: []int64{2, int64(len(cod))}},
-				{F32: []float32{0, 1}, Forma: dois},
+			var ents []ort.Entrada
+			if g.keyframes {
+				ents = []ort.Entrada{
+					{F32: x2, Forma: forma2}, {F32: s2, Forma: forma2}, {F32: sFim2, Forma: forma2},
+					{F32: []float32{t, t}, Forma: dois}, {F32: []float32{posKF, posKF}, Forma: dois},
+					{I64: []int64{ds, ds}, Forma: dois}, {I64: []int64{dt, dt}, Forma: dois}, {I64: []int64{ta, ta}, Forma: dois},
+					{F32: pal2, Forma: []int64{2, int64(len(cod)), 3}},
+					{F32: pm2, Forma: []int64{2, int64(len(cod))}},
+					{F32: []float32{0, 1}, Forma: dois},
+				}
+			} else {
+				ents = []ort.Entrada{
+					{F32: x2, Forma: forma2}, {F32: s2, Forma: forma2},
+					{F32: []float32{t, t}, Forma: dois}, {I64: []int64{ds, ds}, Forma: dois},
+					{I64: []int64{dt, dt}, Forma: dois}, {I64: []int64{ta, ta}, Forma: dois},
+					{F32: pal2, Forma: []int64{2, int64(len(cod)), 3}},
+					{F32: pm2, Forma: []int64{2, int64(len(cod))}},
+					{F32: []float32{0, 1}, Forma: dois},
+				}
 			}
 			out, err := g.s.Rodar(ents...)
 			if err != nil {
@@ -386,9 +583,21 @@ func (g *Gerador) GerarCanvasCFG(src *imagem.RGBA, de, para, tarefa string, pass
 				}
 			}
 		} else {
-			ents := append([]ort.Entrada{{F32: x, Forma: forma}, {F32: s, Forma: forma},
-				{F32: []float32{t}, Forma: um}, {I64: []int64{ds}, Forma: um},
-				{I64: []int64{dt}, Forma: um}, {I64: []int64{ta}, Forma: um}}, extra...)
+			var base []ort.Entrada
+			if g.keyframes {
+				base = []ort.Entrada{
+					{F32: x, Forma: forma}, {F32: s, Forma: forma}, {F32: sFim, Forma: forma},
+					{F32: []float32{t}, Forma: um}, {F32: []float32{posKF}, Forma: um},
+					{I64: []int64{ds}, Forma: um}, {I64: []int64{dt}, Forma: um}, {I64: []int64{ta}, Forma: um},
+				}
+			} else {
+				base = []ort.Entrada{
+					{F32: x, Forma: forma}, {F32: s, Forma: forma},
+					{F32: []float32{t}, Forma: um}, {I64: []int64{ds}, Forma: um},
+					{I64: []int64{dt}, Forma: um}, {I64: []int64{ta}, Forma: um},
+				}
+			}
+			ents := append(base, extra...)
 			out, err := g.s.Rodar(ents...)
 			if err != nil {
 				return nil, err
@@ -408,7 +617,7 @@ func (g *Gerador) GerarCanvasCFG(src *imagem.RGBA, de, para, tarefa string, pass
 	}
 	var res *imagem.RGBA
 	if g.paleta {
-		res = DeLogits(logits, cod, Lado)
+		res = DeLogits(logits, cod, lado)
 	} else {
 		res = ParaRGBA(x, src)
 	}
