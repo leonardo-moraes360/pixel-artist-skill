@@ -487,6 +487,7 @@ def main():
     ap.add_argument('--lado', type=int, default=64, help='lado do canvas quadrado (64, 96 ou 128)')
     ap.add_argument('--n-dirs', type=int, choices=(4, 8), default=4, help='4 direções ortogonais ou 8 (inclui diagonais)')
     ap.add_argument('--escala', type=int, choices=(1, 2), default=1, help='1 = DiT puro; 2 = híbrido Conv 2x + DiT + skip (128x128 em 1024 tokens)')
+    ap.add_argument('--subpixel', action='store_true', help='g11 (com --escala 2): projeção 4x4 por pixel sem stride=2/nearest + refino residual full-res')
     ap.add_argument('--ch-conv', type=int, default=64, help='canais do stem/decoder convolucional quando --escala 2')
     ap.add_argument('--keyframes', action='store_true', help='v2: adiciona tarefa interpolar_keyframes (src_inicio + src_fim + pos_kf em (0, 1))')
     ap.add_argument('--p-prox', type=float, default=None, help='fração de pares proximo_quadro (padrão 0.30; com --keyframes, 0.25)')
@@ -527,7 +528,7 @@ def main():
         if a.so_avaliar and RANK > 0: dist.destroy_process_group(); return     # avaliação: só o processo 0
     torch.manual_seed(0); fol, disp, split, orig, hmax = carregar(a.dados, lado=a.lado, n_dirs=a.n_dirs)
     tr, va, te = np.nonzero(split == 0)[0], np.nonzero(split == 1)[0], np.nonzero(split == 2)[0]
-    rede = (MP.GeradorPaleta(a.lado, a.patch, a.d, a.camadas, fdim=a.fdim, copia=a.copia, desloc=a.desloc, vistas=a.vistas, st=a.st, drop=a.drop, n_dirs=a.n_dirs, escala=a.escala, ch_conv=a.ch_conv, keyframes=a.keyframes) if a.paleta else M.GeradorDiT(a.lado, a.patch, a.d, a.camadas, drop=a.drop, n_dirs=a.n_dirs)).to(DEV)
+    rede = (MP.GeradorPaleta(a.lado, a.patch, a.d, a.camadas, fdim=a.fdim, copia=a.copia, desloc=a.desloc, vistas=a.vistas, st=a.st, drop=a.drop, n_dirs=a.n_dirs, escala=a.escala, ch_conv=a.ch_conv, keyframes=a.keyframes, subpixel=a.subpixel) if a.paleta else M.GeradorDiT(a.lado, a.patch, a.d, a.camadas, drop=a.drop, n_dirs=a.n_dirs)).to(DEV)
     rede.ckpt, rede.ckpt_cada = a.ckpt, a.ckpt_cada
     if a.init:
         sd = torch.load(a.init, map_location=DEV, weights_only=True)['state_dict']

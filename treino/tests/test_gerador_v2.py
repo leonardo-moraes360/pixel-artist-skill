@@ -75,3 +75,21 @@ def test_exportar_gerador_v2_onnx_keyframes_e_8dirs(tmp_path):
 
     out_kf = onnx_ref.gerar(sess, src, 'frente_direita', 'frente_direita', 'interpolar_keyframes', 2, ruido, True, recorte=False, usa_cfg=True, cfg=1.4, lado=lado, n_dirs=8, usa_kf=True, src2=src2, pos_kf=0.5)
     assert out_kf.shape == (lado, lado, 4)
+
+
+def test_gerador_v2_subpixel_128_onnx(tmp_path):
+    torch = pytest.importorskip('torch')
+    ort = pytest.importorskip('onnxruntime')
+    from pixely import exportar
+    from pixely.gerador import modelo_paleta as MP, onnx_ref
+
+    lado = 128
+    rede = MP.GeradorPaleta(lado=lado, patch=2, d=32, camadas=1, cab=4, fdim=16, n_dirs=8, escala=2, ch_conv=16, keyframes=True, subpixel=True).eval()
+    onnx_path = str(tmp_path / 'gerador_sub.onnx')
+    exportar.exportar_gerador(rede, onnx_path, com_cfg=True)
+    sess = ort.InferenceSession(onnx_path, providers=['CPUExecutionProvider'])
+    src = np.zeros((lado, lado, 4), np.uint8)
+    src[40:90, 45:80] = [200, 100, 50, 255]
+    ruido = np.random.default_rng(1).standard_normal((1, 4, lado, lado)).astype(np.float32)
+    out = onnx_ref.gerar(sess, src, 'frente', 'costas_direita', 'direcao', 2, ruido, True, recorte=False, usa_cfg=True, cfg=1.4, lado=lado, n_dirs=8, usa_kf=True)
+    assert out.shape == (lado, lado, 4)

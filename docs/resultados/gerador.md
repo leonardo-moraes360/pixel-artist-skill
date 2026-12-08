@@ -453,5 +453,58 @@ Validação real em 128×128 (320 pares/recorte, 8 passos, CFG=1,4; IoU da silhu
   `interpolar_keyframes` (batendo a cópia em +11,2 pp nos compostos).
 - **Diagnóstico de `escala=2`:** os painéis mostram silhuetas e poses limpas em 128×128 (inclusive monstros > 64 px e
   diagonais), mas o downsample 2× no `stem_hi/down` penaliza o acerto exato pixel a pixel nos sprites ≤ 64 px frente ao
-  `g08c` (`escala=1`). Para substituir o `g08c` no binário, avaliar antes `96×96` com `--escala 1` (ou testar `g10b`
-  em votação/revisor e manter `g08c` até fechar a comparação).
+  `g08c` (`escala=1`).
+
+## g11a/g11b: `--subpixel` (PixelDiT 128×128 sem gargalo 2×2, 2026-12-08)
+
+Benchmark ONNX int8 em CPU (4 threads, 8 passos, CFG=1,4) descartou `96×96` com `--escala 1` (2.304 tokens, **4,85 s**)
+e motivou eliminar o downsample/upsample destrutivo dentro do orçamento de 1.024 tokens:
+
+- **Arquitetura (`--subpixel` em `modelo_paleta.py`):** substitui `down = Conv(stride=2)` + `nearest(2×)` por patchify
+  `4×4` sem perda sobre `[x_in, s0]` (1.024 tokens) e projeção linear direta por pixel `Linear(d, fdim × 16)` →
+  `(B, fdim, 128, 128)` + refino residual `dec_out` em resolução cheia inicializado em zero (`--ch-conv 48`, 33,9M
+  parâmetros).
+- **Ablação de 2.500 passos (`g11_abl` vs `g09a`):** −23,6% em `perda_v` e −22,8% em `perda_ce` no passo 1.500.
+- **Treino encadeado (`--carga 0.65`):**
+  - `g11a` (30 mil passos, pré-treino sintético, `--aum-cor`, `lr=3e-4`): `v7s_pares_128_d8` (0,65) +
+    `v8_ia_mv_128_oklab` (0,35).
+  - `g11b` (40 mil passos a partir de `g11a/ema.pt`, sem `--aum-cor`, `lr=2e-4`): `v7_compose_pares_128_d8` (0,32) +
+    `v7_pares_128_d8_esp` (0,55) + `v7s_pares_128_d8` (0,08) + `v8_ia_mv_128_oklab` (0,05). Perda final: `0,0633`
+    (`perda_v = 0,0334`, `perda_ce = 0,0599`; vs `g10b`: `0,0688 / 0,0362 / 0,0653`).
+
+Validação real em 128×128 (320 pares/recorte, 8 passos, CFG=1,4; IoU / acerto exato na união; entre parênteses,
+tolerância de 1 px medida em 160 pares):
+
+| recorte | tarefa | `g10b` (IoU / acc) | **`g11b --subpixel`** (IoU / acc) | Δ acc vs `g10b` | copiar (IoU / acc) |
+|---|---|---:|---:|---:|---:|
+| compostos (`128_d8`) | trocar direção | 0,907 / 0,428 (0,723) | **0,917 / 0,480** (**0,745**) | **+5,1 pp** | 0,711 / 0,183 |
+| compostos (`128_d8`) | próximo quadro | 0,962 / 0,556 (0,840) | **0,977 / 0,654** (**0,876**) | **+9,8 pp** | 0,818 / 0,373 |
+| compostos (`128_d8`) | *keyframes* | 0,916 / 0,455 (0,748) | **0,941 / 0,564** (**0,805**) | **+10,9 pp** | 0,795 / 0,343 (0,666) |
+| compostos A48 | trocar direção | 0,902 / 0,388 | **0,927 / 0,444** | **+5,5 pp** | 0,721 / 0,174 |
+| compostos A48 | próximo quadro | 0,966 / 0,538 | **0,978 / 0,635** | **+9,7 pp** | 0,832 / 0,374 |
+| compostos A48 | *keyframes* | 0,919 / 0,444 | **0,945 / 0,555** | **+11,1 pp** | 0,801 / 0,332 |
+| detalhados (`128_d8_esp`) | trocar direção | 0,830 / 0,215 (0,468) | **0,834 / 0,232** (**0,480**) | **+1,8 pp** | 0,656 / 0,141 |
+| detalhados (`128_d8_esp`) | próximo quadro | 0,863 / 0,355 (0,597) | **0,875 / 0,393** (**0,621**) | **+3,8 pp** | 0,803 / 0,444 |
+| detalhados (`128_d8_esp`) | *keyframes* | 0,768 / 0,160 (0,347) | **0,782 / 0,172** (**0,377**) | **+1,2 pp** | 0,726 / 0,232 |
+| detalhados A48 | trocar direção | 0,812 / 0,189 | **0,816 / 0,200** | **+1,1 pp** | 0,651 / 0,136 |
+| detalhados A48 | próximo quadro | 0,879 / 0,359 | **0,887 / 0,385** | **+2,5 pp** | 0,823 / 0,458 |
+| detalhados A48 | *keyframes* | **0,798** / 0,154 | 0,797 / **0,167** | **+1,3 pp** | 0,736 / 0,207 |
+| detalhados A65 (> 64 px) | trocar direção | **0,713 / 0,044** | 0,701 / 0,043 | −0,1 pp | 0,612 / 0,083 |
+| detalhados A65 (> 64 px) | próximo quadro | 0,723 / 0,069 | **0,725 / 0,078** | **+0,9 pp** | 0,754 / 0,206 |
+| detalhados A65 (> 64 px) | *keyframes* | **0,707** / 0,044 | 0,698 / **0,048** | **+0,4 pp** | 0,648 / 0,102 |
+| detalhados diagonais (`diag`) | trocar direção | **0,708** / 0,041 | 0,688 / **0,042** | +0,1 pp | 0,574 / 0,065 |
+| detalhados diagonais (`diag`) | próximo quadro | **0,665** / 0,061 | 0,660 / **0,063** | +0,2 pp | 0,677 / 0,117 |
+| detalhados diagonais (`diag`) | *keyframes* | **0,670** / 0,050 | 0,659 / **0,053** | +0,3 pp | 0,627 / 0,097 |
+
+- **Pacote ONNX publicado (Release `pixely-v0.10`, `pixely-v0.10-onnx.tar`, SHA256 `1ce49aadc82c2e28b963fe18ab87ef9ebfc302b9d2fa3bdf46839b2c9cdbfdc9`):** Crítico v0.6 (`10,1 MB`, `e4eac841d8ec1613`) + Categoria v0.6
+  (`10,0 MB`, `7b36cd3fd194ad01`) + Gerador `g11b` int8 dinâmico parcial (`36,5 MB`, versão `cbf4b0ce1234b7f9`).
+- **Latência CPU (4 threads, 8 passos, CFG=1,4):** **1,25 s** em `direcao` e **1,26 s** em `interpolar_keyframes`
+  (virtualmente idêntico ao `g08c` 64×64 de 1,23 s).
+- **Paridade Go × Python ONNX verificada:** `1,0000` em `direcao_128_d8_cfg` e `1,0000` em `keyframes_128_d8_cfg` via
+  `TestGeradorV2Paridade128D8KeyframesLocal`.
+- **Leitura honesta (`g11b` vs `g08c`):** `--subpixel` dá um salto grande em nitidez e precisão sobre o `g10b` (+5 a
+  +11 pp nos compostos, +1,1 a +3,8 pp nos detalhados, traços de 1 px bem mais limpos nos painéis) mantendo 128×128,
+  8 direções e *keyframes* no mesmo custo de CPU do 64×64. Em sprites ≤ 64 px com 4 direções, porém, o `g08c` (`64×64`,
+  patch `2×2`, 2 tarefas) ainda pontua acima no acerto por pixel (`compose dir 0,746 / tol 0,915` vs `g11b 0,480 / tol
+  0,745`; `detailed dir 0,419 / tol 0,678` vs `0,232 / tol 0,480`), reflexo da área 4× maior por patch `4×4` e da
+  capacidade dividida entre 8 direções, *keyframes* e sprites > 64 px.

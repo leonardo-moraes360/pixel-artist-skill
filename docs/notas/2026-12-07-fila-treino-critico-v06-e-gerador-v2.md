@@ -68,6 +68,33 @@ e da Fase 3 de [2026-12-06-animacao-ciclos-completos-e-keyframes.md](../proposta
   - `v7_pares_128_d8_esp_diag` (diagonais): direção IoU **`0,708`** (`g09a: 0,622`, **+8,6 pp**), próx. quadro IoU **`0,665`**
     (`g09a: 0,615`, **+5,0 pp**), `interpolar_keyframes` IoU `0,670`.
   - **Observação:** no `128×128` com `--escala 2` (`stride=2` + upsample `nearest`), a silhueta e as poses nos painéis saem
-    coerentes (incluindo monstros > 64 px e diagonais), mas o gargalo de 2× reduz o acerto exato pixel a pixel nos
-    sprites pequenos/médios frente ao `g08c` (`64×64` `escala=1`). Fica em aberto avaliar export/benchmark de `g10b`
-    ou um teste `96×96` com `--escala 1` (DiT puro sem downsample 2×) antes de promover a Release oficial.
+    coerentes (incluindo monstros > 64 px e diagonais), mas o gargalo de 2× reduz o acerto exato pixel a pixel (e até
+    tolerância 1 px: `compose dir 0,723` vs `0,915` no `g08c`; `detailed dir 0,468` vs `0,678`).
+
+## 4. Benchmark CPU e correção `--subpixel` (`g11`: PixelDiT 128×128 sem gargalo 2×2, 2026-12-08)
+
+- **Benchmark ONNX int8 em CPU (4 threads, 8 passos, CFG=1,4):**
+  - `g08c` (`64×64`, `escala=1`, 1.024 tokens): **1,23 s** (`33,8 MB`).
+  - `g10b` (`128×128`, `escala=2`, 1.024 tokens): **1,28 s** (`35,4 MB`).
+  - `96×96` com `escala=1` (2.304 tokens): **4,85 s** (`29,8 MB`) — descartado para inferência interativa em CPU.
+  - **`g11 --subpixel`** (`128×128`, `escala=2`, `ch_conv=48`, 1.024 tokens): **1,20 s** (`30,3 MB`).
+- **Correção arquitetural (`--subpixel`):** em [modelo_paleta.py](../../treino/pixely/gerador/modelo_paleta.py),
+  eliminados `down = Conv(stride=2)` e `F.interpolate(..., scale_factor=2, mode='nearest')`. Os blocos `4×4` de
+  `[x_in, s0]` entram diretamente no DiT (1.024 tokens sem perda espacial) e `self.saida` projeta diretamente para
+  `(B, fdim, 128, 128)` por pixel + refino residual `dec_out` em resolução cheia inicializado em zero.
+- **Ablação de 2.500 passos (`g11_abl` vs `g09a`):** no passo 1.500, `perda_v` caiu **−23,6%** (`0,1151 → 0,0880`) e
+  `perda_ce` caiu **−22,8%** (`0,1263 → 0,0975`), mesmo com 3 tarefas (`+keyframes`).
+- **Fila completa `g11a → g11b` concluída (`treino/runs_gerador/g11/encadear.sh`, `--carga 0.65`):**
+  1. `g11a` (30 mil passos, pré-treino `v7s 0,65 + v8_ia 0,35`, `--aum-cor`, `lr=3e-4`).
+  2. `g11b` (40 mil passos, ajuste fino `v7_compose 0,32 + v7_pares_128_d8_esp 0,55 + v7s 0,08 + v8_ia 0,05`, `lr=2e-4`, sem `--aum-cor`; perda final `0,0633`, `perda_v = 0,0334`, `perda_ce = 0,0599` vs `g10b` `0,0688 / 0,0362 / 0,0653`).
+- **Resultados finais `g11b` vs `g10b` (128×128, 8 passos, CFG=1,4; tolerância 1 px entre parênteses):**
+  - `v7_compose_pares_128_d8`: direção IoU **`0,917`** / acc **`0,480`** (`0,745`; +5,1 pp), próx. quadro IoU **`0,977`** / acc **`0,654`** (`0,876`; +9,8 pp), *keyframes* IoU **`0,941`** / acc **`0,564`** (`0,805`; +10,9 pp vs `g10b`, +22,1 pp vs cópia).
+  - `v7_compose_pares_128_d8_a48`: direção **`0,927 / 0,444`** (+5,5 pp), próx. quadro **`0,978 / 0,635`** (+9,7 pp), *keyframes* **`0,945 / 0,555`** (+11,1 pp).
+  - `v7_pares_128_d8_esp`: direção **`0,834 / 0,232`** (`0,480`; +1,8 pp), próx. quadro **`0,875 / 0,393`** (`0,621`; +3,8 pp), *keyframes* **`0,782 / 0,172`** (`0,377`; +1,2 pp).
+  - `v7_pares_128_d8_esp_a48`: direção **`0,816 / 0,200`** (+1,1 pp), próx. quadro **`0,887 / 0,385`** (+2,5 pp), *keyframes* `0,797` / **`0,167`** (+1,3 pp).
+  - `v7_pares_128_d8_esp_a65` (> 64 px): direção `0,701 / 0,043`, próx. quadro **`0,725 / 0,078`** (+0,9 pp), *keyframes* `0,698` / **`0,048`**.
+  - `v7_pares_128_d8_esp_diag` (diagonais): direção `0,688` / **`0,042`**, próx. quadro `0,660` / **`0,063`**, *keyframes* `0,659` / **`0,053`**.
+  - Tabela completa em [docs/resultados/gerador.md](../resultados/gerador.md).
+- **Pacotes ONNX publicados:**
+  - Release **`pixely-v0.9`** (`pacote_v09_critico_v06/`): **Crítico v0.6 + `g08c`** (64×64, 4 dirs; elimina os 53 itens `Other` preservando máxima precisão em ≤ 64 px).
+  - Release **`pixely-v0.10`** (`pixely-v0.10-onnx.tar`, SHA256 `1ce49aadc82c2e28b963fe18ab87ef9ebfc302b9d2fa3bdf46839b2c9cdbfdc9`): **Crítico v0.6 + `g11b --subpixel`** (`gerador.onnx` int8 **36,5 MB**, `cbf4b0ce1234b7f9`), **1,25 s** (direção) / **1,26 s** (*keyframes*) em CPU 4 threads (8 passos, CFG=1,4) e **paridade Go × Python `1,0000`** verificada em ambas as tarefas via `TestGeradorV2Paridade128D8KeyframesLocal`.

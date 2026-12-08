@@ -58,13 +58,13 @@ def desl_lista(r):
     return [(0, 0)] + [(dy, dx) for dy in range(-r, r + 1) for dx in range(-r, r + 1) if (dy, dx) != (0, 0)]
 
 class GeradorPaleta(GeradorDiT):
-    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4, fdim=32, copia=False, desloc=0, vistas=False, st=False, drop=0.0, n_dirs=4, escala=1, ch_conv=64, keyframes=False):
+    def __init__(self, lado=64, patch=2, d=256, camadas=8, cab=4, fdim=32, copia=False, desloc=0, vistas=False, st=False, drop=0.0, n_dirs=4, escala=1, ch_conv=64, keyframes=False, subpixel=False):
         assert escala in (1, 2), f'escala suportada: 1 ou 2 (recebeu {escala})'
         assert lado % (escala * patch) == 0, f'lado ({lado}) precisa ser múltiplo de escala*patch ({escala * patch})'
         super().__init__(lado // escala, patch, d, camadas, cab, drop=drop, n_dirs=n_dirs, n_tarefas=3 if keyframes else 2)
         self.lado_dit = lado // escala
         self.lado = lado
-        self.escala, self.ch_conv = escala, ch_conv
+        self.escala, self.ch_conv, self.subpixel = escala, ch_conv, bool(subpixel and escala == 2)
         self.fdim, self.copia, self.desloc, self.vistas, self.st, self.keyframes = fdim, copia, desloc, vistas, st, keyframes
         if keyframes:
             # v2 (keyframes): MLP para posição relativa pos_kf ∈ (0, 1) entre src (t=0) e src2 (t=1); começa neutro
@@ -78,8 +78,28 @@ class GeradorPaleta(GeradorDiT):
         if desloc: self.e_desl = nn.Parameter(torch.zeros((2 * desloc + 1) ** 2, fdim)); self.b_desl = nn.Parameter(torch.full(((2 * desloc + 1) ** 2,), -6.0))   # começa quase igual ao init
         # g06g: as 4 direções do mesmo quadro na entrada (16 canais; a direção pedida e as ausentes vêm transparentes)
         c_in = 12 + (4 if keyframes else 0) + (16 if vistas else 0)
-        if escala == 2:
-            # g09: híbrido 128x128 — Conv 2x em resolução cheia (preserva contorno 1px) + DiT em 32x32 (1024 tokens) + skip
+        if self.subpixel:
+            # g11 (PixelDiT / U-JiT 128x128 em 1024 tokens): sem gargalo 2x2 (sem stride=2 destrutivo nem nearest 2x).
+            # Cada pixel (4x4 por token) entra em canais próprios no DiT e sai direto em (B, fdim, H, W) + refino residual full-res.
+            ch = ch_conv
+            pf = escala * patch
+            self.stem_hi = nn.Sequential(
+                nn.Conv2d(c_in, ch, 3, padding=1), nn.GroupNorm(8, ch), nn.SiLU(),
+                nn.Conv2d(ch, ch, 3, padding=1), nn.GroupNorm(8, ch), nn.SiLU(),
+            )
+            self.entrada = nn.Linear((c_in + ch) * pf * pf, d)
+            self.saida = nn.Linear(d, fdim * pf * pf); nn.init.normal_(self.saida.weight, std=0.02); nn.init.zeros_(self.saida.bias)
+            self.ada_dec = nn.Sequential(nn.SiLU(), nn.Linear(d, 2 * ch)); nn.init.zeros_(self.ada_dec[1].weight); nn.init.zeros_(self.ada_dec[1].bias)
+            self.dec_in = nn.Conv2d(fdim + ch, ch, 3, padding=1)
+            self.dec_gn = nn.GroupNorm(8, ch, affine=False)
+            self.dec_out = nn.Sequential(
+                nn.SiLU(),
+                nn.Conv2d(ch, ch, 3, padding=1), nn.GroupNorm(8, ch), nn.SiLU(),
+                nn.Conv2d(ch, fdim, 1),
+            )
+            nn.init.zeros_(self.dec_out[-1].weight); nn.init.zeros_(self.dec_out[-1].bias)
+        elif escala == 2:
+            # g09/g10: híbrido 128x128 — Conv 2x em resolução cheia + down stride=2 + DiT em 32x32 + nearest 2x + skip
             ch = ch_conv
             self.stem_hi = nn.Sequential(
                 nn.Conv2d(c_in, ch, 3, padding=1), nn.GroupNorm(8, ch), nn.SiLU(),
@@ -114,6 +134,14 @@ class GeradorPaleta(GeradorDiT):
         c_out = self.fdim if c_out is None else c_out
         return t.reshape(B, g, g, c_out, p, p).permute(0, 3, 1, 4, 2, 5).reshape(B, c_out, self.lado_dit, self.lado_dit)
 
+    def _patches_hi(self, x):
+        B, C, H, W = x.shape; pf = self.escala * self.p; g = H // pf
+        return x.reshape(B, C, g, pf, g, pf).permute(0, 2, 4, 1, 3, 5).reshape(B, g * g, C * pf * pf)
+
+    def _mapa_hi(self, t, B, c_out):
+        pf = self.escala * self.p; g = self.lado // pf
+        return t.reshape(B, g, g, c_out, pf, pf).permute(0, 3, 1, 4, 2, 5).reshape(B, c_out, self.lado, self.lado)
+
     def forward(self, xt, src, t, d_src, d_tgt, tarefa, pal_rgb, pal_mask, vis=None, drop_cond=None, src2=None, pos_kf=None):
         """Devolve (logits (B, 1+K[+n], H, W), x0 previsto (B, 4, H, W) em [-1, 1], RGB pré-multiplicado).
         `drop_cond`: máscara bool (B,) para CFG; nas amostras marcadas, a entrada condicional vira transparente e
@@ -133,7 +161,10 @@ class GeradorPaleta(GeradorDiT):
                 vis_in = torch.where(m4, vis_null, vis)
         ent = [xt, src_in, src_in.flip(3)] + ([src2_in] if self.keyframes else []) + ([vis_in] if self.vistas else [])
         x_in = torch.cat(ent, 1)
-        if self.escala == 2:
+        if self.subpixel:
+            s0 = self.stem_hi(x_in)
+            h = self.entrada(self._patches_hi(torch.cat([x_in, s0], 1))) + self.pos
+        elif self.escala == 2:
             s0 = self.stem_hi(x_in)
             h = self.entrada(self._patches(self.down(s0))) + self.pos
         else:
@@ -149,7 +180,12 @@ class GeradorPaleta(GeradorDiT):
         c = self.t_mlp(emb_tempo(t, self.d)) + c_cond
         h = self._blocos(h, c)
         s, e = self.ada_f(c)[:, None].chunk(2, -1)
-        if self.escala == 2:
+        if self.subpixel:
+            u_dit = self._mapa_hi(self.saida(self.nf(h) * (1 + e) + s), B, self.fdim)         # (B, fdim, H, W) direto por pixel
+            sd, ed = self.ada_dec(c)[:, :, None, None].chunk(2, 1)
+            u_ref = self.dec_gn(self.dec_in(torch.cat([u_dit, s0], 1))) * (1 + ed) + sd
+            f = (u_dit + self.dec_out(u_ref)).float()                                         # (B, fdim, H, W)
+        elif self.escala == 2:
             u = self._mapa(self.saida(self.nf(h) * (1 + e) + s), B, self.ch_conv)
             u = F.interpolate(u, scale_factor=2, mode='nearest')
             sd, ed = self.ada_dec(c)[:, :, None, None].chunk(2, 1)

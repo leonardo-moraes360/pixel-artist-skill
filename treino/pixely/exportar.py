@@ -183,8 +183,9 @@ def main():
     ck = torch.load(os.path.join(a.gerador, 'ema.pt'), map_location='cpu', weights_only=False); cfg = ck['cfg']
     com_cfg = bool(cfg.get('paleta')) and float(cfg.get('p_cfg', 0.0)) > 0.0
     com_kf = bool(cfg.get('keyframes', False))
+    subpixel = bool(cfg.get('subpixel', False))
     lado = int(cfg.get('lado', 64)); n_dirs = int(cfg.get('n_dirs', 4)); escala = int(cfg.get('escala', 1)); ch_conv = int(cfg.get('ch_conv', 64))
-    if cfg.get('paleta'): rede = MP.GeradorPaleta(lado, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8), fdim=cfg.get('fdim', 32), n_dirs=n_dirs, escala=escala, ch_conv=ch_conv, keyframes=com_kf)
+    if cfg.get('paleta'): rede = MP.GeradorPaleta(lado, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8), fdim=cfg.get('fdim', 32), n_dirs=n_dirs, escala=escala, ch_conv=ch_conv, keyframes=com_kf, subpixel=subpixel)
     else: rede = M.GeradorDiT(lado, cfg.get('patch', 2), cfg.get('d', 256), cfg.get('camadas', 8), n_dirs=n_dirs)
     rede.load_state_dict(ck['state_dict']); rede.eval()
     exportar_gerador(rede, os.path.join(tmp, 'g.onnx'), com_cfg=com_cfg)
@@ -198,6 +199,7 @@ def main():
     if lado != 64: meta_ger['lado'] = lado
     if n_dirs != 4: meta_ger['n_dirs'] = n_dirs
     if escala != 1: meta_ger['escala'] = escala
+    if subpixel: meta_ger['subpixel'] = True
     if com_kf: meta_ger['keyframes'] = True
     if com_cfg:
         meta_ger |= {'cfg': True, 'cfg_padrao': float(a.cfg_padrao)}
