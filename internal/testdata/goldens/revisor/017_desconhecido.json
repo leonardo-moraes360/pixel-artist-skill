@@ -1,31 +1,146 @@
 {
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "pillow",
+   "mapa_max": 0.084,
+   "prob": 0.246,
+   "regiao": {
+    "caixa_xyxy": [
+     1,
+     7,
+     8,
+     12
+    ],
+    "do_mapa": true,
+    "pixels": 13
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "degraus",
+   "mapa_max": 0.015,
+   "prob": 0.187,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     10,
+     1,
+     11
+    ],
+    "do_mapa": true,
+    "pixels": 1
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.05,
+   "prob": 0.147,
+   "regiao": {
+    "caixa_xyxy": [
+     4,
+     1,
+     8,
+     12
+    ],
+    "do_mapa": true,
+    "pixels": 7
+   }
+  }
+ ],
  "categoria": "prop",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.463
+   },
+   {
+    "nome": "tile",
+    "p": 0.196
+   },
+   {
+    "nome": "efeito",
+    "p": 0.114
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.644
+   },
+   {
+    "nome": "realista",
+    "p": 0.211
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.102
+   }
+  ]
+ },
  "defeitos": [
+  {
+   "defeito": "flat",
+   "estado": "apenas_modelo",
+   "evidencia": [
+    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
+    "estável a espelho (0.33) e matiz (0.50)"
+   ],
+   "prob": 0.419,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     0,
+     9,
+     13
+    ],
+    "do_mapa": false,
+    "pixels": 117
+   },
+   "regra": "Sombra em volume: cada peça com 2-3 tons, massa de sombra oposta à luz (preenchimento chapado é defeito)."
+  },
   {
    "defeito": "alfa_parcial",
    "estado": "invalidada",
    "evidencia": [
     "a correção não encontrou nada a mudar na região"
    ],
-   "prob": 0.373,
+   "prob": 0.858,
    "prob_apos_correcao": null,
    "regiao": {
     "caixa_xyxy": [
-     4,
+     0,
      0,
      9,
-     6
+     13
     ],
     "do_mapa": true,
-    "pixels": 19
+    "pixels": 45
    },
    "regra": "Alfa binário em tudo: glow, sombra e AA usam cor opaca da paleta, nunca transparência parcial."
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.194,
- "limpo_depois": 0.194,
- "modo": "realista",
+ "limpo_antes": 0.032,
+ "limpo_depois": 0.032,
+ "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.858,
+  "bandas": 0.147,
+  "chuvisco": 0.046,
+  "contorno_preto": 0.026,
+  "degraus": 0.187,
+  "doubles": 0.039,
+  "flat": 0.419,
+  "grade": 0.067,
+  "pillow": 0.246,
+  "preto_puro": 0.025,
+  "reamostrado": 0.035,
+  "rgb_float": 0.05
+ },
  "realismo": "desconhecido",
  "retornos": 0,
  "tamanho": [

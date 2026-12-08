@@ -1,10 +1,104 @@
 {
- "categoria": "animal",
+ "abaixo_do_limiar": [
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "pillow",
+   "mapa_max": 0.537,
+   "prob": 0.103,
+   "regiao": {
+    "caixa_xyxy": [
+     105,
+     68,
+     108,
+     76
+    ],
+    "do_mapa": true,
+    "pixels": 5
+   }
+  },
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "alfa_parcial",
+   "mapa_max": 0.871,
+   "prob": 0.09,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     42,
+     104,
+     174
+    ],
+    "do_mapa": true,
+    "pixels": 20
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.266,
+   "prob": 0.076,
+   "regiao": {
+    "caixa_xyxy": [
+     1,
+     41,
+     57,
+     128
+    ],
+    "do_mapa": true,
+    "pixels": 93
+   }
+  }
+ ],
+ "categoria": "efeito",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "efeito",
+    "p": 0.312
+   },
+   {
+    "nome": "personagem",
+    "p": 0.289
+   },
+   {
+    "nome": "retrato",
+    "p": 0.179
+   }
+  ],
+  "modo": [
+   {
+    "nome": "estilizado",
+    "p": 0.486
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.281
+   },
+   {
+    "nome": "chibi",
+    "p": 0.168
+   }
+  ]
+ },
  "defeitos": [],
  "escala_desfeita": 1,
- "limpo_antes": 0.526,
- "limpo_depois": 0.526,
- "modo": "chibi",
+ "limpo_antes": 0.543,
+ "limpo_depois": 0.543,
+ "modo": "estilizado",
+ "probabilidades": {
+  "alfa_parcial": 0.09,
+  "bandas": 0.076,
+  "chuvisco": 0.021,
+  "contorno_preto": 0.027,
+  "degraus": 0.054,
+  "doubles": 0.052,
+  "flat": 0.037,
+  "grade": 0.034,
+  "pillow": 0.103,
+  "preto_puro": 0.025,
+  "reamostrado": 0.022,
+  "rgb_float": 0.052
+ },
  "realismo": "desconhecido",
  "retornos": 0,
  "tamanho": [

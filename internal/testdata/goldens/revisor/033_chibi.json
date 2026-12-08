@@ -1,34 +1,128 @@
 {
- "categoria": "npc_monstro",
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "pillow",
+   "mapa_max": 0.251,
+   "prob": 0.078,
+   "regiao": {
+    "caixa_xyxy": [
+     113,
+     81,
+     126,
+     96
+    ],
+    "do_mapa": true,
+    "pixels": 38
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.19,
+   "prob": 0.074,
+   "regiao": {
+    "caixa_xyxy": [
+     36,
+     75,
+     48,
+     94
+    ],
+    "do_mapa": true,
+    "pixels": 14
+   }
+  },
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "rgb_float",
+   "mapa_max": 0.821,
+   "prob": 0.064,
+   "regiao": {
+    "caixa_xyxy": [
+     24,
+     166,
+     39,
+     185
+    ],
+    "do_mapa": true,
+    "pixels": 156
+   }
+  }
+ ],
+ "categoria": "efeito",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "efeito",
+    "p": 0.333
+   },
+   {
+    "nome": "personagem",
+    "p": 0.208
+   },
+   {
+    "nome": "retrato",
+    "p": 0.193
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.657
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.177
+   },
+   {
+    "nome": "estilizado",
+    "p": 0.154
+   }
+  ]
+ },
  "defeitos": [
   {
    "defeito": "grade",
    "estado": "apenas_modelo",
    "evidencia": [
-    "queda parcial de P(grade): 0.80 -> 0.66",
-    "queda parcial de P(grade): 0.80 -> 0.64",
-    "queda parcial de P(grade): 0.80 -> 0.64",
-    "queda parcial de P(grade): 0.80 -> 0.64"
+    "queda parcial de P(grade): 0.88 -> 0.75",
+    "queda parcial de P(grade): 0.88 -> 0.74",
+    "queda parcial de P(grade): 0.88 -> 0.74",
+    "queda parcial de P(grade): 0.88 -> 0.74"
    ],
-   "prob": 0.797,
-   "prob_apos_correcao": 0.6351,
+   "prob": 0.881,
+   "prob_apos_correcao": 0.7368,
    "regiao": {
     "caixa_xyxy": [
-     1,
      0,
-     119,
+     0,
+     146,
      217
     ],
     "do_mapa": true,
-    "pixels": 6950
+    "pixels": 8228
    },
    "regra": "Grade de pixel íntegra: sem linhas ou colunas duplicadas e sem cores misturadas na fronteira dos blocos."
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.095,
- "limpo_depois": 0.095,
+ "limpo_antes": 0.07,
+ "limpo_depois": 0.07,
  "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.036,
+  "bandas": 0.025,
+  "chuvisco": 0.025,
+  "contorno_preto": 0.022,
+  "degraus": 0.055,
+  "doubles": 0.051,
+  "flat": 0.074,
+  "grade": 0.881,
+  "pillow": 0.078,
+  "preto_puro": 0.024,
+  "reamostrado": 0.038,
+  "rgb_float": 0.064
+ },
  "realismo": "chibi",
  "retornos": 0,
  "tamanho": [

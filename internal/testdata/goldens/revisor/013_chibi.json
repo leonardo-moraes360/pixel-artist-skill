@@ -1,15 +1,130 @@
 {
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.101,
+   "prob": 0.174,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     2,
+     7,
+     19
+    ],
+    "do_mapa": true,
+    "pixels": 40
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "degraus",
+   "mapa_max": 0.097,
+   "prob": 0.174,
+   "regiao": {
+    "caixa_xyxy": [
+     4,
+     22,
+     5,
+     23
+    ],
+    "do_mapa": true,
+    "pixels": 1
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "pillow",
+   "mapa_max": 0.174,
+   "prob": 0.17,
+   "regiao": {
+    "caixa_xyxy": [
+     4,
+     16,
+     7,
+     20
+    ],
+    "do_mapa": true,
+    "pixels": 10
+   }
+  }
+ ],
  "categoria": "prop",
- "defeitos": [],
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.692
+   },
+   {
+    "nome": "retrato",
+    "p": 0.1
+   },
+   {
+    "nome": "efeito",
+    "p": 0.059
+   }
+  ],
+  "modo": [
+   {
+    "nome": "realista",
+    "p": 0.66
+   },
+   {
+    "nome": "chibi",
+    "p": 0.159
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.11
+   }
+  ]
+ },
+ "defeitos": [
+  {
+   "defeito": "reamostrado",
+   "estado": "invalidada",
+   "evidencia": [
+    "a correção não encontrou nada a mudar na região"
+   ],
+   "prob": 0.431,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     0,
+     8,
+     23
+    ],
+    "do_mapa": true,
+    "pixels": 25
+   },
+   "regra": "Decida no tamanho real; nada de reamostrar, borrar ou JPEG: refaça na grade de pixel."
+  }
+ ],
  "escala_desfeita": 1,
- "limpo_antes": 0.341,
- "limpo_depois": 0.341,
+ "limpo_antes": 0.205,
+ "limpo_depois": 0.205,
  "modo": "realista",
+ "probabilidades": {
+  "alfa_parcial": 0.049,
+  "bandas": 0.03,
+  "chuvisco": 0.094,
+  "contorno_preto": 0.028,
+  "degraus": 0.174,
+  "doubles": 0.111,
+  "flat": 0.174,
+  "grade": 0.054,
+  "pillow": 0.17,
+  "preto_puro": 0.027,
+  "reamostrado": 0.431,
+  "rgb_float": 0.042
+ },
  "realismo": "chibi",
  "retornos": 0,
  "tamanho": [
   13,
   23
  ],
- "voltas": 1
+ "voltas": 2
 }

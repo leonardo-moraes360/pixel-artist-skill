@@ -1,32 +1,126 @@
 {
- "categoria": "animal",
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "pillow",
+   "mapa_max": 0.483,
+   "prob": 0.158,
+   "regiao": {
+    "caixa_xyxy": [
+     42,
+     16,
+     55,
+     32
+    ],
+    "do_mapa": true,
+    "pixels": 33
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.417,
+   "prob": 0.155,
+   "regiao": {
+    "caixa_xyxy": [
+     9,
+     5,
+     45,
+     125
+    ],
+    "do_mapa": true,
+    "pixels": 25
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.422,
+   "prob": 0.154,
+   "regiao": {
+    "caixa_xyxy": [
+     17,
+     48,
+     64,
+     127
+    ],
+    "do_mapa": true,
+    "pixels": 136
+   }
+  }
+ ],
+ "categoria": "efeito",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "efeito",
+    "p": 0.283
+   },
+   {
+    "nome": "retrato",
+    "p": 0.262
+   },
+   {
+    "nome": "personagem",
+    "p": 0.258
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.587
+   },
+   {
+    "nome": "estilizado",
+    "p": 0.251
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.157
+   }
+  ]
+ },
  "defeitos": [
   {
    "defeito": "doubles",
    "estado": "apenas_modelo",
    "evidencia": [
     "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
-    "estável a espelho (0.55) e matiz (0.57)"
+    "estável a espelho (0.44) e matiz (0.48)"
    ],
-   "prob": 0.607,
+   "prob": 0.503,
    "prob_apos_correcao": null,
    "regiao": {
     "caixa_xyxy": [
      1,
-     20,
-     122,
+     14,
+     103,
      202
     ],
     "do_mapa": true,
-    "pixels": 34
+    "pixels": 40
    },
    "regra": "Linhas de 1 px sem doubles (pixels redundantes em L); espessura constante."
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.178,
- "limpo_depois": 0.178,
+ "limpo_antes": 0.241,
+ "limpo_depois": 0.241,
  "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.029,
+  "bandas": 0.155,
+  "chuvisco": 0.025,
+  "contorno_preto": 0.03,
+  "degraus": 0.065,
+  "doubles": 0.503,
+  "flat": 0.154,
+  "grade": 0.038,
+  "pillow": 0.158,
+  "preto_puro": 0.023,
+  "reamostrado": 0.026,
+  "rgb_float": 0.041
+ },
  "realismo": "realista",
  "retornos": 0,
  "tamanho": [

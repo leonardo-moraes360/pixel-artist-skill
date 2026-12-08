@@ -1,32 +1,126 @@
 {
- "categoria": "ui",
- "defeitos": [
+ "abaixo_do_limiar": [
   {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
    "defeito": "flat",
-   "estado": "apenas_modelo",
-   "evidencia": [
-    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
-    "estável a espelho (0.65) e matiz (0.65)"
-   ],
-   "prob": 0.672,
-   "prob_apos_correcao": null,
+   "mapa_max": 0.367,
+   "prob": 0.339,
    "regiao": {
     "caixa_xyxy": [
-     23,
-     9,
-     24,
-     10
+     16,
+     1,
+     26,
+     38
+    ],
+    "do_mapa": true,
+    "pixels": 15
+   }
+  },
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "alfa_parcial",
+   "mapa_max": 0.895,
+   "prob": 0.196,
+   "regiao": {
+    "caixa_xyxy": [
+     2,
+     29,
+     37,
+     38
+    ],
+    "do_mapa": true,
+    "pixels": 5
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.223,
+   "prob": 0.117,
+   "regiao": {
+    "caixa_xyxy": [
+     16,
+     37,
+     17,
+     38
     ],
     "do_mapa": true,
     "pixels": 1
+   }
+  }
+ ],
+ "categoria": "prop",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.534
    },
-   "regra": "Sombra em volume: cada peça com 2-3 tons, massa de sombra oposta à luz (preenchimento chapado é defeito)."
+   {
+    "nome": "retrato",
+    "p": 0.141
+   },
+   {
+    "nome": "tile",
+    "p": 0.128
+   }
+  ],
+  "modo": [
+   {
+    "nome": "realista",
+    "p": 0.592
+   },
+   {
+    "nome": "chibi",
+    "p": 0.225
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.122
+   }
+  ]
+ },
+ "defeitos": [
+  {
+   "defeito": "degraus",
+   "estado": "apenas_modelo",
+   "evidencia": [
+    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
+    "estável a espelho (0.30) e matiz (0.34)"
+   ],
+   "prob": 0.36,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     0,
+     51,
+     39
+    ],
+    "do_mapa": false,
+    "pixels": 1748
+   },
+   "regra": "Diagonais e curvas com degraus regulares e monotônicos (1-1-2-3-2-1-1), nunca erráticos."
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.142,
- "limpo_depois": 0.142,
+ "limpo_antes": 0.2,
+ "limpo_depois": 0.2,
  "modo": "realista",
+ "probabilidades": {
+  "alfa_parcial": 0.196,
+  "bandas": 0.117,
+  "chuvisco": 0.027,
+  "contorno_preto": 0.031,
+  "degraus": 0.36,
+  "doubles": 0.059,
+  "flat": 0.339,
+  "grade": 0.022,
+  "pillow": 0.079,
+  "preto_puro": 0.023,
+  "reamostrado": 0.104,
+  "rgb_float": 0.049
+ },
  "realismo": "desconhecido",
  "retornos": 0,
  "tamanho": [

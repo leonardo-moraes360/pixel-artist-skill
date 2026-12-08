@@ -6,6 +6,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 ## [Não lançado]
 
 ### Adicionado
+- Pacote de modelos **pixely-v0.9** (Crítico e categoria **v0.6** treinados em `datasets/v7_critico` com 4 níveis nativos de `modo`, 0 itens `Other`, +0,005 F1 macro no crítico, +4,8 pp em categoria e +0,039 F1 macro em modo contra `v0.5` no mesmo teste; gerador **g08c** idêntico ao `pixely-v0.8` preservado com paridade 6/6 = `1,0000`), com `Makefile`, `internal/models/MANIFESTO`, `models_test.go` e goldens do revisor atualizados (paridade Go × Python ONNX `0.00e+00` em logits/mapa).
 - Datasets `datasets/v7s` (síntese 3D Fase 2: 36.872 sprites em 8 direções, 100% com normal map OpenGL `_n.png`, paleta adaptativa e variantes modulares) e `datasets/v7_critico` (307.819 itens unificando `v7` + `v5` com 4 níveis nativos de `modo` para o crítico v0.6), catálogos `catalogo_v7s*.json`, `build_critico_v06.py`, suporte a 4 níveis de `modo` no crítico (`critico/train.py`), preparação do gerador Fase 2 (96/128 px, 8 direções, `--espelhar-ausentes`) e pipeline OKLab/azimute em `experiments/ia_sintetico/`.
 - Notas de 2026-12-05/06 em `docs/notas/` e proposta `docs/propostas/2026-12-06-animacao-ciclos-completos-e-keyframes.md`.
 - Teste Go (`internal/models/models_test.go`) garantindo que `v6s` esteja presente nas atribuições e licenças embutidas.

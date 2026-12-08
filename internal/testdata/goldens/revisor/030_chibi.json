@@ -1,32 +1,126 @@
 {
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "doubles",
+   "mapa_max": 0.382,
+   "prob": 0.047,
+   "regiao": {
+    "caixa_xyxy": [
+     10,
+     36,
+     11,
+     37
+    ],
+    "do_mapa": true,
+    "pixels": 1
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "degraus",
+   "mapa_max": 0.043,
+   "prob": 0.037,
+   "regiao": {
+    "caixa_xyxy": [
+     30,
+     2,
+     36,
+     16
+    ],
+    "do_mapa": true,
+    "pixels": 2
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.157,
+   "prob": 0.036,
+   "regiao": {
+    "caixa_xyxy": [
+     10,
+     119,
+     14,
+     123
+    ],
+    "do_mapa": true,
+    "pixels": 15
+   }
+  }
+ ],
  "categoria": "personagem",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "personagem",
+    "p": 0.228
+   },
+   {
+    "nome": "animal",
+    "p": 0.212
+   },
+   {
+    "nome": "npc_monstro",
+    "p": 0.182
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.599
+   },
+   {
+    "nome": "estilizado",
+    "p": 0.218
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.123
+   }
+  ]
+ },
  "defeitos": [
   {
    "defeito": "pillow",
    "estado": "apenas_modelo",
    "evidencia": [
     "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
-    "estável a espelho (0.95) e matiz (0.89)"
+    "estável a espelho (0.86) e matiz (0.48)"
    ],
-   "prob": 0.896,
+   "prob": 0.507,
    "prob_apos_correcao": null,
    "regiao": {
     "caixa_xyxy": [
-     10,
-     2,
+     13,
+     3,
      47,
-     104
+     96
     ],
     "do_mapa": true,
-    "pixels": 720
+    "pixels": 123
    },
    "regra": "Proibido pillow shading: valor pela forma (seções transversais), nunca pela distância à borda."
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.07,
- "limpo_depois": 0.07,
+ "limpo_antes": 0.353,
+ "limpo_depois": 0.353,
  "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.029,
+  "bandas": 0.023,
+  "chuvisco": 0.034,
+  "contorno_preto": 0.022,
+  "degraus": 0.037,
+  "doubles": 0.047,
+  "flat": 0.036,
+  "grade": 0.019,
+  "pillow": 0.507,
+  "preto_puro": 0.029,
+  "reamostrado": 0.022,
+  "rgb_float": 0.036
+ },
  "realismo": "chibi",
  "retornos": 0,
  "tamanho": [

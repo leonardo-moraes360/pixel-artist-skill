@@ -1,17 +1,96 @@
 {
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "reamostrado",
+   "mapa_max": 0.348,
+   "prob": 0.237,
+   "regiao": {
+    "caixa_xyxy": [
+     1,
+     1,
+     8,
+     20
+    ],
+    "do_mapa": true,
+    "pixels": 9
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.073,
+   "prob": 0.139,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     2,
+     7,
+     22
+    ],
+    "do_mapa": true,
+    "pixels": 27
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "degraus",
+   "mapa_max": 0.071,
+   "prob": 0.122,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     0,
+     5,
+     23
+    ],
+    "do_mapa": true,
+    "pixels": 2
+   }
+  }
+ ],
  "categoria": "prop",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.638
+   },
+   {
+    "nome": "retrato",
+    "p": 0.126
+   },
+   {
+    "nome": "efeito",
+    "p": 0.052
+   }
+  ],
+  "modo": [
+   {
+    "nome": "realista",
+    "p": 0.527
+   },
+   {
+    "nome": "chibi",
+    "p": 0.217
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.14
+   }
+  ]
+ },
  "defeitos": [
   {
    "defeito": "chuvisco",
-   "estado": "instavel",
+   "estado": "confirmada",
    "evidencia": [
-    "corrigir 1.2% dos pixels derrubou P(chuvisco) de 0.89 para 0.09",
-    "instável: espelhada 0.05, matiz girado 0.09",
-    "corrigir 3.7% dos pixels derrubou P(chuvisco) de 0.89 para 0.08",
-    "instável: espelhada 0.05, matiz girado 0.09"
+    "corrigir 1.2% dos pixels derrubou P(chuvisco) de 0.64 para 0.10",
+    "instável: espelhada 0.09, matiz girado 0.10",
+    "corrigir 3.7% dos pixels derrubou P(chuvisco) de 0.64 para 0.10"
    ],
-   "prob": 0.895,
-   "prob_apos_correcao": 0.0828,
+   "prob": 0.645,
+   "prob_apos_correcao": 0.1023,
    "regiao": {
     "caixa_xyxy": [
      1,
@@ -23,14 +102,49 @@
     "pixels": 2
    },
    "regra": "Pixel solto em área plana nunca é aceito: limpe órfãos (exceto AA, textura e detalhe intencionais)."
+  },
+  {
+   "defeito": "reamostrado",
+   "estado": "invalidada",
+   "evidencia": [
+    "surgiu depois das correções",
+    "a correção não encontrou nada a mudar na região"
+   ],
+   "prob": 0.472,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     0,
+     9,
+     23
+    ],
+    "do_mapa": true,
+    "pixels": 49
+   },
+   "regra": "Decida no tamanho real; nada de reamostrar, borrar ou JPEG: refaça na grade de pixel."
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.052,
- "limpo_depois": 0.334,
+ "limpo_antes": 0.135,
+ "limpo_depois": 0.189,
  "modo": "realista",
+ "probabilidades": {
+  "alfa_parcial": 0.058,
+  "bandas": 0.029,
+  "chuvisco": 0.645,
+  "contorno_preto": 0.029,
+  "degraus": 0.122,
+  "doubles": 0.095,
+  "flat": 0.139,
+  "grade": 0.044,
+  "pillow": 0.084,
+  "preto_puro": 0.029,
+  "reamostrado": 0.237,
+  "rgb_float": 0.034
+ },
  "realismo": "chibi",
- "retornos": 2,
+ "retornos": 1,
  "tamanho": [
   13,
   23

@@ -1,14 +1,94 @@
 {
+ "abaixo_do_limiar": [
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "chuvisco",
+   "mapa_max": 0.52,
+   "prob": 0.177,
+   "regiao": {
+    "caixa_xyxy": [
+     9,
+     4,
+     10,
+     5
+    ],
+    "do_mapa": true,
+    "pixels": 1
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "degraus",
+   "mapa_max": 0.046,
+   "prob": 0.163,
+   "regiao": {
+    "caixa_xyxy": [
+     11,
+     3,
+     12,
+     4
+    ],
+    "do_mapa": true,
+    "pixels": 1
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.088,
+   "prob": 0.101,
+   "regiao": {
+    "caixa_xyxy": [
+     9,
+     3,
+     12,
+     5
+    ],
+    "do_mapa": true,
+    "pixels": 2
+   }
+  }
+ ],
  "categoria": "prop",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.612
+   },
+   {
+    "nome": "efeito",
+    "p": 0.151
+   },
+   {
+    "nome": "retrato",
+    "p": 0.102
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.588
+   },
+   {
+    "nome": "realista",
+    "p": 0.317
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.091
+   }
+  ]
+ },
  "defeitos": [
   {
    "defeito": "pillow",
    "estado": "apenas_modelo",
    "evidencia": [
     "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
-    "estável a espelho (0.63) e matiz (0.61)"
+    "estável a espelho (0.48) e matiz (0.50)"
    ],
-   "prob": 0.608,
+   "prob": 0.479,
    "prob_apos_correcao": null,
    "regiao": {
     "caixa_xyxy": [
@@ -21,12 +101,46 @@
     "pixels": 161
    },
    "regra": "Proibido pillow shading: valor pela forma (seções transversais), nunca pela distância à borda."
+  },
+  {
+   "defeito": "grade",
+   "estado": "invalidada",
+   "evidencia": [
+    "corrigir a região não mudou P(grade) (0.39 -> 0.34)"
+   ],
+   "prob": 0.391,
+   "prob_apos_correcao": 0.3432,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     0,
+     15,
+     14
+    ],
+    "do_mapa": false,
+    "pixels": 161
+   },
+   "regra": "Grade de pixel íntegra: sem linhas ou colunas duplicadas e sem cores misturadas na fronteira dos blocos."
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.117,
- "limpo_depois": 0.117,
- "modo": "realista",
+ "limpo_antes": 0.141,
+ "limpo_depois": 0.141,
+ "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.093,
+  "bandas": 0.024,
+  "chuvisco": 0.177,
+  "contorno_preto": 0.026,
+  "degraus": 0.163,
+  "doubles": 0.073,
+  "flat": 0.101,
+  "grade": 0.391,
+  "pillow": 0.479,
+  "preto_puro": 0.032,
+  "reamostrado": 0.045,
+  "rgb_float": 0.026
+ },
  "realismo": "chibi",
  "retornos": 0,
  "tamanho": [

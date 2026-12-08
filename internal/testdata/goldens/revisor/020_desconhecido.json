@@ -1,15 +1,130 @@
 {
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "pillow",
+   "mapa_max": 0.183,
+   "prob": 0.174,
+   "regiao": {
+    "caixa_xyxy": [
+     2,
+     16,
+     12,
+     43
+    ],
+    "do_mapa": true,
+    "pixels": 11
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.109,
+   "prob": 0.116,
+   "regiao": {
+    "caixa_xyxy": [
+     3,
+     1,
+     12,
+     15
+    ],
+    "do_mapa": true,
+    "pixels": 18
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "degraus",
+   "mapa_max": 0.02,
+   "prob": 0.094,
+   "regiao": {
+    "caixa_xyxy": [
+     10,
+     3,
+     11,
+     5
+    ],
+    "do_mapa": true,
+    "pixels": 2
+   }
+  }
+ ],
  "categoria": "prop",
- "defeitos": [],
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.629
+   },
+   {
+    "nome": "retrato",
+    "p": 0.106
+   },
+   {
+    "nome": "tile",
+    "p": 0.103
+   }
+  ],
+  "modo": [
+   {
+    "nome": "estilizado",
+    "p": 0.346
+   },
+   {
+    "nome": "realista",
+    "p": 0.308
+   },
+   {
+    "nome": "chibi",
+    "p": 0.208
+   }
+  ]
+ },
+ "defeitos": [
+  {
+   "defeito": "alfa_parcial",
+   "estado": "invalidada",
+   "evidencia": [
+    "a correção não encontrou nada a mudar na região"
+   ],
+   "prob": 0.426,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     0,
+     12,
+     43
+    ],
+    "do_mapa": false,
+    "pixels": 311
+   },
+   "regra": "Alfa binário em tudo: glow, sombra e AA usam cor opaca da paleta, nunca transparência parcial."
+  }
+ ],
  "escala_desfeita": 1,
- "limpo_antes": 0.507,
- "limpo_depois": 0.507,
- "modo": "realista",
+ "limpo_antes": 0.249,
+ "limpo_depois": 0.249,
+ "modo": "estilizado",
+ "probabilidades": {
+  "alfa_parcial": 0.426,
+  "bandas": 0.116,
+  "chuvisco": 0.042,
+  "contorno_preto": 0.027,
+  "degraus": 0.094,
+  "doubles": 0.074,
+  "flat": 0.082,
+  "grade": 0.069,
+  "pillow": 0.174,
+  "preto_puro": 0.023,
+  "reamostrado": 0.049,
+  "rgb_float": 0.046
+ },
  "realismo": "desconhecido",
  "retornos": 0,
  "tamanho": [
   12,
   43
  ],
- "voltas": 1
+ "voltas": 2
 }

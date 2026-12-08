@@ -1,10 +1,104 @@
 {
+ "abaixo_do_limiar": [
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "bandas",
+   "mapa_max": 0.504,
+   "prob": 0.099,
+   "regiao": {
+    "caixa_xyxy": [
+     18,
+     9,
+     19,
+     10
+    ],
+    "do_mapa": true,
+    "pixels": 1
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "pillow",
+   "mapa_max": 0.097,
+   "prob": 0.041,
+   "regiao": {
+    "caixa_xyxy": [
+     14,
+     9,
+     22,
+     96
+    ],
+    "do_mapa": true,
+    "pixels": 6
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.169,
+   "prob": 0.039,
+   "regiao": {
+    "caixa_xyxy": [
+     10,
+     120,
+     13,
+     123
+    ],
+    "do_mapa": true,
+    "pixels": 7
+   }
+  }
+ ],
  "categoria": "personagem",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "personagem",
+    "p": 0.492
+   },
+   {
+    "nome": "retrato",
+    "p": 0.164
+   },
+   {
+    "nome": "antropomorfico",
+    "p": 0.097
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.425
+   },
+   {
+    "nome": "estilizado",
+    "p": 0.34
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.182
+   }
+  ]
+ },
  "defeitos": [],
  "escala_desfeita": 1,
- "limpo_antes": 0.649,
- "limpo_depois": 0.649,
+ "limpo_antes": 0.657,
+ "limpo_depois": 0.657,
  "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.027,
+  "bandas": 0.099,
+  "chuvisco": 0.016,
+  "contorno_preto": 0.025,
+  "degraus": 0.027,
+  "doubles": 0.038,
+  "flat": 0.039,
+  "grade": 0.019,
+  "pillow": 0.041,
+  "preto_puro": 0.024,
+  "reamostrado": 0.016,
+  "rgb_float": 0.037
+ },
  "realismo": "desconhecido",
  "retornos": 0,
  "tamanho": [

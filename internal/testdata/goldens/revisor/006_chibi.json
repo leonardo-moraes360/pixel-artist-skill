@@ -1,14 +1,94 @@
 {
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "alfa_parcial",
+   "mapa_max": 0.397,
+   "prob": 0.259,
+   "regiao": {
+    "caixa_xyxy": [
+     3,
+     7,
+     15,
+     12
+    ],
+    "do_mapa": true,
+    "pixels": 5
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.124,
+   "prob": 0.192,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     1,
+     6,
+     7
+    ],
+    "do_mapa": true,
+    "pixels": 8
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "grade",
+   "mapa_max": 0.05,
+   "prob": 0.123,
+   "regiao": {
+    "caixa_xyxy": [
+     7,
+     9,
+     9,
+     13
+    ],
+    "do_mapa": true,
+    "pixels": 4
+   }
+  }
+ ],
  "categoria": "prop",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.515
+   },
+   {
+    "nome": "efeito",
+    "p": 0.301
+   },
+   {
+    "nome": "retrato",
+    "p": 0.1
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.69
+   },
+   {
+    "nome": "realista",
+    "p": 0.223
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.082
+   }
+  ]
+ },
  "defeitos": [
   {
    "defeito": "pillow",
    "estado": "apenas_modelo",
    "evidencia": [
     "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
-    "estável a espelho (0.43) e matiz (0.60)"
+    "estável a espelho (0.51) e matiz (0.71)"
    ],
-   "prob": 0.573,
+   "prob": 0.669,
    "prob_apos_correcao": null,
    "regiao": {
     "caixa_xyxy": [
@@ -24,9 +104,23 @@
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.167,
- "limpo_depois": 0.167,
- "modo": "realista",
+ "limpo_antes": 0.11,
+ "limpo_depois": 0.11,
+ "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.259,
+  "bandas": 0.028,
+  "chuvisco": 0.043,
+  "contorno_preto": 0.025,
+  "degraus": 0.114,
+  "doubles": 0.05,
+  "flat": 0.192,
+  "grade": 0.123,
+  "pillow": 0.669,
+  "preto_puro": 0.032,
+  "reamostrado": 0.112,
+  "rgb_float": 0.039
+ },
  "realismo": "chibi",
  "retornos": 0,
  "tamanho": [

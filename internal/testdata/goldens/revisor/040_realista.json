@@ -1,32 +1,147 @@
 {
- "categoria": "ui",
+ "abaixo_do_limiar": [
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "alfa_parcial",
+   "mapa_max": 0.895,
+   "prob": 0.184,
+   "regiao": {
+    "caixa_xyxy": [
+     2,
+     29,
+     37,
+     38
+    ],
+    "do_mapa": true,
+    "pixels": 5
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.268,
+   "prob": 0.132,
+   "regiao": {
+    "caixa_xyxy": [
+     16,
+     37,
+     18,
+     38
+    ],
+    "do_mapa": true,
+    "pixels": 2
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "reamostrado",
+   "mapa_max": 0.301,
+   "prob": 0.103,
+   "regiao": {
+    "caixa_xyxy": [
+     18,
+     27,
+     31,
+     38
+    ],
+    "do_mapa": true,
+    "pixels": 6
+   }
+  }
+ ],
+ "categoria": "prop",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.534
+   },
+   {
+    "nome": "retrato",
+    "p": 0.141
+   },
+   {
+    "nome": "tile",
+    "p": 0.128
+   }
+  ],
+  "modo": [
+   {
+    "nome": "realista",
+    "p": 0.592
+   },
+   {
+    "nome": "chibi",
+    "p": 0.225
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.122
+   }
+  ]
+ },
  "defeitos": [
+  {
+   "defeito": "degraus",
+   "estado": "apenas_modelo",
+   "evidencia": [
+    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
+    "estável a espelho (0.32) e matiz (0.36)"
+   ],
+   "prob": 0.375,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     0,
+     51,
+     39
+    ],
+    "do_mapa": false,
+    "pixels": 1748
+   },
+   "regra": "Diagonais e curvas com degraus regulares e monotônicos (1-1-2-3-2-1-1), nunca erráticos."
+  },
   {
    "defeito": "flat",
    "estado": "apenas_modelo",
    "evidencia": [
     "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
-    "estável a espelho (0.67) e matiz (0.67)"
+    "estável a espelho (0.35) e matiz (0.36)"
    ],
-   "prob": 0.689,
+   "prob": 0.374,
    "prob_apos_correcao": null,
    "regiao": {
     "caixa_xyxy": [
-     23,
-     8,
-     26,
-     11
+     0,
+     0,
+     51,
+     39
     ],
-    "do_mapa": true,
-    "pixels": 4
+    "do_mapa": false,
+    "pixels": 1748
    },
    "regra": "Sombra em volume: cada peça com 2-3 tons, massa de sombra oposta à luz (preenchimento chapado é defeito)."
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.135,
- "limpo_depois": 0.135,
+ "limpo_antes": 0.185,
+ "limpo_depois": 0.185,
  "modo": "realista",
+ "probabilidades": {
+  "alfa_parcial": 0.184,
+  "bandas": 0.132,
+  "chuvisco": 0.026,
+  "contorno_preto": 0.031,
+  "degraus": 0.375,
+  "doubles": 0.057,
+  "flat": 0.374,
+  "grade": 0.021,
+  "pillow": 0.086,
+  "preto_puro": 0.023,
+  "reamostrado": 0.103,
+  "rgb_float": 0.046
+ },
  "realismo": "realista",
  "retornos": 0,
  "tamanho": [

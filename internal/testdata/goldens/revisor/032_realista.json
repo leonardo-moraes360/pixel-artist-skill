@@ -1,32 +1,126 @@
 {
- "categoria": "animal",
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "pillow",
+   "mapa_max": 0.494,
+   "prob": 0.11,
+   "regiao": {
+    "caixa_xyxy": [
+     65,
+     70,
+     109,
+     88
+    ],
+    "do_mapa": true,
+    "pixels": 60
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.355,
+   "prob": 0.1,
+   "regiao": {
+    "caixa_xyxy": [
+     1,
+     72,
+     40,
+     127
+    ],
+    "do_mapa": true,
+    "pixels": 36
+   }
+  },
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "alfa_parcial",
+   "mapa_max": 0.829,
+   "prob": 0.077,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     44,
+     103,
+     174
+    ],
+    "do_mapa": true,
+    "pixels": 21
+   }
+  }
+ ],
+ "categoria": "efeito",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "efeito",
+    "p": 0.319
+   },
+   {
+    "nome": "personagem",
+    "p": 0.279
+   },
+   {
+    "nome": "retrato",
+    "p": 0.178
+   }
+  ],
+  "modo": [
+   {
+    "nome": "estilizado",
+    "p": 0.458
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.294
+   },
+   {
+    "nome": "chibi",
+    "p": 0.179
+   }
+  ]
+ },
  "defeitos": [
   {
    "defeito": "doubles",
    "estado": "apenas_modelo",
    "evidencia": [
     "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
-    "estável a espelho (0.44) e matiz (0.44)"
+    "estável a espelho (0.35) e matiz (0.38)"
    ],
-   "prob": 0.475,
+   "prob": 0.396,
    "prob_apos_correcao": null,
    "regiao": {
     "caixa_xyxy": [
      1,
-     9,
-     119,
-     199
+     2,
+     124,
+     194
     ],
     "do_mapa": true,
-    "pixels": 18
+    "pixels": 25
    },
    "regra": "Linhas de 1 px sem doubles (pixels redundantes em L); espessura constante."
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.295,
- "limpo_depois": 0.295,
- "modo": "chibi",
+ "limpo_antes": 0.316,
+ "limpo_depois": 0.316,
+ "modo": "estilizado",
+ "probabilidades": {
+  "alfa_parcial": 0.077,
+  "bandas": 0.1,
+  "chuvisco": 0.028,
+  "contorno_preto": 0.026,
+  "degraus": 0.074,
+  "doubles": 0.396,
+  "flat": 0.046,
+  "grade": 0.037,
+  "pillow": 0.11,
+  "preto_puro": 0.023,
+  "reamostrado": 0.022,
+  "rgb_float": 0.059
+ },
  "realismo": "realista",
  "retornos": 0,
  "tamanho": [

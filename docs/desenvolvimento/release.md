@@ -3,7 +3,7 @@
 | tag | o que publica | como |
 |---|---|---|
 | `vX.Y.Z` | binário `pixely` (`linux/amd64`, `linux/arm64`, `darwin/arm64`), `pixel-artist.zip` (claude.ai), `pixel-artist-antigravity.tar.gz` (Antigravity), `SHA256SUMS` e atestação de proveniência | push da tag; `.github/workflows/release.yml` |
-| `pixely-v0.x` | modelos: pacote ONNX (`pixely-v0.8-onnx.tar`) que o binário embute | manual (abaixo) |
+| `pixely-v0.x` | modelos: pacote ONNX (`pixely-v0.9-onnx.tar`) que o binário embute | manual (abaixo) |
 | `dataset-vN` | imagens, metadados e atribuições de cada dataset | manual |
 | `pesos-historicos` | checkpoints `.pt` do crítico v0.1 a v0.5 | manual |
 
@@ -24,12 +24,12 @@
 
 ```bash
 cd treino
-python -m pixely.exportar --run runs/v05 --gerador runs_gerador/g08c --dados-gerador v6,v6s --cfg-padrao 1.4 --saida runs_gerador/pacote
+python -m pixely.exportar --run runs/v06 --gerador runs_gerador/g08c --dados-critico v7_critico --dados-gerador v6,v6s --cfg-padrao 1.4 --saida runs_gerador/pacote
 cd runs_gerador/pacote
-tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='AAAA-MM-DD 00:00Z' -cf ../pixely-v0.8-onnx.tar \
+tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='AAAA-MM-DD 00:00Z' -cf ../pixely-v0.9-onnx.tar \
   critico.onnx categoria.onnx gerador.onnx meta.json LICENCAS.md MODEL_CARD.md ATRIBUICOES.md
-cd .. && sha256sum pixely-v0.8-onnx.tar
-gh release create pixely-v0.8 pixely-v0.8-onnx.tar --title "modelos pixely-v0.8" --latest=false
+cd .. && sha256sum pixely-v0.9-onnx.tar
+gh release create pixely-v0.9 pixely-v0.9-onnx.tar --title "modelos pixely-v0.9" --latest=false
 ```
 
 Depois:

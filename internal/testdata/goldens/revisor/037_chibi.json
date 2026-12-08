@@ -1,33 +1,127 @@
 {
- "categoria": "animal",
+ "abaixo_do_limiar": [
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "doubles",
+   "mapa_max": 0.583,
+   "prob": 0.108,
+   "regiao": {
+    "caixa_xyxy": [
+     18,
+     34,
+     103,
+     172
+    ],
+    "do_mapa": true,
+    "pixels": 4
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.267,
+   "prob": 0.076,
+   "regiao": {
+    "caixa_xyxy": [
+     39,
+     169,
+     51,
+     174
+    ],
+    "do_mapa": true,
+    "pixels": 16
+   }
+  },
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "alfa_parcial",
+   "mapa_max": 0.662,
+   "prob": 0.074,
+   "regiao": {
+    "caixa_xyxy": [
+     31,
+     116,
+     49,
+     176
+    ],
+    "do_mapa": true,
+    "pixels": 4
+   }
+  }
+ ],
+ "categoria": "personagem",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "personagem",
+    "p": 0.667
+   },
+   {
+    "nome": "retrato",
+    "p": 0.128
+   },
+   {
+    "nome": "npc_monstro",
+    "p": 0.096
+   }
+  ],
+  "modo": [
+   {
+    "nome": "estilizado",
+    "p": 0.509
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.228
+   },
+   {
+    "nome": "realista",
+    "p": 0.142
+   }
+  ]
+ },
  "defeitos": [
   {
    "defeito": "preto_puro",
    "estado": "confirmada",
    "evidencia": [
-    "queda parcial de P(preto_puro): 0.72 -> 0.59",
-    "corrigir 13.0% dos pixels derrubou P(preto_puro) de 0.72 para 0.02",
-    "estável a espelho (0.54) e matiz (0.61)"
+    "queda parcial de P(preto_puro): 0.68 -> 0.49",
+    "corrigir 13.0% dos pixels derrubou P(preto_puro) de 0.68 para 0.02",
+    "estável a espelho (0.50) e matiz (0.52)"
    ],
-   "prob": 0.72,
-   "prob_apos_correcao": 0.0243,
+   "prob": 0.682,
+   "prob_apos_correcao": 0.0248,
    "regiao": {
     "caixa_xyxy": [
-     2,
-     9,
-     113,
+     7,
+     30,
+     106,
      204
     ],
     "do_mapa": true,
-    "pixels": 984
+    "pixels": 954
    },
    "regra": "Sombras com tons da paleta, nunca preto puro."
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.171,
- "limpo_depois": 0.248,
- "modo": "hiper_realista",
+ "limpo_antes": 0.172,
+ "limpo_depois": 0.302,
+ "modo": "estilizado",
+ "probabilidades": {
+  "alfa_parcial": 0.074,
+  "bandas": 0.023,
+  "chuvisco": 0.035,
+  "contorno_preto": 0.023,
+  "degraus": 0.07,
+  "doubles": 0.108,
+  "flat": 0.076,
+  "grade": 0.034,
+  "pillow": 0.072,
+  "preto_puro": 0.682,
+  "reamostrado": 0.025,
+  "rgb_float": 0.039
+ },
  "realismo": "chibi",
  "retornos": 0,
  "tamanho": [

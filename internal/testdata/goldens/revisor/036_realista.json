@@ -1,5 +1,85 @@
 {
+ "abaixo_do_limiar": [
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "chuvisco",
+   "mapa_max": 0.768,
+   "prob": 0.183,
+   "regiao": {
+    "caixa_xyxy": [
+     9,
+     3,
+     12,
+     5
+    ],
+    "do_mapa": true,
+    "pixels": 2
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "degraus",
+   "mapa_max": 0.038,
+   "prob": 0.166,
+   "regiao": {
+    "caixa_xyxy": [
+     9,
+     3,
+     15,
+     8
+    ],
+    "do_mapa": true,
+    "pixels": 4
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.306,
+   "prob": 0.158,
+   "regiao": {
+    "caixa_xyxy": [
+     9,
+     3,
+     12,
+     5
+    ],
+    "do_mapa": true,
+    "pixels": 2
+   }
+  }
+ ],
  "categoria": "prop",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.612
+   },
+   {
+    "nome": "efeito",
+    "p": 0.151
+   },
+   {
+    "nome": "retrato",
+    "p": 0.102
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.588
+   },
+   {
+    "nome": "realista",
+    "p": 0.317
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.091
+   }
+  ]
+ },
  "defeitos": [
   {
    "defeito": "pillow",
@@ -7,17 +87,17 @@
    "evidencia": [
     "sem teste contrafactual para este defeito; vale a probabilidade do modelo"
    ],
-   "prob": 0.617,
+   "prob": 0.525,
    "prob_apos_correcao": null,
    "regiao": {
     "caixa_xyxy": [
-     0,
-     0,
-     15,
+     9,
+     3,
+     14,
      14
     ],
-    "do_mapa": false,
-    "pixels": 161
+    "do_mapa": true,
+    "pixels": 14
    },
    "regra": "Proibido pillow shading: valor pela forma (seções transversais), nunca pela distância à borda."
   },
@@ -25,13 +105,13 @@
    "defeito": "grade",
    "estado": "apenas_modelo",
    "evidencia": [
-    "queda parcial de P(grade): 0.36 -> 0.30",
-    "queda parcial de P(grade): 0.36 -> 0.30",
-    "queda parcial de P(grade): 0.36 -> 0.30",
-    "queda parcial de P(grade): 0.36 -> 0.30"
+    "queda parcial de P(grade): 0.43 -> 0.37",
+    "queda parcial de P(grade): 0.43 -> 0.37",
+    "queda parcial de P(grade): 0.43 -> 0.37",
+    "queda parcial de P(grade): 0.43 -> 0.37"
    ],
-   "prob": 0.361,
-   "prob_apos_correcao": 0.3025,
+   "prob": 0.429,
+   "prob_apos_correcao": 0.3749,
    "regiao": {
     "caixa_xyxy": [
      0,
@@ -46,9 +126,23 @@
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.092,
- "limpo_depois": 0.092,
- "modo": "realista",
+ "limpo_antes": 0.098,
+ "limpo_depois": 0.098,
+ "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.092,
+  "bandas": 0.158,
+  "chuvisco": 0.183,
+  "contorno_preto": 0.03,
+  "degraus": 0.166,
+  "doubles": 0.076,
+  "flat": 0.145,
+  "grade": 0.429,
+  "pillow": 0.525,
+  "preto_puro": 0.031,
+  "reamostrado": 0.044,
+  "rgb_float": 0.026
+ },
  "realismo": "realista",
  "retornos": 0,
  "tamanho": [

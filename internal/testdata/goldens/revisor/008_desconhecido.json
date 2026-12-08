@@ -1,15 +1,133 @@
 {
- "categoria": "ui",
- "defeitos": [],
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.203,
+   "prob": 0.189,
+   "regiao": {
+    "caixa_xyxy": [
+     25,
+     6,
+     80,
+     13
+    ],
+    "do_mapa": true,
+    "pixels": 20
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.162,
+   "prob": 0.105,
+   "regiao": {
+    "caixa_xyxy": [
+     1,
+     0,
+     81,
+     14
+    ],
+    "do_mapa": true,
+    "pixels": 28
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "degraus",
+   "mapa_max": 0.065,
+   "prob": 0.084,
+   "regiao": {
+    "caixa_xyxy": [
+     10,
+     0,
+     11,
+     1
+    ],
+    "do_mapa": true,
+    "pixels": 1
+   }
+  }
+ ],
+ "categoria": "prop",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.526
+   },
+   {
+    "nome": "retrato",
+    "p": 0.125
+   },
+   {
+    "nome": "tile",
+    "p": 0.074
+   }
+  ],
+  "modo": [
+   {
+    "nome": "realista",
+    "p": 0.676
+   },
+   {
+    "nome": "chibi",
+    "p": 0.156
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.111
+   }
+  ]
+ },
+ "defeitos": [
+  {
+   "defeito": "pillow",
+   "estado": "instavel",
+   "evidencia": [
+    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
+    "instável: espelhada 0.14, matiz girado 0.42",
+    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
+    "instável: espelhada 0.14, matiz girado 0.42"
+   ],
+   "prob": 0.405,
+   "prob_apos_correcao": null,
+   "regiao": {
+    "caixa_xyxy": [
+     37,
+     27,
+     38,
+     28
+    ],
+    "do_mapa": true,
+    "pixels": 1
+   },
+   "regra": "Proibido pillow shading: valor pela forma (seções transversais), nunca pela distância à borda."
+  }
+ ],
  "escala_desfeita": 1,
- "limpo_antes": 0.333,
- "limpo_depois": 0.333,
+ "limpo_antes": 0.292,
+ "limpo_depois": 0.292,
  "modo": "realista",
+ "probabilidades": {
+  "alfa_parcial": 0.04,
+  "bandas": 0.189,
+  "chuvisco": 0.045,
+  "contorno_preto": 0.029,
+  "degraus": 0.084,
+  "doubles": 0.039,
+  "flat": 0.105,
+  "grade": 0.034,
+  "pillow": 0.405,
+  "preto_puro": 0.041,
+  "reamostrado": 0.034,
+  "rgb_float": 0.032
+ },
  "realismo": "desconhecido",
- "retornos": 0,
+ "retornos": 2,
  "tamanho": [
   82,
   33
  ],
- "voltas": 1
+ "voltas": 4
 }

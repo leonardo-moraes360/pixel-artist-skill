@@ -49,7 +49,7 @@ revisar:
   costuma ficar mais baixa. Não use como nota nem compare sprites de estilos diferentes. "defeitos" só lista
   hipóteses com P >= 0,35; "probabilidades" e "abaixo_do_limiar" mostram onde o crítico desconfia sem afirmar
   defeito. "categoria" e "modo" são informativos ("confianca" traz as probabilidades) e não mudam a revisão; o
-  "modo" detectado só conhece chibi, realista e hiper_realista e não é o realismo pedido.
+  "modo" detectado conhece chibi, estilizado, realista e hiper_realista e não é o realismo pedido.
 
 gerar:
   Só aceita sprites de até 64x64 em escala nativa e funciona melhor com 48 a 62 px de altura. Não reduza um

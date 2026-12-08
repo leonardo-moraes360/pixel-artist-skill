@@ -1,10 +1,104 @@
 {
- "categoria": "antropomorfico",
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.444,
+   "prob": 0.268,
+   "regiao": {
+    "caixa_xyxy": [
+     38,
+     25,
+     113,
+     125
+    ],
+    "do_mapa": true,
+    "pixels": 319
+   }
+  },
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "pillow",
+   "mapa_max": 0.601,
+   "prob": 0.234,
+   "regiao": {
+    "caixa_xyxy": [
+     97,
+     69,
+     110,
+     80
+    ],
+    "do_mapa": true,
+    "pixels": 25
+   }
+  },
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "flat",
+   "mapa_max": 0.557,
+   "prob": 0.229,
+   "regiao": {
+    "caixa_xyxy": [
+     41,
+     24,
+     56,
+     32
+    ],
+    "do_mapa": true,
+    "pixels": 56
+   }
+  }
+ ],
+ "categoria": "efeito",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "efeito",
+    "p": 0.355
+   },
+   {
+    "nome": "antropomorfico",
+    "p": 0.209
+   },
+   {
+    "nome": "personagem",
+    "p": 0.181
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.646
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.173
+   },
+   {
+    "nome": "estilizado",
+    "p": 0.172
+   }
+  ]
+ },
  "defeitos": [],
  "escala_desfeita": 1,
- "limpo_antes": 0.301,
- "limpo_depois": 0.301,
+ "limpo_antes": 0.263,
+ "limpo_depois": 0.263,
  "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.085,
+  "bandas": 0.268,
+  "chuvisco": 0.035,
+  "contorno_preto": 0.025,
+  "degraus": 0.069,
+  "doubles": 0.094,
+  "flat": 0.229,
+  "grade": 0.035,
+  "pillow": 0.234,
+  "preto_puro": 0.029,
+  "reamostrado": 0.027,
+  "rgb_float": 0.062
+ },
  "realismo": "realista",
  "retornos": 0,
  "tamanho": [

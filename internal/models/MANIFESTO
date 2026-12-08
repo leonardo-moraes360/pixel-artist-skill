@@ -1,2 +1,2 @@
-# Pacote de modelos ONNX da Release pixely-v0.8 (crítico e categoria do v0.5, gerador g08c com CFG=1.4; gerado por exportar.py). Formato: sha256 arquivo
-77e675333bcd65fce0be38645e0126d595624f8b860e8574c50c4eb6dbcbebc8 pixely-v0.8-onnx.tar
+# Pacote de modelos ONNX da Release pixely-v0.9 (crítico e categoria do v0.6 em v7_critico com 4 níveis nativos, gerador g08c com CFG=1.4; gerado por exportar.py). Formato: sha256 arquivo
+6baeb1d2c133b0ec0143ff9928656cc192085fc5e97f2470b3ae7580ec733bc8 pixely-v0.9-onnx.tar

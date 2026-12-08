@@ -1,10 +1,104 @@
 {
- "categoria": "prop",
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.229,
+   "prob": 0.13,
+   "regiao": {
+    "caixa_xyxy": [
+     43,
+     7,
+     48,
+     12
+    ],
+    "do_mapa": true,
+    "pixels": 18
+   }
+  },
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "alfa_parcial",
+   "mapa_max": 0.605,
+   "prob": 0.08,
+   "regiao": {
+    "caixa_xyxy": [
+     46,
+     43,
+     47,
+     44
+    ],
+    "do_mapa": true,
+    "pixels": 1
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "degraus",
+   "mapa_max": 0.034,
+   "prob": 0.069,
+   "regiao": {
+    "caixa_xyxy": [
+     0,
+     12,
+     1,
+     13
+    ],
+    "do_mapa": true,
+    "pixels": 1
+   }
+  }
+ ],
+ "categoria": "efeito",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "efeito",
+    "p": 0.431
+   },
+   {
+    "nome": "prop",
+    "p": 0.17
+   },
+   {
+    "nome": "retrato",
+    "p": 0.157
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.421
+   },
+   {
+    "nome": "realista",
+    "p": 0.35
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.164
+   }
+  ]
+ },
  "defeitos": [],
  "escala_desfeita": 1,
- "limpo_antes": 0.323,
- "limpo_depois": 0.323,
- "modo": "realista",
+ "limpo_antes": 0.614,
+ "limpo_depois": 0.614,
+ "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.08,
+  "bandas": 0.13,
+  "chuvisco": 0.014,
+  "contorno_preto": 0.028,
+  "degraus": 0.069,
+  "doubles": 0.018,
+  "flat": 0.027,
+  "grade": 0.026,
+  "pillow": 0.02,
+  "preto_puro": 0.023,
+  "reamostrado": 0.016,
+  "rgb_float": 0.018
+ },
  "realismo": "realista",
  "retornos": 0,
  "tamanho": [

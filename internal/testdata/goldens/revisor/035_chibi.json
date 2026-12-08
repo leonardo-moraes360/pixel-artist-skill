@@ -1,10 +1,104 @@
 {
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "degraus",
+   "mapa_max": 0.261,
+   "prob": 0.195,
+   "regiao": {
+    "caixa_xyxy": [
+     1,
+     16,
+     106,
+     147
+    ],
+    "do_mapa": true,
+    "pixels": 8
+   }
+  },
+  {
+   "criterio": "mapa>=0.5",
+   "defeito": "rgb_float",
+   "mapa_max": 0.616,
+   "prob": 0.165,
+   "regiao": {
+    "caixa_xyxy": [
+     64,
+     97,
+     72,
+     119
+    ],
+    "do_mapa": true,
+    "pixels": 76
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "pillow",
+   "mapa_max": 0.329,
+   "prob": 0.116,
+   "regiao": {
+    "caixa_xyxy": [
+     32,
+     114,
+     49,
+     135
+    ],
+    "do_mapa": true,
+    "pixels": 28
+   }
+  }
+ ],
  "categoria": "prop",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.513
+   },
+   {
+    "nome": "retrato",
+    "p": 0.135
+   },
+   {
+    "nome": "tile",
+    "p": 0.124
+   }
+  ],
+  "modo": [
+   {
+    "nome": "realista",
+    "p": 0.636
+   },
+   {
+    "nome": "estilizado",
+    "p": 0.184
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.114
+   }
+  ]
+ },
  "defeitos": [],
  "escala_desfeita": 1,
- "limpo_antes": 0.393,
- "limpo_depois": 0.393,
+ "limpo_antes": 0.337,
+ "limpo_depois": 0.337,
  "modo": "realista",
+ "probabilidades": {
+  "alfa_parcial": 0.034,
+  "bandas": 0.032,
+  "chuvisco": 0.033,
+  "contorno_preto": 0.023,
+  "degraus": 0.195,
+  "doubles": 0.078,
+  "flat": 0.11,
+  "grade": 0.094,
+  "pillow": 0.116,
+  "preto_puro": 0.029,
+  "reamostrado": 0.11,
+  "rgb_float": 0.165
+ },
  "realismo": "chibi",
  "retornos": 0,
  "tamanho": [

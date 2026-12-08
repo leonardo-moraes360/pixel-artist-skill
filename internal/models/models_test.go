@@ -13,7 +13,7 @@ func TestAtribuicoesEmbutidasIncluemV6s(t *testing.T) {
 	if err != nil {
 		t.Fatalf("erro ao ler ATRIBUICOES.md: %v", err)
 	}
-	for _, trecho := range []string{"<!-- v4 -->", "<!-- v6 -->", "<!-- v6s -->", "v6_render3d"} {
+	for _, trecho := range []string{"<!-- v7_critico -->", "<!-- v6 -->", "<!-- v6s -->", "v6_render3d"} {
 		if !strings.Contains(atrib, trecho) {
 			t.Errorf("ATRIBUICOES.md embutido não contém %q", trecho)
 		}

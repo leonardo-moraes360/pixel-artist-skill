@@ -1,34 +1,128 @@
 {
- "categoria": "npc_monstro",
+ "abaixo_do_limiar": [
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "bandas",
+   "mapa_max": 0.407,
+   "prob": 0.179,
+   "regiao": {
+    "caixa_xyxy": [
+     64,
+     48,
+     118,
+     153
+    ],
+    "do_mapa": true,
+    "pixels": 222
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.252,
+   "prob": 0.101,
+   "regiao": {
+    "caixa_xyxy": [
+     37,
+     40,
+     59,
+     94
+    ],
+    "do_mapa": true,
+    "pixels": 51
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "pillow",
+   "mapa_max": 0.329,
+   "prob": 0.096,
+   "regiao": {
+    "caixa_xyxy": [
+     112,
+     81,
+     125,
+     96
+    ],
+    "do_mapa": true,
+    "pixels": 50
+   }
+  }
+ ],
+ "categoria": "efeito",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "efeito",
+    "p": 0.333
+   },
+   {
+    "nome": "personagem",
+    "p": 0.208
+   },
+   {
+    "nome": "retrato",
+    "p": 0.193
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.657
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.177
+   },
+   {
+    "nome": "estilizado",
+    "p": 0.154
+   }
+  ]
+ },
  "defeitos": [
   {
    "defeito": "grade",
    "estado": "apenas_modelo",
    "evidencia": [
-    "queda parcial de P(grade): 0.81 -> 0.69",
-    "queda parcial de P(grade): 0.81 -> 0.65",
-    "queda parcial de P(grade): 0.81 -> 0.65",
-    "queda parcial de P(grade): 0.81 -> 0.65"
+    "queda parcial de P(grade): 0.89 -> 0.77",
+    "queda parcial de P(grade): 0.89 -> 0.76",
+    "queda parcial de P(grade): 0.89 -> 0.76",
+    "queda parcial de P(grade): 0.89 -> 0.76"
    ],
-   "prob": 0.812,
-   "prob_apos_correcao": 0.6531,
+   "prob": 0.893,
+   "prob_apos_correcao": 0.7627,
    "regiao": {
     "caixa_xyxy": [
-     1,
      0,
-     119,
+     0,
+     146,
      217
     ],
     "do_mapa": true,
-    "pixels": 6936
+    "pixels": 8435
    },
    "regra": "Grade de pixel íntegra: sem linhas ou colunas duplicadas e sem cores misturadas na fronteira dos blocos."
   }
  ],
  "escala_desfeita": 1,
- "limpo_antes": 0.076,
- "limpo_depois": 0.076,
+ "limpo_antes": 0.05,
+ "limpo_depois": 0.05,
  "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.035,
+  "bandas": 0.179,
+  "chuvisco": 0.025,
+  "contorno_preto": 0.035,
+  "degraus": 0.058,
+  "doubles": 0.052,
+  "flat": 0.101,
+  "grade": 0.893,
+  "pillow": 0.096,
+  "preto_puro": 0.024,
+  "reamostrado": 0.036,
+  "rgb_float": 0.07
+ },
  "realismo": "realista",
  "retornos": 0,
  "tamanho": [

@@ -1,39 +1,109 @@
 {
- "categoria": "ui",
- "defeitos": [
+ "abaixo_do_limiar": [
   {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
    "defeito": "pillow",
-   "estado": "instavel",
-   "evidencia": [
-    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
-    "instável: espelhada 0.15, matiz girado 0.47",
-    "sem teste contrafactual para este defeito; vale a probabilidade do modelo",
-    "instável: espelhada 0.15, matiz girado 0.47"
-   ],
-   "prob": 0.48,
-   "prob_apos_correcao": null,
+   "mapa_max": 0.341,
+   "prob": 0.29,
    "regiao": {
     "caixa_xyxy": [
-     0,
-     0,
-     42,
+     17,
+     12,
+     38,
      39
     ],
-    "do_mapa": false,
-    "pixels": 1267
-   },
-   "regra": "Proibido pillow shading: valor pela forma (seções transversais), nunca pela distância à borda."
+    "do_mapa": true,
+    "pixels": 14
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "degraus",
+   "mapa_max": 0.125,
+   "prob": 0.227,
+   "regiao": {
+    "caixa_xyxy": [
+     13,
+     0,
+     24,
+     4
+    ],
+    "do_mapa": true,
+    "pixels": 3
+   }
+  },
+  {
+   "criterio": "pico do mapa (>=0.8 do máximo)",
+   "defeito": "flat",
+   "mapa_max": 0.365,
+   "prob": 0.209,
+   "regiao": {
+    "caixa_xyxy": [
+     6,
+     4,
+     12,
+     9
+    ],
+    "do_mapa": true,
+    "pixels": 15
+   }
   }
  ],
+ "categoria": "prop",
+ "confianca": {
+  "categoria": [
+   {
+    "nome": "prop",
+    "p": 0.347
+   },
+   {
+    "nome": "npc_monstro",
+    "p": 0.185
+   },
+   {
+    "nome": "retrato",
+    "p": 0.135
+   }
+  ],
+  "modo": [
+   {
+    "nome": "chibi",
+    "p": 0.522
+   },
+   {
+    "nome": "realista",
+    "p": 0.271
+   },
+   {
+    "nome": "hiper_realista",
+    "p": 0.13
+   }
+  ]
+ },
+ "defeitos": [],
  "escala_desfeita": 1,
- "limpo_antes": 0.203,
- "limpo_depois": 0.203,
- "modo": "realista",
+ "limpo_antes": 0.247,
+ "limpo_depois": 0.247,
+ "modo": "chibi",
+ "probabilidades": {
+  "alfa_parcial": 0.119,
+  "bandas": 0.087,
+  "chuvisco": 0.053,
+  "contorno_preto": 0.029,
+  "degraus": 0.227,
+  "doubles": 0.094,
+  "flat": 0.209,
+  "grade": 0.025,
+  "pillow": 0.29,
+  "preto_puro": 0.029,
+  "reamostrado": 0.033,
+  "rgb_float": 0.072
+ },
  "realismo": "desconhecido",
- "retornos": 2,
+ "retornos": 0,
  "tamanho": [
   42,
   39
  ],
- "voltas": 4
+ "voltas": 1
 }
