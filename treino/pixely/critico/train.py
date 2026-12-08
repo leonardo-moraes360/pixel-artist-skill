@@ -299,8 +299,8 @@ def de_uint8(u):
 
 def fixed_set(rows, seed, reps=3):
     """Conjunto fixo, com cache em disco (treino/.cache): a chave é o conjunto de itens, a semente, reps, a configuração
-    do crítico e a lista de defeitos. Gerar o da validação do v4 levava 1 a 4 min por run."""
-    chave = _chave('fixo', seed, reps, CFG, C.DEFEITOS, CATS, N_MAPA, [(r['id'], r['img'].shape) for r in rows])
+    do crítico, a lista de defeitos, as categorias e os modos. Gerar o da validação do v4 levava 1 a 4 min por run."""
+    chave = _chave('fixo', seed, reps, CFG, C.DEFEITOS, CATS, MODOS, N_MAPA, [(r['id'], r['img'].shape) for r in rows])
     p = os.path.join(CACHE, f'fixo_{chave}.npz')
     if os.path.exists(p):
         z = np.load(p)
